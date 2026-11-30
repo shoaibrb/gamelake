@@ -1,21 +1,136 @@
-/* Chinese Checkers, "Birch & Glass" (Shoaib approved the "Board games part 2" canvas, 21 Nov 2026): a birch star of drilled
-   holes, glass marbles that hop hole to hole, and a name tag beside each camp. Board units: 13.8 wide × 15.4 tall (see Board.tsx). */
-.wrap {
+/* Chinese Checkers "Seats at the points" (Shoaib approved the canvas "Chinese Checkers: start, game, online and chat", 30 Nov
+   2026): the birch star on blue cloth is the screen; each player's glass seat card sits at their own point of the star; the
+   middle of the star holds Play (start screen), the hop count while you plan a chain, and the result. Computers: the star in
+   the middle with the cards hanging beside its points, the line and the buttons bottom left. Phones (the game's box under
+   760 px or taller than wide): the star edge to edge, small seat cards tucked into the gaps beside the points, the line and the
+   buttons under it. Board units: 13.8 wide × 15.4 tall (Board.tsx); --u is one hole spacing. */
+.desk {
+  --gh: clamp(500px, calc(100dvh - 306px), 700px);
+  --ink: #f6efe0;
+  --muted: #c9d4e4;
+  --gold: #f0b440;
+  container: cc / size;
   position: relative;
   z-index: 1;
-  width: min(100%, 620px, max(300px, calc((100dvh - 430px) * 0.896)));
-  margin: 0 auto;
+  width: 100%;
+  height: var(--gh);
+  color: var(--ink);
+  font-family: Figtree, system-ui, sans-serif;
+  overflow: hidden;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.desk,
+.start {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    radial-gradient(ellipse 65% 60% at 50% 46%, #4f7fb0, #2f5888 55%, #1a3358);
+}
+@media (min-width: 1100px) {
+  .desk {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
+  }
+}
+:global(html.gl-full) [data-room-table] .desk {
+  --gh: var(--room-h, 100dvh);
+}
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .desk {
+    --gh: clamp(620px, calc(100svh - 132px), 820px);
+  }
+}
+.desk [data-short],
+.start [data-short] {
+  display: none;
+}
+
+/* ---------------- layout ---------------- */
+.game {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  --bw: min(calc(100cqw - 470px), calc((100cqh - 24px) * 0.896));
+}
+.boardCell {
+  display: grid;
+  place-items: center;
+}
+.lower {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  width: max(180px, calc((100cqw - var(--bw)) / 2 - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 34px;
+}
+.line b {
+  font: 800 22px/1.12 "Baloo 2", system-ui, sans-serif;
+  color: var(--ink);
+}
+.line small {
+  font: 600 14px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btns[data-end] {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 190px;
+}
+@container cc (max-width: 759px) {
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 62px;
+    --bw: min(calc(100cqw - 10px), calc((100cqh - 62px - 150px) * 0.896));
+  }
+  .lower {
+    position: static;
+    align-self: stretch;
+    width: auto;
+    padding: 10px 18px 0;
+    gap: 10px;
+  }
+  .btns[data-end] {
+    flex-direction: row;
+    max-width: none;
+  }
+  .line b {
+    font-size: 21px;
+  }
+}
+
+/* ---------------- the star ---------------- */
+.boardWrap {
+  position: relative;
+  width: var(--bw);
+  --u: calc(var(--bw) / 13.8);
 }
 .board {
   position: relative;
+  width: 100%;
   aspect-ratio: 13.8 / 15.4;
   touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  --u: calc(100% / 13.8);
+}
+.board.dim .art {
+  opacity: 0.92;
 }
 .art {
   position: absolute;
@@ -44,34 +159,27 @@
   stroke-dasharray: none;
   stroke-width: 0.07;
 }
-.hintLine {
-  fill: none;
-  stroke: #f0b440;
-  stroke-width: 0.12;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 0.2 0.18;
-  animation: march 0.9s linear infinite;
-}
-.dragLine {
+/* the hop chain being planned: a dotted white path, each landing numbered */
+.chain {
   fill: none;
   stroke: #fff;
   stroke-width: 0.1;
+  stroke-dasharray: 0.03 0.22;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
-/* ---------- marbles ---------- */
+/* marbles */
 .marble {
   position: absolute;
   z-index: 3;
-  width: calc(var(--u) * 0.86);
+  width: calc(var(--u) * 0.84);
   aspect-ratio: 1;
   transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px));
   transition:
-    left var(--step, 270ms) cubic-bezier(0.35, 0.1, 0.35, 1),
-    top var(--step, 270ms) cubic-bezier(0.35, 0.1, 0.35, 1);
+    left 250ms cubic-bezier(0.35, 0.1, 0.35, 1),
+    top 250ms cubic-bezier(0.35, 0.1, 0.35, 1);
   pointer-events: none;
 }
 .rest,
@@ -82,7 +190,7 @@
   transition: transform 0.16s ease-out;
 }
 .hop {
-  animation: hop var(--step, 270ms) ease-in-out;
+  animation: hop 250ms ease-in-out;
 }
 .moving {
   z-index: 6;
@@ -91,15 +199,25 @@
   z-index: 5;
 }
 .lifted .rest {
-  transform: translateY(-14%) scale(1.16);
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  transform: translateY(-12%) scale(1.14);
+}
+.lifted::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  border: 3.5px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(240, 180, 64, 0.22);
 }
 .dragging {
   z-index: 7;
   transition: none;
 }
 .dragging .rest {
-  transform: scale(1.3);
+  transform: scale(1.28);
+}
+.landed .rest {
+  animation: land 0.45s ease-out;
 }
 .movable::before,
 .hinted::before {
@@ -115,49 +233,89 @@
 }
 .hinted::before {
   inset: -24%;
-  border: 3px solid #f0b440;
-  box-shadow: 0 0 14px 3px #f0b440;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 14px 3px var(--gold);
   animation-duration: 0.9s;
 }
+.ghostMarble {
+  opacity: 0.42;
+}
 
-/* ---------- where the picked marble can go ---------- */
-.dest,
-.destJump {
+/* where the picked marble can go: dashed gold rings; the chain's last hop is a filled gold ring */
+.dest {
   position: absolute;
   z-index: 4;
+  width: calc(var(--u) * 0.68);
   aspect-ratio: 1;
   border-radius: 50%;
+  border: 2.5px dashed #c47a00;
+  background: rgba(240, 180, 64, 0.22);
+  box-shadow: 0 0 0 1.5px rgba(255, 246, 220, 0.7);
   transform: translate(-50%, -50%);
   pointer-events: none;
+  animation: dot 1.2s ease-in-out infinite;
 }
-.dest {
-  width: calc(var(--u) * 0.36);
-  background: #fff4d6;
-  box-shadow: 0 0 0 2px #f0b440, 0 0 10px 2px rgba(240, 180, 64, 0.75);
-  animation: dot 1s ease-in-out infinite;
-}
-.destJump {
-  width: calc(var(--u) * 0.66);
-  border: 3px solid #f0b440;
-  box-shadow:
-    0 0 10px 1px rgba(240, 180, 64, 0.6),
-    inset 0 0 6px rgba(240, 180, 64, 0.5);
-  animation: dot 1s ease-in-out infinite;
-}
-.destJump::after {
-  content: "";
-  position: absolute;
-  inset: 32%;
-  border-radius: 50%;
-  background: #f0b440;
+.destOn {
+  border-style: solid;
+  border-width: 3px;
+  border-color: var(--gold);
+  box-shadow: 0 0 10px 2px rgba(240, 180, 64, 0.6);
 }
 .destHint {
   border-color: #ffd86a;
-  background-color: transparent;
   box-shadow: 0 0 16px 4px #ffd86a;
 }
-.dest.destHint {
-  background: #ffd86a;
+.num {
+  position: absolute;
+  z-index: 5;
+  width: calc(var(--u) * 0.6);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow: 0 0 0 1.6px #3a2410;
+  color: #3a2410;
+  font: 800 max(11px, calc(var(--u) * 0.32)) / 1 Figtree, system-ui, sans-serif;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: pop 0.22s ease-out;
+}
+.numLast {
+  background: var(--gold);
+}
+
+/* the middle of the star: hop count, finding, the result */
+.middle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  min-width: calc(var(--u) * 3.2);
+  max-width: calc(var(--u) * 5.4);
+  box-sizing: border-box;
+  padding: calc(var(--u) * 0.2) calc(var(--u) * 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  border-radius: calc(var(--u) * 0.8);
+  background: rgba(32, 64, 106, 0.94);
+  box-shadow: 0 6px 16px rgba(10, 20, 40, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.middle b {
+  font: 800 max(15px, calc(var(--u) * 0.62)) / 1.05 "Baloo 2", system-ui, sans-serif;
+  color: var(--gold);
+}
+.middle[data-over] b {
+  font-size: max(18px, calc(var(--u) * 0.86));
+}
+.middle small {
+  font: 700 max(11px, calc(var(--u) * 0.32)) / 1.25 Figtree, system-ui, sans-serif;
+  color: var(--muted);
 }
 
 /* keyboard targets: invisible, the pointer is handled by the board */
@@ -178,76 +336,662 @@
   outline-offset: 1px;
 }
 
-/* ---------- a name tag beside each camp ---------- */
-.tag {
+/* ---------------- the seat cards at the points ---------------- */
+.seats {
   position: absolute;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  width: calc(var(--u) * 1.95);
-  padding: 4px 2px 3px;
-  border-radius: 12px;
-  background: rgba(21, 44, 76, 0.85);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
-  transform: translate(-50%, -50%);
-  transition:
-    box-shadow 0.25s,
-    transform 0.25s;
+  inset: 0;
+  z-index: 9;
   pointer-events: none;
 }
-.tag b {
-  max-width: 100%;
-  overflow: hidden;
-  color: #fff;
-  font: 700 10.5px/1.15 var(--font-sans);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.tag small {
-  color: var(--pc);
-  font: 800 10px/1.1 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-/* longer names ("Player 2", "Jugador 3", online names) get a smaller font so they still fit */
-.tagLong b {
-  font-size: 9px;
-  letter-spacing: -0.2px;
-}
-.tagAva {
-  width: 46%;
-  aspect-ratio: 1;
-}
-.tagOn {
-  transform: translate(-50%, -50%) scale(1.08);
+.seat {
+  --gap: calc(var(--u) * 1.5);
+  position: absolute;
+  width: 186px;
+  box-sizing: border-box;
+  padding: 8px 10px 9px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(32, 64, 106, 0.94), rgba(21, 44, 76, 0.96));
   box-shadow:
-    inset 0 0 0 2.5px var(--pc),
-    0 0 14px 2px var(--pc);
+    inset 0 0 0 1.5px rgba(246, 239, 224, 0.25),
+    0 8px 16px rgba(10, 20, 40, 0.4);
+  transition: box-shadow 0.25s;
 }
-.tagOn .tagAva {
-  animation: bob 0.9s ease-in-out infinite;
+.seat[data-slot="0"] {
+  transform: translate(var(--gap), -85%);
+}
+.seat[data-slot="3"] {
+  transform: translate(calc(-100% - var(--gap)), -12%);
+}
+.seat[data-slot="2"] {
+  transform: translate(calc(-100% - var(--u) * 0.8), -50%);
+}
+.seat[data-slot="1"] {
+  transform: translate(calc(-100% - var(--u) * 0.8), -100%);
+}
+.seat[data-slot="4"],
+.seat[data-slot="5"] {
+  transform: translate(calc(var(--u) * 0.8), -50%);
+}
+.seat[data-active] {
+  box-shadow:
+    0 0 0 2.5px var(--gold),
+    0 0 24px rgba(240, 180, 64, 0.45),
+    0 8px 16px rgba(10, 20, 40, 0.45);
+}
+.seatWait {
+  width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: none;
+  box-shadow: none;
+  border: 2px dashed rgba(246, 239, 224, 0.38);
+}
+.seatWait .seatSub {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.place {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #3a2410;
+  font: 800 13px/1.3 "Baloo 2", system-ui, sans-serif;
+  transform: rotate(6deg);
+  animation: stamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.seatTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seatFace {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.seatFace > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+.letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 15px Figtree, system-ui, sans-serif;
+  color: #fff;
+  background: #3f6fa9;
+  box-shadow: 0 0 0 2px var(--pc, #3f6fa9);
+}
+.letter[data-tone="them"] {
+  background: #b4472a;
+}
+.letter[data-tone="wait"] {
+  background: rgba(246, 239, 224, 0.1);
+  color: var(--muted);
+  box-shadow: none;
+}
+.seatWho {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.seatName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.seatName b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 16px/1.1 "Baloo 2", system-ui, sans-serif;
+  color: var(--ink);
+}
+.flag {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.chip {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--pc) 45%, #fff), var(--pc) 50%, color-mix(in srgb, var(--pc) 60%, #000));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.seatSub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 11.5px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.homeS {
+  display: none;
+}
+.homeRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dots {
+  display: flex;
+  gap: 4px;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(246, 239, 224, 0.22);
+}
+.dots i[data-on] {
+  background: var(--pc);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.homeN {
+  margin-left: 4px;
+  font: 700 11px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.timer {
+  margin-left: auto;
+  font: 800 12px Figtree, system-ui, sans-serif;
+  color: var(--gold);
 }
 
-/* ---------- controls ---------- */
-.fastOn {
-  background: var(--splash);
-  color: var(--on-splash);
-}
-
-@media (min-width: 700px) {
-  .tag b {
-    font-size: 12.5px;
+/* phones: small cards tucked into the gaps between the points */
+@container cc (max-width: 759px) {
+  .seat {
+    --gap: calc(var(--u) * 0.9);
+    width: auto;
+    max-width: calc(var(--u) * 4.6);
+    padding: 4px 9px 4px 4px;
+    border-radius: 14px;
   }
-  .tag small {
+  .seatFace {
+    width: 26px;
+    height: 26px;
+  }
+  .letter {
     font-size: 12px;
   }
-  .tagLong b {
+  .seatName b {
+    font-size: 13.5px;
+  }
+  .seatName .flag,
+  .seatName .chip,
+  .homeRow {
+    display: none;
+  }
+  .seatSub {
     font-size: 11px;
   }
-  .tag {
-    padding: 6px 3px 5px;
-    border-radius: 14px;
+  .seat:not([data-active]) .seatSub {
+    display: none;
+  }
+  .seat:not([data-active]) .homeS {
+    display: block;
+    font: 700 11px/1.3 Figtree, system-ui, sans-serif;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .seatWait {
+    width: auto;
+    padding: 4px 9px 4px 4px;
+  }
+  .seat[data-slot="0"] {
+    transform: translate(calc(var(--u) * 1.25), -100%);
+  }
+  .seat[data-slot="3"] {
+    transform: translate(calc(-100% - var(--u) * 1.4), 0);
+  }
+  .seat[data-slot="2"] {
+    transform: translate(calc(var(--u) * -0.4), calc(-100% - var(--u) * 0.7));
+  }
+  .seat[data-slot="4"] {
+    transform: translate(calc(-100% + var(--u) * 0.4), calc(-100% - var(--u) * 0.7));
+  }
+  .seat[data-slot="1"] {
+    transform: translate(calc(var(--u) * -0.4), calc(var(--u) * 0.7));
+  }
+  .seat[data-slot="5"] {
+    transform: translate(calc(-100% + var(--u) * 0.4), calc(var(--u) * 0.7));
+  }
+  .place {
+    top: -10px;
+    right: -8px;
+    font-size: 12px;
+  }
+}
+
+/* a chat line or a reaction pops up by the player's point */
+.bubble {
+  position: absolute;
+  z-index: 12;
+  margin: 0;
+  max-width: 200px;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #f8ecd2;
+  color: #3a2410;
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, calc(-100% - var(--u) * 1.4));
+  pointer-events: none;
+}
+
+/* ---------------- buttons ---------------- */
+.ghost,
+.goldBtn {
+  min-height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 23px;
+  cursor: pointer;
+  font: 800 15px Figtree, system-ui, sans-serif;
+}
+.ghost {
+  background: rgba(246, 239, 224, 0.08);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(246, 239, 224, 0.45);
+}
+.ghost:hover:not(:disabled) {
+  background: rgba(246, 239, 224, 0.15);
+}
+.ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost[data-armed] {
+  color: #ffc2a8;
+  box-shadow: inset 0 0 0 2px #ff8a57;
+}
+.goldBtn {
+  min-height: 52px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffd27a, var(--gold) 55%, #c98a1a);
+  color: #3a2410;
+  font: 800 19px "Baloo 2", system-ui, sans-serif;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 3px 0 #8a5a10,
+    0 10px 18px rgba(10, 20, 40, 0.4);
+}
+.goldBtn:active {
+  transform: translateY(2px);
+}
+.ghost:focus-visible,
+.goldBtn:focus-visible,
+.glass:focus-visible,
+.playMarble:focus-visible,
+.segBtn:focus-visible,
+.copyBtn:focus-visible,
+.sendBtn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------------- the start screen ---------------- */
+.start {
+  --ink: #f6efe0;
+  --muted: #c9d4e4;
+  --gold: #f0b440;
+  container: ccs / size;
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  color: var(--ink);
+  font-family: Figtree, system-ui, sans-serif;
+}
+.startTools {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.glass {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.55), rgba(190, 214, 240, 0.28) 45%, rgba(40, 80, 130, 0.55));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    0 4px 10px rgba(10, 20, 40, 0.45);
+  backdrop-filter: blur(4px);
+}
+.glass svg {
+  width: 19px;
+  height: 19px;
+}
+.startIn {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "head board"
+    "pick board"
+    "ticket board"
+    "more board"
+    ". board";
+  column-gap: 28px;
+  row-gap: 22px;
+  padding: 50px 20px 22px 40px;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kicker {
+  font: 800 12.5px/1.3 Figtree, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+.startTitle {
+  margin: 0;
+  font: 800 clamp(40px, 5.6cqw, 58px) / 0.98 "Baloo 2", system-ui, sans-serif;
+  color: var(--ink);
+  text-shadow: 0 3px 0 #1a3358;
+}
+.startLead {
+  margin: 0;
+  font: 600 15px/1.45 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.startBoard {
+  grid-area: board;
+  container: ccb / size;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+}
+.startBoard > .boardWrap {
+  --bw: min(100cqw, 100cqh * 0.896);
+}
+.startBoard .board {
+  pointer-events: none;
+}
+/* Play: a big amber glass marble in the middle of the star; a slow glint and a gentle bob say "press me" */
+.playMarble {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: calc(var(--u) * 3);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  color: #3a2410;
+  font: 800 calc(var(--u) * 0.82) / 1 "Baloo 2", system-ui, sans-serif;
+  text-transform: uppercase;
+  background: radial-gradient(circle at 36% 30%, #ffe3a0, #f0b42a 50%, #a86f06);
+  box-shadow:
+    inset 0 0 0 2px #a86f06,
+    0 6px 0 rgba(26, 42, 64, 0.35),
+    0 12px 24px rgba(10, 20, 40, 0.45);
+  transform: translate(-50%, -50%);
+  animation: marbleBob 3.4s ease-in-out infinite;
+}
+.playMarble > span {
+  position: relative;
+  z-index: 1;
+}
+.playMarble::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 12%;
+  width: 40%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: rotate(-28deg);
+}
+.playMarble::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -60%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-18deg);
+  animation: glint 4.2s ease-in-out infinite;
+}
+.playMarble:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+@keyframes marbleBob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 4px));
+  }
+}
+@keyframes glint {
+  0%,
+  55% {
+    left: -60%;
+  }
+  85%,
+  100% {
+    left: 130%;
+  }
+}
+.startPick {
+  grid-area: pick;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.segLabel {
+  font: 800 11.5px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.segRow {
+  display: flex;
+  gap: 8px;
+}
+.segBtn {
+  width: 50px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font: 800 19px "Baloo 2", system-ui, sans-serif;
+  background: rgba(246, 239, 224, 0.08);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(246, 239, 224, 0.32);
+}
+.segBtn[aria-checked="true"] {
+  background: var(--gold);
+  color: #3a2410;
+  box-shadow: none;
+}
+.startHint {
+  margin: 0;
+  font: 600 13.5px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.ticket {
+  grid-area: ticket;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8ecd2, #e8d3a8);
+  box-shadow:
+    inset 0 0 0 2px #c9a46e,
+    0 10px 20px rgba(10, 20, 40, 0.4);
+  color: #3a2410;
+}
+.ticketTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ticketLabel {
+  font: 800 11px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6e4f26;
+}
+.code {
+  font: 800 30px/1.05 "Baloo 2", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  color: #3a2410;
+}
+.codeNote {
+  font: 700 14px/1.3 Figtree, system-ui, sans-serif;
+  color: #3a2410;
+}
+.ticketNote {
+  font: 600 13px/1.35 Figtree, system-ui, sans-serif;
+  color: #6e4f26;
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.copyBtn,
+.sendBtn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  font: 800 14px Figtree, system-ui, sans-serif;
+}
+.copyBtn {
+  padding: 0;
+  width: 44px;
+  background: transparent;
+  color: #3a2410;
+  box-shadow: inset 0 0 0 2px #3a2410;
+}
+.sendBtn {
+  background: #20406a;
+  color: var(--ink);
+}
+.copyBtn:disabled,
+.sendBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.startMore {
+  grid-area: more;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@container ccs (max-width: 759px) {
+  .startIn {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(240px, 1fr) auto auto auto;
+    grid-template-areas:
+      "head"
+      "board"
+      "pick"
+      "ticket"
+      "more";
+    row-gap: 14px;
+    padding: 58px 18px 18px;
+  }
+  .startHead {
+    gap: 4px;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .startTitle {
+    font-size: 40px;
+    line-height: 1;
+  }
+  .startLead {
+    display: none;
+  }
+  .startPick {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .startHint {
+    font-size: 12.5px;
+    max-width: 140px;
+  }
+  .start [data-long] {
+    display: none;
+  }
+  .start [data-short] {
+    display: inline;
+  }
+}
+@container ccs (max-height: 560px) and (min-width: 760px) {
+  .startIn {
+    row-gap: 12px;
+    padding-top: 34px;
+  }
+  .startLead {
+    display: none;
   }
 }
 
@@ -256,10 +1000,21 @@
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-34%) scale(1.28);
+    transform: translateY(-34%) scale(1.26);
   }
   100% {
     transform: translateY(0) scale(1);
+  }
+}
+@keyframes land {
+  0% {
+    transform: scale(1.12);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 @keyframes ring {
@@ -277,25 +1032,23 @@
   0%,
   100% {
     opacity: 0.7;
-    transform: translate(-50%, -50%) scale(0.88);
+    transform: translate(-50%, -50%) scale(0.92);
   }
   50% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.06);
+    transform: translate(-50%, -50%) scale(1.04);
   }
 }
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12%);
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
   }
 }
-@keyframes march {
-  to {
-    stroke-dashoffset: -0.76;
+@keyframes stamp {
+  from {
+    transform: rotate(6deg) scale(1.6);
+    opacity: 0;
   }
 }
 @keyframes fadeTrail {
@@ -310,38 +1063,12 @@
   .movable::before,
   .hinted::before,
   .dest,
-  .destJump,
-  .hintLine,
-  .tagOn .tagAva,
-  .hop {
+  .hop,
+  .landed .rest,
+  .num,
+  .place,
+  .playMarble,
+  .playMarble::after {
     animation: none;
   }
-}
-
-:global(html.gl-full) [data-room-table] .wrap {
-  width: min(calc(var(--room-w, 600px) - 24px), calc((var(--room-h, 700px) - 40px) * 0.896));
-}
-/* online: the players' plates on the star's edges (PlateStack); with 3+ players everyone else shares the top row */
-.plates {
-  --plate-r: 16px;
-}
-.plateMarble {
-  display: block;
-  width: 22px;
-  height: 22px;
-}
-.plateMarble > * {
-  width: 100%;
-  height: 100%;
-}
-.wrap.withPlates {
-  width: min(100%, 620px, max(300px, calc((100dvh - 430px) * 0.896)));
-}
-:global(html.gl-full) [data-room-table] .wrap.withPlates {
-  width: min(calc(var(--room-w, 600px) - 24px), calc((var(--room-h, 700px) - 150px) * 0.896));
-}
-
-/* inside the plates stack (online) the board must keep the wrap's width */
-.board {
-  width: 100%;
 }

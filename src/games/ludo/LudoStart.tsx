@@ -4,7 +4,7 @@
  * Ludo's start screen and "finding players" board (Shoaib approved the canvas "Ludo: start, game, online and chat", 30 Nov 2026):
  * the board itself is the setup. Your red yard is ready, the other three are open seats, and the red die in the middle is Play:
  * it looks for three other players (people first, then players the table seats). While it looks, players sit down in their yards
- * one by one and a card in the middle counts them. Beside it: Play a friend (the online card) and Friends here (2–4 on this device).
+ * one by one and a card in the middle counts them. Beside it: Play a friend (the online card) and Same device (2–4 on this device).
  */
 
 import { useState, type CSSProperties, type ReactNode } from "react";

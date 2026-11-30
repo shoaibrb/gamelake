@@ -2849,10 +2849,10 @@ const en: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Play Chinese Checkers free online against Hops the turtle and his friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
+        "Play Chinese Checkers free online with 2, 3, 4 or 6 players: press Play and the game finds your opponents, or play everyone on the same device. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send your code and they join from any phone or computer.",
       howTo: [
-        "Choose Easy, Medium or Hard to play against Hops (and his friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
-        "On your turn, move one marble: tap it (or drag it), then tap a glowing hole. A small dot is a step, a ring is a jump.",
+        "Pick 2, 3, 4 or 6 players and press Play in the middle of the star: each player's point lights up as they sit down. Same device lets everyone play on one phone or computer.",
+        "On your turn, move one marble: tap it (or drag it), then tap a gold ring. Pick a jump and each hop of the chain is numbered on the board.",
         "A step moves a marble into an empty hole right next to it. A jump hops over one marble of any colour into the empty hole straight behind it.",
         "After a jump you may keep jumping from where you land, as often as you can and in any direction. Jumped marbles stay on the board: nothing is captured.",
         "The first player to fill the triangle opposite their start wins. If rival marbles are still sitting in your target, you win once every hole there is filled and at least one marble is yours.",
@@ -2864,7 +2864,7 @@ const en: GuideSet = {
         "Fill the far tip of your target first, so the marbles coming behind still have room.",
         "Get your marbles out of your starting triangle early: under the modern rule, marbles left at home can help a rival finish.",
         "Stuck? Press Teach me and Hops shows a good move and says why, like how many rows a jump chain gains.",
-        "To play friends online, open the Online tab, choose Play a friend and pick 2, 3, 4 or 6 players, then send the link. Once a friend has joined you can press Start now, and Hops' friends fill the empty seats. Each turn has a 30-second clock.",
+        "To play friends online, send the code on the start screen: it's ready as soon as the page opens. Each turn has a clock, and if someone leaves, a player who moves for them takes the seat.",
       ],
       faq: [
         ["How do you play Chinese Checkers?", "Each player has 10 marbles in one point of the star. Take turns moving one marble: a step into a neighbouring hole, or jumps over single marbles into the empty holes behind them, as many in a row as you can. The first to fill the opposite point wins."],
@@ -2872,10 +2872,10 @@ const en: GuideSet = {
         ["Can you step and then jump in the same turn?", "No. A turn is either one step, or one or more jumps in a row. Once you've stepped, your turn is over."],
         ["What if a rival leaves marbles in my target triangle?", "GameLake uses the common modern rule against blocking: you win as soon as every hole of your target triangle is filled and at least one of those marbles is yours. Parking marbles in someone's target can't stop them."],
         ["Can a marble leave the target triangle again?", "No. Once a marble has reached your target triangle it can still move around inside it, but it can't leave."],
-        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Hops and his friends Pip, Shelly, Finn and Lily take the seats you don't fill."],
+        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Each player's card sits at their own point, with ten dots for the marbles they've brought home."],
         ["Is Chinese Checkers from China?", "No. It was invented in Germany in 1892 as Stern-Halma, a star-shaped version of the older game Halma. American sellers gave it the name Chinese Checkers in the late 1920s."],
-        ["How smart is Hops?", "Easy only sees short jumps and often settles for a small step. Medium plans a move ahead to set up ladders, and Hard also weighs your best reply in a two-player game."],
-        ["Can I play Chinese Checkers online with friends?", "Yes. Choose Online, then Play a friend, pick the number of players and send the link. Up to six people can sit at one table, and Hops' friends fill empty seats. Quick match finds you a random opponent instead. No account needed."],
+        ["Who do I play against?", "Press Play and the game finds you opponents for the number of players you picked. Each match is a fresh set of players, and they play at your level. Choose Same device to play friends on one screen, where Hops can show you a good move."],
+        ["Can I play Chinese Checkers online with friends?", "Yes. Send the code or link from the start screen; up to six people can sit at one table. No account needed."],
         ["Is Chinese Checkers free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
       ],
     },
@@ -2968,13 +2968,13 @@ const en: GuideSet = {
     },
     morris: {
       intro:
-        "Play Nine Men's Morris free online, one of the oldest board games in the world. Place your nine pieces, slide them along the lines and line up three in a row to make a mill and take one of Hops' pieces. Play Hops at Easy, Medium or Hard, a friend on the same device, or someone online.",
+        "Play Nine Men's Morris free online, one of the oldest board games in the world. Place your nine pieces, slide them along the lines and line up three in a row to make a mill and take one of the other side's pieces. Press Play to find an opponent, play a friend on the same device, or send your code to someone online.",
       howTo: [
         "The board has 24 points on three nested squares joined by four lines. You play White and move first; each side has 9 pieces.",
         "First, take turns placing one piece on any empty point until all 18 are on the board.",
         "Then take turns sliding one of your pieces along a line to the next empty point.",
         "Three of your pieces in a row along a line make a mill: tap one of the other side's pieces to take it off. Pieces in a mill are safe unless every piece is in one.",
-        "When a side is down to three pieces it may fly to any empty point (switch it off with No flying). You win when the other side has only two pieces left or cannot move.",
+        "When a side is down to three pieces it may fly to any empty point (switch Flying off on the start screen). You win when the other side has only two pieces left or cannot move.",
       ],
       tips: [
         "During placing, take the points where lines cross (the middles of the sides): they connect to four neighbours, corners only to two.",
@@ -2986,9 +2986,9 @@ const en: GuideSet = {
       faq: [
         ["How do you win Nine Men's Morris?", "Leave the other side with only two pieces, or with no legal move. Each mill you close takes one of their pieces."],
         ["What is a mill?", "Three pieces of the same colour in a row along one line. When you close a mill you take one of the other side's pieces, but not one that sits in a mill unless all of them do."],
-        ["What is flying?", "When a side has only three pieces left, they may move a piece to any empty point instead of along a line. Switch on No flying under the game to play without it."],
+        ["What is flying?", "When a side has only three pieces left, they may move a piece to any empty point instead of along a line. Switch Flying off on the start screen to play without it."],
         ["Can a game be a draw?", "Yes. A position that repeats three times, or 50 moves in a row without a mill, is a draw."],
-        ["Can I play Nine Men's Morris with a friend?", "Yes. Choose 2 players to play on one phone or computer, or Online to send a link to a friend."],
+        ["Can I play Nine Men's Morris with a friend?", "Yes. Choose Same device to play on one phone or computer, or send your code from the start screen to play a friend online."],
       ],
     },    truco: {
       intro:

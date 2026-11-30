@@ -7,7 +7,7 @@
  * on phones) with their wins as tally marks, and the wooden chalk tray along the bottom holds two sticks of chalk (the one
  * lifted is whose turn it is) and the round's button. Matches are first to 3 rounds.
  *
- * Play finds an opponent (a quick 2-seat table; the table's filler players take the seat nobody comes for), Friends here is
+ * Play finds an opponent (a quick 2-seat table; the table's filler players take the seat nobody comes for), Same device is
  * two people on one device (Hops only gives hints there), and a friend code is ready on the start screen. No confetti at a
  * win and no sharp sound at a loss (Shoaib, 30 Nov 2026).
  */
@@ -373,7 +373,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     else endMatch(score, true);
   };
 
-  // Hops' hint (Friends here only): a dashed ring on a good square
+  // Hops' hint (Same device only): a dashed ring on a good square
   const canTeach = kind === "2p" && !result && !end;
   const useTeach = () => {
     unlock();

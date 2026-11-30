@@ -2788,10 +2788,10 @@ const it: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Gioca a dama cinese online gratis contro Hops la tartaruga e i suoi amici, oppure passa il telefono e sfida gli altri in 2, 3, 4 o 6 giocatori. Fai saltare le tue dieci biglie attraverso la stella a sei punte e sii il primo a riempire il triangolo dall’altra parte. Puoi anche giocare a dama cinese online con gli amici: manda un link e si collegano da qualsiasi telefono o computer.",
+        "Gioca a dama cinese online gratis con 2, 3, 4 o 6 giocatori: premi Gioca e il gioco ti trova gli avversari, oppure giocate tutti sullo stesso dispositivo. Fai saltare le tue dieci biglie attraverso la stella a sei punte e sii il primo a riempire il triangolo dall’altra parte. Puoi anche giocare online con gli amici: manda il tuo codice e si collegano da qualsiasi telefono o computer.",
       howTo: [
-        "Scegli Facile, Medio o Difficile per giocare contro Hops (e i suoi amici se il tavolo è più grande), oppure Amici per giocare su un solo dispositivo. Scegli 2, 3, 4 o 6 giocatori e premi Start.",
-        "Quando tocca a te, muovi una biglia: toccala (o trascinala), poi tocca un buco illuminato. Un puntino indica un passo, un anello indica un salto.",
+        "Scegli 2, 3, 4 o 6 giocatori e premi Gioca al centro della stella: la punta di ogni giocatore si accende quando si siede. Stesso dispositivo fa giocare tutti su un solo telefono o computer.",
+        "Nel tuo turno muovi una biglia: toccala (o trascinala), poi tocca un anello dorato. Se scegli un salto, ogni balzo della catena è numerato sul tavoliere.",
         "Il passo sposta una biglia in un buco vuoto subito accanto. Il salto scavalca una biglia di qualsiasi colore e atterra nel buco vuoto dietro di lei.",
         "Dopo un salto puoi continuare a saltare da dove sei atterrato, quante volte riesci e in qualsiasi direzione. Le biglie saltate restano sulla scacchiera: non si cattura nulla.",
         "Vince il primo che riempie il triangolo opposto a quello di partenza. Se nel tuo obiettivo ci sono ancora biglie avversarie, vinci quando tutti i buchi sono pieni e almeno una biglia è tua.",
@@ -2803,7 +2803,7 @@ const it: GuideSet = {
         "Riempi prima la punta più lontana del tuo obiettivo, così le biglie che arrivano dopo hanno ancora spazio.",
         "Porta fuori le biglie dal triangolo di partenza presto: con la regola moderna, le biglie rimaste a casa possono aiutare un avversario a finire.",
         "Sei bloccato? Premi Insegnami e Hops ti mostra una buona mossa e ti spiega perché, per esempio di quante righe avanza una catena di salti.",
-        "Per giocare online con gli amici, apri la scheda Online, scegli Sfida un amico e seleziona 2, 3, 4 o 6 giocatori, poi manda il link. Quando un amico si è collegato puoi premere Inizia ora, e gli amici di Hops riempiono i posti vuoti. Ogni turno ha un limite di 30 secondi.",
+        "Per giocare online con gli amici, manda il codice della schermata iniziale: è pronto appena si apre la pagina. Ogni turno ha un orologio, e se qualcuno esce, un altro giocatore prende il suo posto.",
       ],
       faq: [
         ["Come si gioca a dama cinese?", "Ogni giocatore ha 10 biglie in una punta della stella. A turno si muove una biglia: un passo in un buco vicino, oppure salti sopra singole biglie fino ai buchi vuoti dietro di loro, quanti ne riesci in fila. Vince chi per primo riempie la punta opposta."],
@@ -2811,10 +2811,10 @@ const it: GuideSet = {
         ["Si può fare un passo e poi un salto nello stesso turno?", "No. Un turno è o un solo passo, oppure uno o più salti di fila. Dopo un passo il turno è finito."],
         ["E se un avversario lascia delle biglie nel mio triangolo obiettivo?", "GameLake usa la comune regola moderna contro il blocco: vinci appena tutti i buchi del tuo triangolo obiettivo sono pieni e almeno una di quelle biglie è tua. Parcheggiare biglie nell’obiettivo di qualcuno non può fermarlo."],
         ["Una biglia può uscire di nuovo dal triangolo obiettivo?", "No. Una volta che una biglia ha raggiunto il tuo triangolo obiettivo può ancora muoversi al suo interno, ma non può uscirne."],
-        ["Quante persone possono giocare?", "Due, tre, quattro o sei. In due si parte uno di fronte all’altro, in tre si usa una punta sì e una no, in quattro due coppie opposte e in sei si riempie tutta la stella. Hops e i suoi amici Pip, Shelly, Finn e Lily occupano i posti che non riempi."],
+        ["Quante persone possono giocare?", "Due, tre, quattro o sei. In due si parte uno di fronte all’altro, in tre si usa una punta sì e una no, in quattro due coppie opposte e in sei si riempie tutta la stella. La scheda di ogni giocatore sta sulla sua punta, con dieci puntini per le biglie già arrivate."],
         ["La dama cinese viene dalla Cina?", "No. È stata inventata in Germania nel 1892 con il nome Stern-Halma, una versione a stella del gioco più antico Halma. I venditori americani le diedero il nome Chinese Checkers alla fine degli anni Venti."],
-        ["Quanto è intelligente Hops?", "Facile vede solo i salti corti e spesso si accontenta di un piccolo passo. Medio pianifica una mossa in anticipo per preparare le scale, e Difficile valuta anche la tua migliore risposta nelle partite in due."],
-        ["Posso giocare a dama cinese online con gli amici?", "Sì. Scegli Online, poi Sfida un amico, seleziona il numero di giocatori e manda il link. Fino a sei persone possono sedersi allo stesso tavolo, e gli amici di Hops riempiono i posti vuoti. Con la partita veloce trovi invece un avversario a caso. Non serve nessun account."],
+        ["Contro chi gioco?", "Premi Gioca e il gioco ti trova avversari per il numero di giocatori scelto. Ogni partita porta nuovi giocatori, al tuo livello. Scegli Stesso dispositivo per giocare con gli amici su un solo schermo, dove Hops può mostrarti una buona mossa."],
+        ["Posso giocare a dama cinese online con gli amici?", "Sì. Manda il codice o il link dalla schermata iniziale; fino a sei persone possono sedersi allo stesso tavolo. Non serve nessun account."],
         ["La dama cinese è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account. La partita viene salvata se esci a metà."],
       ],
     },
@@ -2894,13 +2894,13 @@ const it: GuideSet = {
     },
     morris: {
       intro:
-        "Gioca a Mulino online gratis, uno dei giochi da tavolo più antichi del mondo. Piazza le tue nove pedine, falle scivolare lungo le linee e allinea tre pedine per fare un mulino e mangiare una pedina di Hops. Gioca contro Hops a livello Facile, Medio o Difficile, contro un amico sullo stesso dispositivo o contro qualcuno online.",
+        "Gioca a Mulino online gratis, uno dei giochi da tavolo più antichi del mondo. Piazza le tue nove pedine, falle scivolare lungo le linee e allinea tre pedine per fare un mulino e mangiare una pedina avversaria. Premi Gioca per trovare un avversario, gioca con un amico sullo stesso dispositivo o manda il tuo codice per giocare online.",
       howTo: [
         "La tavola ha 24 punti su tre quadrati concentrici uniti da quattro linee. Tu giochi con il Bianco e muovi per primo; ogni giocatore ha 9 pedine.",
         "Per cominciare, a turno piazzate una pedina su un punto libero qualsiasi, finché tutte e 18 sono sulla tavola.",
         "Poi, a turno, fai scivolare una delle tue pedine lungo una linea fino al punto libero successivo.",
         "Tre tue pedine in fila lungo una linea formano un mulino: tocca una pedina avversaria per toglierla. Le pedine in un mulino sono al sicuro, a meno che tutte le pedine dell'avversario siano in un mulino.",
-        "Quando a un giocatore restano tre pedine, può volare su qualsiasi punto libero (puoi disattivarlo con Niente volo). Vinci quando all'avversario restano solo due pedine o non può muovere.",
+        "Quando a un giocatore restano tre pedine, può volare su qualsiasi punto libero (disattiva Volo nella schermata iniziale). Vinci quando all'avversario restano solo due pedine o non può muovere.",
       ],
       tips: [
         "Nella fase di piazzamento, prendi i punti dove si incrociano le linee (i punti centrali dei lati): sono collegati a quattro vicini, mentre gli angoli solo a due.",
@@ -2912,9 +2912,9 @@ const it: GuideSet = {
       faq: [
         ["Come si vince a Mulino?", "Lasciando all'avversario solo due pedine, oppure nessuna mossa valida. Ogni mulino che chiudi ti fa mangiare una sua pedina."],
         ["Che cos'è un mulino?", "Tre pedine dello stesso colore in fila lungo una linea. Quando chiudi un mulino mangi una pedina avversaria, ma non una che fa parte di un mulino, a meno che lo siano tutte."],
-        ["Che cos'è il volo?", "Quando a un giocatore restano solo tre pedine, può spostarne una su qualsiasi punto libero invece di muoverla lungo una linea. Attiva Niente volo sotto il gioco per giocare senza."],
+        ["Che cos'è il volo?", "Quando a un giocatore restano solo tre pedine, può spostarne una su qualsiasi punto libero invece di muoverla lungo una linea. Disattiva Volo nella schermata iniziale per giocare senza."],
         ["La partita può finire in parità?", "Sì. Una posizione che si ripete tre volte, o 50 mosse di fila senza un mulino, è patta."],
-        ["Posso giocare a Mulino con un amico?", "Sì. Scegli 2 giocatori per giocare su un solo telefono o computer, oppure Online per mandare un link a un amico."],
+        ["Posso giocare a Mulino con un amico?", "Sì. Scegli Stesso dispositivo per giocare su un solo telefono o computer, oppure manda il tuo codice dalla schermata iniziale per giocare online."],
       ],
     },
     truco: {

@@ -4,7 +4,7 @@
  * A friend code made the moment a game's start screen opens (Shoaib, 30 Nov 2026: "table code generated on start page on
  * load like couple games have"; the couples games' PairStart does the same). The private table waits with its code and
  * link; when the friend opens it the table starts by itself and `onJoined` switches the game to its online mode. Play,
- * Friends here, or leaving the start screen close it (`drop`). Crawlers get no table.
+ * Same device, or leaving the start screen close it (`drop`). Crawlers get no table.
  */
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -41,7 +41,7 @@ export type FriendCode = {
   copy: () => void;
   send: () => void;
   retry: () => void;
-  /** Close the waiting table (Play, Friends here). */
+  /** Close the waiting table (Play, Same device). */
   drop: () => void;
 };
 

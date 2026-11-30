@@ -26,6 +26,10 @@ type S = {
   last: Step | null;
   ply: number;
   end: { winner: number | "draw"; reason: Reason } | null;
+  /** Mills closed so far, [White, Black] (the end card says how many). */
+  mills: [number, number];
+  /** The seat that resigned, if one did. */
+  resigned: number | null;
 };
 
 const seatOf = (st: S, side: Side) => (side === 1 ? st.first : st.first === 0 ? 1 : 0);
@@ -55,7 +59,7 @@ export const morris: TurnPlugin<S, Step> = {
   kind: "turn",
   init: (_n, _r, round) => {
     const s = initial(true);
-    return { s, hist: [key(s)], first: round % 2 === 1 ? 0 : 1, last: null, ply: 0, end: null };
+    return { s, hist: [key(s)], first: round % 2 === 1 ? 0 : 1, last: null, ply: 0, end: null, mills: [0, 0], resigned: null };
   },
   turn: (st) => (st.end ? null : seatOf(st, st.s.turn)),
   move(st, seat, m) {
@@ -65,7 +69,11 @@ export const morris: TurnPlugin<S, Step> = {
     const s = apply(st.s, step);
     const hist = nextHist(st.hist, step, s);
     const o = outcome(s, hist);
+    const mills: [number, number] = [...(st.mills ?? [0, 0])] as [number, number];
+    if (step.kind !== "take" && s.take) mills[st.s.turn === 1 ? 0 : 1]++;
     return {
+      ...st,
+      mills,
       s,
       hist,
       first: st.first,
@@ -73,6 +81,11 @@ export const morris: TurnPlugin<S, Step> = {
       ply: st.ply + 1,
       end: o.over ? { winner: o.winner === 0 ? "draw" : seatOf(st, o.winner), reason: o.reason } : null,
     };
+  },
+  /** At any time: `{ resign: true }` ends it, the other seat wins. */
+  act(st, seat, d) {
+    if (st.end || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    return { ...st, end: { winner: seat === 0 ? 1 : 0, reason: "stones" }, resigned: seat };
   },
   result: (st) => (st.end ? { winner: st.end.winner } : null),
   view: (st, seat) => ({
@@ -85,6 +98,8 @@ export const morris: TurnPlugin<S, Step> = {
     last: st.last,
     ply: st.ply,
     end: st.end?.reason ?? null,
+    mills: st.mills ?? [0, 0],
+    resigned: st.resigned ?? null,
   }),
   bot: (st, seat) => {
     if (st.end || seatOf(st, st.s.turn) !== seat) return null;

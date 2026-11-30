@@ -2814,10 +2814,10 @@ const pt: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jogue damas chinesas grátis online contra o Hops, e os amigos dele, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+        "Jogue damas chinesas grátis online com 2, 3, 4 ou 6 jogadores: toque em Jogar e o jogo encontra seus adversários, ou joguem todos no mesmo aparelho. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar online com amigos: mande seu código e eles entram de qualquer celular ou computador.",
       howTo: [
-        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos dele numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
-        "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num buraco que brilha. Um pontinho é um passo; um anel é um pulo.",
+        "Escolha 2, 3, 4 ou 6 jogadores e toque em Jogar no meio da estrela: a ponta de cada jogador acende quando ele senta. Mesmo aparelho deixa todos jogarem num só celular ou computador.",
+        "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num anel dourado. Escolha um pulo e cada salto da sequência aparece numerado no tabuleiro.",
         "Um passo leva a bolinha para um buraco vazio logo ao lado. Um pulo passa por cima de uma bolinha de qualquer cor até o buraco vazio logo atrás dela.",
         "Depois de um pulo você pode continuar pulando de onde caiu, quantas vezes conseguir e em qualquer direção. As bolinhas puladas ficam no tabuleiro: nada é capturado.",
         "Vence quem primeiro encher o triângulo oposto à sua saída. Se ainda houver bolinhas rivais no seu destino, você vence assim que todos os buracos estiverem ocupados e pelo menos uma bolinha for sua.",
@@ -2829,7 +2829,7 @@ const pt: GuideSet = {
         "Encha primeiro a ponta do triângulo de chegada, para que as bolinhas que vêm atrás tenham espaço.",
         "Tire cedo suas bolinhas do triângulo de saída: pela regra moderna, as que ficam em casa podem ajudar um rival a terminar.",
         "Sem ideias? Toque em Me ensina e o Hops mostra uma boa jogada e explica por quê, por exemplo quantas fileiras uma sequência de pulos ganha.",
-        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo e 2, 3, 4 ou 6 jogadores, e mande o link. Quando alguém entrar, você pode tocar em Começar já com o Hops, e os amigos do Hops ocupam os lugares vazios. Cada vez tem um relógio de 30 segundos.",
+        "Para jogar online com amigos, mande o código da tela inicial: ele fica pronto assim que a página abre. Cada vez tem um relógio, e se alguém sair, outro jogador assume o lugar.",
       ],
       faq: [
         ["Como se joga damas chinesas?", "Cada jogador tem 10 bolinhas numa ponta da estrela. Na sua vez, mova uma bolinha: um passo para um buraco vizinho, ou pulos sobre bolinhas soltas até os buracos vazios atrás delas, quantos seguidos conseguir. Vence quem primeiro encher a ponta oposta."],
@@ -2837,10 +2837,10 @@ const pt: GuideSet = {
         ["Dá para dar um passo e depois pular na mesma vez?", "Não. Uma vez é um passo, ou um ou mais pulos seguidos. Depois de um passo, sua vez acaba."],
         ["E se um rival deixar bolinhas no meu triângulo de chegada?", "O GameLake usa a regra moderna mais comum contra bloqueios: você vence assim que todos os buracos do seu triângulo de chegada estiverem ocupados e pelo menos uma dessas bolinhas for sua. Estacionar bolinhas no destino de alguém não o impede de vencer."],
         ["Uma bolinha pode sair de novo do triângulo de chegada?", "Não. Depois que uma bolinha chega ao seu triângulo de chegada ela ainda pode se mover lá dentro, mas não pode sair."],
-        ["Quantas pessoas podem jogar?", "Duas, três, quatro ou seis. Com dois, começa-se em pontas opostas; com três, em pontas alternadas; com quatro, em dois pares opostos; com seis, a estrela inteira. O Hops e os amigos Pip, Shelly, Finn e Lily ocupam os lugares vagos."],
+        ["Quantas pessoas podem jogar?", "Duas, três, quatro ou seis. Com dois, começa-se em pontas opostas; com três, em pontas alternadas; com quatro, em dois pares opostos; com seis, a estrela inteira. O cartão de cada jogador fica na ponta dele, com dez pontinhos para as bolinhas que já chegaram."],
         ["As damas chinesas são da China?", "Não. O jogo foi inventado na Alemanha em 1892 como Stern-Halma, uma versão em forma de estrela do jogo Halma. O nome Chinese Checkers (damas chinesas) veio de vendedores americanos no fim dos anos 1920."],
-        ["O Hops joga bem?", "No Fácil ele só vê pulos curtos e muitas vezes se contenta com um passo. No Médio ele pensa uma jogada à frente para montar escadas, e no Difícil também considera a sua melhor resposta numa partida de dois."],
-        ["Posso jogar damas chinesas online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, o número de jogadores, e mande o link. Até seis pessoas cabem numa mesa, e os amigos do Hops ocupam os lugares vazios. A Partida rápida encontra um adversário aleatório. Não precisa de conta."],
+        ["Contra quem eu jogo?", "Toque em Jogar e o jogo encontra adversários para o número de jogadores escolhido. Cada partida traz jogadores novos, do seu nível. Escolha Mesmo aparelho para jogar com amigos numa só tela, onde o Hops pode mostrar uma boa jogada."],
+        ["Posso jogar damas chinesas online com amigos?", "Sim. Mande o código ou o link da tela inicial; até seis pessoas cabem numa mesa. Não precisa de conta."],
         ["As damas chinesas são grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
       ],
     },
@@ -2932,13 +2932,13 @@ const pt: GuideSet = {
     },
     morris: {
       intro:
-        "Jogue Trilha grátis online, o jogo do moinho, um dos jogos de tabuleiro mais antigos do mundo. Coloque suas nove peças, mova-as pelas linhas e alinhe três para formar uma trilha e tirar uma peça do Hops. Jogue contra o Hops no Fácil, Médio ou Difícil, com um amigo no mesmo aparelho ou online.",
+        "Jogue Trilha grátis online, o jogo do moinho, um dos jogos de tabuleiro mais antigos do mundo. Coloque suas nove peças, mova-as pelas linhas e alinhe três para formar uma trilha e tirar uma peça do adversário. Toque em Jogar para achar um adversário, jogue com um amigo no mesmo aparelho ou mande seu código para jogar online.",
       howTo: [
         "O tabuleiro tem 24 pontos em três quadrados ligados por quatro linhas. Você joga com as brancas e começa; cada lado tem 9 peças.",
         "Primeiro, cada um coloca uma peça por vez em qualquer ponto livre até as 18 estarem no tabuleiro.",
         "Depois, cada um desliza uma das suas peças por uma linha até o ponto livre ao lado.",
         "Três peças suas em linha formam uma trilha: toque numa peça do adversário para tirá-la. Peças numa trilha não podem ser tiradas, a não ser que todas estejam.",
-        "Quando um lado fica com três peças, pode voar para qualquer ponto livre (desligue com Sem voar). Você vence quando o adversário fica com duas peças ou sem jogada.",
+        "Quando um lado fica com três peças, pode voar para qualquer ponto livre (desligue Voar na tela inicial). Você vence quando o adversário fica com duas peças ou sem jogada.",
       ],
       tips: [
         "Na colocação, ocupe os pontos onde as linhas se cruzam (o meio de cada lado): eles têm quatro vizinhos, os cantos só dois.",
@@ -2950,9 +2950,9 @@ const pt: GuideSet = {
       faq: [
         ["Como se ganha na Trilha?", "Deixe o adversário com só duas peças ou sem nenhuma jogada. Cada trilha que você fecha tira uma peça dele."],
         ["O que é uma trilha?", "Três peças da mesma cor em linha. Ao fechá-la você tira uma peça do adversário, mas não uma que esteja numa trilha, a não ser que todas estejam."],
-        ["O que é voar?", "Quando um lado tem só três peças, pode mover uma para qualquer ponto livre em vez de seguir as linhas. Ligue Sem voar embaixo do jogo para jogar sem essa regra."],
+        ["O que é voar?", "Quando um lado tem só três peças, pode mover uma para qualquer ponto livre em vez de seguir as linhas. Desligue Voar na tela inicial para jogar sem essa regra."],
         ["Pode dar empate?", "Sim. Uma posição que se repete três vezes, ou 50 jogadas seguidas sem trilha, é empate."],
-        ["Dá para jogar com um amigo?", "Sim. Escolha 2 jogadores para jogar no mesmo celular ou computador, ou Online para mandar um link."],
+        ["Dá para jogar com um amigo?", "Sim. Escolha Mesmo aparelho para jogar num celular ou computador, ou mande seu código da tela inicial para jogar online."],
       ],
     },    truco: {
       intro:

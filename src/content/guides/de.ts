@@ -2814,10 +2814,10 @@ const de: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Spiel Sternhalma kostenlos online gegen Hops, die Schildkröte, und seine Freunde, oder gebt das Handy weiter: 2, 3, 4 oder 6 Spieler. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst Sternhalma auch online mit Freunden spielen: Schick einen Link, und sie machen auf jedem Handy oder Computer mit.",
+        "Spiel Sternhalma kostenlos online mit 2, 3, 4 oder 6 Spielern: Tippe auf Spielen und das Spiel findet deine Gegner, oder spielt alle an einem Gerät. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst auch online mit Freunden spielen: Schick deinen Code, und sie machen auf jedem Handy oder Computer mit.",
       howTo: [
-        "Wähle Leicht, Mittel oder Schwer, um gegen Hops (und am größeren Tisch gegen seine Freunde) zu spielen, oder Freunde für ein Gerät. Wähle 2, 3, 4 oder 6 Spieler und tippe auf Los geht's.",
-        "Wenn du dran bist, ziehst du eine Murmel: Tippe sie an (oder zieh sie) und dann ein leuchtendes Loch. Ein kleiner Punkt ist ein Schritt, ein Ring ein Sprung.",
+        "Wähle 2, 3, 4 oder 6 Spieler und tippe in der Mitte des Sterns auf Spielen: Die Spitze jedes Spielers leuchtet auf, sobald er sich setzt. Mit Ein Gerät spielen alle an einem Handy oder Computer.",
+        "Zieh in deinem Zug eine Murmel: Tippe sie an (oder zieh sie) und dann auf einen goldenen Ring. Wählst du einen Sprung, ist jeder Sprung der Kette auf dem Brett nummeriert.",
         "Ein Schritt bringt die Murmel in ein freies Loch direkt daneben. Ein Sprung geht über eine Murmel beliebiger Farbe hinweg in das freie Loch direkt dahinter.",
         "Nach einem Sprung darfst du vom Landeplatz aus weiterspringen, so oft es geht und in jede Richtung. Übersprungene Murmeln bleiben liegen: Geschlagen wird nicht.",
         "Wer zuerst das Dreieck gegenüber seinem Start füllt, gewinnt. Stehen in deinem Ziel noch fremde Murmeln, gewinnst du, sobald alle Löcher dort besetzt sind und mindestens eine Murmel davon dir gehört.",
@@ -2829,7 +2829,7 @@ const de: GuideSet = {
         "Füll zuerst die Spitze deines Zieldreiecks, damit die nachrückenden Murmeln noch Platz haben.",
         "Hol deine Murmeln früh aus dem Startdreieck: Nach der modernen Regel können Murmeln, die zu Hause bleiben, einem Gegner beim Gewinnen helfen.",
         "Keine Idee? Tippe auf Zeig's mir, und Hops zeigt dir einen guten Zug und sagt, warum, zum Beispiel wie viele Reihen dich eine Sprungkette nach vorn bringt.",
-        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen und 2, 3, 4 oder 6 Spieler und schick den Link. Sobald jemand da ist, kannst du auf Jetzt mit Hops starten tippen, und Hops' Freunde besetzen die freien Plätze. Jeder Zug hat eine 30-Sekunden-Uhr.",
+        "Um online mit Freunden zu spielen, schick den Code vom Startbildschirm: Er ist fertig, sobald die Seite offen ist. Jeder Zug hat eine Uhr, und wenn jemand geht, übernimmt ein anderer Spieler den Platz.",
       ],
       faq: [
         ["Wie spielt man Sternhalma?", "Jeder Spieler hat 10 Murmeln in einer Spitze des Sterns. Reihum zieht man eine Murmel: einen Schritt in ein Nachbarloch oder Sprünge über einzelne Murmeln in die freien Löcher dahinter, so viele hintereinander wie möglich. Wer zuerst die gegenüberliegende Spitze füllt, gewinnt."],
@@ -2837,10 +2837,10 @@ const de: GuideSet = {
         ["Darf man in einem Zug erst gehen und dann springen?", "Nein. Ein Zug ist entweder ein Schritt oder ein oder mehrere Sprünge hintereinander. Nach einem Schritt ist der Zug vorbei."],
         ["Was, wenn ein Gegner Murmeln in meinem Zieldreieck stehen lässt?", "GameLake nutzt die übliche moderne Regel gegen Blockieren: Du gewinnst, sobald alle Löcher deines Zieldreiecks besetzt sind und mindestens eine dieser Murmeln dir gehört. Wer Murmeln im Ziel eines anderen parkt, kann ihn also nicht aufhalten."],
         ["Darf eine Murmel das Zieldreieck wieder verlassen?", "Nein. Hat eine Murmel dein Zieldreieck erreicht, darf sie sich darin noch bewegen, aber nicht mehr hinaus."],
-        ["Wie viele können mitspielen?", "Zwei, drei, vier oder sechs. Zu zweit startet man in gegenüberliegenden Spitzen, zu dritt in jeder zweiten, zu viert in zwei gegenüberliegenden Paaren, und zu sechst ist der ganze Stern voll. Hops und seine Freunde Pip, Shelly, Finn und Lily übernehmen freie Plätze."],
+        ["Wie viele können mitspielen?", "Zwei, drei, vier oder sechs. Zu zweit startet man in gegenüberliegenden Spitzen, zu dritt in jeder zweiten, zu viert in zwei gegenüberliegenden Paaren, und zu sechst ist der ganze Stern voll. Die Karte jedes Spielers steht an seiner Spitze, mit zehn Punkten für die Murmeln im Ziel."],
         ["Kommt Sternhalma aus China?", "Nein. Es wurde 1892 in Deutschland als Stern-Halma erfunden, eine sternförmige Version des älteren Spiels Halma. Den Namen Chinese Checkers gaben ihm amerikanische Händler Ende der 1920er-Jahre."],
-        ["Wie gut spielt Hops?", "Auf Leicht sieht er nur kurze Sprünge und begnügt sich oft mit einem Schritt. Auf Mittel plant er einen Zug voraus, um Leitern zu bauen, und auf Schwer bezieht er im Spiel zu zweit auch deine beste Antwort mit ein."],
-        ["Kann ich Sternhalma online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen und die Spielerzahl, und schick den Link. Bis zu sechs Leute passen an einen Tisch, und Hops' Freunde besetzen leere Plätze. Schnelles Spiel findet dir einen zufälligen Gegner. Ein Konto brauchst du nicht."],
+        ["Gegen wen spiele ich?", "Tippe auf Spielen und das Spiel findet Gegner für die gewählte Spielerzahl. Jede Partie bringt neue Spieler auf deinem Niveau. Wähle Ein Gerät, um mit Freunden an einem Bildschirm zu spielen; dort kann Hops dir einen guten Zug zeigen."],
+        ["Kann ich Sternhalma online mit Freunden spielen?", "Ja. Schick den Code oder den Link vom Startbildschirm; bis zu sechs Leute passen an einen Tisch. Ein Konto brauchst du nicht."],
         ["Ist Sternhalma kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },
@@ -2932,13 +2932,13 @@ const de: GuideSet = {
     },
     morris: {
       intro:
-        "Spiel Mühle kostenlos online, eines der ältesten Brettspiele der Welt. Setz deine neun Steine, zieh sie entlang der Linien und bring drei in eine Reihe: Das ist eine Mühle, und du nimmst Hops einen Stein. Spiel gegen Hops auf Leicht, Mittel oder Schwer, mit einem Freund am selben Gerät oder online.",
+        "Spiel Mühle kostenlos online, eines der ältesten Brettspiele der Welt. Setz deine neun Steine, zieh sie entlang der Linien und bring drei in eine Reihe: Das ist eine Mühle, und du nimmst der anderen Seite einen Stein. Tippe auf Spielen, um einen Gegner zu finden, spiel mit einem Freund am selben Gerät oder schick deinen Code für ein Online-Spiel.",
       howTo: [
         "Das Brett hat 24 Punkte auf drei ineinander liegenden Quadraten, verbunden durch vier Linien. Du spielst Weiß und fängst an; jede Seite hat 9 Steine.",
         "Zuerst setzt ihr abwechselnd je einen Stein auf einen freien Punkt, bis alle 18 auf dem Brett sind.",
         "Danach zieht ihr abwechselnd einen eigenen Stein entlang einer Linie auf den nächsten freien Punkt.",
         "Drei eigene Steine in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen. Steine in einer Mühle sind geschützt, außer alle stehen in Mühlen.",
-        "Hat eine Seite nur noch drei Steine, darf sie auf jeden freien Punkt springen (mit Ohne Springen abschaltbar). Du gewinnst, wenn der andere nur noch zwei Steine oder keinen Zug mehr hat.",
+        "Hat eine Seite nur noch drei Steine, darf sie auf jeden freien Punkt springen (schalte Springen auf dem Startbildschirm aus). Du gewinnst, wenn der andere nur noch zwei Steine oder keinen Zug mehr hat.",
       ],
       tips: [
         "Besetze beim Setzen die Kreuzungspunkte (die Mitte jeder Seite): Sie haben vier Nachbarn, die Ecken nur zwei.",
@@ -2950,9 +2950,9 @@ const de: GuideSet = {
       faq: [
         ["Wie gewinnt man Mühle?", "Lass dem anderen nur zwei Steine oder keinen Zug mehr. Jede Mühle, die du schließt, nimmt ihm einen Stein."],
         ["Was ist eine Mühle?", "Drei Steine derselben Farbe in einer Reihe auf einer Linie. Schließt du sie, nimmst du einen gegnerischen Stein, aber keinen aus einer Mühle, außer alle stehen in Mühlen."],
-        ["Was heißt Springen?", "Hat eine Seite nur noch drei Steine, darf sie einen Stein auf jeden freien Punkt setzen statt entlang der Linien zu ziehen. Mit Ohne Springen unter dem Spiel spielst du ohne diese Regel."],
+        ["Was heißt Springen?", "Hat eine Seite nur noch drei Steine, darf sie einen Stein auf jeden freien Punkt setzen statt entlang der Linien zu ziehen. Schalte Springen auf dem Startbildschirm aus, um ohne diese Regel zu spielen."],
         ["Kann Mühle unentschieden enden?", "Ja. Eine Stellung, die sich dreimal wiederholt, oder 50 Züge hintereinander ohne Mühle sind ein Remis."],
-        ["Kann ich mit Freunden spielen?", "Ja. Wähle 2 Spieler für ein Handy oder einen Computer, oder Online, um einem Freund einen Link zu schicken."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähle Ein Gerät für ein Handy oder einen Computer, oder schick deinen Code vom Startbildschirm, um online zu spielen."],
       ],
     },    truco: {
       intro:

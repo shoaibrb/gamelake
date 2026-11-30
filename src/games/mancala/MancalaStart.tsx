@@ -3,7 +3,7 @@
 /**
  * Mancala's start screen (the approved "Village Rain on the mat" canvas, 30 Nov 2026): the name over the plum desk, the
  * carved board set for a new game on its woven mat, the brass Play (finds an opponent), a cream ticket with a friend code
- * made as the screen opens, and Friends here / Daily puzzle. Sound, full screen and the ✕ back to a match float top right.
+ * made as the screen opens, and Same device / Daily puzzle. Sound, full screen and the ✕ back to a match float top right.
  */
 
 import { useEffect, useMemo, useRef } from "react";

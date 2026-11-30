@@ -8,7 +8,7 @@
  * (the room's floating bar). The end of a game is written on the score page (no separate card).
  *
  * Play finds opponents for the picked grid and number of players (a quick table; filler players take the seats nobody comes
- * for), Friends here is 2–4 people on one device (Hops only gives hints there), and a friend code is ready on the start
+ * for), Same device is 2–4 people on one device (Hops only gives hints there), and a friend code is ready on the start
  * screen. No confetti at a win, no sharp sound at a loss (Shoaib, 30 Nov 2026).
  */
 
@@ -402,7 +402,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     dbSfx.undo();
   };
 
-  /* ---------------- Play / Friends here ---------------- */
+  /* ---------------- Play / Same device ---------------- */
   function startMatch() {
     unlock();
     clearTimers();
@@ -658,7 +658,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     if (bestL !== null) setKb(bestL);
   };
 
-  /* ---------------- Hops' hint (Friends here only) ---------------- */
+  /* ---------------- Hops' hint (Same device only) ---------------- */
   const canTeach = kind === "2p" && playing && !over;
   const useTeach = () => {
     unlock();

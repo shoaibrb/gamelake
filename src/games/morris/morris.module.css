@@ -1,112 +1,292 @@
-/* Nine Men's Morris, "Slate & River Stones" (Shoaib approved the "Board games part 2" canvas, 21 Nov 2026): a slate board with
-   chalk-carved lines in an oak frame, white quartz and black basalt pebbles, copper for mills and hints. */
-
-.wrap {
+/* Nine Men's Morris "Riverbank slate" (Shoaib approved the canvas "Nine Men's Morris: start, game, online and chat", 30 Nov 2026).
+   The slate in a thick oak frame on a wet riverbank of pebbles; the players' brass plates and the hollows with the stones still to
+   place are set into the frame's top and bottom rails; the middle square is the scoreboard. Computers: the board in the middle, the
+   line and the buttons bottom left. Phones (the game's own box under 700 px): the board edge to edge with thin side rails, the line
+   and the buttons under it. The frame sizes itself from --fw (its width); --fsr/--ftr are the side and top rails as shares of it. */
+.desk {
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  --chalk: #f1ece4;
+  --muted: #c4beb4;
+  --copper: #e0a06a;
+  --brass: #d9a95a;
+  container: mo / size;
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: min(100%, 520px);
-  margin: 0 auto;
+  width: 100%;
+  height: var(--gh);
+  color: var(--chalk);
+  font-family: Figtree, system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.desk,
+.start {
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 48%, transparent, rgba(8, 9, 10, 0.55)),
+    radial-gradient(ellipse 30px 18px at 12% 22%, rgba(92, 96, 100, 0.5), transparent 70%),
+    radial-gradient(ellipse 26px 15px at 82% 14%, rgba(85, 80, 74, 0.5), transparent 70%),
+    radial-gradient(ellipse 34px 20px at 90% 70%, rgba(74, 78, 82, 0.5), transparent 70%),
+    radial-gradient(ellipse 22px 13px at 8% 80%, rgba(85, 80, 74, 0.5), transparent 70%),
+    radial-gradient(ellipse 28px 17px at 40% 92%, rgba(92, 96, 100, 0.45), transparent 70%),
+    radial-gradient(ellipse 20px 12px at 62% 6%, rgba(74, 78, 82, 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 50% 48%, #3a3d40, #26292c 55%, #141516);
+  background-size: auto, 260px 220px, 300px 260px, 280px 240px, 240px 300px, 320px 280px, 260px 260px, auto;
+}
+@media (min-width: 1100px) {
+  .desk {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
+  }
+}
+:global(html.gl-full) [data-room-table] .desk {
+  --gh: var(--room-h, 100dvh);
+}
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .desk {
+    --gh: clamp(600px, calc(100svh - 132px), 800px);
+  }
+}
+.desk [data-short],
+.start [data-short] {
+  display: none;
 }
 
-/* ---------- player strips ---------- */
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 12px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transition: box-shadow 0.2s, background 0.2s;
+/* ---------------- the layout ---------------- */
+.game {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  --fw: min(calc(100cqw - 400px), calc(100cqh - 40px));
 }
-.barOn {
-  background: rgba(0, 0, 0, 0.42);
-  box-shadow: inset 0 0 0 2px var(--splash);
+.boardCell {
+  display: grid;
+  place-items: center;
 }
-.barStone {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
-}
-.barStone.white,
-.hand i.white {
-  background: radial-gradient(circle at 38% 32%, #fffdf8, #e4ddd0 60%, #a99f90);
-}
-.barStone.black,
-.hand i.black {
-  background: radial-gradient(circle at 38% 32%, #6d7276, #26292c 55%, #0e0f10);
-}
-.barName {
+.lower {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: max(150px, calc((100cqw - var(--fw)) / 2 - 44px));
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 40px;
+}
+.line b {
+  font: 700 28px/1.1 Caveat, cursive;
+  color: var(--chalk);
+}
+.line small {
+  font: 600 14px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@container mo (max-width: 699px) {
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-top: 66px;
+    --fw: min(100cqw, calc((100cqh - 66px - 150px) / 1.22));
+  }
+  .lower {
+    position: static;
+    width: auto;
+    padding: 14px 18px 0;
+    gap: 12px;
+  }
+  .line b {
+    font-size: 26px;
+  }
+}
+
+/* ---------------- the oak frame ---------------- */
+.frame {
+  --fsr: 0.12;
+  --ftr: 0.12;
+  --ft: calc(var(--fw) * var(--ftr));
+  --I: calc(var(--fw) * (1 - 2 * var(--fsr)));
+  position: relative;
+  box-sizing: border-box;
+  width: var(--fw);
+  padding: var(--ft) calc(var(--fw) * var(--fsr));
+  border-radius: calc(var(--fw) * 0.035);
+  background:
+    repeating-linear-gradient(176deg, rgba(50, 28, 10, 0.22) 0 2px, transparent 2px 11px),
+    linear-gradient(135deg, #b98552, #8a5a30 50%, #4e3018);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 225, 180, 0.35),
+    inset 0 2px 0 rgba(255, 225, 180, 0.25),
+    0 14px 0 rgba(0, 0, 0, 0.45),
+    0 24px 40px rgba(0, 0, 0, 0.45);
+}
+@container mo (max-width: 699px) {
+  .frame {
+    --fsr: 0.04;
+    --ftr: 0.15;
+    border-radius: 14px;
+  }
+}
+.slate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 90% at 30% 22%, rgba(255, 255, 255, 0.06), transparent 60%),
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0.6px, transparent 1px) 0 0 / 7px 7px,
+    linear-gradient(135deg, #4c5458, #363c40 60%, #2a2f32);
+  box-shadow:
+    0 0 0 4px #2a1608,
+    inset 0 0 26px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.frame[data-finding] .slate > :not(.middle) {
+  opacity: 0.6;
+}
+
+/* the rails: a brass plate and nine hollows */
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--ft);
+  box-sizing: border-box;
+  padding: 0 calc(var(--fw) * 0.035);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fw) * 0.02);
+}
+.rail[data-where="top"] {
+  top: 0;
+}
+.rail[data-where="bottom"] {
+  bottom: 0;
+}
+@container mo (max-width: 699px) {
+  .rail {
+    padding: 0 calc(var(--fw) * 0.03);
+  }
+}
+.plate {
+  position: relative;
+  flex: 0 1 auto;
   min-width: 0;
-  line-height: 1.15;
-}
-.barName b {
-  font: 700 15px var(--font-sans);
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.barName small {
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-.barInfo {
+  max-width: 54%;
+  height: calc(var(--ft) * 0.64);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  padding: 0 16px 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3d79a, var(--brass) 50%, #9a6e2c);
+  box-shadow:
+    0 0 0 2px rgba(42, 26, 12, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 3px 6px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.25s;
+}
+.plate[data-active] {
+  box-shadow:
+    0 0 0 2px rgba(42, 26, 12, 0.55),
+    0 0 0 5px var(--copper),
+    0 0 18px rgba(224, 160, 106, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--ft) * 0.64 - 8px);
+  height: calc(var(--ft) * 0.64 - 8px);
+}
+.face > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+.letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(12px, calc(var(--ft) * 0.24), 18px) Figtree, system-ui, sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #c25a3a, #5a1f10 140%);
+  box-shadow: 0 0 0 1.5px #2a1a0c;
+}
+.letter[data-tone="me"] {
+  background: radial-gradient(circle at 35% 30%, #4f82c0, #1c3358 140%);
+}
+.letter[data-tone="wait"] {
+  background: radial-gradient(circle at 35% 30%, #7d8388, #2a2d30 140%);
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.12;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
 }
-.hand {
-  display: flex;
-}
-.hand i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  margin-left: -5px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.25);
-}
-.hand i:first-child {
-  margin-left: 0;
-}
-.count {
-  font-size: 13px;
-  color: var(--ink-muted);
+.name b {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  font: 700 clamp(13px, calc(var(--ft) * 0.22), 20px) Cinzel, Georgia, serif;
+  color: #241508;
 }
-.flyTag {
-  margin-left: 6px;
-  padding: 1px 7px;
-  border-radius: 99px;
-  background: var(--splash);
-  color: var(--on-splash, #1b1d20);
-  font: 800 11px var(--font-sans);
-  font-style: normal;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+.flag {
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.who small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 clamp(11px, calc(var(--ft) * 0.15), 14px) Figtree, system-ui, sans-serif;
+  color: #3e2610;
+}
+.stamp {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 2px solid #8a2a12;
+  color: #8a2a12;
+  font: 700 13px/1.2 Cinzel, Georgia, serif;
+  transform: rotate(-6deg);
 }
 .dots {
   display: flex;
-  gap: 3px;
-  margin-left: 4px;
+  gap: 4px;
 }
 .dots i {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--ink-muted);
+  background: #3e2610;
   animation: dot 1s ease-in-out infinite;
 }
 .dots i:nth-child(2) {
@@ -124,30 +304,39 @@
     opacity: 1;
   }
 }
-
-/* ---------- the board ---------- */
-.board {
-  position: relative;
-  width: min(100%, max(320px, calc(100dvh - 330px)), 520px);
-  min-width: min(100%, 280px);
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  border-radius: 18px;
-  border: 14px solid transparent;
-  background:
-    radial-gradient(120% 90% at 35% 25%, rgba(255, 255, 255, 0.07), transparent 60%),
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 17px),
-    linear-gradient(145deg, #4a5157, #2f3539) padding-box,
-    linear-gradient(180deg, #b07a46, #7a4f2a) border-box;
-  box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 30px rgba(0, 0, 0, 0.35),
-    0 14px 30px rgba(0, 0, 0, 0.45);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
+.hollows {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ft) * 0.07);
 }
+.hollow {
+  position: relative;
+  flex: none;
+  width: calc(var(--ft) * 0.36);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2a1608, #5a3518);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 220, 170, 0.28);
+}
+.hollow > svg {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+}
+@container mo (max-width: 699px) {
+  .hollow {
+    width: calc(var(--ft) * 0.26);
+  }
+  .hollows {
+    gap: calc(var(--ft) * 0.04);
+  }
+}
+
+/* the chalk board */
 .lines {
   position: absolute;
   inset: 0;
@@ -156,34 +345,28 @@
   overflow: visible;
   pointer-events: none;
 }
-.grooves rect,
-.grooves path {
+.chalk rect,
+.chalk path {
   fill: none;
-  stroke: #e6e0d2;
-  stroke-opacity: 0.78;
-  stroke-width: 1.1;
+  stroke: var(--chalk);
+  stroke-opacity: 0.82;
+  stroke-width: 0.9;
   stroke-linecap: round;
-}
-.grooves {
-  filter: drop-shadow(0 0.4px 0 rgba(0, 0, 0, 0.45));
+  stroke-linejoin: round;
 }
 .hole {
-  fill: #e6e0d2;
+  fill: var(--chalk);
   fill-opacity: 0.85;
 }
-/* a closed mill: a glowing line under the three pieces */
 .mill {
-  stroke: var(--splash);
-  stroke-width: 2.2;
+  stroke: #ffd2a0;
+  stroke-width: 1.4;
   stroke-linecap: round;
-  opacity: 0.55;
-}
-.mill[data-side="black"] {
-  stroke: #9fb3c2;
+  filter: drop-shadow(0 0 1.5px var(--copper));
+  opacity: 0.85;
 }
 .millFresh {
   opacity: 1;
-  filter: drop-shadow(0 0 2px var(--splash));
   animation: millIn 0.5s ease-out;
 }
 @keyframes millIn {
@@ -192,9 +375,15 @@
     stroke-width: 6;
   }
 }
+.lastLine {
+  stroke: var(--copper);
+  stroke-width: 0.8;
+  stroke-dasharray: 1.6 2.4;
+  opacity: 0.8;
+}
 .teachLine {
-  stroke: #c98a55;
-  stroke-width: 1.4;
+  stroke: var(--copper);
+  stroke-width: 1.2;
   stroke-dasharray: 2 2.4;
   stroke-linecap: round;
   animation: march 0.9s linear infinite;
@@ -205,7 +394,53 @@
   }
 }
 
-/* the 24 points: big invisible targets with a ring when they can be used */
+/* the middle square: the scoreboard */
+.middle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 24%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+.phases {
+  display: flex;
+  justify-content: center;
+  gap: 6%;
+  width: 100%;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(196, 190, 180, 0.3);
+}
+.phases i {
+  font: 700 max(8px, calc(var(--I) * 0.019)) / 1.2 Cinzel, Georgia, serif;
+  font-style: normal;
+  color: var(--muted);
+  opacity: 0.65;
+}
+.phases i[data-on] {
+  color: var(--copper);
+  opacity: 1;
+}
+.middle b {
+  font: 700 calc(var(--I) * 0.056) / 1.05 Caveat, cursive;
+  color: var(--chalk);
+  overflow-wrap: anywhere;
+}
+.middle[data-tone="copper"] b {
+  color: #f0b27a;
+}
+.middle small {
+  font: 700 max(10px, calc(var(--I) * 0.024)) / 1.2 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+
+/* the 24 points: big invisible targets with a chalk ring when they can be used */
 .pt {
   position: absolute;
   z-index: 3;
@@ -220,7 +455,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .pt:focus-visible {
-  outline: 3px solid var(--splash);
+  outline: 3px solid var(--copper);
   outline-offset: -6px;
 }
 .pt::after {
@@ -232,20 +467,17 @@
 }
 .open::after,
 .dest::after {
-  border: 2px solid rgba(201, 138, 85, 0.8);
-  background: rgba(201, 138, 85, 0.16);
-}
-.dest::after {
-  background: rgba(201, 138, 85, 0.34);
+  border: 2px dashed var(--copper);
+  background: radial-gradient(circle, var(--copper) 0 22%, transparent 24%);
 }
 .last::after {
-  box-shadow: 0 0 0 2px rgba(255, 248, 234, 0.55);
+  box-shadow: 0 0 0 2px rgba(241, 236, 228, 0.45);
 }
 .teachTo::after,
 .pt[data-teach]::after {
   inset: 18%;
-  border: 3px dashed #c98a55;
-  box-shadow: 0 0 12px rgba(201, 138, 85, 0.7);
+  border: 3px dashed var(--copper);
+  box-shadow: 0 0 12px rgba(224, 160, 106, 0.7);
   animation: ring 0.9s ease-in-out infinite alternate;
 }
 @keyframes ring {
@@ -259,7 +491,7 @@
   }
 }
 
-/* ---------- the pieces ---------- */
+/* the stones */
 .pieces {
   position: absolute;
   inset: 0;
@@ -299,31 +531,23 @@
 }
 .lifted {
   transform: translateY(-6%) scale(1.1);
-  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 4px var(--splash));
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 5px var(--copper));
 }
-.inMill .stone {
-  filter: drop-shadow(0 0 3px rgba(201, 138, 85, 0.75));
-}
-/* a mill was closed: the pieces the player may take shiver gently with an orange ring */
-.takeable::after {
+.takeable::after,
+.teachSrc::after {
   content: "";
   position: absolute;
-  inset: -10%;
+  inset: -12%;
   border-radius: 50%;
   border: 3px solid #ff8a57;
   box-shadow: 0 0 10px #ff8a57;
   animation: ring 0.8s ease-in-out infinite alternate;
 }
 .teachSrc::after {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  border-radius: 50%;
-  border: 3px dashed #c98a55;
-  box-shadow: 0 0 12px rgba(201, 138, 85, 0.7);
-  animation: ring 0.9s ease-in-out infinite alternate;
+  border: 3px dashed var(--copper);
+  box-shadow: 0 0 12px rgba(224, 160, 106, 0.7);
 }
-.ghost {
+.ghost.piece {
   animation: gone 0.45s ease-in forwards;
 }
 @keyframes gone {
@@ -338,54 +562,421 @@
 .dragging .pt {
   cursor: grabbing;
 }
+.bubble {
+  position: absolute;
+  left: 30%;
+  top: calc(var(--ft) * 0.9);
+  z-index: 6;
+  margin: 0;
+  max-width: 220px;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #ece4dc;
+  color: #2a1a0c;
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
 
-/* ---------- turn dot in the stats and the controls ---------- */
-.dotW {
-  background: radial-gradient(circle at 38% 32%, #fffdf8, #a99f90);
-}
-.dotB {
-  background: radial-gradient(circle at 38% 32%, #6d7276, #0e0f10);
-}
-.controls {
-  flex-wrap: wrap;
+/* ---------------- buttons ---------------- */
+.ghost,
+.pebbleBtn {
+  min-height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 800 15px Figtree, system-ui, sans-serif;
 }
-@media (max-width: 640px) {
-  .wrap {
-    gap: 8px;
-  }
-  .bar {
-    min-height: 40px;
-    padding: 5px 10px;
-  }
-  .barName b {
-    font-size: 14px;
-  }
-  .board {
-    width: min(100%, max(320px, calc(100dvh - 360px)));
-    border-width: 10px;
-  }
-  .piece {
-    width: 11.5%;
-  }
+.ghost {
+  background: rgba(241, 236, 228, 0.06);
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 1.5px rgba(241, 236, 228, 0.42);
+}
+.ghost:hover:not(:disabled) {
+  background: rgba(241, 236, 228, 0.12);
+}
+.ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost[data-armed] {
+  color: #ffb08a;
+  box-shadow: inset 0 0 0 2px #ff8a57;
+}
+.pebbleBtn {
+  min-width: 150px;
+  color: #2a1a0c;
+  font: 700 18px Cinzel, Georgia, serif;
+  background: radial-gradient(ellipse at 40% 25%, #ffffff, #ece4dc 55%, #b9aca0);
+  box-shadow:
+    inset 0 -3px 0 rgba(90, 70, 50, 0.35),
+    0 4px 0 #6e6458,
+    0 12px 22px rgba(0, 0, 0, 0.5);
+}
+.pebbleBtn:active {
+  transform: translateY(2px);
+}
+.ghost:focus-visible,
+.pebbleBtn:focus-visible,
+.peb:focus-visible,
+.playPebble:focus-visible,
+.chalkBtn:focus-visible,
+.copperBtn:focus-visible,
+.switch:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 3px;
 }
 
-:global(html.gl-full) [data-room-table] .wrap {
-  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 130px));
+/* ---------------- the start screen ---------------- */
+.start {
+  --chalk: #f1ece4;
+  --muted: #c4beb4;
+  --copper: #e0a06a;
+  --brass: #d9a95a;
+  container: mos / size;
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  color: var(--chalk);
+  font-family: Figtree, system-ui, sans-serif;
 }
-:global(html.gl-full) [data-room-table] .board {
+.startTools {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.peb {
+  width: 50px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--chalk);
+  background: radial-gradient(ellipse at 38% 30%, #6e767c, #3a4044 60%, #23272a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 0 #141617,
+    0 6px 12px rgba(0, 0, 0, 0.5);
+}
+.peb svg {
+  width: 19px;
+  height: 19px;
+}
+.startIn {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "head board"
+    "play board"
+    "ticket board"
+    "more board"
+    ". board";
+  column-gap: 32px;
+  row-gap: 22px;
+  padding: 50px 32px 28px 40px;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kicker {
+  font: 800 12px/1.3 Figtree, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  color: var(--copper);
+}
+.startTitle {
+  margin: 0;
+  font: 700 clamp(36px, 5.2cqw, 54px) / 1.04 Cinzel, Georgia, serif;
+  color: var(--chalk);
+  text-shadow: 0 3px 0 #0e0f10;
+}
+.startLead {
+  margin: 0;
+  font: 600 15px/1.45 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.startBoard {
+  grid-area: board;
+  container: mob / size;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+.startBoard > .frame {
+  --fw: min(100cqw, 100cqh);
+}
+.startBoard .frame {
+  pointer-events: none;
+}
+.startPlay {
+  grid-area: play;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.startPlay small {
+  font: 600 13px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+/* Play: a big flat quartz pebble; a slow light passes over it and it breathes, so it reads as the thing to press */
+.playPebble {
+  position: relative;
+  overflow: hidden;
   width: 100%;
+  height: 68px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #2a1a0c;
+  font: 700 28px/1 Cinzel, Georgia, serif;
+  background: radial-gradient(ellipse at 40% 25%, #ffffff, #ece4dc 55%, #b9aca0);
+  box-shadow:
+    inset 0 -3px 0 rgba(90, 70, 50, 0.35),
+    0 4px 0 #6e6458,
+    0 12px 22px rgba(0, 0, 0, 0.5);
+  animation: pebbleBreath 3.6s ease-in-out infinite;
 }
-/* online: the plates on the board's edges (PlateStack) */
-.plates {
-  --plate-r: 18px;
+.playPebble > span {
+  position: relative;
+  z-index: 1;
 }
-.board.withPlates {
-  width: min(100%, max(320px, calc(100dvh - 330px)), 520px);
+.playPebble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-18deg);
+  animation: pebbleSheen 4.2s ease-in-out infinite;
 }
-:global(html.gl-full) [data-room-table] .wrap:has(.withPlates) {
-  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 130px));
+.playPebble:active {
+  transform: translateY(2px);
 }
-:global(html.gl-full) [data-room-table] .board.withPlates {
-  width: min(100%, calc(var(--room-h, 700px) - 140px));
+@keyframes pebbleBreath {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 -3px 0 rgba(90, 70, 50, 0.35),
+      0 4px 0 #6e6458,
+      0 12px 22px rgba(0, 0, 0, 0.5),
+      0 0 0 0 rgba(224, 160, 106, 0);
+  }
+  50% {
+    box-shadow:
+      inset 0 -3px 0 rgba(90, 70, 50, 0.35),
+      0 4px 0 #6e6458,
+      0 12px 22px rgba(0, 0, 0, 0.5),
+      0 0 0 6px rgba(224, 160, 106, 0.22);
+  }
+}
+@keyframes pebbleSheen {
+  0%,
+  55% {
+    left: -40%;
+  }
+  85%,
+  100% {
+    left: 120%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playPebble,
+  .playPebble::after {
+    animation: none;
+  }
+  .playPebble::after {
+    display: none;
+  }
+}
+.ticket {
+  grid-area: ticket;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #3e4448, #2b3033);
+  box-shadow:
+    inset 0 0 0 2px #8a5a30,
+    inset 0 0 0 5px #5a3a1e,
+    0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ticketLabel {
+  font: 800 11px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.code {
+  font: 700 30px/1.1 Caveat, cursive;
+  letter-spacing: 0.14em;
+  color: var(--chalk);
+}
+.codeNote {
+  font: 600 14px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--chalk);
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.chalkBtn,
+.copperBtn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  font: 800 14px Figtree, system-ui, sans-serif;
+}
+.chalkBtn {
+  padding: 0;
+  width: 44px;
+  background: transparent;
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 2px rgba(241, 236, 228, 0.6);
+}
+.copperBtn {
+  background: var(--copper);
+  color: #2a1a0c;
+}
+.chalkBtn:disabled,
+.copperBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.startMore {
+  grid-area: more;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--chalk);
+  font: 700 14.5px Figtree, system-ui, sans-serif;
+}
+.knob {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: rgba(241, 236, 228, 0.18);
+  transition: background 0.2s;
+}
+.knob i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--chalk);
+  transition: left 0.2s;
+}
+.switch[aria-checked="true"] .knob {
+  background: var(--copper);
+}
+.switch[aria-checked="true"] .knob i {
+  left: 21px;
+}
+@container mos (max-width: 699px) {
+  .startIn {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "head"
+      "board"
+      "play"
+      "ticket"
+      "more";
+    row-gap: 16px;
+    padding: 58px 18px 20px;
+  }
+  .startTitle {
+    font-size: 36px;
+  }
+  .startLead {
+    display: none;
+  }
+  .startIn {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(220px, 1fr) auto auto auto;
+  }
+  .startBoard > .frame {
+    --fw: min(100cqw, 100cqh / 1.22);
+  }
+  .startBoard .frame {
+    --fsr: 0.04;
+    --ftr: 0.15;
+    border-radius: 14px;
+  }
+  .startBoard .hollow {
+    width: calc(var(--ft) * 0.26);
+  }
+  .startBoard .hollows {
+    gap: calc(var(--ft) * 0.04);
+  }
+  .startBoard .rail {
+    padding: 0 calc(var(--fw) * 0.03);
+  }
+  .playPebble {
+    height: 60px;
+  }
+  .start [data-long] {
+    display: none;
+  }
+  .start [data-short] {
+    display: contents;
+  }
+}
+@container mos (max-height: 560px) and (min-width: 700px) {
+  .startIn {
+    row-gap: 12px;
+    padding-top: 34px;
+  }
+  .startLead {
+    display: none;
+  }
 }

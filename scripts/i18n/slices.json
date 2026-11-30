@@ -66,6 +66,9 @@
   "src/games/chinesecheckers/strings.ts": [
    "ccStrings"
   ],
+  "src/games/chinesecheckers/ui.ts": [
+   "ccUi"
+  ],
   "src/games/cindercove/strings.ts": [
    "ALL"
   ],
@@ -310,6 +313,9 @@
   ],
   "src/games/morris/strings.ts": [
    "morrisStrings"
+  ],
+  "src/games/morris/ui.ts": [
+   "morrisUi"
   ],
   "src/games/nonograms/strings.ts": [
    "ngStrings"

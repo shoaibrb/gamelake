@@ -530,16 +530,34 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
 - Mancala "Village Rain on the mat" (30 Nov 2026, Shoaib approved the canvas "Mancala: start, game, online and chat"; upright only on phones, `UPRIGHT`,
   https://claude.ai/artifact/9uKmnizEFuAYhKxHhScfXt): room `flat`, own start screen `MancalaStart.tsx` (title, the board on its
-  woven mat, brass Play = quick match or a local persona, the cream friend-code ticket, Friends here, Daily puzzle). The board is
+  woven mat, brass Play = quick match or a local persona, the cream friend-code ticket, Same device, Daily puzzle). The board is
   SVG drawn by `art.tsx` from the canvas's own numbers (`MancalaBoard`, display order: your pits 0–5 and store 6; Mancala.tsx turns
   the real board round by 7 for side 1): across on computers, upright on phones (their store on top, your pits down the right).
   Pointing at a pit (or the first tap on a touch screen; the second sows) shows the sowing path with numbers and "Free turn" /
   "Takes N" at the landing pit. Carved plaques beside the stores are the players (phones: the store's number on the right); the end
-  shows on the board (WIN stamp, the winner's store lit, "Biggest capture · free turns" from the plugin's `st`), no card. Friends here
+  shows on the board (WIN stamp, the winner's store lit, "Biggest capture · free turns" from the plugin's `st`), no card. Same device
   = 2 on one device with Undo and Hops' hint in the bar (`hopInGame` off only there and in the Daily puzzle). No vs-Hops levels.
   Plugin takes `act {resign: true}`. Own sounds `audio.ts` (`mcSfx`), no music. Path/tag/hand layers in the SVG never catch taps
   (the preview sat on the pit and ate the second tap once). Words `ui.ts` (12 locales). Tests `/home/claude/tests/mc/play.py pc|ph`
   (out/ on 8791), `modes.py`, `net.py` (wrangler dev 8788 + pages dev 8790).
+- Nine Men's Morris "Riverbank slate" (30 Nov 2026, Shoaib approved the canvas "Nine Men's Morris: start, game, online and chat",
+  https://claude.ai/artifact/K2sqcFQKB3Z2dqFAMLe7wE): room `flat` + `floatBar` (pebble buttons, room.module.css), own start screen
+  `MorrisStart.tsx` (quartz Play pebble with a slow sheen, slate friend-code ticket, Same device, the Flying switch
+  `gl-morris-nofly`). The slate sits in a thick oak frame; brass nameplates and nine hollows (stones still to place) are set into
+  the top (them) and bottom (you) rails; the middle square of the board is the scoreboard (Place · Move · Fly, whose turn, "Mill!",
+  the result: no end card). Play = quick match or a local persona (Medium bot); Same device = 2 with Undo and Hops' hint. Plugin
+  takes `act {resign: true}` and reports `mills` [White, Black] + `resigned`. Words `ui.ts`, sounds `sounds.ts` (`morrisSfx`).
+- Chinese Checkers "Seats at the points" (30 Nov 2026, Shoaib approved the canvas "Chinese Checkers: start, game, online and chat",
+  https://claude.ai/artifact/CEtypAUVmX6BGGcxqXG5f1): room `flat` + `floatBar` (frosted glass marble buttons), own start screen
+  `CCStart.tsx` (players 2/3/4/6 `gl-chinesecheckers-n`, the star with the points in use lit and an amber glass Play marble in its
+  middle that bobs and glints, cream friend-code ticket sized to the player count, Same device). Each player's glass seat card is
+  parked at their own point (`Seat`, `data-slot` = the point's place on screen; phones tuck small cards into the gaps beside the
+  points); the middle of the star shows the hop count while you plan a chain (each hop numbered on the board), "Finding players…
+  n of m seated" and the result; places stamped on the cards at the end (no card). Play = `quickMatch(false, n)` (fillers take the
+  seats) or local personas (`newRival`, bot level by `byBand`); Same device = 2–6 with Undo and Hops' hint. No difficulty, no "Fast",
+  no pond friends. Plugin: `act {resign: true}` (2 seats: the other wins; more: that seat drops out and its turns are skipped, `out`),
+  `moves` per seat. Words `ui.ts`, sounds `sounds.ts` (`ccSfx`). The Play marble's bob makes Playwright wait forever: click it with
+  `force=True` in tests.
 - Sea Battle "Chart Room" (30 Nov 2026, Shoaib approved the canvas "Sea Battle: start, battle, online and chat",
   https://claude.ai/artifact/UZ8jHhKQYWi14Rux5ak8hP; one of the most played games): room `flat` + `hopInGame`, own start screen
   `SeaStart.tsx` (navy chart table under a lamp, brass Play, parchment friend-code ticket). No difficulty: Play = quick match
@@ -555,7 +573,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 - Ludo (30 Nov 2026, Shoaib approved the Ludo mockups on the board-games canvas: corner seats, the die in the active seat, the board
   as the start screen, the Finding screens): room `flat` + `hopInGame` (no Hops in the bar), own start screen `LudoStart.tsx` (the
   board IS the setup: your yard coloured, open seats with "?", a red PLAY die in the middle; "More ways to play": Play a friend,
-  Friends here = 2–4 on one device). NO difficulty levels (Shoaib: a dice game): Play = `table.quickMatch(false, 4)` (functions/rt
+  Same device = 2–4 on one device). NO difficulty levels (Shoaib: a dice game): Play = `table.quickMatch(false, 4)` (functions/rt
   /match now takes `size`), a 4-seat quick table where real people sit first and fillers take the rest 5–9 s in; while it looks,
   the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (no internet, embeds)
   = Hops 1–3 at Easy on this device, straight away (practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
@@ -577,24 +595,24 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 - Tic-Tac-Toe (30 Nov 2026, Shoaib approved the canvas "Tic-Tac-Toe: start, game, online and chat"; built exactly as drawn): the frame
   IS the green slate in a wooden frame, room `flat` + `floatBar` + `hopInGame`; the bar's buttons are magnets (room.module.css
   `[data-room="tictactoe"]`: Menu red, sound blue, eye green, full yellow). Own start screen `TttStart.tsx` (preview grid, yellow Play,
-  the friend code, Friends here), players chalked either side of the grid (above/below on phones) with tally marks, the chalk tray
+  the friend code, Same device), players chalked either side of the grid (above/below on phones) with tally marks, the chalk tray
   holds the sticks (the lifted one = whose turn) and the round's button. Matches are first to 3 rounds (`TO_WIN`); online each round
   is a table round and the page keeps the match score (`useOnlineRound` `setEnd` only at match end). Play = quick match (persona
-  filler) or a local persona; Friends here = 2 on one device with Undo and Hops' hint. Own quiet sounds `audio.ts` (`tttSfx`), no
+  filler) or a local persona; Same device = 2 on one device with Undo and Hops' hint. Own quiet sounds `audio.ts` (`tttSfx`), no
   confetti, no music. Plugin takes `act {resign: true}`. Layout switches on the FRAME's size (`container: tframe`): a container query
   never styles the container itself, and container units in a custom property resolve where it's USED (so grid tracks are `auto`
   and the board sizes itself from `--bs`).
 - Dots and Boxes (30 Nov 2026, Shoaib approved the canvas "Dots and Boxes: start, game, online and chat"): an open spiral notebook on a
   navy desk, left page the handwritten score table (highlighter on whose turn, pen, Caveat from `/fonts/velvet.css`), right page the
   graph paper; phones a top-bound pad with player chips. Buttons are paper index tabs (room.module.css `[data-room="dotsandboxes"]`).
-  Own start screen `DotsStart.tsx` (Grid 3/5/7 and Players 2–4 ticked like a form, Play, friend code, Friends here). No difficulty:
-  Play = `quickMatch(false, players, {size})` (fillers fill the seats) or local personas without a table server; Friends here = 2–4
+  Own start screen `DotsStart.tsx` (Grid 3/5/7 and Players 2–4 ticked like a form, Play, friend code, Same device). No difficulty:
+  Play = `quickMatch(false, players, {size})` (fillers fill the seats) or local personas without a table server; Same device = 2–4
   on one device with Undo and Hops' hint. The end is written on the score page (Final score, WIN stamp, Rematch / New opponent /
   Menu), no end card. Quiet sounds `audio.ts` (`dbSfx`), no music, no fireworks. Option `size` on the table (`dotsandboxes` meta).
 - Friend code on the start screen (30 Nov 2026, Shoaib: "like couple games"): `useFriendCode` (`src/games/shared/friendCode.ts`, words
   `FRIEND_WORDS` 12 locales) makes a private table as the start screen shows (not for crawlers, not when the page came from a
   `?table=`/`?play=` link), sends option changes to it, remakes it when the seat count changes, after 50 min or when it closes, and
-  calls `onJoined` when the friend sits; Play / Friends here / leaving the screen drops it.
+  calls `onJoined` when the friend sits; Play / Same device / leaving the screen drops it.
 - Quick match with options: `quickMatch(realOnly, size, options)`; functions/rt keeps a separate lobby queue per seats+options
   (`lobbyName(..., variant)`), so a 3×3 player never meets a 7×7 one. The table's `/init` takes options for quick tables too.
 - The table menu (Leave, Start next, Make host) opens under the frame's own Menu button (`[data-gl-menu-btn]`, `TableMenu` in
@@ -1977,6 +1995,11 @@ only this, to stay light) and `streetfootball/rivals.ts` (`offlineNow`, `matchRi
   unchanged) and names the blobs "Hops n"; solo runs are practice. Party rooms keep "name · bot".
 - `FramedAvatar` draws Hops' face for avatar "hops". The inline reload-on-chunk-error script never reloads while offline
   (it used to throw offline players onto the browser's error page). Test `/home/claude/tests/hopsoff/run.py` (out/ on 8791).
+
+## Hard rule: never "Friends here" (Shoaib, 30 Nov 2026)
+The mode where everyone plays on one device is called **Same device** in every game (12 locales: Mismo dispositivo, Mesmo aparelho,
+Aynı cihaz, Même appareil, Ein Gerät, Stesso dispositivo, Jedno urządzenie, Zelfde apparaat, Samma enhet, 同じ端末, 같은 기기). Never
+"Friends here". And Play buttons get a subtle animation (a slow sheen, a gentle bob or breathing glow; none under reduced motion).
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game

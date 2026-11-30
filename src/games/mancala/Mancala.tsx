@@ -8,7 +8,7 @@
  * tap sows). Phones stand the board upright: their store on top, yours at the bottom, your pits down the right side.
  *
  * Play finds an opponent (a quick table; a filler takes the seat if nobody comes). Without a table server (embeds, offline) the
- * opponent plays on this device. A friend code is ready on the start screen. Friends here = two people on one device, with
+ * opponent plays on this device. A friend code is ready on the start screen. Same device = two people on one device, with
  * Hops' hint and Undo; the Daily puzzle = a "win from here" endgame against perfect play. No vs-Hops levels, no Hops in a match
  * (the hard rule of 29 Nov 2026); the end shows on the board itself (no card), no confetti, no loud sound at a loss.
  */
@@ -473,7 +473,7 @@ export function Mancala({ locale }: { locale: Locale }) {
     else if (two || w === 0) mcSfx.won();
     else mcSfx.lost();
     haptic(w === 0 || two ? [20, 40, 20] : 30);
-    // in Friends here the line says who won; the numbers are player 1's
+    // in Same device the line says who won; the numbers are player 1's
     const winSide: Side | null = w === "draw" ? null : w;
     later(
       () =>
@@ -636,7 +636,7 @@ export function Mancala({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  /* ---------------- Hops' hint (Friends here, the puzzle) ---------------- */
+  /* ---------------- Hops' hint (Same device, the puzzle) ---------------- */
   const lessonText = (l: Lesson) => {
     const x = t.teach;
     const foe = mode === "2p" ? t.foe2p : u.dailyName;
@@ -791,7 +791,7 @@ export function Mancala({ locale }: { locale: Locale }) {
   const mySub = `${mode === "2p" ? u.friendsHere : `Lv ${myLv}`} · ${u.store(myStore)}`;
   const mySubShort = mode === "2p" ? u.friendsHere : `Lv ${myLv}`;
   const winStampFor = (sd: Side) => (over && over.winSide === sd ? u.winStamp : undefined);
-  // in Friends here the top plaque is player 2's and lights on their turn
+  // in Same device the top plaque is player 2's and lights on their turn
   const topActive = mode === "2p" ? !over && shownTurn === 1 : theirTurnNow;
   const botActive = mode === "2p" ? !over && shownTurn === 0 : myTurnNow;
 

@@ -2786,10 +2786,10 @@ const pl: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Zagraj w chińskie warcaby online za darmo przeciwko żółwiowi Hops i jego przyjaciołom albo podawajcie sobie telefon w 2, 3, 4 lub 6 osób. Przeskocz dziesięcioma kulkami przez sześcioramienną gwiazdę i jako pierwszy zapełnij trójkąt po drugiej stronie. W chińskie warcaby zagrasz też online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
+        "Zagraj w chińskie warcaby online za darmo w 2, 3, 4 lub 6 osób: naciśnij Graj, a gra znajdzie ci rywali, albo grajcie wszyscy na jednym urządzeniu. Przeskocz dziesięcioma kulkami przez sześcioramienną gwiazdę i jako pierwszy zapełnij trójkąt po drugiej stronie. Zagrasz też online ze znajomymi: wyślij swój kod, a dołączą z dowolnego telefonu lub komputera.",
       howTo: [
-        "Wybierz Łatwy, Średni lub Trudny, żeby grać przeciwko żółwiowi Hops (a przy większym stole także jego przyjaciołom), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz 2, 3, 4 lub 6 graczy i naciśnij Start.",
-        "W swojej kolejce ruszasz jedną kulką: dotknij jej (albo przeciągnij), potem dotknij podświetlonego pola. Mała kropka to krok, kółko to skok.",
+        "Wybierz 2, 3, 4 lub 6 graczy i naciśnij Graj w środku gwiazdy: ramię każdego gracza zapala się, gdy siada. Jedno urządzenie pozwala grać wszystkim na jednym telefonie lub komputerze.",
+        "W swojej turze przesuń jedną kulkę: dotknij jej (albo ją przeciągnij), potem dotknij złotego pierścienia. Gdy wybierzesz skok, każdy skok łańcucha ma na planszy swój numer.",
         "Krok przesuwa kulkę na puste pole tuż obok. Skok przenosi ją nad jedną kulką dowolnego koloru na puste pole tuż za nią.",
         "Po skoku możesz skakać dalej z miejsca, w którym wylądujesz, tyle razy, ile się da, w dowolnym kierunku. Przeskoczone kulki zostają na planszy: nic się nie zbija.",
         "Wygrywa ten, kto pierwszy zapełni trójkąt naprzeciwko swojego startu. Jeśli w twoim celu nadal siedzą kulki rywala, wygrywasz, gdy wszystkie pola tam są zajęte i co najmniej jedna kulka jest twoja.",
@@ -2801,7 +2801,7 @@ const pl: GuideSet = {
         "Najpierw zapełnij daleki czubek celu, żeby kulki z tyłu miały jeszcze miejsce.",
         "Wyprowadź kulki z trójkąta startowego jak najwcześniej: według nowoczesnej zasady kulki zostawione w domu mogą pomóc rywalowi skończyć.",
         "Nie wiesz, co dalej? Naciśnij Naucz mnie, a Hops pokaże dobry ruch i wyjaśni dlaczego, np. o ile rzędów do przodu zaprowadzi cię seria skoków.",
-        "Żeby zagrać ze znajomymi online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i liczbę graczy: 2, 3, 4 lub 6, a potem wyślij link. Gdy znajomy dołączy, możesz od razu nacisnąć Start, a puste miejsca zajmą przyjaciele Hopsa. Każda tura ma zegar na 30 sekund.",
+        "Żeby zagrać ze znajomymi online, wyślij kod z ekranu startowego: jest gotowy od razu po otwarciu strony. Każda tura ma zegar, a gdy ktoś wyjdzie, jego miejsce zajmie inny gracz.",
       ],
       faq: [
         ["Jak grać w chińskie warcaby?", "Każdy gracz ma 10 kulek w jednym ramieniu gwiazdy. Ruszacie się na zmianę jedną kulką: krokiem na sąsiednie pole albo skokami nad pojedynczymi kulkami na puste pola za nimi, tyle razy z rzędu, ile się da. Wygrywa ten, kto pierwszy zapełni przeciwległe ramię."],
@@ -2809,10 +2809,10 @@ const pl: GuideSet = {
         ["Czy można zrobić krok, a potem skok w jednej kolejce?", "Nie. Kolejka to albo jeden krok, albo jeden lub kilka skoków z rzędu. Po kroku twoja tura się kończy."],
         ["Co, jeśli rywal zostawi kulki w moim trójkącie docelowym?", "GameLake stosuje popularną, nowoczesną zasadę przeciw blokowaniu: wygrywasz, gdy tylko wszystkie pola twojego trójkąta docelowego są zajęte i co najmniej jedna z tych kulek jest twoja. Zaparkowanie kulek w czyimś celu nie powstrzyma go przed wygraną."],
         ["Czy kulka może znowu opuścić trójkąt docelowy?", "Nie. Gdy kulka dotrze do twojego trójkąta docelowego, nadal może się w nim poruszać, ale nie może z niego wyjść."],
-        ["Ile osób może grać?", "Dwie, trzy, cztery lub sześć. Dwoje graczy zaczyna naprzeciwko siebie, trzech zajmuje co drugie ramię, czterech dwie przeciwległe pary, a sześciu wypełnia całą gwiazdę. Wolne miejsca zajmują Hops i jego przyjaciele: Pip, Shelly, Finn i Lily."],
+        ["Ile osób może grać?", "Dwie, trzy, cztery lub sześć. Dwoje graczy zaczyna naprzeciwko siebie, trzech zajmuje co drugie ramię, czterech dwie przeciwległe pary, a sześciu wypełnia całą gwiazdę. Karta każdego gracza stoi przy jego ramieniu, z dziesięcioma kropkami na kulki, które już dotarły."],
         ["Czy chińskie warcaby pochodzą z Chin?", "Nie. Wymyślono je w Niemczech w 1892 roku jako Stern-Halma, gwiaździstą wersję starszej gry Halma. Nazwę Chinese Checkers nadali im amerykańscy sprzedawcy pod koniec lat 20."],
-        ["Jak mądry jest Hops?", "Na poziomie Łatwy widzi tylko krótkie skoki i często zadowala się małym krokiem. Średni planuje ruch do przodu, żeby budować drabinki, a Trudny w grze dwuosobowej bierze pod uwagę także twoją najlepszą odpowiedź."],
-        ["Czy mogę zagrać w chińskie warcaby online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, wskaż liczbę graczy i wyślij link. Przy jednym stole może usiąść do sześciu osób, a puste miejsca zajmują przyjaciele Hops. Szybka gra znajdzie ci losowego przeciwnika. Konto nie jest potrzebne."],
+        ["Z kim gram?", "Naciśnij Graj, a gra znajdzie rywali dla wybranej liczby graczy. Każda partia to nowi gracze na twoim poziomie. Wybierz Jedno urządzenie, żeby grać ze znajomymi na jednym ekranie; tam Hops może pokazać ci dobry ruch."],
+        ["Czy mogę zagrać w chińskie warcaby online ze znajomymi?", "Tak. Wyślij kod albo link z ekranu startowego; przy jednym stole może usiąść do sześciu osób. Konto nie jest potrzebne."],
         ["Czy chińskie warcaby są darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w trakcie, gra się zapisze."],
       ],
     },
@@ -2892,13 +2892,13 @@ const pl: GuideSet = {
     },
     morris: {
       intro:
-        "Zagraj w Młynek online za darmo, jedną z najstarszych gier planszowych na świecie. Rozstaw dziewięć pionków, przesuwaj je po liniach i ustaw trzy w rzędzie, żeby zrobić młynek i zbić pionek Hopsa. Graj z Hopsem na poziomie łatwym, średnim lub trudnym, ze znajomym na jednym urządzeniu albo z kimś online.",
+        "Zagraj w Młynek online za darmo, jedną z najstarszych gier planszowych na świecie. Rozstaw dziewięć pionków, przesuwaj je po liniach i ustaw trzy w rzędzie, żeby zrobić młynek i zbić pionek rywala. Naciśnij Graj, by znaleźć przeciwnika, zagraj ze znajomym na jednym urządzeniu albo wyślij swój kod, by grać online.",
       howTo: [
         "Plansza ma 24 punkty na trzech zagnieżdżonych kwadratach połączonych czterema liniami. Grasz białymi i zaczynasz. Każda strona ma 9 pionków.",
         "Najpierw na zmianę kładziecie po jednym pionku na dowolny pusty punkt, aż wszystkie 18 znajdą się na planszy.",
         "Potem na zmianę przesuwacie jeden ze swoich pionków po linii na sąsiedni pusty punkt.",
         "Trzy twoje pionki w rzędzie na jednej linii tworzą młynek: stuknij pionek przeciwnika, żeby go zdjąć. Pionki w młynku są bezpieczne, chyba że wszystkie są w młynkach.",
-        "Gdy komuś zostają trzy pionki, może latać na dowolny pusty punkt (wyłączysz to opcją Bez latania). Wygrywasz, gdy przeciwnikowi zostają dwa pionki albo nie może się ruszyć.",
+        "Gdy komuś zostają trzy pionki, może latać na dowolny pusty punkt (wyłącz Skoki na ekranie startowym). Wygrywasz, gdy przeciwnikowi zostają dwa pionki albo nie może się ruszyć.",
       ],
       tips: [
         "Przy stawianiu zajmuj punkty, w których linie się krzyżują (środki boków): mają czterech sąsiadów, a narożniki tylko dwóch.",
@@ -2910,9 +2910,9 @@ const pl: GuideSet = {
       faq: [
         ["Jak wygrać w Młynek?", "Zostaw przeciwnikowi tylko dwa pionki albo odbierz mu możliwość ruchu. Każdy zamknięty młynek zbija jeden jego pionek."],
         ["Co to jest młynek?", "Trzy pionki tego samego koloru w rzędzie na jednej linii. Gdy zamkniesz młynek, zbijasz pionek przeciwnika, ale nie ten, który stoi w młynku, chyba że wszystkie w nim stoją."],
-        ["Co to znaczy latać?", "Gdy stronie zostają tylko trzy pionki, może przenieść pionek na dowolny pusty punkt zamiast po linii. Włącz Bez latania pod grą, jeśli chcesz grać bez tego."],
+        ["Co to znaczy latać?", "Gdy stronie zostają tylko trzy pionki, może przenieść pionek na dowolny pusty punkt zamiast po linii. Wyłącz Skoki na ekranie startowym, jeśli chcesz grać bez tego."],
         ["Czy partia może skończyć się remisem?", "Tak. Remis jest wtedy, gdy ta sama pozycja powtórzy się trzy razy albo gdy minie 50 ruchów z rzędu bez młynka."],
-        ["Czy mogę zagrać w Młynek ze znajomym?", "Tak. Wybierz 2 graczy, żeby grać na jednym telefonie lub komputerze, albo Online, żeby wysłać znajomemu link."],
+        ["Czy mogę zagrać w Młynek ze znajomym?", "Tak. Wybierz Jedno urządzenie, żeby grać na jednym telefonie lub komputerze, albo wyślij swój kod z ekranu startowego, by grać online."],
       ],
     },
     truco: {

@@ -3,7 +3,7 @@
 /**
  * Tic-Tac-Toe's start screen, chalked on the board itself (the approved canvas, 30 Nov 2026): a finished grid on the left
  * (on phones under the title), the name and the rules, one big yellow Play, the friend code made as the screen opens, and
- * Friends here under it. The sound and full-screen magnets sit top right; the chalk tray runs along the bottom.
+ * Same device under it. The sound and full-screen magnets sit top right; the chalk tray runs along the bottom.
  */
 
 import { useEffect, useRef } from "react";
@@ -43,7 +43,7 @@ export function TttStart({
   const u = tttUi[locale];
   const w = FRIEND_WORDS[locale];
   const fc = useFriendCode({ table, locale, on: canOnline, seats: 2, name: title, onJoined });
-  // the screen goes away without the friend (Play, Friends here, ✕): the waiting table goes too
+  // the screen goes away without the friend (Play, Same device, ✕): the waiting table goes too
   const state = useRef(fc.state);
   state.current = fc.state;
   const drop = useRef(fc.drop);

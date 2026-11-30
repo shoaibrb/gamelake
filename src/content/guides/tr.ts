@@ -2812,10 +2812,10 @@ const tr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Çin damasını Hops kaplumbağaya ve arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+        "Çin damasını 2, 3, 4 ya da 6 oyuncuyla ücretsiz online oyna: Oyna'ya bas, oyun sana rakip bulsun ya da hep birlikte aynı cihazda oynayın. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Arkadaşlarınla online da oynayabilirsin: kodunu gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
-        "Hops'a (ve kalabalık masada arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
-        "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe dokun. Küçük nokta bir adım, halka bir atlayış demek.",
+        "2, 3, 4 ya da 6 oyuncu seç ve yıldızın ortasındaki Oyna'ya bas: her oyuncunun ucu o oturunca yanar. Aynı cihaz, herkesin tek telefon ya da bilgisayarda oynamasını sağlar.",
+        "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra altın bir halkaya dokun. Bir atlayış seçince zincirin her atlaması tahtada numaralanır.",
         "Adım, bilyeyi hemen yanındaki boş deliğe götürür. Atlayış, herhangi bir renkteki tek bir bilyenin üstünden geçip hemen arkasındaki boş deliğe konar.",
         "Bir atlayıştan sonra kondüğün yerden, yapabildiğin kadar ve istediğin yöne atlamaya devam edebilirsin. Üstünden atlanan bilyeler tahtada kalır: taş alınmaz.",
         "Başladığı köşenin karşısındaki üçgeni ilk dolduran kazanır. Hedefinde hâlâ rakip bilyeleri varsa, oradaki tüm delikler dolduğunda ve en az biri senin bilyense kazanırsın.",
@@ -2827,7 +2827,7 @@ const tr: GuideSet = {
         "Hedef üçgeninin en uç noktasını önce doldur ki arkadan gelen bilyelere yer kalsın.",
         "Bilyelerini başlangıç üçgeninden erken çıkar: modern kurala göre evde kalan bilyeler bir rakibin bitirmesine yardım edebilir.",
         "Takıldın mı? Öğret'e bas, Hops iyi bir hamle gösterip nedenini söylesin; örneğin bir atlayış zincirinin seni kaç sıra ilerlettiğini.",
-        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı ve 2, 3, 4 ya da 6 oyuncuyu seç, sonra bağlantıyı gönder. Biri katılınca Hops ile hemen başla'ya basabilirsin; boş koltuklara Hops'un arkadaşları oturur. Her turun 30 saniyelik bir saati var.",
+        "Arkadaşlarınla online oynamak için başlangıç ekranındaki kodu gönder: sayfa açılır açılmaz hazırdır. Her turun bir saati var; biri ayrılırsa yerine başka bir oyuncu geçer.",
       ],
       faq: [
         ["Çin daması nasıl oynanır?", "Her oyuncunun yıldızın bir köşesinde 10 bilyesi vardır. Sırayla bir bilye oynanır: komşu deliğe bir adım ya da tek bilyelerin üstünden arkalarındaki boş deliklere, arka arkaya yapılabildiği kadar atlayış. Karşı köşeyi ilk dolduran kazanır."],
@@ -2835,10 +2835,10 @@ const tr: GuideSet = {
         ["Aynı turda bir adım atıp sonra atlayabilir miyim?", "Hayır. Bir tur ya tek bir adımdır ya da arka arkaya bir veya daha fazla atlayış. Adım attığında turun biter."],
         ["Bir rakip hedef üçgenime bilye bırakırsa ne olur?", "GameLake engellemeye karşı yaygın modern kuralı kullanır: hedef üçgenindeki tüm delikler dolduğu ve bu bilyelerden en az biri senin olduğu anda kazanırsın. Birinin hedefine bilye park etmek onu durduramaz."],
         ["Bir bilye hedef üçgeninden tekrar çıkabilir mi?", "Hayır. Hedef üçgenine ulaşan bir bilye içeride hareket edebilir ama dışarı çıkamaz."],
-        ["Kaç kişi oynayabilir?", "İki, üç, dört ya da altı. İki oyuncu karşılıklı köşelerden, üç oyuncu birer atlayarak, dört oyuncu iki karşılıklı çift olarak başlar; altı oyuncu tüm yıldızı doldurur. Boş koltuklara Hops ve arkadaşları Pip, Shelly, Finn ve Lily oturur."],
+        ["Kaç kişi oynayabilir?", "İki, üç, dört ya da altı. İki oyuncu karşılıklı köşelerden, üç oyuncu birer atlayarak, dört oyuncu iki karşılıklı çift olarak başlar; altı oyuncu tüm yıldızı doldurur. Her oyuncunun kartı kendi ucunda durur; eve getirdiği bilyeler için on nokta vardır."],
         ["Çin daması Çin'den mi çıkmıştır?", "Hayır. Oyun 1892'de Almanya'da, eski Halma oyununun yıldız biçimli bir hali olarak Stern-Halma adıyla icat edildi. Chinese Checkers adını 1920'lerin sonunda Amerikalı satıcılar verdi."],
-        ["Hops ne kadar iyi oynuyor?", "Kolay'da yalnızca kısa atlayışları görür ve çoğu zaman bir adımla yetinir. Orta'da merdiven kurmak için bir hamle ilerisini düşünür, Zor'da ise iki kişilik oyunda senin en iyi cevabını da hesaba katar."],
-        ["Çin damasını arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, oyuncu sayısını belirle ve bağlantıyı gönder. Bir masaya altı kişiye kadar oturabilir, boş koltuklara Hops'un arkadaşları geçer. Hızlı eşleşme sana rastgele bir rakip bulur. Hesap gerekmez."],
+        ["Kime karşı oynuyorum?", "Oyna'ya bas, oyun seçtiğin oyuncu sayısı kadar rakip bulsun. Her maçta senin seviyende yeni oyuncular gelir. Arkadaşlarınla tek ekranda oynamak için Aynı cihaz'ı seç; orada Hops sana iyi bir hamle gösterebilir."],
+        ["Çin damasını arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç ekranından kodu ya da bağlantıyı gönder; bir masaya altı kişiye kadar oturabilir. Hesap gerekmez."],
         ["Çin daması ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
@@ -2931,13 +2931,13 @@ const tr: GuideSet = {
     },
     morris: {
       intro:
-        "Dünyanın en eski masa oyunlarından Dokuz Taş'ı ücretsiz online oyna. Dokuz taşını yerleştir, çizgiler boyunca kaydır ve üç taşı aynı çizgiye dizerek üçleme yap, Hops'un bir taşını al. Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da online oyna.",
+        "Dünyanın en eski masa oyunlarından Dokuz Taş'ı ücretsiz online oyna. Dokuz taşını yerleştir, çizgiler boyunca kaydır ve üç taşı aynı çizgiye dizerek üçleme yap, rakibin bir taşını al. Rakip bulmak için Oyna'ya bas, aynı cihazda bir arkadaşınla oyna ya da kodunu gönderip online oyna.",
       howTo: [
         "Tahtada, dört çizgiyle birleşen iç içe üç karede 24 nokta vardır. Sen beyazla oynar ve ilk hamleyi yaparsın; iki tarafın da 9 taşı vardır.",
         "Önce sırayla boş bir noktaya birer taş koyarsınız, 18 taşın hepsi tahtaya girene kadar.",
         "Sonra sırayla taşlarından birini bir çizgi boyunca yandaki boş noktaya kaydırırsın.",
         "Bir çizgide üç taşın üçleme yapar: rakibin bir taşına dokunup al. Üçlemedeki taşlar alınamaz, hepsi üçlemedeyse alınabilir.",
-        "Bir tarafın üç taşı kalınca o taraf boş herhangi bir noktaya uçabilir (Uçmak yok ile kapatabilirsin). Rakibin iki taşı kalınca ya da hamlesi olmayınca kazanırsın.",
+        "Bir tarafın üç taşı kalınca o taraf boş herhangi bir noktaya uçabilir (başlangıç ekranında Uçma'yı kapatabilirsin). Rakibin iki taşı kalınca ya da hamlesi olmayınca kazanırsın.",
       ],
       tips: [
         "Yerleştirirken çizgilerin kesiştiği noktaları (kenarların ortası) al: dört komşuları vardır, köşelerin ise iki.",
@@ -2949,9 +2949,9 @@ const tr: GuideSet = {
       faq: [
         ["Dokuz Taş nasıl kazanılır?", "Rakibi yalnızca iki taşla ya da hiç hamlesi olmadan bırak. Kapattığın her üçleme rakibinden bir taş alır."],
         ["Üçleme nedir?", "Aynı renkten üç taşın bir çizgide dizilmesidir. Üçleme kapatınca rakibin bir taşını alırsın; ama hepsi üçlemede değilse üçlemedeki bir taşı alamazsın."],
-        ["Uçmak ne demek?", "Bir tarafın yalnızca üç taşı kalınca, taşını çizgiyi izlemeden herhangi bir boş noktaya götürebilir. Bu kural olmadan oynamak için oyunun altındaki Uçmak yok'u aç."],
+        ["Uçmak ne demek?", "Bir tarafın yalnızca üç taşı kalınca, taşını çizgiyi izlemeden herhangi bir boş noktaya götürebilir. Bu kural olmadan oynamak için başlangıç ekranında Uçma'yı kapat."],
         ["Oyun berabere bitebilir mi?", "Evet. Üç kez tekrar eden bir pozisyon ya da üçlemesiz art arda 50 hamle berabere sayılır."],
-        ["Arkadaşımla oynayabilir miyim?", "Evet. Aynı telefonda ya da bilgisayarda oynamak için 2 oyuncu'yu, bağlantı göndermek için Online'ı seç."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Tek telefonda ya da bilgisayarda oynamak için Aynı cihaz'ı seç ya da online oynamak için başlangıç ekranından kodunu gönder."],
       ],
     },    truco: {
       intro:

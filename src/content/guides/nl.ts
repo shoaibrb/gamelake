@@ -2810,10 +2810,10 @@ const nl: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Speel Chinees dammen gratis online in je browser tegen Hops de schildpad en zijn vrienden, of geef de telefoon door met 2, 3, 4 of 6 spelers. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt Chinees dammen ook online met vrienden spelen: stuur een link en ze doen mee vanaf elke telefoon of computer.",
+        "Speel Chinees dammen gratis online met 2, 3, 4 of 6 spelers: druk op Spelen en het spel zoekt je tegenstanders, of speel allemaal op hetzelfde apparaat. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt ook online met vrienden spelen: stuur je code en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
-        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (en tegen zijn vrienden aan een grotere tafel), of Vrienden om op één apparaat te spelen. Kies 2, 3, 4 of 6 spelers en druk op Start.",
-        "Verplaats in je beurt één knikker: tik erop (of sleep hem) en tik dan op een oplichtend gaatje. Een klein stipje is een stap, een ring is een sprong.",
+        "Kies 2, 3, 4 of 6 spelers en druk op Spelen in het midden van de ster: de punt van elke speler licht op zodra die gaat zitten. Met Zelfde apparaat speelt iedereen op één telefoon of computer.",
+        "Zet in je beurt één knikker: tik erop (of sleep hem) en tik dan op een gouden ring. Kies je een sprong, dan staat elke sprong van de ketting genummerd op het bord.",
         "Bij een stap schuift een knikker naar een leeg gaatje er direct naast. Bij een sprong spring je over één knikker, van welke kleur ook, naar het lege gaatje er recht achter.",
         "Na een sprong mag je vanaf je landingsplek blijven springen, zo vaak als je kunt en in elke richting. Overgesprongen knikkers blijven gewoon liggen: er wordt niets geslagen.",
         "Wie als eerste de driehoek tegenover zijn startpunt vult, wint. Staan er nog knikkers van tegenstanders in jouw doel, dan win je zodra alle gaatjes daar gevuld zijn en er minstens één knikker van jou bij zit.",
@@ -2825,7 +2825,7 @@ const nl: GuideSet = {
         "Vul eerst de verste punt van je doel, zodat de knikkers die erachter aankomen nog ruimte hebben.",
         "Haal je knikkers op tijd uit je startdriehoek: volgens de moderne regel kunnen knikkers die thuis blijven staan een tegenstander helpen te winnen.",
         "Zit je vast? Druk op Leer het me en Hops laat een goede zet zien en legt uit waarom, bijvoorbeeld hoeveel rijen een reeks sprongen oplevert.",
-        "Wil je online tegen vrienden spelen? Open het tabblad Online, kies Speel tegen een vriend, kies 2, 3, 4 of 6 spelers en stuur de link. Zodra een vriend meedoet kun je meteen op Start drukken en de vrienden van Hops vullen de lege plekken. Elke beurt heeft een klok van 30 seconden.",
+        "Wil je online tegen vrienden spelen? Stuur de code op het beginscherm: die is klaar zodra de pagina open is. Elke beurt heeft een klok, en als iemand weggaat, neemt een andere speler de plek over.",
       ],
       faq: [
         ["Hoe speel je Chinees dammen?", "Elke speler heeft 10 knikkers in één punt van de ster. Om de beurt verplaats je één knikker: een stap naar een aangrenzend gaatje, of sprongen over losse knikkers naar de lege gaatjes erachter, zoveel achter elkaar als je kunt. Wie als eerste het tegenoverliggende punt vult, wint."],
@@ -2833,10 +2833,10 @@ const nl: GuideSet = {
         ["Mag je eerst een stap zetten en dan springen in dezelfde beurt?", "Nee. Een beurt is óf één stap, óf één of meer sprongen achter elkaar. Zodra je een stap hebt gezet, is je beurt voorbij."],
         ["Wat als een tegenstander knikkers in mijn doeldriehoek laat staan?", "GameLake gebruikt de gangbare moderne regel tegen blokkeren: je wint zodra alle gaatjes van je doeldriehoek gevuld zijn en minstens één van die knikkers van jou is. Knikkers in iemands doel parkeren kan hem dus niet tegenhouden."],
         ["Kan een knikker de doeldriehoek weer verlaten?", "Nee. Een knikker die je doeldriehoek heeft bereikt, mag nog wel binnen die driehoek bewegen, maar kan er niet meer uit."],
-        ["Met hoeveel mensen kun je spelen?", "Met twee, drie, vier of zes. Bij twee spelers beginnen jullie tegenover elkaar, bij drie gebruik je om het andere punt, bij vier twee tegenoverliggende paren en bij zes is de hele ster gevuld. Hops en zijn vrienden Pip, Shelly, Finn en Lily nemen de plekken in die jij niet vult."],
+        ["Met hoeveel mensen kun je spelen?", "Met twee, drie, vier of zes. Bij twee spelers beginnen jullie tegenover elkaar, bij drie gebruik je om het andere punt, bij vier twee tegenoverliggende paren en bij zes is de hele ster gevuld. De kaart van elke speler staat bij zijn punt, met tien stipjes voor de knikkers die al thuis zijn."],
         ["Komt Chinees dammen uit China?", "Nee. Het is in 1892 in Duitsland bedacht als Stern-Halma, een stervormige versie van het oudere spel halma. Amerikaanse verkopers gaven het eind jaren twintig de naam Chinese Checkers."],
-        ["Hoe slim is Hops?", "Op Makkelijk ziet Hops alleen korte sprongen en neemt hij vaak genoegen met een kleine stap. Op Gemiddeld plant hij een zet vooruit om ladders op te bouwen, en op Moeilijk weegt hij in een spel met twee spelers ook jouw beste reactie mee."],
-        ["Kan ik Chinees dammen online met vrienden spelen?", "Ja. Kies Online, dan Speel tegen een vriend, kies het aantal spelers en stuur de link. Er kunnen tot zes mensen aan één tafel zitten en de vrienden van Hops vullen lege plekken. Met Snel spelen vind je juist een willekeurige tegenstander. Je hebt geen account nodig."],
+        ["Tegen wie speel ik?", "Druk op Spelen en het spel zoekt tegenstanders voor het aantal spelers dat je koos. Elke partij brengt nieuwe spelers van jouw niveau. Kies Zelfde apparaat om met vrienden op één scherm te spelen; daar kan Hops je een goede zet laten zien."],
+        ["Kan ik Chinees dammen online met vrienden spelen?", "Ja. Stuur de code of link vanaf het beginscherm; er kunnen tot zes mensen aan één tafel zitten. Je hebt geen account nodig."],
         ["Is Chinees dammen gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account. Je spel wordt bewaard als je halverwege stopt."],
       ],
     },
@@ -2929,13 +2929,13 @@ const nl: GuideSet = {
     },
     morris: {
       intro:
-        "Speel Molenspel gratis online in je browser, een van de oudste bordspellen ter wereld. Plaats je negen stukken, schuif ze langs de lijnen en zet er drie op een rij voor een molen, zodat je een stuk van Hops mag afpakken. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat of tegen iemand online.",
+        "Speel Molenspel gratis online in je browser, een van de oudste bordspellen ter wereld. Plaats je negen stukken, schuif ze langs de lijnen en zet er drie op een rij voor een molen, zodat je een stuk van de tegenstander mag afpakken. Druk op Spelen om een tegenstander te vinden, speel met een vriend op hetzelfde apparaat of stuur je code om online te spelen.",
       howTo: [
         "Het bord heeft 24 punten op drie in elkaar liggende vierkanten, verbonden door vier lijnen. Jij speelt wit en begint; elke kant heeft 9 stukken.",
         "Eerst zet je om en om één stuk op een leeg punt, tot alle 18 stukken op het bord staan.",
         "Daarna schuif je om en om een van je stukken langs een lijn naar het volgende lege punt.",
         "Drie van je stukken op een rij langs een lijn vormen een molen: tik op een stuk van de tegenstander om het weg te nemen. Stukken in een molen zijn veilig, tenzij alle stukken in een molen staan.",
-        "Heeft een kant nog maar drie stukken, dan mag die vliegen naar elk leeg punt (zet dit uit met Niet vliegen). Je wint zodra de tegenstander nog maar twee stukken heeft of niet meer kan zetten.",
+        "Heeft een kant nog maar drie stukken, dan mag die vliegen naar elk leeg punt (zet Springen uit op het beginscherm). Je wint zodra de tegenstander nog maar twee stukken heeft of niet meer kan zetten.",
       ],
       tips: [
         "Neem tijdens het plaatsen de punten waar lijnen kruisen (het midden van de zijden): die hebben vier buren, hoeken maar twee.",
@@ -2947,9 +2947,9 @@ const nl: GuideSet = {
       faq: [
         ["Hoe win je bij Molenspel?", "Laat de tegenstander achter met nog maar twee stukken, of met geen enkele zet meer. Elke molen die je sluit pakt een van hun stukken af."],
         ["Wat is een molen?", "Drie stukken van dezelfde kleur op een rij langs één lijn. Sluit je een molen, dan neem je een stuk van de tegenstander weg, maar geen stuk uit een molen, tenzij ze allemaal in een molen staan."],
-        ["Wat is vliegen?", "Heeft een kant nog maar drie stukken, dan mag die een stuk naar elk leeg punt zetten in plaats van langs een lijn. Zet Niet vliegen aan onder het spel om zonder vliegen te spelen."],
+        ["Wat is vliegen?", "Heeft een kant nog maar drie stukken, dan mag die een stuk naar elk leeg punt zetten in plaats van langs een lijn. Zet Springen uit op het beginscherm om zonder vliegen te spelen."],
         ["Kan een potje op remise eindigen?", "Ja. Een stelling die drie keer voorkomt, of 50 zetten achter elkaar zonder molen, is remise."],
-        ["Kan ik Molenspel met een vriend spelen?", "Ja. Kies 2 spelers om op één telefoon of computer te spelen, of Online om een link naar een vriend te sturen."],
+        ["Kan ik Molenspel met een vriend spelen?", "Ja. Kies Zelfde apparaat om op één telefoon of computer te spelen, of stuur je code vanaf het beginscherm om online te spelen."],
       ],
     },
     truco: {

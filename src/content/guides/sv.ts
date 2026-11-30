@@ -2807,10 +2807,10 @@ const sv: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Spela Kinaschack gratis online mot sköldpaddan Hops och hans vänner, eller skicka runt telefonen med 2, 3, 4 eller 6 spelare. Hoppa med dina tio kulor över den sexuddiga stjärnan och var först med att fylla triangeln på andra sidan. Du kan också spela Kinaschack online med vänner: skicka en länk så ansluter de från vilken mobil eller dator som helst.",
+        "Spela Kinaschack gratis online med 2, 3, 4 eller 6 spelare: tryck på Spela så hittar spelet dina motståndare, eller spela alla på samma enhet. Hoppa med dina tio kulor över den sexuddiga stjärnan och var först med att fylla triangeln på andra sidan. Du kan också spela online med vänner: skicka din kod så ansluter de från vilken mobil eller dator som helst.",
       howTo: [
-        "Välj Lätt, Medel eller Svår för att spela mot Hops (och hans vänner vid ett större bord), eller Vänner för att spela på en enhet. Välj 2, 3, 4 eller 6 spelare och tryck på Start.",
-        "På din tur flyttar du en kula: tryck på den (eller dra den) och tryck sedan på ett lysande hål. En liten prick är ett steg, en ring är ett hopp.",
+        "Välj 2, 3, 4 eller 6 spelare och tryck på Spela mitt i stjärnan: varje spelares spets tänds när den sätter sig. Med Samma enhet spelar alla på en telefon eller dator.",
+        "Flytta en kula på din tur: tryck på den (eller dra den) och tryck sedan på en guldring. Väljer du ett hopp numreras varje hopp i kedjan på brädet.",
         "Ett steg flyttar en kula till ett tomt hål precis bredvid. Ett hopp tar sig över en kula, oavsett färg, till det tomma hålet rakt bakom den.",
         "Efter ett hopp får du fortsätta hoppa från platsen där du landar, så många gånger du kan och åt vilket håll du vill. Kulor du hoppar över ligger kvar på brädet: inget tas.",
         "Den som först fyller triangeln mitt emot sin startpunkt vinner. Om motståndarens kulor fortfarande ligger i ditt mål vinner du så fort alla hål där är fyllda och minst en kula är din.",
@@ -2822,7 +2822,7 @@ const sv: GuideSet = {
         "Fyll den bortre spetsen av ditt mål först, så att kulorna som kommer efter fortfarande får plats.",
         "Ta ut dina kulor ur startpunkten tidigt: enligt den moderna regeln kan kulor som blir kvar hemma hjälpa en motståndare i mål.",
         "Kört fast? Tryck på Lär mig så visar Hops ett bra drag och förklarar varför, till exempel hur många rader en hoppkedja tar dig framåt.",
-        "För att spela mot vänner online öppnar du fliken Online, väljer Spela mot en vän och väljer 2, 3, 4 eller 6 spelare, och skickar sedan länken. När en vän har gått med kan du trycka på Starta nu, och Hops vänner fyller de tomma platserna. Varje tur har en klocka på 30 sekunder.",
+        "För att spela mot vänner online skickar du koden från startskärmen: den är klar så fort sidan öppnas. Varje tur har en klocka, och om någon går tar en annan spelare platsen.",
       ],
       faq: [
         ["Hur spelar man Kinaschack?", "Varje spelare har 10 kulor i en spets av stjärnan. Ni turas om att flytta en kula: ett steg till ett grannhål, eller hopp över enstaka kulor till de tomma hålen bakom dem, så många i rad du kan. Den som först fyller den motsatta spetsen vinner."],
@@ -2830,10 +2830,10 @@ const sv: GuideSet = {
         ["Kan man ta ett steg och sedan hoppa under samma tur?", "Nej. En tur är antingen ett enda steg eller ett eller flera hopp i rad. När du har tagit ett steg är din tur slut."],
         ["Vad händer om en motståndare lämnar kulor i min målpunkt?", "GameLake använder den vanliga moderna regeln mot blockering: du vinner så fort alla hål i din målpunkt är fyllda och minst en av kulorna är din. Att parkera kulor i någons mål kan inte stoppa den spelaren."],
         ["Kan en kula lämna målpunkten igen?", "Nej. När en kula har nått din målpunkt kan den fortfarande röra sig inuti den, men den kan inte lämna den."],
-        ["Hur många kan spela?", "Två, tre, fyra eller sex. Två spelare startar mitt emot varandra, tre använder varannan spets, fyra använder två motsatta par och sex fyller hela stjärnan. Hops och hans vänner, Pip, Shelly, Finn och Lily, tar de platser du inte fyller."],
+        ["Hur många kan spela?", "Två, tre, fyra eller sex. Två spelare startar mitt emot varandra, tre använder varannan spets, fyra använder två motsatta par och sex fyller hela stjärnan. Varje spelares kort står vid dess spets, med tio prickar för kulorna som kommit hem."],
         ["Kommer Kinaschack från Kina?", "Nej. Det uppfanns i Tyskland 1892 under namnet Stern-Halma, en stjärnformad version av det äldre spelet Halma. Amerikanska säljare gav det namnet Chinese Checkers i slutet av 1920-talet."],
-        ["Hur smart är Hops?", "Lätt ser bara korta hopp och nöjer sig ofta med ett litet steg. Medel planerar ett drag framåt för att bygga stegar, och Svår väger dessutom in ditt bästa svar i ett spel med två spelare."],
-        ["Kan jag spela Kinaschack online med vänner?", "Ja. Välj Online, sedan Spela mot en vän, välj antal spelare och skicka länken. Upp till sex personer får plats vid samma bord, och Hops vänner fyller tomma platser. Med Snabbmatch hittar du i stället en slumpmässig motståndare. Inget konto behövs."],
+        ["Vem spelar jag mot?", "Tryck på Spela så hittar spelet motståndare för det antal spelare du valde. Varje parti bjuder på nya spelare på din nivå. Välj Samma enhet för att spela med vänner på en skärm, där Hops kan visa dig ett bra drag."],
+        ["Kan jag spela Kinaschack online med vänner?", "Ja. Skicka koden eller länken från startskärmen; upp till sex personer får plats vid samma bord. Inget konto behövs."],
         ["Är Kinaschack gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
       ],
     },
@@ -2926,13 +2926,13 @@ const sv: GuideSet = {
     },
     morris: {
       intro:
-        "Spela Kvarn gratis online i webbläsaren, ett av världens äldsta brädspel. Placera dina nio pjäser, flytta dem längs linjerna och få tre i rad för att bilda en kvarn och ta en av Hops pjäser. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma enhet eller mot någon online.",
+        "Spela Kvarn gratis online i webbläsaren, ett av världens äldsta brädspel. Placera dina nio pjäser, flytta dem längs linjerna och få tre i rad för att bilda en kvarn och ta en av motståndarens pjäser. Tryck på Spela för att hitta en motståndare, spela med en vän på samma enhet eller skicka din kod för att spela online.",
       howTo: [
         "Brädet har 24 punkter på tre kvadrater inuti varandra, förbundna med fyra linjer. Du spelar vit och börjar. Varje sida har 9 pjäser.",
         "Först turas ni om att placera en pjäs på valfri tom punkt tills alla 18 ligger på brädet.",
         "Sedan turas ni om att flytta en av era pjäser längs en linje till nästa tomma punkt.",
         "Tre av dina pjäser på rad längs en linje blir en kvarn: tryck på en av motståndarens pjäser för att ta bort den. Pjäser i en kvarn är skyddade, om inte alla pjäser står i kvarnar.",
-        "När en sida bara har tre pjäser kvar får den flyga till valfri tom punkt (stäng av det med Ingen flygning). Du vinner när motståndaren bara har två pjäser kvar eller inte kan flytta.",
+        "När en sida bara har tre pjäser kvar får den flyga till valfri tom punkt (stäng av Hoppa på startskärmen). Du vinner när motståndaren bara har två pjäser kvar eller inte kan flytta.",
       ],
       tips: [
         "När du placerar: ta punkterna där linjer korsas (mitten på sidorna). De hänger ihop med fyra grannar, hörnen bara med två.",
@@ -2944,9 +2944,9 @@ const sv: GuideSet = {
       faq: [
         ["Hur vinner man i Kvarn?", "Lämna motståndaren med bara två pjäser, eller utan något möjligt drag. Varje kvarn du sluter tar en av deras pjäser."],
         ["Vad är en kvarn?", "Tre pjäser i samma färg på rad längs en linje. När du sluter en kvarn tar du en av motståndarens pjäser, men inte en som står i en kvarn, såvida inte alla gör det."],
-        ["Vad är flygning?", "När en sida bara har tre pjäser kvar får den flytta en pjäs till valfri tom punkt i stället för längs en linje. Slå på Ingen flygning under spelet om du vill spela utan."],
+        ["Vad är flygning?", "När en sida bara har tre pjäser kvar får den flytta en pjäs till valfri tom punkt i stället för längs en linje. Stäng av Hoppa på startskärmen om du vill spela utan."],
         ["Kan en match sluta oavgjort?", "Ja. Om en ställning upprepas tre gånger, eller 50 drag i rad går utan att någon bildar en kvarn, blir det oavgjort."],
-        ["Kan jag spela Kvarn med en vän?", "Ja. Välj 2 spelare för att spela på en och samma telefon eller dator, eller Spela online för att skicka en länk till en vän."],
+        ["Kan jag spela Kvarn med en vän?", "Ja. Välj Samma enhet för att spela på en telefon eller dator, eller skicka din kod från startskärmen för att spela online."],
       ],
     },
     truco: {

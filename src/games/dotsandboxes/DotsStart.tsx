@@ -3,7 +3,7 @@
 /**
  * Dots and Boxes' start screen: the open notebook (the approved canvas, 30 Nov 2026). Left page: the name, a highlighter
  * stroke under it, the three rules and a little example; right page: Grid and Players ticked like a form, the big blue Play,
- * the friend code made as the screen opens (for the picked grid and players) and Friends here. Phones: one page of a pad.
+ * the friend code made as the screen opens (for the picked grid and players) and Same device. Phones: one page of a pad.
  * Index tabs along the top edge are Sound, Full screen and the ✕ back to a game in progress.
  */
 
@@ -88,7 +88,7 @@ export function DotsStart({
   const w = FRIEND_WORDS[locale];
   const options = useMemo(() => ({ size: String(size) }), [size]);
   const fc = useFriendCode({ table, locale, on: canOnline, seats: count, options, name: title, onJoined });
-  // the screen goes away without the friend (Play, Friends here, ✕): the waiting table goes too
+  // the screen goes away without the friend (Play, Same device, ✕): the waiting table goes too
   const state = useRef(fc.state);
   state.current = fc.state;
   const drop = useRef(fc.drop);

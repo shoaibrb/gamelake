@@ -2819,10 +2819,10 @@ const es: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos, o pasen el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
+        "Juega a las damas chinas gratis online con 2, 3, 4 o 6 jugadores: pulsa Jugar y el juego te busca rivales, o jugad todos en el mismo dispositivo. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar online con amigos: envía tu código y se unen desde cualquier móvil u ordenador.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos si son más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
-        "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un hueco que brille. Un punto pequeño es un paso; un anillo, un salto.",
+        "Elige 2, 3, 4 o 6 jugadores y pulsa Jugar en el centro de la estrella: la punta de cada jugador se ilumina cuando se sienta. Mismo dispositivo deja jugar a todos en un solo móvil u ordenador.",
+        "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un anillo dorado. Si eliges un salto, cada salto de la cadena aparece numerado en el tablero.",
         "Un paso lleva la canica a un hueco vacío justo al lado. Un salto pasa por encima de una canica de cualquier color hasta el hueco vacío que hay justo detrás.",
         "Después de un salto puedes seguir saltando desde donde caes, todas las veces que puedas y en cualquier dirección. Las canicas saltadas se quedan en el tablero: no se come nada.",
         "Gana el primero que llene el triángulo opuesto a su salida. Si quedan canicas rivales en tu meta, ganas en cuanto todos sus huecos estén ocupados y al menos una canica sea tuya.",
@@ -2834,7 +2834,7 @@ const es: GuideSet = {
         "Llena primero la punta del triángulo de meta, para que las canicas que vienen detrás tengan sitio.",
         "Saca pronto tus canicas del triángulo de salida: con la regla moderna, las que se quedan en casa pueden ayudar a un rival a terminar.",
         "¿Atascado? Pulsa Enséñame y Hops te muestra una buena jugada y te dice por qué, por ejemplo cuántas filas avanzas con una cadena de saltos.",
-        "Para jugar online con amigos, abre la pestaña En línea, elige Jugar con un amigo y 2, 3, 4 o 6 jugadores, y envía el enlace. Cuando se una alguien puedes pulsar Empezar ya con Hops, y los amigos de Hops ocupan los asientos vacíos. Cada turno tiene un reloj de 30 segundos.",
+        "Para jugar online con amigos, envía el código de la pantalla de inicio: está listo nada más abrir la página. Cada turno tiene reloj, y si alguien se va, otro jugador ocupa su asiento.",
       ],
       faq: [
         ["¿Cómo se juega a las damas chinas?", "Cada jugador tiene 10 canicas en una punta de la estrella. Por turnos se mueve una canica: un paso a un hueco vecino, o saltos sobre canicas sueltas hasta los huecos vacíos de detrás, tantos seguidos como se pueda. Gana el primero que llena la punta de enfrente."],
@@ -2842,10 +2842,10 @@ const es: GuideSet = {
         ["¿Se puede dar un paso y luego saltar en el mismo turno?", "No. Un turno es un paso, o uno o más saltos seguidos. Si das un paso, tu turno termina."],
         ["¿Y si un rival deja canicas en mi triángulo de meta?", "GameLake usa la regla moderna más habitual contra los bloqueos: ganas en cuanto todos los huecos de tu triángulo de meta están ocupados y al menos una de esas canicas es tuya. Aparcar canicas en la meta de otro no le impide ganar."],
         ["¿Puede una canica salir otra vez del triángulo de meta?", "No. Una vez que una canica llega a tu triángulo de meta puede moverse dentro de él, pero ya no puede salir."],
-        ["¿Cuántas personas pueden jugar?", "Dos, tres, cuatro o seis. Con dos se empieza en puntas opuestas, con tres en puntas alternas, con cuatro en dos parejas opuestas y con seis se llena toda la estrella. Hops y sus amigos Pip, Shelly, Finn y Lily ocupan los asientos libres."],
+        ["¿Cuántas personas pueden jugar?", "Dos, tres, cuatro o seis. Con dos se empieza en puntas opuestas, con tres en puntas alternas, con cuatro en dos parejas opuestas y con seis se llena toda la estrella. La tarjeta de cada jugador está en su punta, con diez puntos para las canicas que ya llevó a casa."],
         ["¿Las damas chinas son de China?", "No. Se inventaron en Alemania en 1892 con el nombre de Stern-Halma, una versión en forma de estrella del juego Halma. El nombre de damas chinas (Chinese Checkers) se lo pusieron vendedores estadounidenses a finales de los años 20."],
-        ["¿Juega bien Hops?", "En Fácil solo ve saltos cortos y a menudo se conforma con un paso. En Medio planea una jugada por adelantado para montar escaleras, y en Difícil también tiene en cuenta tu mejor respuesta en partidas de dos."],
-        ["¿Puedo jugar a las damas chinas online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, el número de jugadores, y envía el enlace. Caben hasta seis personas en una mesa y los amigos de Hops ocupan los asientos vacíos. Partida rápida te busca un rival al azar. No hace falta cuenta."],
+        ["¿Contra quién juego?", "Pulsa Jugar y el juego te busca rivales para el número de jugadores que elegiste. Cada partida trae jugadores nuevos, de tu nivel. Elige Mismo dispositivo para jugar con amigos en una pantalla, donde Hops puede enseñarte una buena jugada."],
+        ["¿Puedo jugar a las damas chinas online con amigos?", "Sí. Envía el código o el enlace desde la pantalla de inicio; caben hasta seis personas en una mesa. No hace falta cuenta."],
         ["¿Las damas chinas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si la dejas a medias."],
       ],
     },
@@ -2937,13 +2937,13 @@ const es: GuideSet = {
     },
     morris: {
       intro:
-        "Juega gratis al juego del molino online, uno de los juegos de tablero más antiguos del mundo. Coloca tus nueve fichas, muévelas por las líneas y pon tres en línea para hacer un molino y quitar una ficha a Hops. Juega contra Hops en Fácil, Medio o Difícil, con un amigo en el mismo dispositivo u online.",
+        "Juega gratis al juego del molino online, uno de los juegos de tablero más antiguos del mundo. Coloca tus nueve fichas, muévelas por las líneas y pon tres en línea para hacer un molino y quitar una ficha al rival. Pulsa Jugar para encontrar rival, juega con un amigo en el mismo dispositivo o envía tu código para jugar online.",
       howTo: [
         "El tablero tiene 24 puntos en tres cuadrados unidos por cuatro líneas. Tú llevas las blancas y empiezas; cada uno tiene 9 fichas.",
         "Primero colocan por turnos una ficha en cualquier punto libre hasta que las 18 estén en el tablero.",
         "Después, por turnos, deslizas una de tus fichas por una línea hasta el punto libre de al lado.",
         "Tres fichas tuyas en línea forman un molino: toca una ficha rival para quitarla. Las fichas que están en un molino no se pueden quitar, salvo que todas lo estén.",
-        "Cuando a un jugador le quedan tres fichas puede volar a cualquier punto libre (desactívalo con Sin volar). Ganas cuando al rival le quedan dos fichas o no puede moverse.",
+        "Cuando a un jugador le quedan tres fichas puede volar a cualquier punto libre (desactiva Volar en la pantalla de inicio). Ganas cuando al rival le quedan dos fichas o no puede moverse.",
       ],
       tips: [
         "Al colocar, ocupa los puntos donde se cruzan las líneas (el centro de cada lado): tienen cuatro vecinos y las esquinas solo dos.",
@@ -2955,9 +2955,9 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se gana al molino?", "Deja al rival con solo dos fichas o sin ninguna jugada posible. Cada molino que cierras le quita una ficha."],
         ["¿Qué es un molino?", "Tres fichas del mismo color en línea. Al cerrarlo quitas una ficha rival, pero no una que esté en un molino, salvo que todas lo estén."],
-        ["¿Qué significa volar?", "Cuando a un jugador le quedan tres fichas, puede mover una a cualquier punto libre en lugar de por las líneas. Activa Sin volar debajo del juego para jugar sin esta regla."],
+        ["¿Qué significa volar?", "Cuando a un jugador le quedan tres fichas, puede mover una a cualquier punto libre en lugar de por las líneas. Desactiva Volar en la pantalla de inicio para jugar sin esta regla."],
         ["¿Puede haber empate?", "Sí. Una posición que se repite tres veces, o 50 jugadas seguidas sin molino, es tablas."],
-        ["¿Puedo jugar con un amigo?", "Sí. Elige 2 jugadores para jugar en el mismo móvil u ordenador, o En línea para enviar un enlace a un amigo."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Mismo dispositivo para jugar en un móvil u ordenador, o envía tu código desde la pantalla de inicio para jugar online."],
       ],
     },    truco: {
       intro:

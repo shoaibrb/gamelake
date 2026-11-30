@@ -3,7 +3,7 @@
  * fillers (src/games/shared/persona.ts, approved 30 Nov 2026). This browser keeps the player's last 10 match results
  * per game (finishVs records them), and a new rival's level, and so how well it plays, comes from that record.
  */
-import { bandOf, bandOfLevel, levelForPick, type Band } from "./persona";
+import { bandOf, bandOfLevel, levelForPick, type Band } from "./band";
 
 const KEY = "gl-rival-rec";
 

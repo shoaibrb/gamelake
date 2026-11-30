@@ -1066,6 +1066,118 @@
   border-left: 0;
 }
 
+/* Nine Men's Morris "Riverbank slate" (approved canvas, 30 Nov 2026): the buttons are smooth river pebbles on the bank round the
+   frame; the table's emotes and chat too. Its chat: a slate panel in an oak edge, chalk lines, a chalk ✕ and a copper Send */
+.room[data-room="morris"] > .bar[data-float] {
+  padding: 14px 16px;
+}
+.room[data-room="morris"] > .bar[data-float] .tool,
+.room[data-room="morris"] > .bar[data-float] .fullBtn,
+.room[data-room="morris"] > .bar[data-float] .online :global([class*="barTool"]) {
+  border: 0;
+  border-radius: 50%;
+  color: #f1ece4;
+  background: radial-gradient(ellipse at 38% 30%, #6e767c, #3a4044 60%, #23272a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 0 #141617,
+    0 6px 12px rgba(0, 0, 0, 0.5);
+}
+.room[data-room="morris"] > .bar[data-float] .online :global([class*="barTool"][data-on]) {
+  color: #2a1a0c;
+  background: radial-gradient(ellipse at 38% 30%, #f3c79a, #e0a06a 60%, #9a6436);
+}
+@media (max-width: 640px) {
+  .room[data-room="morris"] > .bar[data-float],
+  .room[data-room="morris"] > .bar[data-float]:has(.online > *) {
+    padding: 10px 12px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand tools";
+  }
+  .room[data-room="morris"] > .bar[data-float] .tool,
+  .room[data-room="morris"] > .bar[data-float] .fullBtn,
+  .room[data-room="morris"] > .bar[data-float] .online :global([class*="barTool"]) {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+}
+.room[data-room="morris"] .chatSlot {
+  --surface-raised: linear-gradient(180deg, #3e4448, #2b3033);
+  --surface: #2b3033;
+  --ink: #f1ece4;
+  --ink-muted: #c4beb4;
+  --accent: #e0a06a;
+  --line: rgba(241, 236, 228, 0.22);
+  --chat-line-bg: rgba(241, 236, 228, 0.08);
+  --chat-line-ink: #f1ece4;
+  --chat-mine-bg: #e0a06a;
+  --chat-mine-ink: #2a1a0c;
+  --chat-input-bg: rgba(241, 236, 228, 0.08);
+  --chat-input-ink: #f1ece4;
+  background: linear-gradient(180deg, #3e4448, #2b3033);
+  box-shadow: inset 0 0 0 3px #8a5a30;
+}
+.room[data-room="morris"] .chatSlot > * {
+  border-left: 0;
+}
+
+/* Chinese Checkers "Seats at the points" (approved canvas, 30 Nov 2026): the buttons are frosted glass marbles on the blue cloth;
+   the chat is a navy panel with a gold edge, cream lines, a cream ✕ and a gold Send */
+.room[data-room="chinesecheckers"] > .bar[data-float] {
+  padding: 12px 14px;
+}
+.room[data-room="chinesecheckers"] > .bar[data-float] .tool,
+.room[data-room="chinesecheckers"] > .bar[data-float] .fullBtn,
+.room[data-room="chinesecheckers"] > .bar[data-float] .online :global([class*="barTool"]) {
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.55), rgba(190, 214, 240, 0.28) 45%, rgba(40, 80, 130, 0.55));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    0 4px 10px rgba(10, 20, 40, 0.45);
+  backdrop-filter: blur(4px);
+}
+.room[data-room="chinesecheckers"] > .bar[data-float] .online :global([class*="barTool"][data-on]) {
+  color: #3a2410;
+  background: radial-gradient(circle at 36% 28%, #ffe3a0, #f0b440 55%, #c98a1a);
+}
+@media (max-width: 640px) {
+  .room[data-room="chinesecheckers"] > .bar[data-float],
+  .room[data-room="chinesecheckers"] > .bar[data-float]:has(.online > *) {
+    padding: 10px 12px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand tools";
+  }
+  .room[data-room="chinesecheckers"] > .bar[data-float] .tool,
+  .room[data-room="chinesecheckers"] > .bar[data-float] .fullBtn,
+  .room[data-room="chinesecheckers"] > .bar[data-float] .online :global([class*="barTool"]) {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+}
+.room[data-room="chinesecheckers"] .chatSlot {
+  --surface-raised: linear-gradient(180deg, #20406a, #152c4c);
+  --surface: #152c4c;
+  --ink: #f6efe0;
+  --ink-muted: #c9d4e4;
+  --accent: #f0b440;
+  --line: rgba(246, 239, 224, 0.22);
+  --chat-line-bg: #f8ecd2;
+  --chat-line-ink: #3a2410;
+  --chat-mine-bg: #f0b440;
+  --chat-mine-ink: #3a2410;
+  --chat-input-bg: #f8ecd2;
+  --chat-input-ink: #3a2410;
+  background: linear-gradient(180deg, #20406a, #152c4c);
+  box-shadow: inset 3px 0 0 #f0b440;
+}
+.room[data-room="chinesecheckers"] .chatSlot > * {
+  border-left: 0;
+}
+
 /* Sea Battle "Chart Room" (approved canvas, 30 Nov 2026): round brass-rimmed buttons on the navy bridge rail, and the chat is the
    Radio: navy panel, parchment lines and input, brass ✕ and Send */
 .room[data-room="battleship"] > .bar .tool,

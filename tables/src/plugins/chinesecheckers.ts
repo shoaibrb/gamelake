@@ -23,9 +23,22 @@ type S = {
   /** Move number, so the browser can tell one move from the next. */
   n: number;
   last: Last | null;
-  over: { winner: number; reason: "fill" | "limit" } | null;
+  over: { winner: number; reason: "fill" | "limit" | "resign" } | null;
+  /** Seats that resigned: their marbles stay put and their turns are skipped. */
+  out: number[];
+  /** The last seat to resign (the board says who). */
+  resigned: number | null;
+  /** Moves made by each seat (the end shows yours). */
+  moves: number[];
 };
 type M = { from: number; to: number };
+
+/** Past any seat that resigned. */
+function skipOut(g: State, out: number[]): State {
+  let x = g;
+  for (let k = 0; k < g.players.length && out.includes(x.cur); k++) x = advance(x);
+  return x;
+}
 
 const hole = (x: unknown) => (Number.isInteger(x) && (x as number) >= 0 && (x as number) < HOLES ? (x as number) : -1);
 
@@ -35,7 +48,7 @@ export const chinesecheckers: TurnPlugin<S, M> = {
     const n = SEATS[size] ? size : 2;
     const g = newGame(playersFor(n, () => "human"));
     // seats take turns going first, round by round
-    return { g: { ...g, cur: (round - 1) % n }, n: 0, last: null, over: null };
+    return { g: { ...g, cur: (round - 1) % n }, n: 0, last: null, over: null, out: [], resigned: null, moves: new Array(n).fill(0) };
   },
   turn: (s) => (s.over ? null : s.g.cur),
   move(s, seat, m) {
@@ -48,9 +61,23 @@ export const chinesecheckers: TurnPlugin<S, M> = {
     const g = applyMove(s.g, mv);
     const n = s.n + 1;
     const last: Last = { seat, from, to, path: mv.path, n };
+    const moves = (s.moves ?? new Array(s.g.players.length).fill(0)).slice();
+    moves[seat]++;
+    const base = { ...s, n, last, moves, out: s.out ?? [], resigned: s.resigned ?? null };
     const o = outcome(g);
-    if (o) return { g, n, last, over: o };
-    return { g: advance(g), n, last, over: null };
+    if (o) return { ...base, g, over: o };
+    return { ...base, g: skipOut(advance(g), base.out), over: null };
+  },
+  /** At any time: `{ resign: true }`. With two seats the other wins; with more, that seat drops out (its turns are skipped). */
+  act(s, seat, d) {
+    if (s.over || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    const out = [...(s.out ?? [])];
+    if (out.includes(seat) || seat < 0 || seat >= s.g.players.length) return null;
+    out.push(seat);
+    const left = s.g.players.map((_, i) => i).filter((i) => !out.includes(i));
+    if (left.length <= 1) return { ...s, out, resigned: seat, over: { winner: left[0] ?? 0, reason: "resign" } };
+    const g = s.g.cur === seat ? skipOut(advance(s.g), out) : s.g;
+    return { ...s, g, out, resigned: seat };
   },
   result: (s) => (s.over ? { winner: s.over.winner } : null),
   view: (s) => ({
@@ -60,6 +87,9 @@ export const chinesecheckers: TurnPlugin<S, M> = {
     n: s.n,
     last: s.last,
     end: s.over?.reason ?? null,
+    out: s.out ?? [],
+    resigned: s.resigned ?? null,
+    moves: s.moves ?? [],
   }),
   // Hops (and his friends in the empty seats) play like the Medium bot
   bot(s, seat, rand, lv: BotLevel = "medium") {
