@@ -2,10 +2,12 @@
  * Cookie choice and the "don't count this browser" flag.
  *
  * - Our own counters (src/lib/track.ts) use no cookies and need no consent.
- * - Google Analytics sets cookies: loaded only after "yes" where an opt-in is required (mustAsk), elsewhere until "no".
+ * - Google Analytics sets cookies, and Ahrefs Web Analytics (cookieless) loads with it: loaded only after "yes" where an opt-in is required (mustAsk), elsewhere until "no".
  * - The ignore flag keeps the owner, staff and test runs out of both counts.
  */
 export const GA_ID = "G-SGMZ52QJ81";
+/** Ahrefs Web Analytics site key (public: it is printed in every page's script tag). */
+export const AHREFS_KEY = "FLfeij3MztFpXUqVXRJcxg";
 const CONSENT_KEY = "gl_consent";
 const IGNORE_KEY = "gl_ignore";
 const REGION_KEY = "gl_region";
@@ -154,6 +156,13 @@ export function loadAnalytics(optOutRegion = false) {
   el.async = true;
   el.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(el);
+  // Ahrefs Web Analytics (Ahrefs project "Gamelake"): cookieless, but it still sends page views and the IP to a third
+  // party, so it follows the same choice as Google Analytics (privacy page, "Who receives your data").
+  const ah = document.createElement("script");
+  ah.async = true;
+  ah.src = "https://analytics.ahrefs.com/analytics.js";
+  ah.setAttribute("data-key", AHREFS_KEY);
+  document.head.appendChild(ah);
 }
 
 /** Removes Google's cookies (_ga, _ga_<id>) when the choice is withdrawn. */

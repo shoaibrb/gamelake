@@ -62,7 +62,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "Kort version",
@@ -156,7 +156,7 @@ const sv: LegalSet = {
       {
         heading: "Vilka andra som behandlar uppgifter",
         body: [
-          "Sajten hostas av Cloudflare, som levererar sidorna och lagrar databasen. Precis som alla webbhotell behandlar Cloudflare din IP-adress för att leverera sajten och skydda den mot attacker. Om du godkänner analyscookies får även Google (Google Analytics) dina sidvisningar och en anonymiserad IP-adress, och fungerar som vårt personuppgiftsbiträde. Uppgifter kan föras över till länder utanför ditt eget enligt Googles standardskydd. I övrigt delar vi inte dina uppgifter med någon annan.",
+          "Sajten hostas av Cloudflare, som levererar sidorna och lagrar databasen. Precis som alla webbhotell behandlar Cloudflare din IP-adress för att leverera sajten och skydda den mot attacker. Om du godkänner analyscookies får även Google (Google Analytics) dina sidvisningar och en anonymiserad IP-adress, och fungerar som vårt personuppgiftsbiträde. Uppgifter kan föras över till länder utanför ditt eget enligt Googles standardskydd. Enligt samma val räknar Ahrefs (Ahrefs Pte. Ltd., Singapore) sidvisningar åt oss med Ahrefs Web Analytics: det sätter inga cookies och sparar inget på din enhet, tar emot sidans adress, var du kom ifrån och din IP-adress (bara för att avgöra ditt land, sparas inte), och fungerar som vårt personuppgiftsbiträde. I övrigt delar vi inte dina uppgifter med någon annan.",
           "I guiderna får Google (AdSense) och annonspartnerna i Googles samtyckesmeddelande uppgifter som din IP-adress och information om din enhet för att visa och mäta annonser, enligt \"Annonser i guider\".",
         ],
       },

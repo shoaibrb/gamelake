@@ -62,7 +62,7 @@ const pt: LegalSet = {
   privacy: {
     title: "Política de Privacidade",
     description: "O que o GameLake armazena no seu dispositivo e nos servidores, por quê, por quanto tempo, suas opções e direitos, e como apagar.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "Resumindo",
@@ -156,7 +156,7 @@ const pt: LegalSet = {
       {
         heading: "Quem mais trata os dados",
         body: [
-          "O site é hospedado pela Cloudflare, que entrega as páginas e armazena o banco de dados. Como qualquer serviço de hospedagem, a Cloudflare trata o seu endereço IP para entregar o site e protegê-lo contra ataques. Se aceitar os cookies de análise, a Google (Google Analytics) também recebe as suas visitas a páginas e um endereço IP anonimizado, e atua como nosso subcontratante; os dados podem ser transferidos para fora do seu país com as garantias padrão da Google. Fora isso, não compartilhamos seus dados com mais ninguém.",
+          "O site é hospedado pela Cloudflare, que entrega as páginas e armazena o banco de dados. Como qualquer serviço de hospedagem, a Cloudflare trata o seu endereço IP para entregar o site e protegê-lo contra ataques. Se aceitar os cookies de análise, a Google (Google Analytics) também recebe as suas visitas a páginas e um endereço IP anonimizado, e atua como nosso subcontratante; os dados podem ser transferidos para fora do seu país com as garantias padrão da Google. Com a mesma escolha, a Ahrefs (Ahrefs Pte. Ltd., Singapura) conta para nós as visitas a páginas com o Ahrefs Web Analytics: não usa cookies nem guarda nada no seu dispositivo, recebe o endereço da página, de onde você veio e o seu endereço IP (usado só para saber o seu país, sem ser guardado), e atua como nosso subcontratante. Fora isso, não compartilhamos seus dados com mais ninguém.",
           "Nos guias, a Google (AdSense) e os parceiros de publicidade indicados na mensagem de consentimento da Google recebem dados como o seu endereço IP e informações do dispositivo para mostrar e medir anúncios, como explicado em \"Anúncios nos guias\".",
         ],
       },

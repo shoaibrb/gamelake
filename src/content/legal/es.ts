@@ -62,7 +62,7 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "En resumen",
@@ -156,7 +156,7 @@ const es: LegalSet = {
       {
         heading: "Quién más trata los datos",
         body: [
-          "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. Si aceptas las cookies de analítica, Google (Google Analytics) también recibe tus visitas a páginas y una dirección IP anonimizada, y actúa como nuestro encargado del tratamiento; los datos pueden transferirse fuera de tu país con las garantías estándar de Google. Aparte de eso, no compartimos tus datos con nadie más.",
+          "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. Si aceptas las cookies de analítica, Google (Google Analytics) también recibe tus visitas a páginas y una dirección IP anonimizada, y actúa como nuestro encargado del tratamiento; los datos pueden transferirse fuera de tu país con las garantías estándar de Google. Con la misma elección, Ahrefs (Ahrefs Pte. Ltd., Singapur) cuenta para nosotros las visitas a páginas con Ahrefs Web Analytics: no usa cookies ni guarda nada en tu dispositivo, recibe la dirección de la página, de dónde llegaste y tu dirección IP (solo para saber tu país, sin guardarla), y actúa como nuestro encargado del tratamiento. Aparte de eso, no compartimos tus datos con nadie más.",
           "En las guías, Google (AdSense) y los socios publicitarios que aparecen en el mensaje de consentimiento de Google reciben datos como tu dirección IP y datos del dispositivo para mostrar y medir anuncios, como se explica en \"Anuncios en las guías\".",
         ],
       },

@@ -62,7 +62,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -156,7 +156,7 @@ const de: LegalSet = {
       {
         heading: "Wer sonst noch Daten verarbeitet",
         body: [
-          "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Wenn du Analyse-Cookies akzeptierst, erhält außerdem Google (Google Analytics) deine Seitenaufrufe und eine anonymisierte IP-Adresse und handelt als unser Auftragsverarbeiter; die Daten können mit den Standardgarantien von Google in Länder außerhalb deines Landes übermittelt werden. Darüber hinaus teilen wir deine Daten mit niemandem sonst.",
+          "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Wenn du Analyse-Cookies akzeptierst, erhält außerdem Google (Google Analytics) deine Seitenaufrufe und eine anonymisierte IP-Adresse und handelt als unser Auftragsverarbeiter; die Daten können mit den Standardgarantien von Google in Länder außerhalb deines Landes übermittelt werden. Unter derselben Wahl zählt Ahrefs (Ahrefs Pte. Ltd., Singapur) mit Ahrefs Web Analytics Seitenaufrufe für uns: Es setzt keine Cookies und speichert nichts auf deinem Gerät, erhält die Seitenadresse, woher du kamst, und deine IP-Adresse (nur um dein Land zu bestimmen, nicht gespeichert) und handelt als unser Auftragsverarbeiter. Darüber hinaus teilen wir deine Daten mit niemandem sonst.",
           "In den Ratgebern erhalten Google (AdSense) und die in Googles Einwilligungsabfrage genannten Werbepartner Daten wie deine IP-Adresse und Geräteinformationen, um Anzeigen auszuliefern und zu messen, wie unter \"Anzeigen in Ratgebern\" beschrieben.",
         ],
       },

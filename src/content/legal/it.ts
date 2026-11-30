@@ -62,7 +62,7 @@ const it: LegalSet = {
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "In breve",
@@ -156,7 +156,7 @@ const it: LegalSet = {
       {
         heading: "Chi altro tratta i dati",
         body: [
-          "Il sito è ospitato da Cloudflare, che distribuisce le pagine e conserva il database. Come qualsiasi servizio di hosting, Cloudflare tratta il tuo indirizzo IP per consegnare il sito e proteggerlo dagli attacchi. Se accetti i cookie di analisi, anche Google (Google Analytics) riceve le tue visualizzazioni di pagina e un indirizzo IP anonimizzato, e agisce come nostro responsabile del trattamento; i dati possono essere trasferiti fuori dal tuo paese con le garanzie standard di Google. Per il resto, non condividiamo i tuoi dati con nessun altro.",
+          "Il sito è ospitato da Cloudflare, che distribuisce le pagine e conserva il database. Come qualsiasi servizio di hosting, Cloudflare tratta il tuo indirizzo IP per consegnare il sito e proteggerlo dagli attacchi. Se accetti i cookie di analisi, anche Google (Google Analytics) riceve le tue visualizzazioni di pagina e un indirizzo IP anonimizzato, e agisce come nostro responsabile del trattamento; i dati possono essere trasferiti fuori dal tuo paese con le garanzie standard di Google. Con la stessa scelta, Ahrefs (Ahrefs Pte. Ltd., Singapore) conta per noi le visualizzazioni di pagina con Ahrefs Web Analytics: non usa cookie e non salva nulla sul tuo dispositivo, riceve l'indirizzo della pagina, da dove arrivi e il tuo indirizzo IP (usato solo per capire il tuo paese, non conservato), e agisce come nostro responsabile del trattamento. Per il resto, non condividiamo i tuoi dati con nessun altro.",
           "Nelle guide, Google (AdSense) e i partner pubblicitari elencati nel messaggio di consenso di Google ricevono dati come il tuo indirizzo IP e informazioni sul dispositivo per mostrare e misurare gli annunci, come spiegato in \"Pubblicità nelle guide\".",
         ],
       },

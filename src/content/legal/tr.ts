@@ -62,7 +62,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "Kısaca",
@@ -156,7 +156,7 @@ const tr: LegalSet = {
       {
         heading: "Verileri başka kimler işler",
         body: [
-          "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Analiz çerezlerini kabul ederseniz Google (Google Analytics) de sayfa görüntülemelerinizi ve anonimleştirilmiş bir IP adresini alır ve veri işleyicimiz olarak hareket eder; veriler Google'ın standart güvenceleriyle ülkeniz dışına aktarılabilir. Bunun dışında verilerinizi başka hiç kimseyle paylaşmayız.",
+          "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Analiz çerezlerini kabul ederseniz Google (Google Analytics) de sayfa görüntülemelerinizi ve anonimleştirilmiş bir IP adresini alır ve veri işleyicimiz olarak hareket eder; veriler Google'ın standart güvenceleriyle ülkeniz dışına aktarılabilir. Aynı tercihe bağlı olarak Ahrefs (Ahrefs Pte. Ltd., Singapur) Ahrefs Web Analytics ile sayfa görüntülemelerini bizim için sayar: çerez kullanmaz ve cihazınızda hiçbir şey saklamaz; sayfa adresini, nereden geldiğinizi ve IP adresinizi (yalnızca ülkenizi belirlemek için kullanılır, saklanmaz) alır ve veri işleyicimiz olarak hareket eder. Bunun dışında verilerinizi başka hiç kimseyle paylaşmayız.",
           "Rehber sayfalarında Google (AdSense) ve Google onay mesajında listelenen reklam ortakları, \"Rehber sayfalarındaki reklamlar\" bölümünde açıklandığı gibi reklam göstermek ve ölçmek için IP adresiniz ve cihaz bilgileri gibi verileri alır.",
         ],
       },

@@ -62,7 +62,7 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "De korte versie",
@@ -156,7 +156,7 @@ const nl: LegalSet = {
       {
         heading: "Wie er nog meer gegevens verwerkt",
         body: [
-          "De site wordt gehost door Cloudflare, dat de pagina’s levert en de database bewaart. Zoals elke webhost verwerkt Cloudflare je IP-adres om de site te leveren en tegen aanvallen te beschermen. Als je analytische cookies accepteert, ontvangt ook Google (Google Analytics) je paginaweergaven en een geanonimiseerd IP-adres, en treedt Google op als onze verwerker; gegevens kunnen buiten je land worden doorgegeven onder de standaardwaarborgen van Google. Verder delen we je gegevens met niemand anders.",
+          "De site wordt gehost door Cloudflare, dat de pagina’s levert en de database bewaart. Zoals elke webhost verwerkt Cloudflare je IP-adres om de site te leveren en tegen aanvallen te beschermen. Als je analytische cookies accepteert, ontvangt ook Google (Google Analytics) je paginaweergaven en een geanonimiseerd IP-adres, en treedt Google op als onze verwerker; gegevens kunnen buiten je land worden doorgegeven onder de standaardwaarborgen van Google. Onder dezelfde keuze telt Ahrefs (Ahrefs Pte. Ltd., Singapore) paginaweergaven voor ons met Ahrefs Web Analytics: het plaatst geen cookies en slaat niets op je apparaat op, ontvangt het paginaadres, waar je vandaan kwam en je IP-adres (alleen om je land te bepalen, niet bewaard), en treedt op als onze verwerker. Verder delen we je gegevens met niemand anders.",
           "Op uitlegpagina's ontvangen Google (AdSense) en de advertentiepartners uit het toestemmingsbericht van Google gegevens zoals je IP-adres en apparaatinformatie om advertenties te tonen en te meten, zoals beschreven onder \"Advertenties op uitlegpagina's\".",
         ],
       },

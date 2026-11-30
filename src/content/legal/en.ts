@@ -62,7 +62,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "The short version",
@@ -156,7 +156,7 @@ const en: LegalSet = {
       {
         heading: "Who else processes data",
         body: [
-          "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. If you accept analytics cookies, Google (Google Analytics) also receives your page views and an anonymised IP address, and acts as our processor; data may be transferred outside your country under Google's standard safeguards. Otherwise we don't share your data with anyone else.",
+          "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. If you accept analytics cookies, Google (Google Analytics) also receives your page views and an anonymised IP address, and acts as our processor; data may be transferred outside your country under Google's standard safeguards. Under the same choice, Ahrefs (Ahrefs Pte. Ltd., Singapore) counts page views for us with Ahrefs Web Analytics: it sets no cookies and stores nothing on your device, receives the page address, where you came from and your IP address (used only to work out your country, not stored), and acts as our processor. Otherwise we don't share your data with anyone else.",
           "On guide pages, Google (AdSense) and the ad partners listed in Google's consent message receive data such as your IP address and device information to show and measure ads, as described in \"Ads on guide pages\".",
         ],
       },

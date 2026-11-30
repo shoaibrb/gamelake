@@ -62,7 +62,7 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-29",
+    updated: "2026-12-01",
     sections: [
       {
         heading: "W skrócie",
@@ -156,7 +156,7 @@ const pl: LegalSet = {
       {
         heading: "Kto jeszcze przetwarza dane",
         body: [
-          "Serwis jest hostowany przez Cloudflare, który dostarcza strony i przechowuje bazę danych. Jak każdy dostawca hostingu, Cloudflare przetwarza twój adres IP, żeby dostarczyć serwis i chronić go przed atakami. Jeśli zaakceptujesz pliki cookie analityczne, Google (Google Analytics) otrzymuje też informacje o twoich odsłonach stron i zanonimizowany adres IP oraz działa jako nasz podmiot przetwarzający; dane mogą być przekazywane poza twój kraj z zastosowaniem standardowych zabezpieczeń Google. Poza tym nie udostępniamy twoich danych nikomu innemu.",
+          "Serwis jest hostowany przez Cloudflare, który dostarcza strony i przechowuje bazę danych. Jak każdy dostawca hostingu, Cloudflare przetwarza twój adres IP, żeby dostarczyć serwis i chronić go przed atakami. Jeśli zaakceptujesz pliki cookie analityczne, Google (Google Analytics) otrzymuje też informacje o twoich odsłonach stron i zanonimizowany adres IP oraz działa jako nasz podmiot przetwarzający; dane mogą być przekazywane poza twój kraj z zastosowaniem standardowych zabezpieczeń Google. Przy tym samym wyborze Ahrefs (Ahrefs Pte. Ltd., Singapur) liczy dla nas odsłony stron w Ahrefs Web Analytics: nie używa plików cookie i niczego nie zapisuje na twoim urządzeniu, otrzymuje adres strony, informację, skąd przyszedłeś, i twój adres IP (tylko do ustalenia kraju, nie jest przechowywany) oraz działa jako nasz podmiot przetwarzający. Poza tym nie udostępniamy twoich danych nikomu innemu.",
           "W poradnikach Google (AdSense) i partnerzy reklamowi wymienieni w komunikacie Google o zgodzie otrzymują dane, takie jak adres IP i informacje o urządzeniu, aby wyświetlać i mierzyć reklamy, jak opisano w części \"Reklamy w poradnikach\".",
         ],
       },
