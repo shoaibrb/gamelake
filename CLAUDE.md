@@ -938,6 +938,12 @@ use the old strip, in batches of 10.
   (`.withPlates` / `.plates` rules in its CSS, page and full screen). Test: `/home/claude/t/b1/cap2.py <slugs>` (wrangler dev 8788 +
   pages dev 8790; host desktop opens the chat, friend phone opens the sheet).
 
+## Pages Functions routes (1 Dec 2026)
+`public/_routes.json` lists the ONLY paths that run Pages Functions (/api, /rt, /t, /embed, /admin, /advertise, /support and
+/<lang>/support). Without it, the dynamic folder `functions/[lang]/` made Pages route `/*` through the 1.1 MB Functions bundle,
+so every page, script and image paid a Worker call first (~109k invocations a day; Ahrefs measured TTFB > 500 ms on most pages).
+A new file in `functions/` must add its path there too, or it never runs.
+
 ## Online tables
 Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey, Drift Racing and the Mini Golf party) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
