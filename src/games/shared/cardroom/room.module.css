@@ -1427,3 +1427,59 @@
 .room[data-room="wordtiles"] .chatSlot > * {
   border-left: 0;
 }
+
+/* Isolation "Tile frieze" (approved canvas, 30 Nov 2026): the buttons are glazed cobalt tiles with a white rim and a turquoise
+   line; the emotes and chat too. Its chat: a cobalt panel in a gold line, glaze lines, a gold Send */
+.room[data-room="isolation"] > .bar[data-float] {
+  padding: 14px 16px;
+}
+.room[data-room="isolation"] > .bar[data-float] .tool,
+.room[data-room="isolation"] > .bar[data-float] .fullBtn,
+.room[data-room="isolation"] > .bar[data-float] .online :global([class*="barTool"]) {
+  border: 0;
+  border-radius: 12px;
+  color: #f3ecd9;
+  background: linear-gradient(160deg, #2e56b8, #1c3a8c 55%, #10255e);
+  box-shadow:
+    inset 0 0 0 2px #f7f3e8,
+    inset 0 0 0 4px rgba(22, 169, 160, 0.7),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.room[data-room="isolation"] > .bar[data-float] .online :global([class*="barTool"][data-on]) {
+  color: #2a2116;
+  background: #e3b04b;
+}
+@media (max-width: 640px) {
+  .room[data-room="isolation"] > .bar[data-float],
+  .room[data-room="isolation"] > .bar[data-float]:has(.online > *) {
+    padding: 10px 12px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand tools";
+  }
+  .room[data-room="isolation"] > .bar[data-float] .tool,
+  .room[data-room="isolation"] > .bar[data-float] .fullBtn,
+  .room[data-room="isolation"] > .bar[data-float] .online :global([class*="barTool"]) {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+}
+.room[data-room="isolation"] .chatSlot {
+  --surface-raised: linear-gradient(180deg, #1c3a8c, #10255e);
+  --surface: #10255e;
+  --ink: #f3ecd9;
+  --ink-muted: #c9d3ea;
+  --accent: #e3b04b;
+  --line: rgba(243, 236, 217, 0.2);
+  --chat-line-bg: #f7f3e8;
+  --chat-line-ink: #2a2116;
+  --chat-mine-bg: #1c3a8c;
+  --chat-mine-ink: #ffffff;
+  --chat-input-bg: #f7f3e8;
+  --chat-input-ink: #2a2116;
+  background: linear-gradient(180deg, #1c3a8c, #0b1a44);
+  box-shadow: inset 0 0 0 1.5px rgba(227, 176, 75, 0.6);
+}
+.room[data-room="isolation"] .chatSlot > * {
+  border-left: 0;
+}

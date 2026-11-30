@@ -1,126 +1,232 @@
 "use client";
 
-import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
-import { gameName } from "@/lib/gameNames";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+/**
+ * Isolation (Abluka) "Tile frieze" (Shoaib approved the canvas "Isolation: start, game, online and chat", 30 Nov 2026). The Iznik
+ * tile board on a deep cobalt wall; a frieze of glazed border tiles across the top holds both players (a big "ways out" number,
+ * set dots, flag, the clock online) with the two steps of a turn between them (1 Move · 2 Block, the current one gold) and one
+ * line saying what to do. Phones stack: their medallion on the board's top edge, yours under it, then the steps. The end shows
+ * on the board: the trapped piece cracks, places on the medallions, a glazed plaque with the result (no end card).
+ *
+ * Play finds an opponent (a quick table; a filler takes the seat if nobody comes; without a table server Hops plays here at
+ * Easy). A friend code is ready on the start screen. Same device = two people on one device, with Hops' hint and Undo. No
+ * difficulty picker, no Hops in a match, no confetti, no loud sound at a loss.
+ */
+
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { chrome, vsStrings } from "../shared/gameStrings";
+import { gameName } from "@/lib/gameNames";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
-import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
+import { levelFromXp } from "../shared/level";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
+import { finishVs } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useTick } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
-import {
-  CELLS,
-  N,
-  blocksFor,
-  botAction,
-  movesFor,
-  newState,
-  squareName,
-  stepBlock,
-  stepMove,
-  teach,
-  type Action,
-  type Lesson,
-  type Level,
-  type Side,
-  type State,
-} from "./engine";
+import { useOnlineRound } from "../shared/useOnlineRound";
+import { COZY } from "../shared/cozy/Cozy";
+import { chatOpen } from "../shared/roomSlots";
+import { FramedAvatar } from "@/components/Flair";
+import { parseFlair } from "@/lib/rewards";
+import { addFontCss } from "../shared/fontLink";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
+import { blocksFor, botAction, movesFor, newState, other, squareName, stepBlock, stepMove, teach, type Action, type Lesson, type Side, type State } from "./engine";
 import { isoStrings } from "./strings";
+import { isoUi } from "./ui";
+import { isoSfx } from "./sounds";
+import { Board, type Mark } from "./Board";
+import { IsoStart, readSets, saveSets } from "./IsoStart";
 import s from "./isolation.module.css";
 
-const pick = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
-/** Piece colours for ripples and the online bar: you turquoise, the other side cobalt (the approved "Iznik Tiles" look). */
-const TURQ = "#16a9a0";
-const COBALT = "#1c3a8c";
-const CLAY = "#c4643a";
-const BEST_KEY = "gl-isolation-sets";
+const ID = "isolation";
+type Mode = "local" | "2p" | "online";
+type Over = { winSide: Side; sub: string; final: [number, number] };
+const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 
-const fmtTime = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+function Letter({ ch, side }: { ch: string; side: Side | 2 }) {
+  return (
+    <span className={s.letter} data-side={side} aria-hidden="true">
+      {ch.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
+/** A player's medallion in the frieze: face, name and flag, what they're doing, set dots, the clock, and the big ways out. */
+function Medallion({
+  face,
+  name,
+  flag,
+  status,
+  dots,
+  ways,
+  waysLabel,
+  active,
+  clock,
+  stamp,
+  bubble,
+  where,
+}: {
+  face: ReactNode;
+  name: string;
+  flag?: string;
+  status: string;
+  dots: [number, number];
+  ways: string;
+  waysLabel: string;
+  active?: boolean;
+  clock?: string | null;
+  stamp?: string;
+  bubble?: string | null;
+  where: "top" | "bottom";
+}) {
+  return (
+    <div className={s.medal} data-where={where} data-on={active || undefined}>
+      <span className={s.face}>{face}</span>
+      <span className={s.who}>
+        <span className={s.name}>
+          <b>{name}</b>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {flag && <img className={s.flag} src={`/flags/${flag.toLowerCase()}.svg`} alt={flag} width={18} height={13} loading="lazy" />}
+        </span>
+        <span className={s.status}>
+          <span>{status}</span>
+          {dots[1] > 0 && (
+            <span className={s.dots} aria-hidden="true">
+              {Array.from({ length: dots[1] }, (_, k) => (
+                <i key={k} data-on={k < dots[0] || undefined} />
+              ))}
+            </span>
+          )}
+        </span>
+      </span>
+      {clock && <span className={s.clock}>{clock}</span>}
+      <span className={s.ways}>
+        <b>{ways}</b>
+        <small>{waysLabel}</small>
+      </span>
+      {stamp && <span className={s.stamp}>{stamp}</span>}
+      {bubble && (
+        <span className={s.bubble} role="status">
+          {bubble}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function Isolation({ locale }: { locale: Locale }) {
-  const c = chrome(locale);
-  const v = vsStrings[locale];
   const r = isoStrings[locale];
+  const u = isoUi[locale];
   const o = onlineStrings[locale];
+  const cz = COZY[locale];
+  const title = gameName(ID, locale);
   const embedded = !!useEmbed();
-  const [mode, setMode] = useState<AnyVsMode>("easy");
+
+  const [mode, setModeState] = useState<Mode>("local");
+  const modeRef = useRef<Mode>("local");
+  const setMode = (m: Mode) => {
+    modeRef.current = m;
+    setModeState(m);
+  };
+  const [sets, setSets] = useState(3);
+  const setsRef = useRef(3);
+  setsRef.current = sets;
   const [g, setG] = useState<State>(() => newState(0));
-  const [best, setBest] = useState(3);
+  const gref = useRef(g);
+  const [stack, setStack] = useState<State[]>([]);
   const [score, setScore] = useState<[number, number]>([0, 0]);
+  const scoreRef = useRef<[number, number]>([0, 0]);
+  const [setWon, setSetWon] = useState<Side | null>(null);
+  const [over, setOver] = useState<Over | null>(null);
   const [busy, setBusy] = useState(false);
-  /** The set just finished, waiting for "Next set". */
-  const [setOver, setSetOver] = useState<Side | null>(null);
-  const [matchOver, setMatchOver] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [lesson, setLesson] = useState<{ to: number; block: number; text: string } | null>(null);
+  const [thinking, setThinking] = useState(false);
+  const [teaching, setTeaching] = useState(false);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
+  const [rival, setRival] = useState<Rival | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [armed, setArmed] = useState(false);
   const [mood, setMood] = useState<Mood>("idle");
-  const [quip, setQuip] = useState(r.doMove);
+  const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [tally, setTally] = useState<Tally>({ w: 0, l: 0, d: 0 });
   const [end, setEnd] = useState<EndCard | null>(null);
-  const particles = useRef<ParticlesHandle>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
+  const [openStart, setOpenStart] = useState(0);
   const worker = useRef<Worker | null>(null);
   const reqId = useRef(0);
-  /** Bumped on every new set so stale timers and bot replies are ignored. */
-  const gen = useRef(0);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const turns = useRef(0);
-  const t0 = useRef(0);
-  const taught = useRef(false);
-  /** Timers and Hops' replies read these, never the render they were made in. */
-  const scoreRef = useRef<[number, number]>([0, 0]);
-  const bestRef = useRef(3);
-  bestRef.current = best;
-  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
-  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const commit = (st: State) => {
+    gref.current = st;
+    setG(st);
+  };
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
+  const clearAll = () => {
+    reqId.current++;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
     setQuip(text);
   }, []);
 
+  /* ---------------- the online table ---------------- */
+  const [bubble, setBubble] = useState<string | null>(null);
   const table = useTable({
-    game: "isolation",
+    game: ID,
     locale,
-    onNoOpponent: () => {
-      newMatch("medium");
-      say("happy", o.hopSits);
-    },
     onEmote: (seat, id) => {
-      const mine = seat === table.view?.you;
-      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
-      if (emoteTimer.current) clearTimeout(emoteTimer.current);
-      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+      if (seat !== table.view?.you) {
+        isoSfx.knock();
+        setBubble(o.emotes[id] ?? "");
+      }
     },
   });
   const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: ID,
+    active: online,
+    profile,
+    setProfile,
+    // the end shows on the board (the approved canvas: no separate card)
+    setEnd: (e) => {
+      if (e) onlineEnd(e.result ?? "draw");
+    },
+    say,
+    sounds: { won: isoSfx.won, lost: isoSfx.lost },
+    narrate: false,
+  });
+  const view = online ? table.view : null;
+  const og = online ? (round.view?.g as State | undefined) : undefined;
+  const me: Side = online ? (view?.you === 1 ? 1 : 0) : 0;
+  const themSeat = view ? (view.seats[1 - view.you] ?? null) : null;
+
+  const lastChat = table.chat[table.chat.length - 1];
+  useEffect(() => {
+    if (!lastChat || lastChat.seat === table.view?.you || chatOpen.now || Date.now() - lastChat.at > 10_000) return;
+    setBubble(lastChat.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastChat]);
+  useEffect(() => {
+    if (!bubble) return;
+    const id = setTimeout(() => setBubble(null), 3800);
+    return () => clearTimeout(id);
+  }, [bubble]);
 
   useEffect(() => {
+    addFontCss("/fonts/letterpress.css");
     setProfile(loadProfile());
-    setTally(readTally("isolation-easy"));
-    try {
-      const b = Number(localStorage.getItem(BEST_KEY));
-      if (b === 1 || b === 3 || b === 5) setBest(b);
-    } catch {
-      /* storage blocked */
-    }
+    setSets(readSets());
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       setMode("online");
-      setTally(readTally("isolation-online"));
-      say("idle", o.pickTitle);
       void table.join(code.toUpperCase());
     }
     try {
@@ -128,461 +234,614 @@ export function Isolation({ locale }: { locale: Locale }) {
     } catch {
       worker.current = null;
     }
-    return () => worker.current?.terminate();
+    const t = timers.current;
+    return () => {
+      worker.current?.terminate();
+      t.forEach(clearTimeout);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const later = (fn: () => void, ms: number) => {
-    const at = gen.current;
-    setTimeout(() => {
-      if (gen.current === at) fn();
-    }, ms);
-  };
-
-  /** Hops and the coach think in the worker (Hard searches for most of a second). */
-  function ask(kind: "bot", st: State, level: Level): Promise<Action | null>;
-  function ask(kind: "teach", st: State, level: Level): Promise<Lesson | null>;
-  function ask(kind: "bot" | "teach", st: State, level: Level): Promise<Action | Lesson | null> {
-    const id = ++reqId.current;
-    const w = worker.current;
-    if (!w) return new Promise((res) => setTimeout(() => res(kind === "bot" ? botAction(st, level) : teach(st)), 30));
-    return new Promise((res) => {
-      const onMsg = (e: MessageEvent<{ id: number; result: Action | Lesson | null }>) => {
-        if (e.data.id !== id) return;
-        w.removeEventListener("message", onMsg);
-        res(e.data.result);
-      };
-      w.addEventListener("message", onMsg);
-      w.postMessage({ id, kind, s: st, level });
-    });
-  }
-
-  const pointOf = (i: number) => {
-    const b = boardRef.current?.getBoundingClientRect();
-    const st = stage.current?.getBoundingClientRect();
-    if (!b || !st) return { x: 0, y: 0 };
-    const d = flip ? CELLS - 1 - i : i;
-    return { x: b.left - st.left + (((d % N) + 0.5) * b.width) / N, y: b.top - st.top + ((Math.floor(d / N) + 0.5) * b.height) / N };
-  };
-
-  /** A set: the first mover swaps every set (you open the first). */
-  const newSet = (m: AnyVsMode, setNo: number) => {
-    gen.current++;
-    setG(newState(setNo % 2 === 0 ? 0 : 1));
-    setBusy(false);
-    setSetOver(null);
+  /* ---------------- sets and matches on this device ---------------- */
+  const newSet = (setNo: number) => {
+    clearAll();
+    const st = newState(setNo % 2 === 0 ? 0 : 1);
+    commit(st);
+    setStack([]);
+    setSetWon(null);
     setLesson(null);
-    if (m !== "online" && m !== "2p" && setNo % 2 === 1) later(() => hopTurn(newState(1), m), 700);
-    say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : setNo % 2 === 1 ? v.hopTurn : r.doMove);
+    setBusy(false);
+    setThinking(false);
+    setTeaching(false);
   };
-
-  const newMatch = (m: AnyVsMode) => {
-    setMode(m);
-    setScore([0, 0]);
+  const freshMatch = () => {
     scoreRef.current = [0, 0];
-    setMatchOver(false);
+    setScore([0, 0]);
+    setOver(null);
     setEnd(null);
-    setStarted(m !== "online");
+    setArmed(false);
     turns.current = 0;
-    taught.current = false;
-    t0.current = Date.now();
-    setTally(readTally(`isolation-${m}`));
-    newSet(m, 0);
+    newSet(0);
   };
 
-  const sound = (kind: "move" | "block", who: Side, at: number) => {
-    const pt = pointOf(at);
-    if (kind === "move") {
-      sfx.pop(who === 0 ? 3 : 7);
-      haptic(10);
-      particles.current?.ripple(pt.x, pt.y, 30, who === 0 ? TURQ : COBALT);
+  function startMatch() {
+    unlock();
+    if (table.phase !== "idle") table.leave();
+    freshMatch();
+    if (!embedded && table.available !== false) {
+      setMode("online");
+      setFinding(true);
+      table.setProblem(null);
+      void table.quickMatch(false, 2);
     } else {
-      sfx.snap();
-      haptic(16);
-      particles.current?.ripple(pt.x, pt.y, 26, CLAY);
+      // no table server (no internet, or an embed): Hops plays, at Easy, straight away
+      setMode("local");
+      setFinding(false);
+      setRival(hopsRival(locale));
     }
+  }
+  function beginTwo() {
+    unlock();
+    if (table.phase !== "idle") table.leave();
+    setFinding(false);
+    setMode("2p");
+    freshMatch();
+  }
+  // the quick table started: the looking turns into the opponent's name
+  useEffect(() => {
+    if (finding && view?.status === "playing") {
+      setFinding(false);
+      isoSfx.knock();
+    }
+  }, [finding, view?.status]);
+  // the table is gone (Leave, or it closed): back to the start screen
+  const wasAtTable = useRef(false);
+  useEffect(() => {
+    if (!online) return;
+    if (table.phase !== "idle") wasAtTable.current = true;
+    else if (wasAtTable.current && !finding) {
+      wasAtTable.current = false;
+      setOver(null);
+      setMode("local");
+      setOpenStart((n) => n + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, table.phase]);
+
+  const nameOfSide = (sd: Side) => {
+    const m = modeRef.current;
+    if (m === "2p") return sd === 0 ? r.p1 : r.p2;
+    if (m === "online" && view) return sd === me ? r.you : round.nameOf(sd) || "…";
+    return sd === 0 ? r.you : (rival?.name ?? "Hops");
   };
 
-  /** A whole turn is done: someone may be boxed in, else it's the other side's go. */
-  const afterTurn = (st: State, m: AnyVsMode) => {
-    turns.current++;
-    if (st.winner !== null) {
-      later(() => setDone(st.winner as Side, m), 450);
-      return;
-    }
-    if (m === "2p") {
-      setBusy(false);
-      say("idle", st.turn === 0 ? v.p1Turn : v.p2Turn);
-    } else if (st.turn === 1) hopTurn(st, m);
-    else {
-      setBusy(false);
-      say("idle", r.doMove);
-    }
-  };
-
-  const hopTurn = (st: State, m: AnyVsMode) => {
-    setBusy(true);
-    say("think", pick(v.hop.think));
-    const started = Date.now();
-    const at = gen.current;
-    ask("bot", st, m as Level).then((a) => {
-      if (gen.current !== at || !a) return;
-      later(() => {
-        const moved = stepMove(st, a.to);
-        if (!moved) return;
-        setG(moved);
-        sound("move", 1, a.to);
-        if (moved.phase === "move") {
-          afterTurn(moved, m);
-          return;
-        }
-        later(() => {
-          const done = stepBlock(moved, a.block);
-          if (!done) return;
-          setG(done);
-          sound("block", 1, a.block);
-          afterTurn(done, m);
-        }, 520);
-      }, Math.max(0, 380 + Math.random() * 220 - (Date.now() - started)));
-    });
-  };
-
-  const setDone = (w: Side, m: AnyVsMode) => {
+  const setDone = (w: Side, resigned = false) => {
+    const m = modeRef.current;
     const old = scoreRef.current;
-    const sc: [number, number] = [old[0] + (w === 0 ? 1 : 0), old[1] + (w === 1 ? 1 : 0)];
+    const sc: [number, number] = resigned ? (w === 0 ? [Math.max(old[0], old[1] + 1), old[1]] : [old[0], Math.max(old[1], old[0] + 1)]) : [old[0] + (w === 0 ? 1 : 0), old[1] + (w === 1 ? 1 : 0)];
     scoreRef.current = sc;
     setScore(sc);
-    const need = (bestRef.current + 1) / 2;
-    const foe = m === "2p" ? r.p2 : "Hops";
-    if (sc[0] < need && sc[1] < need) {
+    const need = (setsRef.current + 1) / 2;
+    if (!resigned && sc[0] < need && sc[1] < need) {
       setBusy(true);
-      setSetOver(w);
-      if (w === 0) {
-        sfx.win();
-        say(m === "2p" ? "happy" : "nervous", m === "2p" ? r.setWin(r.p1) : r.youSet);
-      } else {
-        sfx.unflag();
-        say("happy", m === "2p" ? r.setWin(r.p2) : r.setWin(foe));
-      }
+      setSetWon(w);
+      isoSfx.set();
       return;
     }
-    finish(sc, w, m);
-  };
-
-  const finish = (sc: [number, number], w: Side, m: AnyVsMode) => {
-    setMatchOver(true);
-    setBusy(true);
-    const won = sc[0] > sc[1];
-    const res = finishVs("isolation", m, m === "2p" ? "won" : won ? "won" : "lost", profile, taught.current);
+    // the match is over
+    const result: "won" | "lost" = m === "2p" || w === 0 ? "won" : "lost";
+    const res = finishVs(ID, m === "2p" ? "2p" : "easy", result, profile);
     setProfile(res.profile);
-    setTally(res.tally);
-    if (won || m === "2p") {
-      later(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
-      }, 300);
-      say(m === "2p" ? "happy" : "lost", m === "2p" ? (won ? v.p1Wins : v.p2Wins) : pick(v.hop.lost));
-    } else {
-      sfx.boom();
-      haptic([60, 40, 120]);
-      say("win", pick(v.hop.win));
-    }
-    const loserName = w === 0 ? (m === "2p" ? r.p2 : "Hops") : m === "2p" ? r.p1 : null;
-    const body = loserName === null ? r.youBoxed : r.boxed(loserName);
-    later(
-      () =>
-        setEnd({
-          result: won || m === "2p" ? "won" : "lost",
-          title: m === "2p" ? (won ? v.p1Wins : v.p2Wins) : won ? v.youWin : v.hopWins,
-          body,
-          cells: [
-            { label: r.score, value: `${sc[0]}–${sc[1]}` },
-            { label: r.turns, value: String(turns.current) },
-            { label: r.time, value: fmtTime(Math.round((Date.now() - t0.current) / 1000)) },
-          ],
-          xp: res.xp,
-          hats: res.hats,
-          leveled: res.leveled,
-          primary: { label: c.playAgain, onClick: () => newMatch(m) },
-        }),
-      1300,
-    );
+    if (result === "won") isoSfx.won();
+    else isoSfx.lost();
+    haptic(result === "won" ? [20, 40, 20] : 30);
+    const loser = other(w);
+    const sub = resigned
+      ? m === "2p"
+        ? u.resigned(nameOfSide(loser))
+        : u.youResigned
+      : loser === 0 && m !== "2p"
+        ? u.youNoWayOut(sc[0], sc[1])
+        : u.noWayOut(nameOfSide(loser), sc[w], sc[loser]);
+    setBusy(true);
+    later(() => setOver({ winSide: w, sub, final: sc }), 380);
   };
 
-  // ---- online: the table owns the game -------------------------------------------------------------
-  const round = useOnlineRound({
-    table,
-    locale,
-    game: "isolation",
-    active: online,
-    profile,
-    setProfile: (p) => {
-      setProfile(p);
-      setTally(readTally("isolation-online"));
-    },
-    setEnd,
-    say,
-    fireworks: () => particles.current?.fireworks(),
-  });
-  const view = round.view;
-  const og = view?.g as State | undefined;
-  const me: Side = online ? (view?.you === 1 ? 1 : 0) : 0;
-  /** Your piece is always at the bottom: seat 1 sees the board turned round. */
-  const flip = online && me === 1;
-  const shown: State | null = online ? (og && Array.isArray(og.cells) ? og : null) : g;
+  /** A whole turn is done here: someone may be boxed in, else it's the other side's go. */
+  const afterTurn = (st: State) => {
+    turns.current++;
+    if (st.winner !== null) {
+      setBusy(true);
+      later(() => setDone(st.winner as Side), 450);
+    }
+  };
 
-  // a step arrived from the table: its sound
-  const seen = useRef<string>("");
+  // Hops plays the cobalt piece (no table server only)
   useEffect(() => {
-    if (!online || !og?.last || !view) return;
-    const l = og.last;
-    const key = `${view.round}:${og.plies}:${l.block}`;
-    if (key === seen.current) return;
-    seen.current = key;
-    if (l.block >= 0) sound("block", l.side, l.block);
-    else sound("move", l.side, l.to);
-    if (og.winner === null) say(og.turn === me ? "idle" : "think", og.turn === me ? (og.phase === "move" ? r.doMove : r.doBlock) : o.theirTurn(round.nameOf(og.turn)));
+    if (mode !== "local" || !rival || finding || g.turn !== 1 || g.phase !== "move" || g.winner !== null || over || setWon !== null || busy) return;
+    setThinking(true);
+    const id = ++reqId.current;
+    const started = Date.now();
+    const st0 = g;
+    const done = (a: Action | null) => {
+      if (id !== reqId.current || !a) return;
+      later(
+        () => {
+          if (id !== reqId.current) return;
+          setThinking(false);
+          setBusy(true);
+          const moved = stepMove(st0, a.to);
+          if (!moved) return;
+          commit(moved);
+          isoSfx.step();
+          if (moved.phase === "move") {
+            setBusy(false);
+            afterTurn(moved);
+            return;
+          }
+          later(() => {
+            if (id !== reqId.current) return;
+            const t = stepBlock(moved, a.block);
+            if (!t) return;
+            commit(t);
+            isoSfx.block();
+            setBusy(false);
+            afterTurn(t);
+          }, 560);
+        },
+        Math.max(0, 520 + Math.random() * 380 - (Date.now() - started)),
+      );
+    };
+    const w = worker.current;
+    if (w) {
+      const onMsg = (e: MessageEvent<{ id: number; result: Action | null }>) => {
+        if (e.data.id !== id) return;
+        w.removeEventListener("message", onMsg);
+        done(e.data.result);
+      };
+      w.addEventListener("message", onMsg);
+      w.postMessage({ id, kind: "bot", s: st0, level: "easy" });
+    } else later(() => done(botAction(st0, "easy")), 40);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, og?.plies, og?.phase, view?.round]);
+  }, [g, mode, over, setWon, busy, rival, finding]);
 
-  const canPlay = online
-    ? round.myTurn
-    : started && !matchOver && !busy && setOver === null && g.winner === null && (mode === "2p" || g.turn === 0);
-  const targets = useMemo(() => {
-    if (!canPlay || !shown) return new Set<number>();
-    return new Set(shown.phase === "move" ? movesFor(shown, shown.turn) : blocksFor(shown));
-  }, [canPlay, shown]);
+  /* ---------------- online: the table's game, its sounds, its end ---------------- */
+  const heard = useRef("");
+  useEffect(() => {
+    if (!online || !og?.last || !round.view) return;
+    const k = `${round.view.round}:${og.plies}:${og.phase}:${og.last.block}`;
+    if (k === heard.current) return;
+    heard.current = k;
+    if (og.phase === "block" || og.last.block < 0) isoSfx.step();
+    else isoSfx.block();
+    if (og.winner === null && og.turn === me && og.phase === "move" && og.last.side !== me) isoSfx.knock();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, og?.plies, og?.phase, round.view?.round]);
+
+  function onlineEnd(result: "won" | "lost" | "draw") {
+    const tv = table.view;
+    const st = tv?.g as State | undefined;
+    if (!tv || !st) return;
+    const mine = (tv.you === 1 ? 1 : 0) as Side;
+    const w: Side = result === "won" ? mine : other(mine);
+    const loser = other(w);
+    const sc: [number, number] = [tv.score[0] ?? 0, tv.score[1] ?? 0];
+    const oname = round.nameOf(1 - tv.you) || "…";
+    const sub =
+      st.resigned !== null && st.resigned !== undefined
+        ? st.resigned === mine
+          ? u.youResigned
+          : u.resigned(oname)
+        : loser === mine
+          ? u.youNoWayOut(sc[mine], sc[other(mine)])
+          : u.noWayOut(oname, sc[w], sc[loser]);
+    setOver({ winSide: w, sub, final: sc });
+  }
+  useEffect(() => {
+    if (online && view?.status === "playing") setOver(null);
+  }, [online, view?.status, view?.round]);
+
+  /* ---------------- what can be done now ---------------- */
+  useTick(online && view?.status === "playing", 1000);
+  const st: State | null = online ? (og && Array.isArray(og.cells) ? og : null) : g;
+  const flip = online && me === 1;
+  const localReady = mode === "local" ? !!rival && !finding : true;
+  const myTurn = online
+    ? round.myTurn && !!st && st.winner === null && !finding && view?.status === "playing"
+    : !over && !busy && !thinking && setWon === null && localReady && g.winner === null && (mode === "2p" || g.turn === 0);
+  const phase = st?.phase ?? "move";
+  const marks = useMemo(() => {
+    const m = new Map<number, Mark>();
+    if (!myTurn || !st) return m;
+    if (st.phase === "move") for (const i of movesFor(st, st.turn)) m.set(i, "go");
+    else for (const i of blocksFor(st)) m.set(i, "block");
+    if (lesson && !online) {
+      if (lesson.to >= 0 && st.phase === "move") m.set(lesson.to, "teachGo");
+      if (lesson.block >= 0) m.set(lesson.block, "teachBlock");
+    }
+    return m;
+  }, [myTurn, st, lesson, online]);
 
   const tap = (i: number) => {
     unlock();
-    if (!canPlay || !shown || !targets.has(i)) return;
+    const mk = marks.get(i);
+    if (!myTurn || !st || !mk) {
+      if (myTurn) isoSfx.nope();
+      return;
+    }
     if (online) {
-      table.send({ t: "move", m: shown.phase === "move" ? { to: i } : { b: i } });
+      table.send({ t: "move", m: st.phase === "move" ? { to: i } : { b: i } });
       return;
     }
-    setLesson(null);
     if (g.phase === "move") {
-      const t = stepMove(g, i)!;
-      setG(t);
-      sound("move", g.turn, i);
-      if (t.phase === "move") afterTurn(t, mode);
-      else say("idle", r.doBlock);
+      const t = stepMove(g, i);
+      if (!t) return;
+      setStack((sk) => [...sk, g]);
+      commit(t);
+      isoSfx.step();
+      haptic(8);
+      setLesson((l) => (l && l.block >= 0 && t.phase === "block" ? { ...l, to: -1 } : null));
+      if (t.phase === "move") afterTurn(t);
       return;
     }
-    const t = stepBlock(g, i)!;
-    setG(t);
-    sound("block", g.turn, i);
-    afterTurn(t, mode);
+    const t = stepBlock(g, i);
+    if (!t) return;
+    commit(t);
+    isoSfx.block();
+    haptic(14);
+    setLesson(null);
+    afterTurn(t);
   };
 
-  const useTeach = () => {
-    unlock();
-    if (!canPlay || online) return;
-    const at = gen.current;
-    const ply = g.plies;
-    const phase = g.phase;
-    ask("teach", g, "hard").then((l) => {
-      if (!l || gen.current !== at || g.plies !== ply || g.phase !== phase) return;
-      const text = l.win ? r.teachWin : r.teach(l.mine, l.theirs);
-      taught.current = true;
-      setLesson({ to: l.to, block: l.block, text });
-      say("think", text);
-      sfx.flag();
-    });
+  /* ---------------- buttons ---------------- */
+  const undo = () => {
+    if (mode !== "2p" || over || busy || setWon !== null || !stack.length) return;
+    clearAll();
+    // back to the start of the turn being played (or, between turns, of the last one)
+    const target = stack[stack.length - 1];
+    setStack(stack.slice(0, -1));
+    commit(target);
+    setLesson(null);
+    sfx.unflag();
   };
-
+  const resign = () => {
+    if (!armed) {
+      setArmed(true);
+      window.setTimeout(() => setArmed(false), 3000);
+      return;
+    }
+    setArmed(false);
+    if (online) {
+      table.send({ t: "act", d: { resign: true } });
+      return;
+    }
+    clearAll();
+    setThinking(false);
+    // the side to play gives up (vs Hops that's always you)
+    const loser: Side = mode === "2p" ? gref.current.turn : 0;
+    setDone(other(loser), true);
+  };
   const nextSet = () => {
     unlock();
-    newSet(mode, scoreRef.current[0] + scoreRef.current[1]);
+    newSet(scoreRef.current[0] + scoreRef.current[1]);
+  };
+  const toMenu = () => {
+    clearAll();
+    if (online || table.phase !== "idle") table.leave();
+    setFinding(false);
+    setOver(null);
+    setMode("local");
+    setOpenStart((n) => n + 1);
+  };
+  const again = () => {
+    unlock();
+    if (online) {
+      table.send({ t: "rematch" });
+      return;
+    }
+    freshMatch();
+  };
+  const newOpponent = () => {
+    if (online) table.leave();
+    startMatch();
+  };
+  const cancelFind = () => {
+    clearAll();
+    if (finding) table.leave();
+    setFinding(false);
+    setMode("local");
+    setOpenStart((n) => n + 1);
   };
 
-  const modes: { id: AnyVsMode; label: string }[] = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "2p", label: v.twoPlayer },
-    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
-  ];
-
-  // the plates: the other side on top / left, you at the bottom / right
-  const nameOf = (side: Side) => {
-    if (online && view) return side === me ? r.you : round.nameOf(side);
-    if (mode === "2p") return side === 0 ? r.p1 : r.p2;
-    return side === 0 ? r.you : "Hops";
+  /* ---------------- Hops' hint (Same device only) ---------------- */
+  const canTeach = mode === "2p" && myTurn;
+  const useTeach = () => {
+    unlock();
+    if (!canTeach || teaching) return;
+    const st0 = gref.current;
+    const id = ++reqId.current;
+    const show = (l: Lesson | null) => {
+      setTeaching(false);
+      if (!l || id !== reqId.current) return;
+      const text = l.win ? r.teachWin : r.teach(l.mine, l.theirs);
+      setLesson({ ...l, text });
+      say("think", text);
+      sfx.flag();
+    };
+    const w = worker.current;
+    if (!w) {
+      show(teach(st0));
+      return;
+    }
+    setTeaching(true);
+    const onMsg = (e: MessageEvent<{ id: number; result: Lesson | null }>) => {
+      if (e.data.id !== id) return;
+      w.removeEventListener("message", onMsg);
+      show(e.data.result);
+    };
+    w.addEventListener("message", onMsg);
+    w.postMessage({ id, kind: "teach", s: st0, level: "hard" });
   };
-  const reachOf = (side: Side) => (shown ? movesFor(shown, side).length : 0);
-  const setsOf = (side: Side) => (online ? 0 : score[side]);
-  const need = (best + 1) / 2;
-  const turnSide: Side | null = shown && shown.winner === null ? shown.turn : null;
-  const them: Side = me === 0 ? 1 : 0;
 
-  const plate = (side: Side) => (
-    <div className={`${s.plate} ${turnSide === side ? s.plateOn : ""}`} data-side={side === me ? "me" : "them"}>
-      <span className={`${s.token} ${side === 0 ? s.turq : s.cobalt}`} aria-hidden="true" />
-      <span className={s.plateText}>
-        <b>{nameOf(side)}</b>
-        <small>{r.reach(reachOf(side))}</small>
-      </span>
-      {!online && best > 1 && (
-        <span className={s.dots} aria-label={`${r.score}: ${setsOf(side)}`}>
-          {Array.from({ length: need }, (_, k) => (
-            <i key={k} className={k < setsOf(side) ? s.dotOn : ""} />
-          ))}
+  /* ---------------- the people ---------------- */
+  const topSide: Side = online ? other(me) : 1;
+  const botSide: Side = online ? me : 0;
+  const playing = !over && !finding && setWon === null && (online ? view?.status === "playing" : mode !== "local" || !!rival);
+  const turnSide: Side | null = playing && st && st.winner === null ? st.turn : null;
+  const secs = online && view?.status === "playing" && view.turnEnds ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000)) : null;
+
+  const themName = finding ? u.looking : nameOfSide(topSide);
+  const themFlair = online && themSeat ? parseFlair(themSeat.hat) : null;
+  const themFace: ReactNode = finding ? (
+    <Letter ch="?" side={2} />
+  ) : online && themSeat && themFlair ? (
+    <FramedAvatar name={themSeat.name} frame={themFlair.frame} avatar={themFlair.avatar} size="sm" />
+  ) : mode === "local" && rival ? (
+    <FramedAvatar name={rival.name} frame={rival.frame} avatar={rival.avatar} size="sm" />
+  ) : (
+    <Letter ch={mode === "2p" ? "2" : themName} side={topSide} />
+  );
+  const themCc = online ? (themSeat?.cc && /^[A-Z]{2}$/.test(themSeat.cc) ? themSeat.cc : undefined) : undefined;
+  const mySeat = online && view ? view.seats[view.you] : null;
+  const myFlair = mySeat ? parseFlair(mySeat.hat) : null;
+  const myName = mode === "2p" ? r.p1 : r.you;
+  const myFace: ReactNode = myFlair ? <FramedAvatar name={mySeat?.name ?? myName} frame={myFlair.frame} avatar={myFlair.avatar} size="sm" /> : <Letter ch={mode === "2p" ? "1" : myName} side={botSide} />;
+  const myCc = mySeat?.cc && /^[A-Z]{2}$/.test(mySeat.cc) ? mySeat.cc : undefined;
+  const themLv = online ? (themSeat?.level ?? 1) : (rival?.level ?? 1);
+  const myLv = online ? (mySeat?.level ?? 1) : profile ? levelFromXp(profile.xp ?? 0).level : 1;
+
+  const need = (sets + 1) / 2;
+  const dotsOf = (sd: Side): [number, number] => {
+    if (online) {
+      const n = Math.min(5, view?.score?.[sd] ?? 0);
+      return [n, n];
+    }
+    return sets > 1 ? [score[sd], need] : [0, 0];
+  };
+  const waysOf = (sd: Side) => (finding || !st ? "–" : String(movesFor(st, sd).length));
+  const statusOf = (sd: Side, top: boolean) => {
+    if (finding && top) return u.lookingSub;
+    if (over) return over.winSide === sd ? u.winner : u.trapped;
+    if (turnSide === sd) {
+      if (mode === "2p" || sd === botSide) return u.yourTurn;
+      return u.thinking;
+    }
+    if (mode === "2p") return u.waiting;
+    return `Lv ${top ? themLv : myLv}`;
+  };
+  const stampOf = (sd: Side) => (over ? (over.winSide === sd ? u.first : u.second) : undefined);
+
+  /* ---------------- the middle of the frieze ---------------- */
+  let line = "";
+  if (finding) line = u.finding;
+  else if (over) line = "";
+  else if (setWon !== null) line = setWon === 0 ? (mode === "2p" ? r.setWin(r.p1) : r.youSet) : r.setWin(nameOfSide(1));
+  else if (myTurn) {
+    line = phase === "move" ? u.lineMove : u.lineBlock;
+    if (lesson) line = `${u.hint}: ${lesson.text}`;
+  } else if (playing && turnSide !== null) line = phase === "move" ? u.moving(nameOfSide(turnSide)) : u.blocking(nameOfSide(turnSide));
+
+  const middle = over ? (
+    <div className={s.mid} data-final="">
+      <span className={s.finalLabel}>{u.final}</span>
+      <b className={s.finalScore}>
+        {over.final[topSide]} – {over.final[botSide]}
+      </b>
+    </div>
+  ) : (
+    <div className={s.mid} aria-live="polite">
+      <div className={s.steps} data-idle={finding || turnSide === null || undefined}>
+        <span data-on={(!finding && turnSide !== null && phase === "move") || undefined} data-done={(turnSide !== null && phase === "block") || undefined}>
+          <b>1</b>
+          {r.step1}
         </span>
-      )}
+        <span data-on={(!finding && turnSide !== null && phase === "block") || undefined}>
+          <b>2</b>
+          {r.step2}
+        </span>
+      </div>
+      <p className={s.line}>{line}</p>
     </div>
   );
 
-  // online: seat n plays side n; its token and ways out on its plate
-  const plateToken = (seat: number) => <span className={`${s.token} ${seat === 0 ? s.turq : s.cobalt}`} />;
-  const plateReach = (seat: number) => r.reach(reachOf(seat as Side));
+  const flagIcon = (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 21V4h11l-2 4 2 4H5" />
+    </svg>
+  );
+  let buttons: ReactNode = null;
+  if (finding) {
+    buttons = (
+      <button type="button" className={s.ghost} onClick={cancelFind}>
+        {u.cancel}
+      </button>
+    );
+  } else if (!over) {
+    buttons = (
+      <>
+        {mode === "2p" && (
+          <button type="button" className={s.ghost} onClick={undo} disabled={!stack.length || busy || setWon !== null}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3" />
+            </svg>
+            {u.undo}
+          </button>
+        )}
+        <button type="button" className={s.ghost} data-armed={armed || undefined} onClick={resign} disabled={!playing}>
+          {flagIcon}
+          {armed ? `${u.resign}?` : u.resign}
+        </button>
+      </>
+    );
+  }
 
-  const phase = shown?.phase ?? "move";
-  const cells = shown?.cells ?? new Array(CELLS).fill(0);
-  const lastBlock = shown?.last?.block ?? -1;
-  const inPlay = started && !matchOver && !online;
+  const cells = st?.cells ?? new Array(49).fill(0);
+  const trapped: Side | null = over ? (st?.resigned ?? null) === null && st?.winner !== null && st?.winner !== undefined ? other(st.winner) : null : null;
+  const resultTitle = over ? (mode === "2p" ? u.wins(nameOfSide(over.winSide)) : over.winSide === botSide ? u.youWin : u.wins(nameOfSide(over.winSide))) : "";
 
+  const board = (
+    <div className={s.boardCell}>
+      <Board
+        cells={cells}
+        pos={st ? st.pos : null}
+        flip={flip}
+        marks={marks}
+        lastBlock={st?.last?.block ?? -1}
+        active={turnSide}
+        trapped={trapped}
+        dim={!!over || setWon !== null}
+        label={r.help}
+        labelOf={(i) => `${squareName(i)}${cells[i] === 1 ? ` ${r.blocked}` : st?.pos[0] === i ? ` ${nameOfSide(0)}` : st?.pos[1] === i ? ` ${nameOfSide(1)}` : ""}`}
+        onTap={tap}
+      >
+        {finding && <span className={s.spinner} aria-hidden="true" />}
+        {setWon !== null && !over && (
+          <div className={s.plaque} role="status">
+            <b>{setWon === 0 ? (mode === "2p" ? r.setWin(r.p1) : r.youSet) : r.setWin(nameOfSide(1))}</b>
+            <span>
+              {score[1]} – {score[0]}
+            </span>
+            <div className={s.plaqueBtns}>
+              <button type="button" className={s.goldBtn} onClick={nextSet}>
+                {r.nextSet}
+              </button>
+            </div>
+          </div>
+        )}
+        {over && (
+          <div className={s.plaque} role="status">
+            <b>{resultTitle}</b>
+            <span>{over.sub}</span>
+            <div className={s.plaqueBtns}>
+              <button type="button" className={s.goldBtn} onClick={again}>
+                {online ? o.rematch : u.playAgain}
+              </button>
+              {mode !== "2p" && (
+                <button type="button" className={s.lineBtn} onClick={newOpponent}>
+                  {u.newOpponent}
+                </button>
+              )}
+              <button type="button" className={s.lineBtn} onClick={toMenu}>
+                {cz.menu}
+              </button>
+            </div>
+          </div>
+        )}
+      </Board>
+    </div>
+  );
+
+  const hopsHere = mode === "2p";
+  const vs = mode === "2p" ? u.sameDevice : finding ? u.finding : `vs ${nameOfSide(topSide)}`;
   return (
     <GameShell
       locale={locale}
       room={{
-        id: "isolation",
-        title: gameName("isolation", locale),
+        id: ID,
+        title,
         board: true,
-        options: online
-          ? undefined
-          : [
-              {
-                label: r.setsLabel,
-                items: [1, 3, 5].map((n) => ({ id: String(n), label: r.sets(n) })),
-                value: String(best),
-                onPick: (id) => {
-                  const n = Number(id);
-                  setBest(n);
-                  try {
-                    localStorage.setItem(BEST_KEY, id);
-                  } catch {
-                    /* storage blocked */
-                  }
-                },
-              },
-            ],
-        onPlay: online ? undefined : (md) => newMatch(md as AnyVsMode),
-        inPlay,
+        flat: true,
+        floatBar: true,
+        hopInGame: !hopsHere,
+        modeSub: vs,
+        ask: openStart || undefined,
+        onPlay: () => startMatch(),
+        startScreen: (api) => (
+          <IsoStart
+            api={api}
+            locale={locale}
+            title={title}
+            table={table}
+            canOnline={!embedded && table.available !== false}
+            sets={sets}
+            onSets={(n) => {
+              setSets(n);
+              saveSets(n);
+            }}
+            onPlay={() => api.play()}
+            onSame={() => {
+              beginTwo();
+              api.close();
+            }}
+            onJoined={() => {
+              freshMatch();
+              setFinding(false);
+              setMode("online");
+              api.close();
+            }}
+          />
+        ),
       }}
       scene="isolation"
-      modes={modes}
-      mode={mode}
-      onMode={(m) => {
-        if (online && m !== "online") table.leave();
-        if (m === "online") table.setProblem(null);
-        seen.current = "";
-        newMatch(m as AnyVsMode);
-      }}
-      stats={online ? null : (
-        <>
-          <span className="sr-only" aria-live="polite">
-            {canPlay ? (phase === "move" ? r.doMove : r.doBlock) : ""}
-          </span>
-          {!online && (
-            <Stat label={r.score}>
-              <span className={sh.score3}>
-                <b>{score[0]}</b>–<b>{score[1]}</b>
-              </span>
-            </Stat>
-          )}
-          <span className={s.tally}>
-            <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
-              <span className={sh.score3}>
-                <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
-              </span>
-            </Stat>
-          </span>
-        </>
-      )}
+      modes={[{ id: "play", label: "" }]}
+      mode="play"
+      onMode={() => startMatch()}
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
-      stageRef={stage}
       end={end}
       help={r.help}
-      lesson={online ? null : (lesson?.text ?? null)}
-      teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="isolation" /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={[TURQ, COBALT]} plates /> : undefined}
+      lesson={hopsHere ? (lesson?.text ?? null) : null}
+      teach={hopsHere ? { onClick: useTeach, disabled: !canTeach || teaching, busy: teaching } : null}
+      overlay={online && !finding && table.phase !== "live" && !table.isQuick ? <OnlineOverlay table={table} locale={locale} game={ID} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={me === 0 ? ["#16a9a0", "#1c3a8c"] : ["#1c3a8c", "#16a9a0"]} plates /> : undefined}
     >
-      <div className={s.wrap}>
-        <div className={`${s.layout} ${online && table.phase === "live" ? s.olLayout : ""}`}>
-          {!online && <div className={s.top}>{plate(them)}</div>}
-          <PlateStack
-            on={online && table.phase === "live"}
-            top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="them" piece={plateToken} stat={plateReach} />}
-            bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="me" piece={plateToken} stat={plateReach} />}
-          >
-          <div className={s.boardBox}>
-            <div ref={boardRef} className={`${s.board} ${phase === "block" && canPlay ? s.blocking : ""}`} role="grid" aria-label={gameName("isolation", locale)}>
-              {Array.from({ length: CELLS }, (_, d) => {
-                const i = flip ? CELLS - 1 - d : d;
-                const blocked = cells[i] === 1;
-                const target = targets.has(i);
-                const isMe = shown?.pos[0] === i ? 0 : shown?.pos[1] === i ? 1 : null;
-                const label = `${squareName(i)}${blocked ? ` ${r.blocked}` : isMe !== null ? ` ${nameOf(isMe as Side)}` : ""}`;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    role="gridcell"
-                    aria-label={label}
-                    aria-disabled={!target}
-                    className={`${s.tile} ${target ? (phase === "move" ? s.canGo : s.canBlock) : ""} ${!online && lesson?.to === i ? s.teachGo : ""} ${!online && lesson?.block === i ? s.teachBlock : ""}`}
-                    onClick={() => tap(i)}
-                  >
-                    {blocked && <span key={`b${i}`} className={`${s.plug} ${lastBlock === i ? s.plugLast : ""}`} />}
-                  </button>
-                );
-              })}
-              {shown &&
-                ([0, 1] as Side[]).map((side) => {
-                  const at = flip ? CELLS - 1 - shown.pos[side] : shown.pos[side];
-                  return (
-                    <span
-                      key={side}
-                      aria-hidden="true"
-                      className={`${s.piece} ${side === 0 ? s.turq : s.cobalt} ${turnSide === side ? s.pieceOn : ""} ${shown.winner !== null && shown.winner !== side ? s.pieceLost : ""}`}
-                      style={{ "--c": at % N, "--r": Math.floor(at / N) } as CSSProperties}
-                    />
-                  );
-                })}
-              {setOver !== null && !online && (
-                <div className={s.setCard} role="status">
-                  <b>{setOver === 0 ? (mode === "2p" ? r.setWin(r.p1) : r.youSet) : r.setWin(mode === "2p" ? r.p2 : "Hops")}</b>
-                  <span>
-                    {score[0]}–{score[1]}
-                  </span>
-                  <button type="button" className={s.nextBtn} onClick={nextSet}>
-                    {r.nextSet}
-                  </button>
-                </div>
-              )}
-            </div>
+      <div className={s.desk} data-mode={mode}>
+        <div className={s.game}>
+          <div className={s.frieze}>
+            <Medallion
+              where="top"
+              face={themFace}
+              name={themName}
+              flag={finding ? undefined : themCc}
+              status={statusOf(topSide, true) + (turnSide === topSide && secs !== null ? ` · ${fmt(secs)}` : "")}
+              dots={finding ? [0, 0] : dotsOf(topSide)}
+              ways={waysOf(topSide)}
+              waysLabel={u.waysOut}
+              active={turnSide === topSide}
+              stamp={stampOf(topSide)}
+              bubble={bubble}
+            />
+            {middle}
+            <Medallion
+              where="bottom"
+              face={myFace}
+              name={myName}
+              flag={myCc}
+              status={statusOf(botSide, false) + (turnSide === botSide && online && secs !== null ? ` · ${fmt(secs)}` : "")}
+              dots={dotsOf(botSide)}
+              ways={waysOf(botSide)}
+              waysLabel={u.waysOut}
+              active={turnSide === botSide}
+              stamp={stampOf(botSide)}
+            />
           </div>
-          </PlateStack>
-          {!online && <div className={s.bottom}>{plate(me)}</div>}
+          {board}
+          {buttons && <div className={s.btns}>{buttons}</div>}
         </div>
-        <p className={s.steps} aria-hidden="true">
-          <span className={phase === "move" ? s.stepOn : ""}>
-            <i>1</i> {r.step1}
-          </span>
-          <span className={s.arrow}>→</span>
-          <span className={phase === "block" ? s.stepOn : ""}>
-            <i>2</i> {r.step2}
-          </span>
-        </p>
       </div>
-      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-      <Particles ref={particles} />
     </GameShell>
   );
 }

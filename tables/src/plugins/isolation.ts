@@ -27,6 +27,11 @@ export const isolation: TurnPlugin<State, M> = {
   },
   // a missed turn or a leaver: Normal, a few milliseconds a step
   bot: (s, _seat, rand, lv: BotLevel = "medium") => botStep(s, lv, rand, SERVER_NODES),
+  /** At any time: `{ resign: true }` ends the round, the other seat wins. */
+  act(s, seat, d) {
+    if (s.winner !== null || (d as { resign?: unknown } | null)?.resign !== true || (seat !== 0 && seat !== 1)) return null;
+    return { ...s, winner: seat === 0 ? 1 : 0, resigned: seat };
+  },
   result: (s) => (s.winner === null ? null : { winner: s.winner }),
   view: (s) => s,
 };

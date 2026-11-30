@@ -1449,6 +1449,17 @@ last plug). Room frame (`ROOMS.isolation`, cobalt bar, gold line, Fraunces; no m
   Normal, `turnS` 40, first mover swaps by round, one set a round); seat 1 sees the board turned so its piece is at the bottom.
 - Guide how-to-play-isolation (en), page guides in 12. Cover `/home/claude/tools/isolation/cover/make.py`. Tests `/home/claude/tests/isolation/play.py
   pc|ph en|tr|ja` (out/ on 8791, a bot to the end card, Next set), `teach.py`, `net.py` (wrangler dev 8788 + pages dev 8790, both end cards).
+- "Tile frieze" redesign (30 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/3sGsWEBCQMPujnddU1bc91; built as drawn):
+  room `flat` + `floatBar` (glazed cobalt tile buttons, room.module.css), the Iznik board on a deep cobalt wall. A frieze of
+  border tiles across the top holds both medallions (face, flag, status, set dots, the clock online, a big "ways out") with the
+  two steps between them (1 Move · 2 Block, the current one gold) and one line; phones: their medallion, the board, yours,
+  the steps, the buttons. Own start screen `IsoStart.tsx` (the board with a turquoise glazed Play piece in its middle that bobs
+  with a glint, Match 1/3/5 `gl-isolation-sets`, friend code ticket, Same device). NO difficulty: Play = quick match (fillers)
+  or Hops at Easy without a table server; Same device = 2 with Undo and Hops' hint. The end shows on the board (the trapped
+  piece cracks, 1st/2nd on the medallions, a glazed plaque with Rematch / New opponent / Menu); a set won mid-match gets a
+  plaque with Next set. Online: one set a round, the dots show the table's score. Plugin takes `act {resign: true}`
+  (`State.resigned`). `Board.tsx` (tiles as buttons, pieces slide), words `ui.ts`, sounds `sounds.ts` (`isoSfx`).
+  Tests `/home/claude/t/iso/play.py pc|ph|ph_same` (out/ on 8791), `net.py` (wrangler dev 8788 + pages dev 8790).
 
 ## Tower Defense (23 Nov 2026)
 `src/games/towerdefense/` (id `towerdefense`, /games/tower-defense/ in every language; ja タワーディフェンス, ko 타워 디펜스; Ahrefs in games.ts and the

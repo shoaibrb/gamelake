@@ -182,9 +182,10 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#24533b", "#0b2216"],
     theme: { bar: ["#173a2a", "#0c2218"], line: "#d9b45a", ink: "#f4ecd6", muted: "#c9d6c4", card: ["#1d4632", "#0f281b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
   },
-  // Isolation (Abluka) "Iznik Tiles" (Shoaib approved look A, 23 Nov 2026): cobalt bar, gold line, warm glaze. No music: a thinking game.
+  // Isolation (Abluka) "Tile frieze" (approved canvas, 30 Nov 2026) on the Iznik tiles: a deep cobalt wall, gold line. No music: a
+  // thinking game.
   isolation: {
-    felt: ["#f1e5c9", "#d9c39a"],
+    felt: ["#1c3a8c", "#0b1a44"],
     theme: { bar: ["#173a7a", "#0e2550"], line: "#e3b04b", ink: "#fbf3e2", muted: "#c9d4ec", card: ["#173a7a", "#0e2550"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
   },
   connect4: {

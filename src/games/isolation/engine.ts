@@ -21,6 +21,8 @@ export type State = {
   /** The last turn: from, to, the square blocked (−1 while it's still being played). */
   last: { side: Side; from: number; to: number; block: number } | null;
   winner: Side | null;
+  /** Online: the side that resigned, if one did. */
+  resigned?: Side | null;
 };
 export type Action = { to: number; block: number };
 type Rand = () => number;

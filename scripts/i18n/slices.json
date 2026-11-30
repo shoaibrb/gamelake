@@ -236,6 +236,9 @@
   "src/games/isolation/strings.ts": [
    "isoStrings"
   ],
+  "src/games/isolation/ui.ts": [
+   "isoUi"
+  ],
   "src/games/janggi/strings.ts": [
    "jgStrings"
   ],
