@@ -9,6 +9,7 @@ export const GA_ID = "G-SGMZ52QJ81";
 const CONSENT_KEY = "gl_consent";
 const IGNORE_KEY = "gl_ignore";
 const REGION_KEY = "gl_region";
+const ADS_KEY = "gl_ads";
 export const CONSENT_EVENT = "gl-consent-open";
 
 export type Consent = "yes" | "no" | null;
@@ -52,6 +53,36 @@ export function setIgnored(on: boolean) {
 export function getConsent(): Consent {
   const v = read(CONSENT_KEY);
   return v === "yes" || v === "no" ? v : null;
+}
+
+/** Personalised ads (our own notice's "More options"; Google's message decides this itself where it runs). */
+export function getAdsConsent(): Consent {
+  const v = read(ADS_KEY);
+  return v === "yes" || v === "no" ? v : null;
+}
+
+export function setAdsConsent(value: "yes" | "no") {
+  try {
+    localStorage.setItem(ADS_KEY, value);
+  } catch {
+    /* storage blocked */
+  }
+}
+
+/**
+ * May ads use cookies to personalise? Only on a "yes", or with no choice outside opt-in regions (an unknown
+ * region counts as opt-in). Read when Google's ad script loads; a later change applies from the next page.
+ */
+export function adsPersonal(): boolean {
+  const v = getAdsConsent();
+  if (v) return v === "yes";
+  if (globalPrivacyControl()) return false;
+  try {
+    const c = JSON.parse(read(REGION_KEY) || "null") as { ask?: boolean } | null;
+    return c ? c.ask === false : false;
+  } catch {
+    return false;
+  }
 }
 
 export function setConsent(value: "yes" | "no") {
@@ -150,6 +181,11 @@ type TcfApi = (cmd: string, version: number, cb: (d: TcData, ok: boolean) => voi
 type GoogleFc = { callbackQueue?: (() => void)[]; showRevocationMessage?: () => void };
 
 let cmpOn = false;
+
+/** Google's consent message is running on this page (it decides ad personalisation itself). */
+export function cmpRunning(): boolean {
+  return cmpOn;
+}
 
 /**
  * Loads Google's consent message (its consent-only tag, so it also asks on pages without ads) and follows the choice:

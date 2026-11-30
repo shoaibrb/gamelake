@@ -6,6 +6,7 @@
  * never loads unless Admin › Ads has that kind of page and that spot on, the page's language is on and the page isn't
  * excluded (src/lib/adSettings.ts). Never inside games, on the home page, in embeds or in the app.
  */
+import { adsPersonal, cmpRunning } from "@/lib/consent";
 import { useEffect, useRef, type ReactNode } from "react";
 import { adPath, type AdSlot, type GameSlot, type GuideSlot } from "@/lib/adSettings";
 import { useGuideAdSettings } from "@/lib/siteConfig";
@@ -38,6 +39,12 @@ let scriptFor = "";
 function loadScript(client: string) {
   if (scriptFor === client) return;
   scriptFor = client;
+  // our own notice's choice (Türkiye, Brazil, elsewhere): no "yes" to personalised ads = ads without profiling cookies
+  if (!cmpRunning() && !adsPersonal()) {
+    const w = window as unknown as { adsbygoogle: unknown[] & { requestNonPersonalizedAds?: number } };
+    w.adsbygoogle = w.adsbygoogle || [];
+    w.adsbygoogle.requestNonPersonalizedAds = 1;
+  }
   const el = document.createElement("script");
   el.async = true;
   el.crossOrigin = "anonymous";
