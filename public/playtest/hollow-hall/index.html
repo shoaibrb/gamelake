@@ -49,6 +49,50 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .go:focus-visible,.mode:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 .go[disabled]{opacity:.6;cursor:wait}
 .small{font-size:12px;color:#5b5145;margin:10px 0 0}
+#stepN{font:800 11px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-right:6px}
+#stepBanner{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:5;pointer-events:none;opacity:0;transition:opacity .6s;text-align:center;background:rgba(10,8,6,.78);border:1px solid rgba(217,207,182,.35);padding:14px 22px;border-radius:6px;max-width:min(560px,88vw);color:var(--bone)}
+#stepBanner small{display:block;font:800 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+#stepBanner b{display:block;font:28px "Special Elite",monospace;margin:4px 0}
+#stepBanner span{font:15px Figtree,sans-serif;opacity:.9}
+#coach{position:fixed;left:50%;top:max(96px,calc(env(safe-area-inset-top) + 84px));transform:translateX(-50%);z-index:5;pointer-events:none;background:rgba(217,207,182,.94);color:#1b1712;font:600 15px/1.4 Figtree,sans-serif;padding:10px 16px;border-radius:6px;max-width:min(520px,90vw);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#coach small{display:block;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b2316;margin-bottom:2px}
+#dots{position:fixed;inset:0;pointer-events:none;z-index:3}
+#dots i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid rgba(243,234,212,.9);box-shadow:0 0 8px rgba(243,234,212,.6);animation:dotp 1.6s ease-in-out infinite}
+#dots i.on{background:var(--amber);border-color:var(--amber);width:14px;height:14px;margin:-7px 0 0 -7px}
+@keyframes dotp{50%{opacity:.45}}
+.rules{margin:0 0 12px;padding:10px 12px;background:rgba(27,23,18,.08);border-left:3px solid #6b2316;font-size:14px}
+.rules p{margin:4px 0}.rules > b{display:block;margin-bottom:4px}
+
+#gate,#gateYoung{z-index:12;background:#050403}#gateYoung{align-items:center !important}
+#gate .note{width:min(760px,100%);transform:none;padding:22px 24px 16px;font-family:Figtree,sans-serif}
+#gate,#gateYoung{align-items:start;padding-top:max(40px,env(safe-area-inset-top))}
+#gate h1,#gateYoung h1{font-family:"Special Elite",monospace}
+.gHead{display:flex;align-items:center;gap:14px;margin:0 0 4px}
+.gEnd{position:relative;bottom:-16px;margin:0 -24px -16px;padding:10px 24px 14px;background:#d9cfb6;box-shadow:0 -10px 16px -8px rgba(60,40,15,.35)}
+.gEnd .ageRow{margin-bottom:10px}
+.gEnd{bottom:auto;margin:0;padding:0;box-shadow:none;background:none}
+@media (max-width:699px){.gEnd{position:sticky;bottom:-16px;margin:0 -24px -16px;padding:10px 24px 14px;background:#d9cfb6;box-shadow:0 -10px 16px -8px rgba(60,40,15,.35)}}
+.gHead h1{margin:0}
+.age{flex:none;display:grid;place-items:center;width:64px;height:64px;border:4px solid #6b2316;border-radius:8px;color:#6b2316;font:900 26px Figtree,sans-serif;transform:rotate(-4deg)}
+.gLead{margin:2px 0 0;font-size:15px;color:#3a2f22}
+.gList{list-style:none;padding:0 !important;margin:12px 0 !important;display:grid;gap:10px 18px}
+@media (min-width:700px){.gList{grid-template-columns:1fr 1fr}.gList li:last-child{grid-column:1/-1}.opts{grid-template-columns:1fr 1fr}}
+.gList li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin:0 !important;font-size:14px;line-height:1.4;color:#3a2f22}
+.gList li i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1b1712;color:#f3ead4;font:800 15px Figtree,sans-serif}
+.gList li b{display:block;font-size:15px;color:#1b1712}
+.epi{margin:0 0 12px;padding:9px 12px;border:2px solid #6b2316;background:rgba(107,35,22,.08);font-size:13.5px;line-height:1.45;color:#2a2219}
+.epi b{display:block;font:800 14px Figtree,sans-serif;color:#6b2316;margin-bottom:2px}
+.opts{display:grid;gap:6px;margin:0 0 12px}
+.opt{display:flex;gap:10px;align-items:center;font:600 15px Figtree,sans-serif;cursor:pointer;min-height:40px}
+.opt input{width:22px;height:22px;accent-color:#1b1712;flex:none}
+.opt small{display:block;font-weight:400;font-size:13px;color:#4a3f31}
+.ageRow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;background:rgba(255,255,255,.35);margin:0 0 12px}
+.ageRow label{font:800 15px Figtree,sans-serif}
+.ageRow select{font:600 16px Figtree,sans-serif;padding:8px 10px;min-height:44px;border:2px solid #1b1712;border-radius:4px;background:#f3ead4;color:#1b1712}
+.ageRow span{font-size:13px;color:#4a3f31;flex-basis:100%}
+.go:disabled{opacity:.45;cursor:not-allowed}
+#gateYoung h1{font-size:30px}
+
 #ptBadge{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;pointer-events:none;font:700 11px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ffd9a8;background:rgba(120,20,10,.72);border:1px solid rgba(255,180,120,.45);padding:5px 10px;border-radius:3px}
 .bar{height:4px;background:#b9ad92;margin:0 0 12px}.bar i{display:block;height:100%;width:0;background:#6b2316;transition:width .2s}
 #hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));pointer-events:none;z-index:5;font-weight:600;font-size:14px;text-shadow:0 1px 3px #000}
@@ -102,13 +146,13 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <script type="importmap">{"imports":{"three":"/playtest/hollow-hall/three/build/three.module.js","three/addons/":"/playtest/hollow-hall/three/jsm/"}}</script>
 </head>
 <body>
-<div id="ptBadge" aria-label="Playtest build">PLAYTEST · v36</div>
+<div id="ptBadge" aria-label="Playtest build">PLAYTEST · v38</div>
 <canvas id="c"></canvas>
 <div id="vig"></div><div id="flash"></div><div id="black"></div>
 <div id="cross"></div>
-<div id="hud"><div class="chip goal"><span id="fuses">Fuses <b>0</b>/3</span><span id="goal"></span><i id="arrow" hidden>➤</i></div><div class="chip"><span id="tool">Torch</span><div class="batt"><i id="batt"></i></div><span id="film"></span><span id="cells"></span></div></div>
+<div id="hud"><div class="chip goal"><span id="stepN"></span><span id="fuses">Fuses <b>0</b>/3</span><span id="goal"></span><i id="arrow" hidden>➤</i></div><div class="chip"><span id="tool">Torch</span><div class="batt"><i id="batt"></i></div><span id="film"></span><span id="cells"></span></div></div>
 <div id="prompt" hidden></div>
-<div id="roomName"></div>
+<div id="roomName"></div><div id="stepBanner" aria-live="polite"></div><div id="coach" hidden></div><div id="dots"></div>
 <div id="flinch"></div><div id="slats"></div>
 <div id="mapWrap" hidden><canvas id="mapC" width="920" height="600"></canvas><p>Evacuation plan · <b>M</b> or tap MAP to close</p></div>
 <div id="msg"></div>
@@ -120,31 +164,46 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <h1>Hollow Hall</h1><p class="sub">Your little sister Ellie went into St. Agatha’s on a dare. She never came out.</p><p class="letter">Pushed under your door this morning, in her handwriting: <i>“He makes us play the game. Don’t let him finish his rounds.”</i></p>
 <div class="modes" role="group" aria-label="Mode">
 <button class="mode" id="mSolo" aria-pressed="true"><b>Solo</b>Torch and camera, both yours.</button>
-<button class="mode" id="mDuo" aria-pressed="false"><b>Duo</b>Mia comes with you (a bot here; a friend online).</button>
+<button class="mode" id="mDuo" aria-pressed="false"><b>Duo</b>Mia comes with you and helps.</button>
 </div>
 <ul>
-<li>Get the power back (3 fuses), find his office, play his rounds, then go down to find her. Expect a long night: 15 minutes or more.</li>
-<li>The dummies only move in the dark. The caretaker shows only on film, until you photograph him.</li>
-<li>The girl in white is blind: walk, don't run. If something on the ceiling runs from your light, let it go.</li>
+<li><b>Your night, in order:</b> get the power back (3 fuses), find Mr. Hollow's office, play his four rounds, go down to the cellar, get out. Your next step is always top left, with an arrow. Expect 15 minutes or more.</li>
+</ul>
+<div class="rules"><b>Four things live here. Each has one rule:</b>
+<p><i>The dummies</i> only move in the dark. <b>Keep your torch on them.</b></p>
+<p><i>The girl in white</i> is blind. <b>Walk, don't run.</b></p>
+<p><i>The thing on the ceiling</i> hates light. <b>Never shine on it: look away.</b></p>
+<p><i>Mr. Hollow</i> is only seen through the camera. <b>Photograph him.</b></p></div>
+<ul>
 <li><span class="pc">WASD · mouse · Shift run · C crouch · Tab checklist · F torch · R new battery · Q camera · click photo · E use · M map</span><span class="ph">Left thumb moves · drag to look · buttons on the right</span></li>
 </ul>
 <div class="bar"><i id="load"></i></div>
 <button class="go" id="play" disabled>Loading the school…</button>
 <button class="go alt" id="cast" disabled>Meet the cast</button>
-<p class="small">GameLake playtest · headphones on · 13+</p>
+<p class="small">GameLake playtest · headphones on · 13+ · horror, jump scares, flashing light</p>
 </div></div>
-<div class="card" id="warn" style="background:#050403" role="dialog" aria-modal="true" aria-labelledby="warnT"><div class="note">
-<h1 id="warnT">Before you go in</h1>
-<p class="sub">Hollow Hall is a horror game. It is an early playtest, not finished.</p>
-<ul>
-<li>Sudden jumpscares and loud, sudden sounds.</li>
-<li>Flashing lightning and flickering lights. If you have photosensitive epilepsy, please don't play.</li>
-<li>Dark themes: a missing child, frightening creatures, being caught (no blood or gore).</li>
-<li>For ages 13 and up. Take a break whenever you need one.</li>
+<div class="card" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="note">
+<div class="gHead"><div class="age" aria-label="Ages 13 and up">13+</div><div><h1 id="gateT">Before you go in</h1><p class="gLead">Hollow Hall is a horror game. Please read this first.</p></div></div>
+<ul class="gList">
+<li><i aria-hidden="true">!</i><span><b>Jump scares and sudden loud sounds</b>Creatures appear in your face with a scream. Keep the volume at a level that is comfortable for you.</span></li>
+<li><i aria-hidden="true">⚡</i><span><b>Flashing light</b>Lightning flashes through the windows, and your camera flashes when you take a photo.</span></li>
+<li><i aria-hidden="true">☠</i><span><b>Frightening creatures, being chased and caught</b>No blood or gore, but being caught is shown up close.</span></li>
+<li><i aria-hidden="true">✉</i><span><b>Dark themes</b>The story is about a missing child in an abandoned school.</span></li>
+<li><i aria-hidden="true">↻</i><span><b>Motion</b>A first-person camera that sometimes turns on its own. Take a break if you feel unwell.</span></li>
 </ul>
-<button class="go" id="warnOk">I understand, continue</button>
-<a class="go alt" href="/" style="text-align:center;text-decoration:none;box-sizing:border-box">Take me back to GameLake</a>
-<p class="small">GameLake playtest · tell us what broke: hello@gamelake.com</p>
+<div class="epi"><b>Photosensitive seizure warning</b>A very small number of people may have a seizure when they see certain flashing lights or patterns, even with no history of epilepsy. If you or anyone in your family has epilepsy, speak to a doctor before playing. Stop at once if you feel dizzy, have blurred vision, eye or muscle twitches, or any loss of awareness.</div>
+<div class="opts" role="group" aria-label="Comfort options">
+<label class="opt"><input type="checkbox" id="calmFlash"><span>Reduce flashing<small>Softer, single lightning flashes and a dimmer camera flash.</small></span></label>
+<label class="opt"><input type="checkbox" id="calmScare"><span>Quieter scares<small>Screams and stingers play at half volume.</small></span></label>
+</div>
+<div class="gEnd"><div class="ageRow"><label for="gateYear">Year you were born</label><select id="gateYear"><option value="">Choose…</option></select><span id="gateKnown">Hollow Hall is for players 13 and older.</span></div>
+<button class="go" id="gateOk" disabled>I understand, continue</button>
+<a class="go alt" href="https://gamelake.com/" style="text-align:center;text-decoration:none;box-sizing:border-box">Take me back to GameLake</a>
+</div><p class="small">Early playtest: unfinished, so things may break. Take a break whenever you need one. Tell us what broke: hello@gamelake.com</p>
+</div></div>
+<div class="card" id="gateYoung" hidden role="dialog" aria-modal="true" aria-labelledby="gateYT"><div class="note">
+<h1 id="gateYT">This one isn't for you yet</h1><p class="sub">Hollow Hall is for players 13 and older.</p><p class="gLead">GameLake has hundreds of other games to play right now.</p>
+<a class="go" href="https://gamelake.com/" style="text-align:center;text-decoration:none;box-sizing:border-box;margin-top:14px">Back to GameLake</a>
 </div></div>
 <div class="card" id="pz" hidden><div class="note pz"><h2 id="pzT"></h2><div id="pzB"></div><button class="go alt" id="pzX">Close</button></div></div>
 <div class="card" id="over" hidden><div class="note"><h1 id="overT">It got you.</h1><p class="sub" id="overS"></p><button class="go" id="again">Try again</button><button class="go alt" id="menu">Back to the notice</button></div></div>
@@ -819,7 +878,7 @@ function duck(on, snap) { // dread: the house keeps going but goes muffled and f
 }
 // the reveal: one deep hit you feel in your chest, a low swell of strings, and your body flinches
 function reveal(scream) { duck(false, true); sfx.stinger(); kick = 1; if (scream && time - lastShriek > 3) { lastShriek = time; sfx.shriek(); } } // a scream only when something is in your face
-let outIn = null, outEnd = null, vconv = null;
+let outIn = null, outEnd = null, vconv = null, scareOut = null; // scareOut: screams and stingers (half volume with Quieter scares)
 function buildOut() { // master -> gentle compressor -> soft lowpass -> limiter -> speakers. Rebuilt if it ever stalls (see the watchdog at the end)
   if (outIn) { try { master.disconnect(outIn); } catch (e) {} try { outEnd.disconnect(); } catch (e) {} }
   const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.15; lim.connect(ac.destination);
@@ -835,7 +894,7 @@ function healMix() { // filters and the reverb keep state: one broken sample (Na
 }
 function audioInit() {
   ac = new (window.AudioContext || window.webkitAudioContext)();
-  master = ac.createGain(); master.gain.value = 1; buildOut();
+  master = ac.createGain(); master.gain.value = 1; buildOut(); scareOut = ac.createGain(); scareOut.gain.value = calmScare ? 0.3 : 0.6; scareOut.connect(master);
   const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nb.getChannelData(0); let b0 = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = 0.97 * b0 + 0.03 * w; d[i] = w * 0.4 + b0 * 2; }
   ac._noise = nb;
   ac._creak = []; CREAK_MP3.forEach((b64, i) => { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k); ac.decodeAudioData(u8.buffer).then((b) => { ac._creak[i] = b; }).catch(() => {}); });
@@ -858,10 +917,11 @@ function audioInit() {
   air.connect(al); al.connect(ah); ah.connect(ag); ag.connect(amb); air.start();
 }
 const oneOf = (...n) => n[(Math.random() * n.length) | 0];
+const LOUD = new Set(['hscream1', 'hscream2', 'sscreech1', 'sscreech2', 'hgroan1', 'hgroan2', 'hbreath1', 'hbreath2', 'hwhisper', 'pant', 'giggle1', 'giggle2', 'whispers', 'isgone', 'hum']); // the recorded voices came in far too loud (playtesters, 30 Nov)
 function smp(name, o = {}) { // play a recorded sound; returns the source (null if it isn't loaded yet, so callers can fall back)
   if (!ac || !ac._s) return null; const b = ac._s[name]; if (!b) return null;
   const src = ac.createBufferSource(); src.buffer = b; src.playbackRate.value = o.rate ?? (0.95 + Math.random() * 0.1); src.loop = !!o.loop;
-  const g = ac.createGain(); g.gain.value = o.gain ?? 0.8; src.connect(g); g.connect(o.out || (o.p ? at3(o.p.x, o.y ?? 1.4, o.p.z) : master));
+  const g = ac.createGain(); g.gain.value = (o.gain ?? 0.8) * (LOUD.has(name) ? 0.45 : 1); src.connect(g); g.connect(o.out || (o.p ? at3(o.p.x, o.y ?? 1.4, o.p.z) : master));
   const off = o.slice ? Math.random() * Math.max(0, b.duration - o.slice) : 0; const t0 = ac.currentTime + (o.when || 0);
   if (o.slice) { src.start(t0, off, o.slice); g.gain.setValueAtTime(g.gain.value, t0 + o.slice - 0.12); g.gain.linearRampToValueAtTime(0.0001, t0 + o.slice); } else src.start(t0);
   src._g = g; return src;
@@ -914,14 +974,14 @@ const sfx = {
   pick: () => { burst(0.05, 900, 0.05, 'lowpass', 1, 0, null, 0.01); tone(420, 380, 0.12, 0.025, 'sine', 0.02, null, 0.01); },
   // the reveal: a cold breath of air and a low, sinking moan. No bang
   stinger: () => { // the reveal: a real low impact with its own room tail (no pitch sweep: that read as a cartoon 'boing')
-    const hb = ac._hit && ac._hit[(Math.random() * ac._hit.length) | 0]; if (hb) { const s3 = ac.createBufferSource(); s3.buffer = hb; s3.playbackRate.value = 0.94 + Math.random() * 0.1; const g3 = ac.createGain(); g3.gain.value = 0.95; s3.connect(g3); g3.connect(master); s3.start(); burst(0.35, 160, 0.3, 'lowpass', 0.7, 0, null, 0.006); return; }
+    const hb = ac._hit && ac._hit[(Math.random() * ac._hit.length) | 0]; if (hb) { const s3 = ac.createBufferSource(); s3.buffer = hb; s3.playbackRate.value = 0.94 + Math.random() * 0.1; const g3 = ac.createGain(); g3.gain.value = 0.95; s3.connect(g3); g3.connect(scareOut || master); s3.start(); burst(0.35, 160, 0.3, 'lowpass', 0.7, 0, null, 0.006); return; }
     tone(64, 33, 1.6, 0.85, 'sine', 0, null, 0.01); tone(96, 48, 0.9, 0.25, 'triangle', 0, null, 0.01); burst(0.45, 150, 0.55, 'lowpass', 0.7, 0, null, 0.008);
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(master); lp.connect(verb);
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(scareOut || master); lp.connect(verb);
     for (const [f, w] of [[65.4, 0], [69.3, 0.03], [98, 0.05], [103.8, 0.07], [130.8, 0.1]]) tone(f, f * 0.985, 2.8, 0.05, 'sawtooth', w, lp, 0.06);
   },
   shriek: () => { // a real scream, pitched down so it isn't human, right in your face
-    const sb = ac._shriek && ac._shriek.filter(Boolean); if (sb && sb.length) { const s3 = ac.createBufferSource(); s3.buffer = sb[(Math.random() * sb.length) | 0]; s3.playbackRate.value = 0.92 + Math.random() * 0.14; const g3 = ac.createGain(); g3.gain.value = 0.9; s3.connect(g3); g3.connect(master); g3.connect(verb); s3.start(); return; }
-    const t = ac.currentTime, lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.connect(master); lp.connect(verb);
+    const sb = ac._shriek && ac._shriek.filter(Boolean); if (sb && sb.length) { const s3 = ac.createBufferSource(); s3.buffer = sb[(Math.random() * sb.length) | 0]; s3.playbackRate.value = 0.92 + Math.random() * 0.14; const g3 = ac.createGain(); g3.gain.value = 0.9; s3.connect(g3); g3.connect(scareOut || master); g3.connect(verb); s3.start(); return; }
+    const t = ac.currentTime, lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.connect(scareOut || master); lp.connect(verb);
     const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(190, t + 1.1);
     const vib = ac.createOscillator(); vib.frequency.value = 9; const vg = ac.createGain(); vg.gain.value = 22; vib.connect(vg); vg.connect(o.frequency);
     const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 1.4; const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
@@ -978,7 +1038,7 @@ const sfx = {
     const cr = ac.createOscillator(); cr.type = 'sawtooth'; cr.frequency.setValueAtTime(140, t); cr.frequency.linearRampToValueAtTime(90, t + len); const cf = ac.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 600; cf.Q.value = 8; const cg = ac.createGain(); cg.gain.value = 0.18; cr.connect(cf); cf.connect(cg); cg.connect(am); cr.start(t); cr.stop(t + len + 0.1);
   },
   thunder: (delay) => { burst(3.5, 120, 0.9, 'lowpass', 1, delay, null, 0.25); burst(1.2, 400, 0.3, 'lowpass', 1, delay); },
-  hit: () => { const hb = ac._hit && ac._hit[(Math.random() * ac._hit.length) | 0]; if (hb) { const s3 = ac.createBufferSource(); s3.buffer = hb; const g3 = ac.createGain(); g3.gain.value = 0.95; s3.connect(g3); g3.connect(master); s3.start(); return; } tone(55, 32, 1.6, 0.5, 'sine', 0, null, 0.03); burst(1.0, 260, 0.35, 'lowpass', 1, 0, null, 0.04); },
+  hit: () => { const hb = ac._hit && ac._hit[(Math.random() * ac._hit.length) | 0]; if (hb) { const s3 = ac.createBufferSource(); s3.buffer = hb; const g3 = ac.createGain(); g3.gain.value = 0.95; s3.connect(g3); g3.connect(scareOut || master); s3.start(); return; } tone(55, 32, 1.6, 0.5, 'sine', 0, null, 0.03); burst(1.0, 260, 0.35, 'lowpass', 1, 0, null, 0.04); },
   power: () => { smp('fluor', { gain: 0.45, rate: 1 }); burst(0.03, 1000, 0.12, 'bandpass', 3, 0, null, 0.003); tone(55, 60, 2.4, 0.08, 'sine', 0.1, null, 0.6); }, // a heavy switch, then the low hum of power coming back
 };
 function listen() {
@@ -1173,7 +1233,7 @@ function reset() {
   stuckFoot = false; viewLock = false; blackT = 0; mapOn = false; $('mapWrap').hidden = true; roomWas = null; hid = null; $('slats').classList.remove('on'); kick = 0; time = 0; quiet = 0; closeCall = false; stutter = 0; scare = null; seed = 7; visitedClass = classTurned = hushSeen = careTold = spindleTold = false; noise = null;
   for (const L of lamps) { L.on = 1; L.base = L.b0; } for (const d of doors) setDoor(d, true);
   camera.fov = 66; camera.updateProjectionMatrix(); camera.layers.disable(LAYER_FILM); $('black').style.opacity = 0; photoFlash.intensity = 0;
-  exitDoor.visible = true; makeFuses(); spawn(); storyReset(); updHud();
+  exitDoor.visible = true; makeFuses(); spawn(); storyReset(); coachI = 0; coachT = 0; coachMoved = 0; coachFrom = null; coachUsed = false; coachMap = false; phaseWas = -1; updHud();
 }
 function yawOff() { return Math.max(-0.45, Math.min(0.45, angDiff(yaw, hid ? hid.ry : yaw))); }
 function hideIn(L) { // into the locker: through the slats you see a strip of the hall
@@ -1193,11 +1253,16 @@ function goalText() {
   if (ST.step === 1) return ST.office ? ['Mr. Hollow’s office is open. Look on his desk.', V(cx(33), 0, cz(24))] : ST.taken.okey ? ['Unlock Mr. Hollow’s office, off the back corridor', V(cx(32), 0, cz(21))] : ['The office is locked. Find a key: the nurse kept spares, in the infirmary', V(cx(28) - 0.4, 0, cz(15))];
   if (have > 0 && have + inBox >= 3) return ['Fit the fuses: boiler room, east end of the hall', boxP];
   if (have > 0) return [`Find ${3 - have - inBox} more, or fit ${have === 1 ? 'this one' : 'these'} in the boiler room`, boxP];
-  return [`Find ${3 - inBox} fuse${3 - inBox === 1 ? '' : 's'}: one in each wing`, null];
+  const nf = fuses.filter((f) => !f.got).sort((a, b) => a.m.position.distanceTo(player) - b.m.position.distanceTo(player))[0];
+  return [`Find ${3 - inBox} fuse${3 - inBox === 1 ? '' : 's'}: one in each wing. The arrow points to the nearest`, nf ? nf.m.position : null];
 }
-const boxP = V(cx(BOX.x) - 0.9, 0, cz(BOX.y));
+const boxP = V(cx(BOX.x) - 0.9, 0, cz(BOX.y)); let goalTgt = null;
+const PHASES = ['Get the power back', 'Find the office key', 'Search Mr. Hollow’s office', 'Play his four rounds', 'Open the trapdoor', 'Find what Ellie left', 'Get out'];
+function phase() { if (!ST) return 0; const s = ST.step; return s === 0 ? 0 : s === 1 ? (ST.taken.okey ? 2 : 1) : s === 2 ? (rounds() === 4 ? 4 : 3) : s === 3 ? 4 : s === 4 ? 5 : 6; }
+let phaseWas = -1, bannerT = 0;
+function stepBanner(n, gt) { const el = $('stepBanner'); el.innerHTML = `<small>Step ${n + 1} of ${PHASES.length}</small><b>${PHASES[n]}</b><span>${gt}</span>`; el.style.opacity = 1; clearTimeout(bannerT); bannerT = setTimeout(() => { el.style.opacity = 0; }, 5200); sfx.click(); }
 function updHud() {
-  const [gt, tgt] = goalText(); $('goal').textContent = gt;
+  const [gt, tgt] = goalText(); $('goal').textContent = gt; const ph = phase(); if (ph !== phaseWas && state === 'play') { if (phaseWas >= 0 || time < 3) stepBanner(ph, gt); phaseWas = ph; } $('stepN').textContent = `Step ${ph + 1}/${PHASES.length}`; goalTgt = tgt;
   if (tgt) { const ang = Math.atan2(tgt.x - player.x, tgt.z - player.z), rel = angDiff(ang, Math.atan2(-Math.sin(yaw), -Math.cos(yaw))); $('arrow').hidden = false; $('arrow').style.transform = `rotate(${(-rel * 180 / Math.PI - 90).toFixed(0)}deg)`; } else $('arrow').hidden = true;
   $('fuses').innerHTML = !ST || ST.step === 0 ? `Fuses <b>${have + inBox}</b>/3` : ST.step === 2 ? `Rounds <b>${rounds()}</b>/4` : ST.step >= 5 ? '<b>The key</b>' : ''; $('cells').innerHTML = ST ? `Batteries <b>${ST.cells}</b>` : ''; $('batt').style.width = Math.round(battery * 100) + '%';
   $('tool').textContent = tool === 'camera' ? 'Camera' : 'Torch'; $('film').innerHTML = mode === 'solo' ? `Film <b>${film}</b>` : '';
@@ -1221,7 +1286,7 @@ function takePhoto(from, dir, who) { // from: eye position; dir: look direction 
   for (let y = 0; y < 240; y++) { const src = (239 - y) * 1280, dst = y * 1280; for (let i = 0; i < 1280; i++) pimg.data[dst + i] = (i & 3) === 3 ? 255 : GAMMA[pix[src + i]]; }
   pctx.putImageData(pimg, 0, 0);
   if (keep) { C0.ch.root.position.copy(keep.p); C0.ch.root.rotation.y = keep.r; C0.ch.root.visible = keep.v; for (const [o3, m3] of keep.l) o3.layers.mask = m3; polaroidT = 4; setTimeout(() => say('<i>He is in the photo. Right in front of you. There is nothing there.</i>', 4), 900); setTimeout(() => { if (state === 'play') { careGroan(V(player.x + Math.sin(yaw) * 1.2, 0, player.z + Math.cos(yaw) * 1.2)); stutter = 0.4; } }, 3200); }
-  flashT = 0.12; $('flash').style.opacity = who === 'me' ? 0.85 : 0.45; sfx.shutter();
+  flashT = 0.12; $('flash').style.opacity = (who === 'me' ? 0.85 : 0.45) * (calmFlash ? 0.3 : 1); sfx.shutter();
   const h = 2 + Math.floor(time / 60), m = (14 + Math.floor(time)) % 60;
   $('photoT').textContent = `${h}:${String(m).padStart(2, '0')} am`; $('polaroid').classList.add('on'); polaroidT = touch ? 1.8 : 2.6;
   // what the film caught
@@ -1315,7 +1380,7 @@ function tick(dt) {
   }
   if (!prompt) for (const d of doors) {
     const dp = V(cx(d.x), 0, cz(d.y)); const dd = player.distanceTo(dp);
-    if (dd < 1.9 && dd > 0.4 && (look.x * (dp.x - player.x) + look.z * (dp.z - player.z)) / dd > 0.5) {
+    if (dd < 2.2 && dd > 0.35 && (look.x * (dp.x - player.x) + look.z * (dp.z - player.z)) / dd > 0.35) {
       if (d.locked) { const k = d === officeDoor && ST.taken.okey; prompt = k ? (touch ? 'Tap USE to unlock' : 'E  Unlock') : 'Locked'; if (useHit) { useHit = false; if (k) { d.locked = false; ST.office = true; setDoor(d, true); sfx.keys(dp); sfx.door(dp, false); saveCP(); } else { burst(0.14, 280, 0.14, 'lowpass', 1, 0, at3(dp.x, 1, dp.z), 0.004); burst(0.1, 260, 0.1, 'lowpass', 1, 0.16, at3(dp.x, 1, dp.z), 0.004); if (d === officeDoor) say(ST.step >= 1 ? 'Locked. <i>The nurse kept spare keys.</i>' : 'Locked.', 2.2); } } break; }
       prompt = d.shut ? (touch ? 'Tap USE to open' : 'E  Open') : (touch ? 'Tap USE to close' : 'E  Close');
       if (useHit) { setDoor(d, d.shut); sfx.door(dp, !d.shut); noise = { p: dp, r: 9, t: time }; useHit = false; }
@@ -1325,7 +1390,7 @@ function tick(dt) {
   if (ST.step === 0 && (boxSparkT -= dt) <= 0) { boxSparkT = 3 + Math.random() * 4; if (player.distanceTo(boxP) < 26) { const o = at3(boxP.x + 0.6, 1.4, boxP.z); burst(0.025, 1100, 0.05, 'bandpass', 4, 0, o, 0.003); burst(0.02, 900, 0.035, 'bandpass', 4, 0.09, o, 0.003); } boxLamp.intensity = 4; }
   boxLamp.intensity += ((ST.step > 0 ? 0 : 1.4 + Math.random() * 0.4) - boxLamp.intensity) * Math.min(1, dt * 6);
   { const dg = storyTick(dt, look); if (state !== 'play') return; storyDanger = dg; }
-  useTap = useHit; $('prompt').textContent = prompt; $('prompt').hidden = !prompt; useHit = false;
+  useTap = useHit; $('prompt').textContent = prompt; $('prompt').hidden = !prompt; guideTick(dt, prompt, useHit); useHit = false;
   updHud();
   let danger = storyDanger;
 
@@ -1346,7 +1411,7 @@ function tick(dt) {
         const P = ['reach', 'crouch_idle', 'attack', 'idle', 'scream'][(Math.random() * 5) | 0];
         a.ch.freezeAt(P, 0.25 + Math.random() * 0.5); sfx.settle(o);
         if (a.moved > 1.5 && seenMe) a.ch.root.rotation.y = Math.atan2(player.x - o.x, player.z - o.z) + (Math.random() - 0.5) * 0.3; // always turned to you
-        if (!A._taught && seenMe) { A._taught = true; say('It moved while you looked away. <i>Keep a light on it.</i>', 4.5); speak('leo', '…it moved.'); }
+        if (!A._taught && seenMe) { A._taught = true; say('The dummy moved in the dark. <i>Dummies: keep your torch on them.</i>', 4.5); speak('leo', '…it moved.'); }
       } else if (a.ch.cur && !a.ch.cur.paused) a.ch.cur.paused = true;
       a.moved = 0; continue;
     }
@@ -1451,7 +1516,7 @@ function tick(dt) {
   else if (Sp.mode === 'ceiling') {
     if (lit && sd < 12) { Sp.lit += dt; if (Sp.lit > 0.25 && !Sp.warn) { Sp.warn = true; Sp.ch.play('attack', 0.05, 1.6); sfx.rattle(so, 1.0); } // it notices your light: the head snaps round
       if (Sp.lit > 1.1) { // you kept the light on it: it drops to the floor and comes for you
-        if (!spindleTold) { spindleTold = true; say('<i>Don’t look at it. Look away!</i>', 3); }
+        if (!spindleTold) { spindleTold = true; say('<i>The thing on the ceiling:</i> never shine on it. <b>Look away!</b>', 3); }
         so.y = 0; Sp.ch.root.rotation.z = 0; faceTo(Sp.ch, player); Sp.mode = 'charge'; Sp.t = 0; Sp.away = 0; Sp.lit = 0; Sp.warn = false; Sp.cache = {}; Sp.ch.play('crawl', 0.05, 2.2);
         smp(oneOf('sscreech1', 'sscreech2'), { p: so, y: 0.6, gain: 1.0 }) || sfx.rattle(so, 1.2); smp('pant', { p: so, y: 0.5, slice: 3.5, gain: 0.9 }); if (mia) say('<i>Mia:</i> “Don’t look at it!”', 2); } }
     else { Sp.lit = Math.max(0, Sp.lit - dt); if (Sp.lit <= 0) Sp.warn = false; if (sd < 2.2 && scareNow('hang')) { /* you walked under it: its head comes down to meet you */ } else if (sd < 2.2) { // you came under it: it scurries off across the ceiling
@@ -1838,6 +1903,8 @@ function drawMap() {
   const px = ox + player.x / C * k, py = oy + player.z / C * k, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
   x.fillStyle = '#a8321f'; x.beginPath(); x.moveTo(px + fx * k * 0.9, py + fz * k * 0.9); x.lineTo(px - fz * k * 0.45 - fx * k * 0.3, py + fx * k * 0.45 - fz * k * 0.3); x.lineTo(px + fz * k * 0.45 - fx * k * 0.3, py - fx * k * 0.45 - fz * k * 0.3); x.fill();
   x.font = '15px "Special Elite", monospace'; x.fillText('YOU ARE HERE', px, py - k * 0.8);
+  if (goalTgt && (goalTgt.x / C >= X0 - 1) && (goalTgt.x / C <= X1 + 1)) { const gx = ox + goalTgt.x / C * k, gy = oy + goalTgt.z / C * k; x.strokeStyle = '#a8321f'; x.lineWidth = 3; x.beginPath(); x.arc(gx, gy, k * 0.9, 0, 7); x.stroke(); x.fillStyle = '#a8321f'; x.font = `bold ${Math.round(k * 1.1)}px Figtree, sans-serif`; x.fillText('★', gx, gy + k * 0.38); x.font = 'bold 14px Figtree, sans-serif'; x.fillText('GO HERE', gx, gy - k * 1.1); }
+  x.fillStyle = '#1b1712'; x.textAlign = 'left'; x.font = '15px Figtree, sans-serif'; x.fillText(`Step ${phase() + 1}/${PHASES.length} · ${PHASES[phase()]}: ${goalText()[0]}`.slice(0, 110), 20, cv.height - 14);
 }
 let roomWas = null;
 function roomTick() { const r = g[cell(player).y]?.[cell(player).x]; if (r && r !== roomWas && ROOM[r] && r !== 'D') { roomWas = r; if (r !== '.') { const el = $('roomName'); el.textContent = ROOM[r].replace(/^the /, 'The '); el.style.opacity = 1; clearTimeout(roomTick.t); roomTick.t = setTimeout(() => { el.style.opacity = 0; }, 2200); } } if (mapOn) drawMap(); }
@@ -1923,7 +1990,7 @@ function scareTick(dt) {
   yaw = s.yaw0 + angDiff(wantYaw, s.yaw0) * e + (Math.random() - 0.5) * shake; pitch = s.pitch0 + (wantPitch - s.pitch0) * e + (Math.random() - 0.5) * shake;
   camera.fov += ((s.t < 0.5 ? s.fov0 + 6 : 44) - camera.fov) * Math.min(1, dt * (s.t < 0.5 ? 8 : 14)); camera.updateProjectionMatrix();
   torchOn = s.t < 1.3 ? !(s.t > 0.15 && s.t < 0.28) && (s.t < 0.9 || Math.random() < 0.7) : false; // one stutter before it comes, then a strobe on its face
-  if (s.t > 0.48 && !s.hit) { s.hit = true; sfx.hit(); kick = 1; lastShriek = time; const kk = s.kind; if (kk === 'hush') smp(oneOf('hscream1', 'hscream2'), { gain: 1.1 }); else if (kk === 'spin') smp(oneOf('sscreech1', 'sscreech2'), { gain: 1.1 }); else sfx.shriek(); const fl = $('scareFlash'); fl.style.transition = 'none'; fl.style.opacity = 1; setTimeout(() => { fl.style.transition = 'opacity .7s'; fl.style.opacity = 0.55; }, 60); }
+  if (s.t > 0.48 && !s.hit) { s.hit = true; sfx.hit(); kick = 1; lastShriek = time; const kk = s.kind; if (kk === 'hush') smp(oneOf('hscream1', 'hscream2'), { gain: 1.1, out: scareOut }); else if (kk === 'spin') smp(oneOf('sscreech1', 'sscreech2'), { gain: 1.1, out: scareOut }); else sfx.shriek(); const fl = $('scareFlash'); fl.style.transition = 'none'; fl.style.opacity = calmFlash ? 0.35 : 1; setTimeout(() => { fl.style.transition = 'opacity .7s'; fl.style.opacity = 0.55; }, 60); }
   if (s.t > 1.3 && !s.out) { s.out = true; const bl = $('black'); bl.style.transition = 'none'; bl.style.opacity = 1; $('scareFlash').style.opacity = 0; setTimeout(() => { bl.style.transition = ''; }, 50); } // a hard cut, not a fade
   if (s.t > 2.1) { scare = null; camera.fov = s.fov0; camera.updateProjectionMatrix(); lose(s.kind); }
 }
@@ -2010,12 +2077,40 @@ function storyTextures() { for (const t of [chalkFilm, hymnTex, chartTex, trapTe
 // ---------- the things you use: one list, checked every frame for the nearest one you face ----------
 const IT = [];
 const item = (o) => { IT.push(o); return o; };
+
+// ---- help for new players (playtesters, 30 Nov: "don't know what to do", "interacting is hard"): soft dots on things you can use, and a short coach at the start
+const dotEls = []; let coachI = 0, coachT = 0, coachMoved = 0, coachFrom = null, coachUsed = false, coachMap = false;
+const COACH = () => touch ? [
+  ['Move with your left thumb. Drag the screen to look around.', () => coachMoved > 3],
+  ['Your next step is top left. The ➤ arrow points the way.', () => coachT > 7],
+  ['Tap MAP. The ★ shows where to go next.', () => coachMap || coachT > 9],
+  ['Glowing dots mark things you can use. Walk up to one and tap USE.', () => coachUsed || coachT > 12],
+  ['The camera button takes photos. Only photos show Mr. Hollow.', () => coachT > 8],
+] : [
+  ['Move with W A S D. Look around with the mouse.', () => coachMoved > 3],
+  ['Your next step is top left. The ➤ arrow points the way. Tab lists every step.', () => coachT > 7],
+  ['Press M for the map. The ★ shows where to go next.', () => coachMap || coachT > 9],
+  ['Glowing dots mark things you can use. Walk up to one and press E.', () => coachUsed || coachT > 12],
+  ['Q switches to the camera, click takes a photo. Only photos show Mr. Hollow.', () => coachT > 8],
+];
+function guideTick(dt, prompt, used) {
+  if (state !== 'play') { $('coach').hidden = true; return; }
+  // coach
+  const C2 = COACH(); if (!coachFrom) coachFrom = player.clone(); coachMoved = Math.max(coachMoved, player.distanceTo(coachFrom)); if (mapOn) coachMap = true; if (used && prompt) coachUsed = true;
+  if (coachI < C2.length) { coachT += dt; const [txt, done] = C2[coachI]; const el = $('coach'); el.hidden = false; el.innerHTML = `<small>${coachI + 1} of ${C2.length}</small>${txt}`; if (coachT > 2.5 && done()) { coachI++; coachT = 0; } } else $('coach').hidden = true;
+  // dots on things you can use, within 5 m and in front of you
+  const look = V(-Math.sin(yaw), 0, -Math.cos(yaw)), near = itemNear(look); let n = 0; const W2 = innerWidth, H2 = innerHeight;
+  if (!mapOn) for (const it of IT) { if (n >= 8) break; const d = Math.hypot(it.p.x - player.x, it.p.z - player.z); if (d > 5 || d < 0.3) continue; if (!it.text()) continue; if (d > 1.2 && !los(player, it.p.clone().lerp(player, 0.6 / d))) continue; // never through a wall
+    const v = V(it.p.x, it.dotY ?? 1.0, it.p.z).project(camera); if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) continue;
+    const el = dotEls[n] || (dotEls[n] = $('dots').appendChild(document.createElement('i'))); el.style.display = ''; el.style.left = ((v.x + 1) / 2 * W2) + 'px'; el.style.top = ((1 - v.y) / 2 * H2) + 'px'; el.classList.toggle('on', it === near); n++; }
+  for (let i = n; i < dotEls.length; i++) dotEls[i].style.display = 'none';
+}
 function itemNear(look) {
   let best = null, bs = 9;
   for (const it of IT) {
-    const dx = it.p.x - player.x, dz = it.p.z - player.z, d = Math.hypot(dx, dz); if (d > (it.r || 1.4)) continue;
-    const f = d < 0.5 ? 1 : (dx * look.x + dz * look.z) / d; if (f < 0.25) continue;
-    const t = it.text(); if (!t) continue; const sc = d - f * 0.8; if (sc < bs) { bs = sc; best = it; }
+    const dx = it.p.x - player.x, dz = it.p.z - player.z, d = Math.hypot(dx, dz); if (d > (it.r || 1.4) * 1.35 + 0.2) continue; // generous: playtesters had to aim too exactly
+    const f = d < 0.7 ? 1 : (dx * look.x + dz * look.z) / d; if (f < 0.05) continue;
+    const t = it.text(); if (!t) continue; const sc = d * 0.6 - f * 1.4; if (sc < bs) { bs = sc; best = it; }
   }
   return best;
 }
@@ -2436,7 +2531,7 @@ function frame() {
     // sometimes, in that white instant, the empty room is full: all of them, standing, staring at you
     const F = A.flashers; if (F && time > 45 && Math.random() < 0.55 && !hid) { const look2 = V(-Math.sin(yaw), 0, -Math.cos(yaw)); let n = 0; for (const c3 of F.list) { const q = spotFor(look2, 4.5, 13, 1.0, false); if (!q || F.list.some((o3) => o3 !== c3 && o3.root.visible && o3.root.position.distanceTo(q) < 1.6)) continue; c3.root.position.copy(q); faceTo(c3, player); c3.freezeAt(['idle', 'reach', 'idle'][(Math.random() * 3) | 0], Math.random() * 0.4); c3.root.visible = true; centerOn(c3, q); n++; } if (n) { F.on = true; kick = Math.max(kick, 0.4); } } }
   { const F = A.flashers; if (F && F.on) { const vis = lightning > 0.25 || (lightning > 0.1 && lightning < 0.17); for (const c3 of F.list) if (c3.root.position.y > -50) c3.inner.visible = vis; if (lightning <= 0) { F.on = false; for (const c3 of F.list) { c3.root.visible = false; c3.inner.visible = true; } } } }
-  if (lightning > 0) { lightning -= dt; const k = lightning > 0.25 || (lightning > 0.1 && lightning < 0.17) ? 1 : 0; for (const l of moon) l.intensity = 2.2 + 30 * k; hemi.intensity = 0.2 + 7 * k; glassMat.color.setHex(k ? 0xffffff : 0x9fb8d8); if (k) camera.layers.enable(LAYER_FILM); else camera.layers.disable(LAYER_FILM); }
+  if (lightning > 0) { lightning -= dt; const k = calmFlash ? (lightning > 0.1 ? 0.22 : 0) : (lightning > 0.25 || (lightning > 0.1 && lightning < 0.17) ? 1 : 0); for (const l of moon) l.intensity = 2.2 + 30 * k; hemi.intensity = 0.2 + 7 * k; glassMat.color.setHex(k ? 0xffffff : 0x9fb8d8); if (k) camera.layers.enable(LAYER_FILM); else camera.layers.disable(LAYER_FILM); }
   else if (moon[0] && moon[0].intensity !== 2.2) { hemi.intensity = 0.2; for (const l of moon) l.intensity = 2.2; glassMat.color.setHex(0x9fb8d8); camera.layers.disable(LAYER_FILM); }
   if (scare?.kind === 'care' || (A.care && A.care.shown && state === 'play')) camera.layers.enable(LAYER_FILM); else if (lightning <= 0) camera.layers.disable(LAYER_FILM);
   if (lightning <= 0) hemi.intensity = below() ? 0.07 : 0.2; storyFrame(dt);
@@ -2494,8 +2589,20 @@ const begin = (cp) => {
   sfx.slam(); setTimeout(() => sfx.door(V(cx(EXIT.x), 0, cz(EXIT.y)), true), 60);
   say(mode === 'solo' ? 'The front door slammed behind you. <i>The power is out.</i> Three fuses, one in each wing, for the box in the boiler room.' : '<i>Mia:</i> “The door just… locked itself. OK. Three fuses, one in each wing. Fuse box is in the boiler room, east end. Stay close.”', 6);
 };
+
+// ---- the warnings and age check before the notice. Only "13 or older" / "under 13" is kept (gl-age, the same flag GameLake's own age check uses); the year itself is not kept
+let calmFlash = false, calmScare = false;
+{ const sel = $('gateYear'), Y = new Date().getFullYear(); for (let y = Y - 3; y > Y - 103; y--) { const o = document.createElement('option'); o.value = o.textContent = y; sel.appendChild(o); }
+  let known = null; try { known = localStorage.getItem('gl-age'); } catch (e) {}
+  if (known === '1') { $('gateYear').closest('.ageRow').hidden = true; $('gateOk').disabled = false; }
+  if (known === '2') { $('gate').hidden = true; $('gateYoung').hidden = false; }
+  sel.addEventListener('change', () => { $('gateOk').disabled = !sel.value; });
+  $('gateOk').addEventListener('click', () => {
+    if (known !== '1') { const ok = Y - +sel.value >= 13; try { localStorage.setItem('gl-age', ok ? '1' : '2'); } catch (e) {} if (!ok) { $('gate').hidden = true; $('gateYoung').hidden = false; return; } }
+    calmFlash = $('calmFlash').checked; calmScare = $('calmScare').checked; if (scareOut) scareOut.gain.value = calmScare ? 0.3 : 0.6;
+    $('gate').hidden = true; $('play').focus();
+  }); }
 $('play').addEventListener('click', () => begin());
-$('warnOk').addEventListener('click', () => { $('warn').remove(); $('play').focus(); });
 for (const ev of ['pointerdown', 'touchstart']) $('polaroid').addEventListener(ev, (e) => { $('polaroid').classList.remove('on'); polaroidT = 0; e.stopPropagation(); }, { passive: true });
 $('cast').addEventListener('click', castOpen);
 $('sPrev').addEventListener('click', () => castGo(-1)); $('sNext').addEventListener('click', () => castGo(1)); $('sClose').addEventListener('click', castClose);
