@@ -528,7 +528,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   it, `log` in the plugin), the pass card ("Hops has no move and passes", `passBy`; phones a line) and Undo / Resign / New game
   (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). Undo vs Hops goes back to before your last move,
   never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
-- Mancala "Village Rain on the mat" (30 Nov 2026, Shoaib approved the canvas "Mancala: start, game, online and chat",
+- Mancala "Village Rain on the mat" (30 Nov 2026, Shoaib approved the canvas "Mancala: start, game, online and chat"; upright only on phones, `UPRIGHT`,
   https://claude.ai/artifact/9uKmnizEFuAYhKxHhScfXt): room `flat`, own start screen `MancalaStart.tsx` (title, the board on its
   woven mat, brass Play = quick match or a local persona, the cream friend-code ticket, Friends here, Daily puzzle). The board is
   SVG drawn by `art.tsx` from the canvas's own numbers (`MancalaBoard`, display order: your pits 0–5 and store 6; Mancala.tsx turns
