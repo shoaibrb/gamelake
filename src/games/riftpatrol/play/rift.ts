@@ -1,5 +1,5 @@
-// A rift: a torn, swirling tear standing upright in the street, its jagged rim, the light it throws and the glow on the ground.
-// Cracks are the bright points on its rim the player shoots to seal it.
+// A rift: a torn, swirling tear standing in the street (or hanging in the sky), its jagged rim and the glow on the ground.
+// The light it throws comes from the game's small pool of lights (a fixed number, so no shader ever recompiles mid-run).
 import * as THREE from "three";
 
 const VERT = /* glsl */ `
@@ -27,29 +27,26 @@ void main() {
   gl_FragColor = vec4(c * uFade, 1.);
 }`;
 
-export type Crack = { pos: THREE.Vector3; mesh: THREE.Mesh; alive: boolean; born: number };
-
 export class Rift {
   group = new THREE.Group();
   mat: THREE.ShaderMaterial;
-  light: THREE.PointLight;
   rimMat: THREE.MeshBasicMaterial;
   glow: THREE.Mesh;
-  cracks: Crack[] = [];
-  /** 1 = open, falls to 0 when sealed */
-  open = 1;
-  /** how open the rift should be: each set of cracks shot closes it a little */
-  goal = 1;
+  /** 0 → 1 while it tears open, back to 0 when it seals */
+  open = 0;
   sealing = false;
+  /** the game's pooled light for this rift, if it got one */
+  light: THREE.PointLight | null = null;
   rim: THREE.Vector2[] = [];
-  private crackGeo = new THREE.OctahedronGeometry(0.22, 0);
-  private crackMat: THREE.MeshBasicMaterial;
 
   constructor(
     public at: THREE.Vector3,
     public r: number,
-    color: THREE.Color,
+    public color: THREE.Color,
     seed: number,
+    /** radians round the vertical (0 faces down the street); `flat` = a tear in the sky facing down */
+    public turn = 0,
+    public flat = false,
   ) {
     const n = 28;
     let s = seed;
@@ -58,7 +55,7 @@ export class Rift {
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2;
       const rr = r * (0.82 + 0.22 * rnd()) * (i % 2 ? 1 : 0.9);
-      const p = new THREE.Vector2(Math.cos(a) * rr, Math.sin(a) * rr * 1.25);
+      const p = new THREE.Vector2(Math.cos(a) * rr, Math.sin(a) * rr * (flat ? 1 : 1.25));
       this.rim.push(p);
       pts.push(p.x, p.y, 0);
     }
@@ -74,9 +71,9 @@ export class Rift {
       side: THREE.DoubleSide,
       fog: false,
     });
-    const disc = new THREE.Mesh(g, this.mat);
-    this.group.add(disc);
-    // jagged rim: a band between 0.97 and 1.07 of the outline
+    const face = new THREE.Group();
+    face.add(new THREE.Mesh(g, this.mat));
+    // jagged rim: a band between 0.97 and 1.08 of the outline
     const rp: number[] = [];
     const ri: number[] = [];
     this.rim.forEach((p) => rp.push(p.x * 0.97, p.y * 0.97, 0.01, p.x * 1.08, p.y * 1.08, 0.01));
@@ -88,11 +85,10 @@ export class Rift {
     rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3));
     rg.setIndex(ri);
     this.rimMat = new THREE.MeshBasicMaterial({ color: color.clone().lerp(new THREE.Color(1, 1, 1), 0.55), side: THREE.DoubleSide, fog: false });
-    this.group.add(new THREE.Mesh(rg, this.rimMat));
-    this.light = new THREE.PointLight(color, 9, r * 9, 1.4);
-    this.light.position.set(0, 0, 1);
-    this.group.add(this.light);
-    // glow on the ground in front
+    face.add(new THREE.Mesh(rg, this.rimMat));
+    if (flat) face.rotation.x = Math.PI / 2;
+    this.group.add(face);
+    // glow on the ground in front (or under a tear in the sky)
     const gc = document.createElement("canvas");
     gc.width = gc.height = 64;
     const cx = gc.getContext("2d")!;
@@ -107,64 +103,37 @@ export class Rift {
       new THREE.MeshBasicMaterial({ map: gt, color, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
     );
     this.glow.rotation.x = -Math.PI / 2;
-    this.glow.position.set(0, -at.y + 0.03, 0.6);
+    this.glow.position.set(0, -at.y + 0.03, flat ? 0 : 0.6);
     this.group.add(this.glow);
-    this.crackMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
     this.group.position.copy(at);
+    this.group.rotation.y = turn;
   }
 
-  /** Where the rim is, in the world, at a slot (0..1 round the rim). */
-  rimPoint(u: number): THREE.Vector3 {
-    const n = this.rim.length;
-    const p = this.rim[Math.floor(((u % 1) + 1) % 1 * n) % n];
-    return new THREE.Vector3(p.x * 0.96, p.y * 0.96, 0.15).applyMatrix4(this.group.matrixWorld);
-  }
-
-  /** Open `k` cracks spread round the rim. */
-  openCracks(k: number, now: number) {
-    this.clearCracks();
-    this.group.updateMatrixWorld();
-    const off = Math.random();
-    for (let i = 0; i < k; i++) {
-      const u = off + i / k + (Math.random() - 0.5) * 0.08;
-      const pos = this.rimPoint(u);
-      const m = new THREE.Mesh(this.crackGeo, this.crackMat);
-      m.position.copy(pos);
-      m.scale.setScalar(this.r / 1.9);
-      this.group.parent?.add(m);
-      this.cracks.push({ pos, mesh: m, alive: true, born: now });
-    }
-  }
-
-  clearCracks() {
-    for (const c of this.cracks) c.mesh.parent?.remove(c.mesh);
-    this.cracks = [];
-  }
-
-  hitCrack(c: Crack) {
-    c.alive = false;
-    c.mesh.parent?.remove(c.mesh);
+  /** The ground just in front of it, where what comes through lands. */
+  foot(): THREE.Vector3 {
+    const p = new THREE.Vector3(0, 0, this.flat ? 0 : 0.8).applyAxisAngle(new THREE.Vector3(0, 1, 0), this.turn).add(this.at);
+    p.y = 0;
+    return p;
   }
 
   update(t: number, dt: number) {
     this.mat.uniforms.uTime.value = t;
     if (this.sealing) this.open = Math.max(0, this.open - dt * 1.6);
-    else this.open += (this.goal - this.open) * Math.min(1, dt * 2.5);
-    const k = this.open;
-    this.group.scale.set(k, k, 1);
-    this.light.intensity = 9 * k + (this.sealing ? 30 * k * (1 - k) * 4 : 0);
+    else this.open = Math.min(1, this.open + dt * 2.2);
+    // tearing open: overshoots a little, then settles
+    const o = this.open;
+    const k = this.sealing ? o : Math.min(1.12, o * (1 + 0.5 * Math.sin(o * Math.PI)));
+    this.group.scale.set(k, this.flat ? 1 : k, this.flat ? k : 1);
+    if (this.light) this.light.intensity = (this.flat ? 3 : 9) * k + (this.sealing ? 30 * k * (1 - k) * 4 : 0);
     this.glow.visible = k > 0.02;
     this.group.visible = k > 0.01;
-    for (const c of this.cracks) {
-      c.mesh.rotation.y = t * 3;
-      c.mesh.rotation.x = t * 1.7;
-      const pulse = 1 + 0.25 * Math.sin(t * 10);
-      c.mesh.scale.setScalar((this.r / 1.9) * pulse);
-    }
+  }
+
+  get gone() {
+    return this.sealing && this.open <= 0;
   }
 
   dispose() {
-    this.clearCracks();
     this.group.parent?.remove(this.group);
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;

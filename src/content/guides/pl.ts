@@ -1260,23 +1260,23 @@ const pl: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Zagraj za darmo w Rift Patrol: strzelankę na szynach, w której potwory wychodzą ze szczeliny otwartej nad ulicą. Kamera jedzie sama; ty celujesz i strzelasz. Każdy potwór pokazuje pierścień przed atakiem, a między falami trzeba strzelać w pęknięcia, żeby zamknąć szczelinę. Ratuj ciągniętych ludzi i odzyskuj życia. Mapa 1 kończy się walką z Królem Brutalem.",
+        "Zagraj za darmo w Rift Patrol: strzelankę na szynach, w której potwory wylewają się przez szczeliny otwarte wzdłuż całej ulicy miasta. Kamera prowadzi cię ulicą przystanek po przystanku i obraca się tam, skąd wychodzą: do szczeliny na jezdni, rozdarcia przy garażu, bramy ciemnego podwórka albo dziury w niebie, z której diablik spada tuż przed tobą. Ty celujesz i strzelasz. Gdy potwór ma zaatakować, zaciska się na nim celownik: zielony, żółty, czerwony. Strzel, zanim się zablokuje. Oczyść przystanek, a jego szczelina się zamknie. Strzały w głowę napełniają Szał, który spowalnia czas. Mapa 1 kończy się Królem Brutalem.",
       howTo: [
-        "Naciśnij Graj: kamera dojdzie do pierwszej szczeliny.",
-        "Celuj i klikaj, żeby strzelać, albo dotykaj ekranu telefonu. Masz sześć naboi: R, prawy przycisk lub Przeładuj.",
-        "Strzel w każdego potwora, zanim jego pierścień zrobi się czerwony, inaczej stracisz życie.",
-        "Po każdej fali strzel we wszystkie świecące pęknięcia, zanim skończy się czas.",
+        "Naciśnij Graj: kamera idzie Czwartą Ulicą do pierwszej szczeliny.",
+        "Celuj i kliknij, żeby strzelić, albo dotknij ekranu telefonu. Masz sześć naboi: R, prawy przycisk albo Przeładuj.",
+        "Gdy potwór ma zaatakować, celownik zaciska się na nim od zielonego do czerwonego. Strzel, zanim się zablokuje, inaczej tracisz życie.",
+        "Oczyść każdy przystanek, a kamera obróci się do następnego. Na końcu strzelaj w oczy Króla Brutala, gdy unosi buzdygan.",
       ],
       tips: [
-        "Celuj w głowę: podwójne obrażenia i szał rośnie.",
-        "Nigdy nie strzelaj do ludzi.",
-        "Najpierw powal diablika, który kogoś ciągnie.",
-        "Przeładowuj w spokojnych chwilach.",
+        "Celuj w głowę: podwójne obrażenia, podwójne punkty i Szał rośnie.",
+        "Najpierw strzelaj w najbardziej czerwony celownik, nie w najbliższego potwora.",
+        "Gdy w niebie otwiera się szczelina, zaraz spadnie przed tobą diablik.",
+        "Przeładowuj, gdy kamera jedzie, a nie gdy celownik jest czerwony.",
       ],
       faq: [
-        ["Czy Rift Patrol jest darmowy?", "Tak. Działa w przeglądarce, bez pobierania i rejestracji."],
-        ["Jak odzyskać życie?", "Strzel w diablika, który ciągnie człowieka: ta osoba ucieka, a ty odzyskujesz życie."],
-        ["Jak pokonać Króla Brutala?", "Strzelaj w jego świecące oczy, kiedy unosi buzdygan, i zamknij pęknięcia jego szczeliny, żeby zadawać podwójne obrażenia."],
+        ["Czy Rift Patrol jest darmowy?", "Tak. Działa w przeglądarce, bez pobierania i rejestracji, na komputerze i telefonie."],
+        ["Co oznacza celownik na potworze?", "Że zaraz zaatakuje. Zaczyna się szeroki i zielony, zaciska na żółtym i robi się czerwony tuż przed ciosem."],
+        ["Jak pokonać Króla Brutala?", "Strzelaj w jego świecące oczy, gdy unosi buzdygan: dwa trafienia go ogłuszają. Zestrzel diabliki, które przywołuje."],
       ],
     },
     hardest: {

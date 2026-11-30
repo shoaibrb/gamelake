@@ -1259,23 +1259,23 @@ const sv: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Spela Rift Patrol gratis: ett rälsskjutspel där monster väller ut ur en reva över en gata. Kameran går av sig själv; du siktar och skjuter. Varje monster visar en ring innan det slår, och mellan vågorna skjuter du sprickorna för att stänga revan. Rädda människor som släpas iväg och få liv tillbaka. Karta 1 slutar med Den Brutale Kungen.",
+        "Spela Rift Patrol gratis: ett rälsskjutspel där monster väller ut genom revor längs en hel gata i staden. Kameran tar dig uppför gatan stopp för stopp och svänger dit de kommer ifrån: en reva i gatan, en reva vid en garageport, grinden till en mörk gård eller ett hål i himlen som släpper ner en imp precis framför dig. Du siktar och skjuter. När ett monster ska slå till drar ett sikte ihop sig över det, grönt, gult, rött: skjut innan det låser sig. Rensa ett stopp så stängs dess reva. Huvudskott fyller Rusen, som saktar ner tiden. Karta 1 slutar med Den Brutale Kungen.",
       howTo: [
-        "Tryck på Spela: kameran går fram till den första revan.",
-        "Sikta och klicka för att skjuta, eller tryck på telefonen. Sex skott: R, högerklick eller Ladda om.",
-        "Skjut varje monster innan dess ring blir röd, annars förlorar du ett liv.",
-        "Skjut alla glödande sprickor efter varje våg innan tiden tar slut.",
+        "Tryck på Spela: kameran går uppför Fjärde gatan till den första revan.",
+        "Sikta och klicka för att skjuta, eller tryck på mobilen. Sex skott: R, högerklick eller knappen Ladda om.",
+        "När ett monster ska slå till drar siktet ihop sig från grönt till rött. Skjut innan det låser sig, annars förlorar du ett liv.",
+        "Rensa varje stopp så svänger kameran till nästa. På slutet skjuter du Den Brutale Kungen i ögonen när han lyfter klubban.",
       ],
       tips: [
-        "Sikta på huvudet: dubbel skada och ruset fylls.",
-        "Skjut aldrig på människor.",
-        "Fäll först den imp som släpar iväg någon.",
-        "Ladda om i lugna stunder.",
+        "Sikta på huvudet: dubbel skada, dubbla poäng och Rusen fylls.",
+        "Skjut det rödaste siktet först, inte det närmaste monstret.",
+        "Öppnas en reva i himlen landar snart en imp precis framför dig.",
+        "Ladda om medan kameran rör sig, inte när ett sikte är rött.",
       ],
       faq: [
-        ["Är Rift Patrol gratis?", "Ja. Det körs i webbläsaren, utan nedladdning eller konto."],
-        ["Hur får jag liv tillbaka?", "Skjut den imp som släpar en människa: personen springer iväg och du får ett liv."],
-        ["Hur besegrar jag Den Brutale Kungen?", "Skjut hans glödande ögon när han lyfter klubban och stäng sprickorna i hans reva för dubbel skada."],
+        ["Är Rift Patrol gratis?", "Ja. Det spelas i webbläsaren, utan nedladdning och konto, på dator eller mobil."],
+        ["Vad betyder siktet runt ett monster?", "Att det ska slå till. Det börjar brett och grönt, drar ihop sig i gult och blir rött precis före slaget."],
+        ["Hur besegrar jag Den Brutale Kungen?", "Skjut på hans glödande ögon när han lyfter klubban: två träffar gör honom omtöcknad. Skjut imparna han kallar på."],
       ],
     },
     hardest: {

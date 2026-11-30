@@ -1,11 +1,12 @@
-// Rift Patrol's 3D game: a pixel-sized render of the street, the rail camera, the monsters, the people they grab, the rifts and
-// the Brute King. The page (RiftPatrol.tsx) draws the HUD from `hud` reports and the cards; everything that moves is here.
+// Rift Patrol's 3D game: a pixel-sized render of the street, the rail camera that carries you from stop to stop, the monsters
+// that come through the rifts, and the Brute King. The page (RiftPatrol.tsx) draws the HUD from `hud` reports and the cards;
+// everything that moves is here.
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { releaseGL } from "../../shared/gl";
-import { MAP1, type Area, type Kind, type Look, type Spawn } from "./level";
+import { MAP1, RIFTS, type Kind, type Look, type RiftDef, type Spawn, type Stop } from "./level";
 import { Rift } from "./rift";
 import { rpSfx } from "../audio";
 
@@ -17,16 +18,16 @@ export const MAG = 6;
 const RELOAD_S = 0.7;
 const RUSH_S = 5;
 const RUSH_SLOW = 0.35;
-/** how long a crack window stays open between waves */
-const CRACK_S = 5.5;
-const CRACKS = 3;
+/** how long each kind takes to lock on before it strikes (the sight closing on it) */
+const LOCK: Record<Kind | "boss", number> = { imp: 2.7, claw: 2.3, caster: 2.5, brute: 3.3, boss: 3.3 };
+const FOV = 42;
 
 export type Hud = {
   lives: number; score: number; ammo: number; reloading: boolean; mult: number; rush: number; rushOn: boolean;
-  area: string; wave: number; boss: number | null; sealing: boolean; cracksLeft: number; crackT: number;
+  area: string; stop: number; stops: number; boss: number | null;
 };
-export type Say = "reload" | "seal" | "sealed" | "saved" | "taken" | "dontShoot" | "rush" | "boss" | "weak" | "stagger" | "hurt" | "go";
-export type Stats = { score: number; kills: number; heads: number; shots: number; hits: number; rescues: number; lost: number; seals: number[]; secs: number };
+export type Say = "reload" | "sealed" | "clear" | "rush" | "boss" | "stagger" | "hurt" | "go";
+export type Stats = { score: number; kills: number; heads: number; shots: number; hits: number; seals: number; secs: number };
 export type RpHost = {
   hud: (h: Hud) => void;
   say: (s: Say, n?: number) => void;
@@ -34,7 +35,7 @@ export type RpHost = {
   ready: () => void;
   fail: () => void;
   coarse: boolean;
-  words: { head: string; saved: string; sealed: string; weak: string; king: string; stagger: string };
+  words: { head: string; sealed: string; clear: string; king: string; stagger: string };
 };
 export type RpApi = {
   start: () => void;
@@ -108,10 +109,10 @@ function retro(m: THREE.Material, map?: THREE.Texture | null, emissive = 0): THR
   return out;
 }
 
-// ------------------------------------------------------------------ one character (monster or person)
+// ------------------------------------------------------------------ one monster
 type Unit = {
   id: number;
-  kind: Kind | "boss" | "civ";
+  kind: Kind | "boss";
   look: Look;
   root: THREE.Object3D;
   mixer: THREE.AnimationMixer;
@@ -122,22 +123,32 @@ type Unit = {
   hp: number;
   state: string;
   t: number;
-  /** total time of the attack ring, and where it is */
+  /** how long the sight takes to lock on, and how far it has got */
   ring: number;
   ringT: number;
   mark: THREE.Vector3;
   from: THREE.Vector3;
   shadow: THREE.Mesh;
   alive: boolean;
-  /** a person: dragged by which imp, and how they stand */
-  drag?: Unit | null;
-  victim?: Unit | null;
-  pose?: string;
   gone?: boolean;
-  fade?: number;
+  stun?: number;
+  moves?: number;
+  /** its own see-through copies of the materials, made when it dies so it can fade away */
+  fade?: THREE.Material[];
 };
 
 type Proj = { pos: THREE.Vector3; vel: THREE.Vector3; mesh: THREE.Mesh; t: number; life: number };
+type Bit = { x: number; y: number; vx: number; vy: number; t: number; life: number; c: string; s: number };
+
+/** The colours a monster bursts into when it falls. */
+const BURST: Record<Look | "boss", string[]> = {
+  red: ["#ff5a3a", "#ffb08a", "#7a1410"],
+  ash: ["#d8d0c8", "#8f877f", "#ffffff"],
+  rift: ["#c070ff", "#f0c8ff", "#5a1a9a"],
+  ember: ["#ffa030", "#ffe08a", "#a03a08"],
+  tide: ["#40e0d0", "#b8fff4", "#126a66"],
+  boss: ["#ff7020", "#ffd040", "#ffffff"],
+};
 
 export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasElement, host: RpHost): RpApi {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
@@ -146,7 +157,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   const scene = new THREE.Scene();
   const FOG = new THREE.Color(0x3a2a55);
   scene.fog = new THREE.Fog(FOG, 22, 70);
-  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 140);
+  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.1, 140);
   // dusk sky: a gradient behind everything
   {
     const c = document.createElement("canvas");
@@ -168,6 +179,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   const sun = new THREE.DirectionalLight(0xffc59a, 2.0);
   sun.position.set(-6, 10, 4);
   scene.add(sun);
+  // the rifts' lights: always two in the scene (a changing number of lights would recompile every material mid-run)
+  const lights = [0, 1].map(() => {
+    const l = new THREE.PointLight(0xffffff, 0, 16, 1.4);
+    scene.add(l);
+    return l;
+  });
 
   const ctx = overlay.getContext("2d")!;
   let W = 1, H = 1, dpr = 1, lowH = 360;
@@ -176,17 +193,14 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   let impG: GLTF | null = null;
-  let womanG: GLTF | null = null;
-  let manG: GLTF | null = null;
-  let street: THREE.Object3D | null = null;
   const streetMeshes: THREE.Mesh[] = [];
   const impTex: Partial<Record<Look, THREE.Texture[]>> = {};
   let alive = true;
 
-  Promise.all(["/riftpatrol/street.glb", "/riftpatrol/imp.glb", "/riftpatrol/woman.glb", "/riftpatrol/man.glb"].map((u) => loader.loadAsync(u)))
-    .then(([st, imp, woman, man]) => {
+  Promise.all(["/riftpatrol/street.glb", "/riftpatrol/imp.glb"].map((u) => loader.loadAsync(u)))
+    .then(([st, imp]) => {
       if (!alive) return;
-      street = st.scene;
+      const street = st.scene;
       street.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.isMesh) {
@@ -202,16 +216,20 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       });
       scene.add(street);
       impG = imp;
-      womanG = woman;
-      manG = man;
-      for (const g of [woman, man])
-        g.scene.traverse((o) => {
-          const m = o as THREE.Mesh;
-          if (m.isMesh) m.material = retro(m.material as THREE.Material);
-        });
-      // warm up: compile everything once behind the start screen
-      setArea(0, true);
+      // warm up behind the start screen: every look, a fading monster and a tear in the sky, compiled once
+      dress();
+      const w = makeUnit("imp", "red", 1);
+      w.root.position.copy(B(0, 8));
+      for (const l of Object.keys(LOOKS) as Look[]) impMats(l);
+      fadeOut(w, 0.5);
+      const sky = new Rift(B(0, 8, 3.5), 0.8, new THREE.Color(0xb04dff), 3, 0, true);
+      scene.add(sky.group);
       renderer.compile(scene, camera);
+      // kept (hidden, never disposed) so their shaders stay compiled for the whole visit
+      sky.group.visible = false;
+      w.root.visible = false;
+      w.shadow.visible = false;
+      units.length = 0;
       host.ready();
       ready = true;
     })
@@ -254,27 +272,25 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   }
   const matCache = new Map<string, THREE.MeshLambertMaterial>();
 
-  function makeUnit(kind: Unit["kind"], look: Look, size: number, who?: "woman" | "man"): Unit {
-    const g = kind === "civ" ? (who === "woman" ? womanG! : manG!) : impG!;
+  function makeUnit(kind: Unit["kind"], look: Look, size: number): Unit {
+    const g = impG!;
     const root = cloneSkinned(g.scene);
     root.scale.setScalar(size);
-    const tex = kind === "civ" ? [] : impMats(look);
+    const tex = impMats(look);
     root.traverse((o) => {
       const m = o as THREE.SkinnedMesh;
       if (!m.isMesh) return;
       m.frustumCulled = false;
-      if (kind !== "civ") {
-        const src = (m.material as THREE.MeshStandardMaterial).map;
-        const key = `${look}:${src?.uuid}`;
-        let mat = matCache.get(key);
-        if (!mat) {
-          const t = tex.find((x) => x.userData.src === src) ?? null;
-          mat = retro(m.material as THREE.Material, t, LOOKS[look].glow);
-          matCache.set(key, mat);
-        }
-        m.material = mat;
-        if (/Mace/.test(m.name) && (kind === "claw" || kind === "caster" || kind === "dragger")) m.visible = false;
+      const src = (m.material as THREE.MeshStandardMaterial).map;
+      const key = `${look}:${src?.uuid}`;
+      let mat = matCache.get(key);
+      if (!mat) {
+        const t = tex.find((x) => x.userData.src === src) ?? null;
+        mat = retro(m.material as THREE.Material, t, LOOKS[look].glow);
+        matCache.set(key, mat);
       }
+      m.material = mat;
+      if (/Mace/.test(m.name) && (kind === "claw" || kind === "caster")) m.visible = false;
     });
     const mixer = new THREE.AnimationMixer(root);
     const acts: Record<string, THREE.AnimationAction> = {};
@@ -314,6 +330,31 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     scene.remove(u.root);
     scene.remove(u.shadow);
     u.mixer.stopAllAction();
+    u.fade?.forEach((m) => m.dispose());
+  }
+
+  /** See-through copies of its materials (its own, the shared ones stay as they are), at an opacity. */
+  function fadeOut(u: Unit, k: number) {
+    if (!u.fade) {
+      u.fade = [];
+      const made = new Map<THREE.Material, THREE.Material>();
+      u.root.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
+        const src = m.material as THREE.Material;
+        let c = made.get(src);
+        if (!c) {
+          c = src.clone();
+          c.transparent = true;
+          c.depthWrite = false;
+          made.set(src, c);
+          u.fade!.push(c);
+        }
+        m.material = c;
+      });
+    }
+    for (const m of u.fade) m.opacity = k;
+    u.shadow.scale.setScalar(0.9 * u.size * k);
   }
 
   const face = (u: Unit, to: THREE.Vector3) => {
@@ -321,25 +362,56 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     if (Math.abs(dx) + Math.abs(dz) > 0.001) u.root.rotation.y = Math.atan2(dx, dz);
   };
 
+  // ---------------------------------------------------------------- rifts
+  const rifts = new Map<string, Rift>();
+  let riftSeed = 7;
+
+  function openRift(id: string, d: RiftDef, flat = false, instant = false): Rift {
+    const old = rifts.get(id);
+    if (old && !old.sealing) return old;
+    old?.dispose();
+    const r = new Rift(B(...d.at), d.r, new THREE.Color(d.color), (riftSeed += 13), ((d.turn ?? 0) * Math.PI) / 180, flat);
+    if (instant) r.open = 1;
+    scene.add(r.group);
+    rifts.set(id, r);
+    // the light goes to the newest rift; the oldest one gives its light up
+    const free = lights.find((l) => ![...rifts.values()].some((x) => x.light === l));
+    const l = free ?? lights[0];
+    for (const x of rifts.values()) if (x.light === l) x.light = null;
+    r.light = l;
+    l.color.copy(r.color);
+    l.position.copy(flat ? r.at.clone().setY(r.at.y - 1) : r.foot().setY(r.at.y));
+    l.distance = d.r * 9;
+    return r;
+  }
+
+  function sealRift(id: string) {
+    const r = rifts.get(id);
+    if (!r || r.sealing) return false;
+    r.sealing = true;
+    return true;
+  }
+
+  function clearRifts() {
+    for (const r of rifts.values()) r.dispose();
+    rifts.clear();
+    for (const l of lights) l.intensity = 0;
+  }
+
   // ---------------------------------------------------------------- the run
+  let free: { c: [number, number, number]; l: [number, number, number] } | null = null;
   let ready = false;
   let running = false;
   let paused = false;
   let attract = true;
-  let areaIx = 0;
-  let area: Area = MAP1.areas[0];
-  let rift: Rift | null = null;
-  let phase: "move" | "wave" | "cracks" | "sealed" | "boss" | "win" | "over" = "move";
-  let waveIx = 0;
-  /** crack sets shot in this area, and sets missed (each makes the next wave bigger) */
-  let sets = 0;
-  let extra = 0;
-  /** a breath between a crack set and the next wave */
-  let restT = 0;
+  let stopIx = 0;
+  let toBoss = false;
+  let stop: Stop = MAP1.stops[0];
+  let phase: "move" | "fight" | "clear" | "boss" | "win" | "over" = "move";
   let waveT = 0;
   let waveSpawns: Spawn[] = [];
-  let crackT = 0;
-  let areaT = 0;
+  let stopT = 0;
+  let clearT = 0;
   let lives = LIVES;
   let score = 0;
   let ammo = MAG;
@@ -351,20 +423,26 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   let shake = 0;
   let clock = 0;
   let playT = 0;
-  const st: Stats = { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, rescues: 0, lost: 0, seals: [], secs: 0 };
+  /** the camera's feel: a short slow-motion on the last kill of a stop, zoom kicks, recoil and the roll on turns */
+  let killCam = 0;
+  let zoom = 0;
+  let recoil = 0;
+  let roll = 0;
+  let lastYaw = 0;
+  const st: Stats = { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0 };
   // rail camera
-  const camFrom = new THREE.Vector3(), camTo = new THREE.Vector3(), lookFrom = new THREE.Vector3(), lookTo = new THREE.Vector3();
+  const camFrom = new THREE.Vector3(), lookFrom = new THREE.Vector3(), lookTo = new THREE.Vector3();
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmpLook = new THREE.Vector3();
   let moveT = 1, moveS = 3.2, onArrive: (() => void) | null = null;
   // boss
   let boss: Unit | null = null;
   let bossHp = 0;
-  const BOSS_HP = 120;
+  const BOSS_HP = 96;
   let bossEyes = 0;
   let bossCycle = 0;
-  let weakT = 0;
   const marks: { x: number; y: number; t: number; c: string }[] = [];
   const pops: { x: number; y: number; t: number; text: string; c: string }[] = [];
+  const bits: Bit[] = [];
 
   const mult = () => Math.min(5, 1 + Math.floor(combo / 5));
 
@@ -375,29 +453,17 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     projs.length = 0;
   }
 
-  /** Put the camera at an area and dress it (its rift and its people). */
-  function setArea(i: number, snap: boolean) {
-    areaIx = i;
-    area = MAP1.areas[i];
-    rift?.dispose();
-    rift = new Rift(B(...area.rift.at), area.rift.r, new THREE.Color(area.rift.color), 7 + i * 13);
-    scene.add(rift.group);
-    for (const c of area.civs) {
-      const u = makeUnit("civ", "red", 1, c.who);
-      u.root.position.copy(B(c.at[0], c.at[1]));
-      u.root.rotation.y = ((c.turn ?? 0) * Math.PI) / 180;
-      u.pose = c.pose;
-      u.state = "stand";
-      play(u, c.pose);
-    }
-    if (snap) {
-      camPos.copy(B(...area.cam));
-      camLook.copy(B(...area.look));
-      moveT = 1;
-    }
+  /** The street before the run: the camera at the first stop, the big rift already open. */
+  function dress() {
+    clearRifts();
+    openRift("street", RIFTS.street, false, true);
+    stop = MAP1.stops[0];
+    camPos.copy(B(...stop.cam));
+    camLook.copy(B(...stop.look));
+    moveT = 1;
   }
 
-  /** The way the camera walks (Blender corners in between, at eye height). */
+  /** The way the camera goes (corners in between, at eye height). */
   let path: THREE.Vector3[] = [];
   let pathLen: number[] = [];
   function moveTo(cam: THREE.Vector3, look: THREE.Vector3, secs: number, then: () => void, via: [number, number][] = []) {
@@ -406,7 +472,6 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     for (let i = 1; i < path.length; i++) pathLen.push(pathLen[i - 1] + path[i].distanceTo(path[i - 1]));
     camFrom.copy(camPos);
     lookFrom.copy(camLook);
-    camTo.copy(cam);
     lookTo.copy(look);
     moveT = 0;
     moveS = secs;
@@ -414,58 +479,76 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     phase = "move";
   }
 
-  function startWave() {
-    phase = "wave";
-    waveT = 0;
-    const list = area.waves[Math.min(sets, area.waves.length - 1)];
-    waveSpawns = list.map((s) => ({ ...s }));
-    // every crack set missed in this area makes the next wave bigger
-    for (let k = 0; k < extra; k++)
-      waveSpawns.push({ at: 2.6 + k * 0.7, kind: k % 2 ? "claw" : "imp", look: k % 2 ? "ash" : "red", mark: [((k * 7) % 5) - 2.2, area.cam[1] + 6.5 + (k % 3) * 1.5] });
-    if (area.drag && area.drag.wave === waveIx) spawnDrag();
-    if (waveIx > 0) host.say("go");
+  function goStop(i: number) {
+    stopIx = i;
+    stop = MAP1.stops[i];
+    moveTo(B(...stop.cam), B(...stop.look), stop.secs, beginStop, stop.via);
   }
 
-  /** The ground just in front of whichever rift is open now. */
-  function riftFoot(): THREE.Vector3 {
-    const p = rift ? rift.at.clone() : B(area.rift.at[0], area.rift.at[1]);
-    p.y = 0;
-    p.z += 0.8;
-    return p;
+  function beginStop() {
+    phase = "fight";
+    waveT = 0;
+    stopT = 0;
+    for (const id of stop.open ?? []) openRift(id, RIFTS[id]);
+    waveSpawns = stop.spawns.map((s) => ({ ...s }));
+    if (stopIx === 0) host.say("go");
+  }
+
+  /** The last one fell: a beat of slow motion on it, the rifts here close, and the camera moves on. */
+  function stopClear() {
+    phase = "clear";
+    clearT = 1.5;
+    killCam = 0.55;
+    let sealed = false;
+    for (const id of stop.seal ?? []) if (sealRift(id)) {
+      sealed = true;
+      st.seals++;
+      rpSfx("seal");
+    }
+    const bonus = Math.max(200, 1500 - Math.round(stopT) * 60);
+    score += bonus;
+    pops.push({ x: W / 2, y: H * 0.36, t: 0, text: `${sealed ? host.words.sealed : host.words.clear} +${bonus}`, c: sealed ? "#9ff5ff" : "#ffd23f" });
+    host.say(sealed ? "sealed" : "clear", bonus);
+  }
+
+  function nextStop() {
+    clearUnits();
+    if (stopIx + 1 < MAP1.stops.length) goStop(stopIx + 1);
+    else {
+      const b = MAP1.boss;
+      toBoss = true;
+      moveTo(B(...b.cam), B(...b.look), b.secs, startBoss, b.via);
+    }
   }
 
   function spawn(s: Spawn) {
     const size = s.kind === "brute" ? 1.45 : s.kind === "claw" ? 0.88 : 1.0;
     const u = makeUnit(s.kind, s.look ?? "red", size);
     u.hp = s.kind === "brute" ? 6 : 2;
-    u.from.copy(riftFoot());
-    u.from.x += (Math.random() - 0.5) * 1.2;
-    u.root.position.copy(u.from);
     u.mark.copy(B(s.mark[0], s.mark[1]));
-    u.state = "emerge";
     u.t = 0;
-    u.root.scale.setScalar(0.01);
-    play(u, s.kind === "brute" ? "Walk_Loop" : "Sprint_Loop");
+    if (s.drop) {
+      // a tear opens in the sky right above its spot, and it drops through
+      const id = `sky${u.id}`;
+      openRift(id, { at: [s.mark[0], s.mark[1], 3.5], r: 0.75, color: 0xa63dff }, true);
+      u.from.copy(B(s.mark[0], s.mark[1], 3.2));
+      u.root.position.copy(u.from);
+      u.root.scale.setScalar(0.01);
+      u.state = "drop";
+      (u as Unit & { sky?: string }).sky = id;
+      face(u, camPos);
+      play(u, "Jump_Loop");
+    } else {
+      const r = rifts.get(s.from ?? "street") ?? [...rifts.values()].pop()!;
+      u.from.copy(r.foot());
+      const side = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), r.turn);
+      u.from.addScaledVector(side, (Math.random() - 0.5) * r.r * 0.8);
+      u.root.position.copy(u.from);
+      u.state = "emerge";
+      u.root.scale.setScalar(0.01);
+      play(u, s.kind === "brute" ? "Walk_Loop" : "Sprint_Loop");
+    }
     rpSfx("spawn");
-  }
-
-  function spawnDrag() {
-    const at = area.drag!.at;
-    const v = makeUnit("civ", "red", 1, area.name === "fourth" ? "man" : "woman");
-    v.root.position.copy(B(at[0], at[1]));
-    v.state = "stand";
-    play(v, "Idle_Loop");
-    const u = makeUnit("dragger", "ash", 0.95);
-    u.hp = 2;
-    u.from.copy(riftFoot());
-    u.root.position.copy(u.from);
-    u.mark.copy(B(at[0], at[1] + 0.7));
-    u.state = "emerge";
-    u.t = 0;
-    u.root.scale.setScalar(0.01);
-    u.victim = v;
-    v.drag = u;
-    play(u, "Sprint_Loop");
   }
 
   function addScore(n: number, at?: THREE.Vector3, label?: string) {
@@ -481,7 +564,8 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     if (hurtT > 0 || phase === "over" || phase === "win") return;
     lives--;
     hurtT = 1.1;
-    shake = 0.35;
+    shake = 0.45;
+    zoom = -3.5;
     combo = 0;
     rpSfx("hurt");
     host.say("hurt");
@@ -506,6 +590,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     tmp2.copy(p).project(camera);
     return { x: (tmp2.x * 0.5 + 0.5) * W, y: (-tmp2.y * 0.5 + 0.5) * H, z: tmp2.z };
   }
+  const shootable = (u: Unit) => u.alive && u.state !== "dead";
   /** Sphere targets of a unit, in the world: head, chest, hips. */
   function spheres(u: Unit): { c: THREE.Vector3; r: number; part: "head" | "body" }[] {
     const s = u.root.scale.x;
@@ -527,7 +612,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   }
 
   function shoot(px: number, py: number) {
-    if (!running || paused || phase === "move") return;
+    if (!running || paused || phase === "move" || phase === "win" || phase === "over") return;
     if (reloadT > 0) return;
     if (ammo <= 0) {
       rpSfx("empty");
@@ -536,6 +621,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     }
     ammo--;
     st.shots++;
+    recoil = 1;
     rpSfx("shot");
     // phones: a finger is wide, snap to the nearest target within a small reach
     let sx = px, sy = py;
@@ -557,37 +643,24 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     let bestT = Infinity;
     let hitU: Unit | null = null;
     let part: "head" | "body" = "body";
-    let crackHit: number = -1;
     let projHit = -1;
     for (const u of units) {
-      if (!u.alive || u.state === "dead" || u.state === "taken") continue;
+      if (!shootable(u)) continue;
       for (const s of spheres(u)) {
         const t = rayHit(r, s.c, s.r);
         if (t < bestT) {
           bestT = t;
           hitU = u;
           part = s.part;
-          crackHit = -1;
           projHit = -1;
         }
       }
     }
-    if (rift) rift.cracks.forEach((c, i) => {
-      if (!c.alive) return;
-      const t = rayHit(r, c.pos, 0.55 * (rift!.r / 1.9));
-      if (t < bestT) {
-        bestT = t;
-        hitU = null;
-        crackHit = i;
-        projHit = -1;
-      }
-    });
     projs.forEach((p, i) => {
       const t = rayHit(r, p.pos, 0.42);
       if (t < bestT) {
         bestT = t;
         hitU = null;
-        crackHit = -1;
         projHit = i;
       }
     });
@@ -606,6 +679,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     st.hits++;
     if (projHit >= 0) {
       const p = projs[projHit];
+      burst(toScreen(p.pos), ["#ff7b2e", "#ffd080", "#ffffff"], 10);
       scene.remove(p.mesh);
       projs.splice(projHit, 1);
       combo++;
@@ -613,37 +687,14 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       rpSfx("pop");
       return;
     }
-    if (crackHit >= 0 && rift) {
-      const c = rift.cracks[crackHit];
-      rift.hitCrack(c);
-      combo++;
-      addScore(150, c.pos);
-      rpSfx("crack");
-      if (!rift.cracks.some((k) => k.alive)) {
-        if (phase === "boss") bossWeak();
-        else cracksShut();
-      }
-      return;
-    }
     if (hitU) hitUnit(hitU, part);
   }
 
   function hitUnit(u: Unit, part: "head" | "body") {
-    if (u.kind === "civ") {
-      rpSfx("civ");
-      host.say("dontShoot");
-      combo = 0;
-      if (u.state === "stand") play(u, "Hit_Chest", { once: true });
-      u.t = 0;
-      score = Math.max(0, score - 300);
-      hurt();
-      return;
-    }
     if (u.kind === "boss") {
       combo++;
-      const eyes = part === "head" && boss && bossWindup();
-      let dmg = eyes ? 4 : part === "head" ? 2 : 1;
-      if (weakT > 0) dmg *= 2;
+      const eyes = part === "head" && bossWindup();
+      const dmg = eyes ? 4 : part === "head" ? 2 : 1;
       bossHp = Math.max(0, bossHp - dmg);
       if (eyes) {
         bossEyes++;
@@ -654,6 +705,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
           u.t = 0;
           play(u, "Hit_Head", { once: true });
           host.say("stagger");
+          zoom = 2.5;
           addScore(400, u.bones.head.getWorldPosition(new THREE.Vector3()), host.words.stagger);
         } else addScore(60);
       } else {
@@ -665,10 +717,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         u.t = 0;
         play(u, "Death01", { once: true });
         st.kills++;
+        killCam = 1.2;
         addScore(5000, u.bones.chest.getWorldPosition(new THREE.Vector3()), host.words.king);
-        for (const x of units) if (x !== u && x.alive && x.kind !== "civ") kill(x, false);
-        if (rift) rift.sealing = true;
-        rift?.clearCracks();
+        burst(toScreen(u.bones.chest.getWorldPosition(new THREE.Vector3())), BURST.boss, 40);
+        for (const x of units) if (x !== u && shootable(x)) kill(x, false);
+        if (sealRift("king")) st.seals++;
         rpSfx("seal");
         end(true);
       }
@@ -678,15 +731,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     const head = part === "head";
     u.hp -= head ? 2 : 1;
     rpSfx(head ? "head" : "hit");
-    if (head) {
-      rush = Math.min(1, rush + 0.26);
-    }
-    if (u.hp <= 0) {
-      kill(u, head);
-    } else {
+    if (head) rush = Math.min(1, rush + 0.26);
+    if (u.hp <= 0) kill(u, head);
+    else {
       play(u, head ? "Hit_Head" : "Hit_Chest", { once: true, fade: 0.05 });
-      u.state = u.state === "ready" || u.state === "charge" ? u.state : u.state;
-      (u as Unit & { stun?: number }).stun = 0.35;
+      u.stun = 0.35;
     }
     if (rush >= 1 && rushT <= 0) {
       rushT = RUSH_S;
@@ -704,36 +753,32 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     st.kills++;
     if (head) st.heads++;
     rush = Math.min(1, rush + 0.08);
+    zoom = Math.max(zoom, head ? 1.4 : 0.8);
+    rpSfx("die");
+    burst(toScreen(at), BURST[u.look], head ? 22 : 16);
     addScore(u.kind === "brute" ? 400 : head ? 200 : 100, at, head ? host.words.head : undefined);
-    if (u.victim && u.victim.alive && u.victim.state !== "taken") {
-      // the person runs free: one life back
-      const v = u.victim;
-      v.drag = null;
-      v.state = "free";
-      v.t = 0;
-      play(v, "Sprint_Loop");
-      lives = Math.min(LIVES, lives + 1);
-      st.rescues++;
-      addScore(500, v.bones.chest.getWorldPosition(new THREE.Vector3()), host.words.saved);
-      host.say("saved");
-      rpSfx("saved");
+  }
+
+  /** Pixel bits flying out of a point on the screen. */
+  function burst(p: { x: number; y: number; z: number }, cols: string[], n: number) {
+    if (p.z > 1) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = (60 + Math.random() * 220) * dpr;
+      bits.push({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90 * dpr, t: 0, life: 0.45 + Math.random() * 0.4, c: cols[i % cols.length], s: (2 + Math.random() * 3) * dpr });
     }
   }
 
   function targetsOnScreen() {
     const out: { x: number; y: number; r: number }[] = [];
     for (const u of units) {
-      if (!u.alive || u.state === "dead" || u.kind === "civ") continue;
+      if (!shootable(u)) continue;
       for (const s of spheres(u)) {
         const p = toScreen(s.c);
         if (p.z > 1) continue;
         const e = toScreen(tmp.copy(s.c).add(new THREE.Vector3(s.r, 0, 0)));
         out.push({ x: p.x, y: p.y, r: Math.abs(e.x - p.x) });
       }
-    }
-    if (rift) for (const c of rift.cracks) if (c.alive) {
-      const p = toScreen(c.pos);
-      out.push({ x: p.x, y: p.y, r: 14 * dpr });
     }
     for (const p of projs) {
       const s = toScreen(p.pos);
@@ -742,80 +787,15 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     return out;
   }
 
-  // ---------------------------------------------------------------- rifts
-  function openCracks() {
-    phase = "cracks";
-    crackT = CRACK_S;
-    rift?.openCracks(CRACKS, clock);
-    host.say("seal");
-    rpSfx("cracks");
-  }
-
-  /** Every crack of a set shot: the rift closes a step; after the last written wave it seals. */
-  function cracksShut() {
-    if (!rift) return;
-    sets++;
-    const total = area.waves.length;
-    if (sets >= total) {
-      sealRift();
-      return;
-    }
-    rift.goal = Math.max(0.35, 1 - sets / total);
-    combo++;
-    addScore(300);
-    rpSfx("seal");
-    waveIx++;
-    phase = "sealed";
-    restT = 1.1;
-  }
-
-  function sealRift() {
-    if (!rift) return;
-    rift.sealing = true;
-    phase = "sealed";
-    const secs = Math.round(areaT);
-    st.seals.push(secs);
-    const bonus = Math.max(500, 4000 - secs * 40);
-    score += bonus;
-    pops.push({ x: W / 2, y: H * 0.42, t: 0, text: `${host.words.sealed} +${bonus}`, c: "#9ff5ff" });
-    host.say("sealed", bonus);
-    rpSfx("seal");
-    for (const u of units) {
-      if (u.kind === "civ" && u.alive) {
-        u.state = "free";
-        u.t = 0;
-        play(u, "Sprint_Loop");
-      } else if (u.alive && u.state !== "dead") kill(u, false);
-    }
-    setTimeout(() => {
-      if (!running) return;
-      clearUnits();
-      if (areaIx + 1 < MAP1.areas.length) {
-        const next = MAP1.areas[areaIx + 1];
-        moveTo(B(...next.cam), B(...next.look), 3.6, () => {
-          setArea(areaIx + 1, false);
-          waveIx = 0;
-          sets = 0;
-          extra = 0;
-          areaT = 0;
-          startWave();
-        });
-      } else {
-        const b = MAP1.boss;
-        moveTo(B(...b.cam), B(...b.look), 6, startBoss, b.via);
-      }
-    }, 1500);
-  }
-
   // ---------------------------------------------------------------- the Brute King
   function startBoss() {
-    rift?.dispose();
+    clearRifts();
     const b = MAP1.boss;
-    rift = new Rift(B(...b.rift.at), b.rift.r, new THREE.Color(b.rift.color), 99);
-    scene.add(rift.group);
+    const r = openRift(b.rift, RIFTS[b.rift]);
     boss = makeUnit("boss", "red", 1.85);
     hornsOn(boss);
-    boss.from.copy(B(b.rift.at[0], b.rift.at[1] - 0.6));
+    boss.from.copy(r.foot());
+    boss.from.z -= 1.4;
     boss.root.position.copy(boss.from);
     boss.mark.copy(B(...b.mark));
     boss.state = "emerge";
@@ -825,6 +805,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     bossHp = BOSS_HP;
     bossCycle = 0;
     phase = "boss";
+    shake = 0.5;
     host.say("boss");
     rpSfx("boss");
   }
@@ -840,21 +821,18 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         pts.push(new THREE.Vector3(side * (0.09 + 0.22 * t), 0.12 + 0.3 * Math.sin(t * 1.4), -0.05 * t + 0.12 * t * t));
       }
       const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, 0.05, 6), mat);
-      // taper by scaling: good enough at this size
-      tube.position.set(0, 0, 0);
-      attachHead(head, tube);
+      attachHead(u, head, tube);
       const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 4), eye);
       e.position.set(side * 0.045, 0.07, 0.115);
-      attachHead(head, e);
+      attachHead(u, head, e);
       e.name = "eye";
     }
   }
   /** Bones in these rigs point along +y with their own roll: place a part in the head's rest frame. */
-  function attachHead(head: THREE.Object3D, part: THREE.Object3D) {
+  function attachHead(u: Unit, head: THREE.Object3D, part: THREE.Object3D) {
     head.updateWorldMatrix(true, false);
     const inv = new THREE.Matrix4().copy(head.matrixWorld).invert();
-    const rootM = boss!.root.matrixWorld.clone();
-    // build in the character's space at the head's position
+    const rootM = u.root.matrixWorld.clone();
     const hp = head.getWorldPosition(new THREE.Vector3());
     const local = new THREE.Matrix4().compose(
       hp.clone().applyMatrix4(new THREE.Matrix4().copy(rootM).invert()),
@@ -870,13 +848,6 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   const bossWindup = () => boss?.state === "windup";
 
-  function bossWeak() {
-    weakT = 8;
-    host.say("weak");
-    rpSfx("seal");
-    pops.push({ x: W / 2, y: H * 0.4, t: 0, text: host.words.weak, c: "#9ff5ff" });
-  }
-
   function bossStep(dt: number) {
     const u = boss!;
     u.t += dt;
@@ -885,6 +856,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       u.root.scale.setScalar(u.size * Math.min(1, u.t * 2));
       u.root.position.lerpVectors(u.from, u.mark, k);
       face(u, camPos);
+      if (Math.floor(u.t / 0.65) !== Math.floor((u.t - dt) / 0.65)) shake = Math.max(shake, 0.18); // his steps
       if (k >= 1) {
         u.state = "idle";
         u.t = 0;
@@ -897,17 +869,13 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     if (u.state === "idle" && u.t > 2.2) {
       bossCycle++;
       if (bossCycle % 2 === 0) {
-        // calls two imps through
-        spawn({ at: 0, kind: "imp", mark: [-2.2, 50.0] });
-        spawn({ at: 0, kind: "claw", mark: [2.3, 49.8], look: "ash" });
-      }
-      if (bossCycle % 3 === 0 && rift && !rift.cracks.some((c) => c.alive)) {
-        rift.openCracks(CRACKS, clock);
-        crackT = CRACK_S;
+        // he calls two through: one out of the rift, one from the sky
+        spawn({ at: 0, kind: "imp", mark: [-2.2, 50.0], from: "king" });
+        spawn({ at: 0, kind: "claw", mark: [2.3, 49.6], look: "ash", drop: true });
       }
       u.state = "windup";
       u.t = 0;
-      u.ring = 3.0;
+      u.ring = LOCK.boss;
       bossEyes = 0;
       play(u, "Sword_Attack", { once: true, speed: 0.001, at: 0.18 });
     } else if (u.state === "windup" && u.t > u.ring) {
@@ -917,7 +885,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     } else if (u.state === "slam" && u.t > 0.45) {
       if (u.t - dt <= 0.45) {
         hurt();
-        shake = 0.6;
+        shake = 0.7;
         rpSfx("slam");
       }
       if (u.t > 1.3) {
@@ -930,46 +898,20 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       u.t = 0;
       play(u, "Sword_Idle");
     }
-    if (rift && crackT > 0) {
-      crackT -= dt;
-      if (crackT <= 0) rift.clearCracks();
-    }
   }
 
   // ---------------------------------------------------------------- one unit a frame
   function stepUnit(u: Unit, dt: number) {
     u.t += dt;
     const p = u.root.position;
-    if (u.kind === "civ") {
-      if (u.state === "stand" && u.cur === "Hit_Chest" && u.t > 0.7) play(u, u.pose ?? "Idle_Loop");
-      if (u.state === "dragged" && u.drag) {
-        const d = u.drag;
-        p.lerp(tmp.copy(d.root.position).add(new THREE.Vector3(0, 0, 0.55)), Math.min(1, dt * 8));
-        face(u, camPos);
-      }
-      if (u.state === "free") {
-        // run off to the nearest pavement, towards the camera
-        const side = p.x < camPos.x ? -1 : 1;
-        tmp.set(camPos.x + side * 4.5, 0, camPos.z - 3);
-        const dir = tmp.sub(p).setY(0);
-        if (dir.length() < 0.5 || u.t > 3) {
-          removeUnit(u);
-          return;
-        }
-        dir.normalize();
-        p.addScaledVector(dir, dt * 4.2);
-        face(u, tmp.copy(p).add(dir));
-      }
-      if (u.state === "taken") {
-        const s = Math.max(0, 1 - u.t * 1.6);
-        u.root.scale.setScalar(s * u.size);
-        if (s <= 0) removeUnit(u);
-      }
+    if (u.state === "dead") {
+      // falls, then fades out where it lies (never through the floor)
+      if (u.t > 0.8) fadeOut(u, Math.max(0, 1 - (u.t - 0.8) / 0.45));
+      if (u.t > 1.25) removeUnit(u);
       return;
     }
-    const stun = (u as Unit & { stun?: number }).stun ?? 0;
-    if (stun > 0) {
-      (u as Unit & { stun?: number }).stun = stun - dt;
+    if (u.stun && u.stun > 0) {
+      u.stun -= dt;
       return;
     }
     const speed = u.kind === "brute" ? 1.6 : 4.4;
@@ -983,20 +925,52 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         face(u, u.mark);
         break;
       }
+      case "drop": {
+        // falls out of the tear in the sky
+        u.root.scale.setScalar(u.size * Math.min(1, u.t * 4));
+        const y = u.from.y - 0.5 * 15 * u.t * u.t;
+        p.y = Math.max(0, y);
+        if (y <= 0) {
+          p.y = 0;
+          u.state = "land";
+          u.t = 0;
+          shake = Math.max(shake, 0.12);
+          rpSfx("land");
+          play(u, "Idle_Loop", { fade: 0.08 });
+          const sky = (u as Unit & { sky?: string }).sky;
+          if (sky) sealRift(sky);
+        }
+        break;
+      }
+      case "land": {
+        // a squash on landing
+        const k = Math.min(1, u.t / 0.3);
+        u.root.scale.set(u.size * (1 + 0.18 * (1 - k)), u.size * (1 - 0.25 * (1 - k)), u.size * (1 + 0.18 * (1 - k)));
+        face(u, camPos);
+        if (k >= 1) {
+          u.root.scale.setScalar(u.size);
+          u.state = "run";
+          u.t = 0;
+        }
+        break;
+      }
       case "run": {
         const dir = tmp.copy(u.mark).sub(p).setY(0);
         const d = dir.length();
-        if (d < 0.15 && u.kind !== "dragger" && hidden(u) && ((u as Unit & { moves?: number }).moves ?? 0) < 4) {
-          // behind a car or a wall: step out towards the middle of the street so it can be shot
-          (u as Unit & { moves?: number }).moves = ((u as Unit & { moves?: number }).moves ?? 0) + 1;
+        if (d < 0.15 && hidden(u) && (u.moves ?? 0) < 4) {
+          // behind a car or a wall: step out towards the camera's line so it can be shot
+          u.moves = (u.moves ?? 0) + 1;
           u.mark.x += (camPos.x - u.mark.x) * 0.5;
+          u.mark.z += (camPos.z - u.mark.z) * 0.15;
         } else if (d < 0.15) {
-          u.state = u.kind === "dragger" ? "grab" : "ready";
+          u.state = "ready";
           u.t = 0;
-          u.ring = u.kind === "caster" ? 2.6 : u.kind === "brute" ? 3.4 : 2.9;
+          u.ring = LOCK[u.kind as Kind] * (1 - 0.025 * stopIx);
           u.ringT = 0;
-          play(u, u.kind === "caster" ? "Idle_Loop" : u.kind === "brute" ? "Sword_Idle" : "Idle_Loop");
+          play(u, u.kind === "brute" ? "Sword_Idle" : "Idle_Loop");
+          rpSfx("lock");
         } else {
+          if (u.cur !== (u.kind === "brute" ? "Walk_Loop" : "Sprint_Loop")) play(u, u.kind === "brute" ? "Walk_Loop" : "Sprint_Loop");
           dir.normalize();
           p.addScaledVector(dir, Math.min(d, speed * dt));
           face(u, u.mark);
@@ -1017,11 +991,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
             u.state = "swing";
             u.t = 0;
           } else {
-            // leap at you
+            // locked on: it leaps at you
             u.state = "charge";
             u.t = 0;
             u.from.copy(p);
             play(u, "Sprint_Loop", { speed: 1.4 });
+            rpSfx("growl");
           }
         }
         break;
@@ -1049,11 +1024,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       }
       case "charge": {
         // dash to just in front of the camera and strike
-        const target = tmp.copy(camPos).setY(0).add(new THREE.Vector3(0, 0, -1.6));
-        const k = Math.min(1, u.t / 0.9);
+        const fwd = tmp2.copy(camLook).sub(camPos).setY(0).normalize();
+        const target = tmp.copy(camPos).setY(0).addScaledVector(fwd, 1.5);
+        const k = Math.min(1, u.t / 0.6);
         p.lerpVectors(u.from, target, k * k);
         face(u, camPos);
-        if (k >= 1 && u.state === "charge") {
+        if (k >= 1) {
           play(u, u.kind === "claw" ? "Punch_Cross" : "Sword_Attack", { once: true, speed: 1.4 });
           u.state = "strike";
           u.t = 0;
@@ -1061,53 +1037,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         break;
       }
       case "strike": {
-        if (u.t > 0.3 && u.t - dt <= 0.3) hurt();
+        if (u.t > 0.25 && u.t - dt <= 0.25) hurt();
         if (u.t > 0.8) {
           // back to where it stood
           u.state = "run";
           u.t = 0;
-          play(u, "Sprint_Loop");
-        }
-        break;
-      }
-      case "grab": {
-        const v = u.victim;
-        if (!v || !v.alive) {
-          u.state = "ready";
-          break;
-        }
-        v.state = "dragged";
-        play(v, "Hit_Chest", { speed: 0.6 });
-        u.state = "dragging";
-        u.t = 0;
-        u.ring = 7;
-        u.ringT = 0;
-        play(u, "Walk_Loop", { speed: -1 });
-        u.from.copy(p);
-        break;
-      }
-      case "dragging": {
-        u.ringT += dt;
-        const k = Math.min(1, u.ringT / u.ring);
-        p.lerpVectors(u.from, riftFoot(), k);
-        face(u, camPos);
-        if (k >= 1) {
-          const v = u.victim;
-          if (v) {
-            v.state = "taken";
-            v.t = 0;
-            st.lost++;
-          }
-          host.say("taken");
-          rpSfx("taken");
-          removeUnit(u);
-        }
-        break;
-      }
-      case "dead": {
-        if (u.t > 1.2) {
-          p.y -= dt * 0.8;
-          if (u.t > 2.2) removeUnit(u);
         }
         break;
       }
@@ -1145,6 +1079,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   let last = performance.now();
   let raf = 0;
   let hudT = 0;
+  const yawOf = (v: THREE.Vector3) => Math.atan2(v.x, -v.z);
 
   function frame(now: number) {
     if (!alive) return;
@@ -1153,11 +1088,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     last = now;
     if (paused) dt = 0;
     clock += dt;
-    const rushing = rushT > 0;
-    const gdt = rushing ? dt * RUSH_SLOW : dt;
+    if (killCam > 0) killCam -= dt;
+    const slow = rushT > 0 ? RUSH_SLOW : killCam > 0 ? 0.3 : 1;
+    const gdt = dt * slow;
     if (running) {
       playT += dt;
-      areaT += dt;
+      stopT += dt;
     }
     if (reloadT > 0) {
       reloadT -= dt;
@@ -1165,13 +1101,14 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     }
     if (rushT > 0) rushT -= dt;
     if (hurtT > 0) hurtT -= dt;
-    if (weakT > 0) weakT -= dt;
     if (shake > 0) shake = Math.max(0, shake - dt);
+    zoom += (0 - zoom) * Math.min(1, dt * 5);
+    recoil = Math.max(0, recoil - dt * 9);
 
-    // camera
+    // camera: along its path; on the way the eyes follow the turn, a whip pan eases in and out
     if (moveT < 1) {
       moveT = Math.min(1, moveT + dt / moveS);
-      const k = moveT * moveT * (3 - 2 * moveT);
+      const k = moveT < 0.5 ? 4 * moveT * moveT * moveT : 1 - Math.pow(-2 * moveT + 2, 3) / 2;
       const L = pathLen[pathLen.length - 1] * k;
       let i = 1;
       while (i < pathLen.length - 1 && pathLen[i] < L) i++;
@@ -1183,7 +1120,8 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         ahead.y = camPos.y;
         camLook.lerp(ahead, Math.min(1, dt * 4));
       } else camLook.lerp(tmpLook.lerpVectors(lookFrom, lookTo, k), path.length > 2 ? Math.min(1, dt * 3) : 1);
-      camPos.y += Math.abs(Math.sin(moveT * Math.PI * 6)) * 0.05; // footsteps
+      const walk = pathLen[pathLen.length - 1];
+      if (walk > 1) camPos.y += Math.abs(Math.sin(L * 1.9)) * 0.045; // footsteps
       if (moveT >= 1) camLook.copy(lookTo);
       if (moveT >= 1 && onArrive) {
         const f = onArrive;
@@ -1192,35 +1130,50 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       }
     }
     camera.position.copy(camPos);
-    if (attract) camera.position.x += Math.sin(clock * 0.3) * 0.4;
-    if (shake > 0) camera.position.add(new THREE.Vector3((Math.random() - 0.5) * shake * 0.3, (Math.random() - 0.5) * shake * 0.3, 0));
-    camera.lookAt(camLook);
+    if (attract) {
+      // a slow look round the street behind the start screen
+      camera.position.x += Math.sin(clock * 0.3) * 0.5;
+      camera.position.y += Math.sin(clock * 0.21) * 0.08;
+    }
+    if (shake > 0) camera.position.add(new THREE.Vector3((Math.random() - 0.5) * shake * 0.32, (Math.random() - 0.5) * shake * 0.32, 0));
+    // roll into turns: the faster the camera swings, the more it banks
+    const dir = tmp.copy(camLook).sub(camPos);
+    const yaw = yawOf(dir);
+    let dy = yaw - lastYaw;
+    if (dy > Math.PI) dy -= Math.PI * 2;
+    if (dy < -Math.PI) dy += Math.PI * 2;
+    lastYaw = yaw;
+    const want = dt > 0 ? Math.max(-0.16, Math.min(0.16, (-dy / dt) * 0.045)) : roll;
+    roll += (want - roll) * Math.min(1, dt * 6);
+    camera.fov = FOV - zoom * 2.2;
+    camera.updateProjectionMatrix();
+    if (free) {
+      camera.position.copy(B(...free.c));
+      if (free.c[2] > 30) camera.up.set(0, 0, -1);
+      camera.lookAt(B(...free.l));
+      camera.up.set(0, 1, 0);
+    } else {
+      camera.lookAt(tmpLook.copy(camLook).add(new THREE.Vector3(0, recoil * 0.06, 0)));
+      camera.rotateZ(roll);
+    }
 
     // the game
-    if (running && phase === "wave") {
+    if (running && phase === "fight") {
       waveT += gdt;
       for (const s of waveSpawns) if (s.at >= 0 && waveT >= s.at) {
         spawn(s);
         s.at = -1;
       }
-      const left = waveSpawns.some((s) => s.at >= 0) || units.some((u) => u.kind !== "civ" && u.alive && u.state !== "dead");
-      if (!left) openCracks();
-    } else if (running && phase === "cracks") {
-      crackT -= gdt;
-      if (crackT <= 0) {
-        // too slow: the rift stays as open and sends a bigger wave
-        rift?.clearCracks();
-        extra++;
-        startWave();
-      }
-    } else if (running && phase === "sealed" && restT > 0) {
-      restT -= gdt;
-      if (restT <= 0) startWave();
+      const left = waveSpawns.some((s) => s.at >= 0) || units.some(shootable);
+      if (!left) stopClear();
+    } else if (running && phase === "clear") {
+      clearT -= dt;
+      if (clearT <= 0) nextStop();
     } else if (running && phase === "boss" && boss) bossStep(gdt);
     for (const u of [...units]) if (u.alive && u !== boss) stepUnit(u, gdt);
     for (const u of units) {
       if (!u.alive) continue;
-      u.mixer.update(u === boss || u.kind !== "civ" ? gdt : dt);
+      u.mixer.update(gdt);
       u.shadow.position.set(u.root.position.x, 0.03, u.root.position.z);
       u.shadow.visible = u.root.scale.x > 0.2;
     }
@@ -1237,7 +1190,14 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         hurt();
       }
     }
-    rift?.update(clock, dt);
+    for (const [id, r] of rifts) {
+      r.update(clock, dt);
+      if (r.gone) {
+        if (r.light) r.light.intensity = 0;
+        r.dispose();
+        rifts.delete(id);
+      }
+    }
     renderer.render(scene, camera);
     drawOverlay(dt);
     hudT -= dt;
@@ -1250,63 +1210,92 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   function report() {
     host.hud({
-      lives, score, ammo, reloading: reloadT > 0, mult: mult(), rush, rushOn: rushT > 0, area: phase === "boss" ? "boss" : area.name,
-      wave: waveIx, boss: boss && phase === "boss" ? bossHp / BOSS_HP : null, sealing: phase === "cracks" || (phase === "boss" && !!rift?.cracks.some((c) => c.alive)),
-      cracksLeft: rift ? rift.cracks.filter((c) => c.alive).length : 0, crackT: Math.max(0, crackT / CRACK_S),
+      lives, score, ammo, reloading: reloadT > 0, mult: mult(), rush, rushOn: rushT > 0,
+      area: toBoss ? "boss" : stop.area,
+      stop: Math.min(stopIx + 1, MAP1.stops.length), stops: MAP1.stops.length, boss: boss && phase === "boss" ? bossHp / BOSS_HP : null,
     });
   }
 
-  // ---------------------------------------------------------------- the 2D layer: rings, cracks, hits
+  // ---------------------------------------------------------------- the 2D layer: lock-on sights, hits, bursts
+  /** The sight closing on a monster that's about to strike: big and loose, then tight, green to yellow to red. */
+  function sight(x: number, y: number, base: number, k: number, dashed: boolean) {
+    const e = 1 - Math.min(1, k);
+    const R = Math.min(base * (1 + 1.9 * e * e), base + Math.min(W, H) * 0.12);
+    const spin = e * 1.9;
+    const col = k > 0.78 ? "#ff3b30" : k > 0.48 ? "#ffd23f" : "#4cd964";
+    const blink = k > 0.85 && Math.floor(clock * 14) % 2 === 0;
+    const lw = Math.max(2, 2.5 * dpr);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(spin);
+    const path = () => {
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        const c = Math.cos(a), s = Math.sin(a);
+        ctx.moveTo(c * R * 0.45, s * R * 0.45);
+        ctx.lineTo(c * R * 1.35, s * R * 1.35);
+      }
+      // corner brackets
+      const q = R * 1.15, l = R * 0.35;
+      for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        ctx.moveTo(sx * q, sy * (q - l));
+        ctx.lineTo(sx * q, sy * q);
+        ctx.lineTo(sx * (q - l), sy * q);
+      }
+    };
+    path();
+    ctx.lineWidth = lw * 2.2;
+    ctx.strokeStyle = "rgba(0,0,0,0.85)";
+    ctx.stroke();
+    path();
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = blink ? "#ffffff" : col;
+    if (dashed) ctx.setLineDash([7 * dpr, 5 * dpr]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = col;
+    ctx.fillRect(-lw, -lw, lw * 2, lw * 2);
+    ctx.restore();
+  }
+
   function drawOverlay(dt: number) {
     ctx.clearRect(0, 0, W, H);
     if (!running && !attract) return;
-    const lw = Math.max(2, 3 * dpr);
     for (const u of units) {
-      if (!u.alive || u.kind === "civ" || u.state === "dead") continue;
+      if (!shootable(u)) continue;
       let k = -1;
-      if (u.state === "ready" || u.state === "dragging") k = u.ringT / u.ring;
-      else if (u.state === "charge") k = 1;
+      if (u.state === "ready") k = u.ringT / u.ring;
+      else if (u.state === "charge" || u.state === "cast" || u.state === "swing") k = 1;
       else if (u === boss && u.state === "windup") k = u.t / u.ring;
       if (k < 0) continue;
       const c = u === boss ? u.bones.head.getWorldPosition(new THREE.Vector3()) : u.bones.chest.getWorldPosition(new THREE.Vector3());
       const s = toScreen(c);
       if (s.z > 1) continue;
-      const e = toScreen(c.clone().add(new THREE.Vector3(0.5 * u.root.scale.x, 0, 0)));
-      const base = Math.max(16 * dpr, Math.abs(e.x - s.x));
-      const r = base * (1 + 1.1 * (1 - Math.min(1, k)));
-      const col = u.kind === "dragger" ? "#7fd1ff" : k > 0.75 ? "#ff3b30" : k > 0.45 ? "#ffd23f" : "#4cd964";
-      ctx.lineWidth = lw * 2;
-      ctx.strokeStyle = "#000";
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = col;
-      if (u === boss) ctx.setLineDash([8 * dpr, 6 * dpr]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    if (rift) for (const c of rift.cracks) {
-      if (!c.alive) continue;
-      const s = toScreen(c.pos);
-      const r = (14 + 4 * Math.sin(clock * 9)) * dpr;
-      ctx.lineWidth = lw * 2;
-      ctx.strokeStyle = "#000";
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = "#9ff5ff";
-      ctx.stroke();
+      const e = toScreen(c.clone().add(new THREE.Vector3(0.42 * u.root.scale.x, 0, 0)));
+      sight(s.x, s.y, Math.max(14 * dpr, Math.abs(e.x - s.x)), k, u === boss);
     }
     for (const p of projs) {
       const s = toScreen(p.pos);
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = "#ff3b30";
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, 14 * dpr, 0, Math.PI * 2);
-      ctx.stroke();
+      if (s.z > 1) continue;
+      sight(s.x, s.y, 12 * dpr, 1, false);
     }
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i];
+      b.t += dt;
+      if (b.t > b.life) {
+        bits.splice(i, 1);
+        continue;
+      }
+      b.vy += 520 * dpr * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      ctx.globalAlpha = Math.min(1, (b.life - b.t) * 4);
+      ctx.fillStyle = b.c;
+      ctx.fillRect(Math.round(b.x), Math.round(b.y), b.s, b.s);
+    }
+    ctx.globalAlpha = 1;
     for (let i = marks.length - 1; i >= 0; i--) {
       const m = marks[i];
       m.t += dt;
@@ -1348,6 +1337,14 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     }
     if (rushT > 0) {
       ctx.fillStyle = "rgba(90,160,255,0.12)";
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (killCam > 0 && !rushT) {
+      // the last one falling: the edges darken for a beat
+      const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7);
+      g.addColorStop(0, "rgba(0,0,0,0)");
+      g.addColorStop(1, `rgba(0,0,0,${Math.min(0.45, killCam * 0.8)})`);
+      ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
     if (!host.coarse && aim.on) {
@@ -1432,8 +1429,20 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   // test hook: what can be shot, in CSS pixels (Playwright tests play the game with it)
   if ((window as unknown as { __GL_TEST__?: boolean }).__GL_TEST__)
     (window as unknown as { __rp: unknown }).__rp = {
-      targets: () =>
-        targetsOnScreen().map((t) => ({ x: t.x / dpr, y: t.y / dpr, r: t.r / dpr })),
+      /** the most urgent first: fireballs, then whoever's sight is nearest closing */
+      targets: () => {
+        const urgency = (u: Unit) => (u === boss ? 0.5 : u.state === "charge" ? 2 : u.state === "ready" ? 1 + u.ringT / u.ring : 0.2);
+        const list = units.filter(shootable).sort((a, b) => urgency(b) - urgency(a));
+        const out: { x: number; y: number; r: number }[] = projs.map((p) => ({ ...toScreen(p.pos), r: 12 * dpr }));
+        for (const u of list)
+          for (const s of spheres(u)) {
+            const p = toScreen(s.c);
+            if (p.z > 1) continue;
+            const e = toScreen(tmp.copy(s.c).add(new THREE.Vector3(s.r, 0, 0)));
+            out.push({ x: p.x, y: p.y, r: Math.abs(e.x - p.x) });
+          }
+        return out.map((t) => ({ x: t.x / dpr, y: t.y / dpr, r: t.r / dpr }));
+      },
       /** Blender metres: is the straight line from a to b clear of the street? */
       clear: (a: [number, number, number], b: [number, number, number]) => {
         const A = B(...a), Bv = B(...b), d = Bv.clone().sub(A), n = d.length();
@@ -1441,7 +1450,9 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         losRay.far = n;
         return !losRay.intersectObjects(streetMeshes, false)[0];
       },
-      state: () => ({ phase, lives, score, ammo, areaIx, waveIx, bossHp, units: units.filter((u) => u.alive).map((u) => [u.kind, u.state]) }),
+      /** a free camera, Blender metres (null gives the rail back) */
+      free: (c: [number, number, number] | null, l: [number, number, number]) => (free = c ? { c, l } : null),
+      state: () => ({ phase, lives, score, ammo, stopIx, bossHp, units: units.filter((u) => u.alive).map((u) => [u.kind, u.state]) }),
     };
 
   // ---------------------------------------------------------------- api
@@ -1450,6 +1461,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       if (!ready) return;
       clearUnits();
       boss = null;
+      toBoss = false;
       attract = false;
       running = true;
       paused = false;
@@ -1460,18 +1472,15 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       combo = 0;
       rush = 0;
       rushT = 0;
-      weakT = 0;
+      killCam = 0;
       playT = 0;
-      areaT = 0;
-      waveIx = 0;
-      sets = 0;
-      extra = 0;
-      Object.assign(st, { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, rescues: 0, lost: 0, seals: [], secs: 0 });
-      setArea(0, true);
-      // a short walk up to the first rift
-      camPos.copy(B(0.6, -4, 1.62));
-      camLook.copy(B(...area.look));
-      moveTo(B(...area.cam), B(...area.look), 2.2, startWave);
+      bits.length = 0;
+      Object.assign(st, { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0 });
+      dress();
+      // a short walk up the street to the first stop
+      camPos.copy(B(...MAP1.start));
+      lastYaw = yawOf(tmp.copy(camLook).sub(camPos));
+      goStop(0);
       report();
     },
     pause(on) {
@@ -1483,7 +1492,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       boss = null;
       running = false;
       attract = true;
-      if (ready) setArea(0, true);
+      if (ready) dress();
     },
     destroy() {
       alive = false;
@@ -1495,7 +1504,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       overlay.removeEventListener("contextmenu", noMenu);
       window.removeEventListener("keydown", onKey);
       clearUnits();
-      rift?.dispose();
+      clearRifts();
       releaseGL(renderer);
     },
   };

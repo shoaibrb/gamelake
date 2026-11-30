@@ -1260,23 +1260,23 @@ const tr: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Rift Patrol'ü ücretsiz oyna: bir caddenin üstünde açılan yarıktan canavarların aktığı raylı bir nişancı oyunu. Kamera kendiliğinden ilerler; sen nişan alıp ateş edersin. Her canavar saldırmadan önce bir halka gösterir; dalgaların arasında yarığı kapatmak için çatlakları vurman gerekir. Sürüklenen insanları kurtar, can kazan. Harita 1 Kaba Kral ile biter.",
+        "Rift Patrol'ü ücretsiz oyna: şehir caddesinin her yerinde açılan yarıklardan canavarların aktığı raylı bir nişancı oyunu. Kamera seni cadde boyunca durak durak ilerletir ve canavarların geldiği yere döner: yoldaki bir yarık, garaj kapısının yanındaki bir yırtık, karanlık bir avlunun kapısı ya da önüne bir iblis düşüren gökteki bir delik. Sen nişan alıp ateş edersin. Bir canavar saldırmak üzereyken üstüne bir nişangâh kapanır: yeşil, sarı, kırmızı. Kilitlenmeden önce vur. Bir durağı temizle, yarığı kapanır. Kafadan vuruşlar zamanı yavaşlatan Öfkeyi doldurur. Harita 1 Kaba Kral ile biter.",
       howTo: [
-        "Oyna'ya bas: kamera ilk yarığa kadar yürür.",
-        "Nişan al ve ateş etmek için tıkla, telefonda dokun. Altı mermin var: R, sağ tık veya Doldur.",
-        "Her canavarı halkası kırmızıya dönmeden vur, yoksa bir can kaybedersin.",
-        "Her dalgadan sonra süre bitmeden parlayan tüm çatlakları vur.",
+        "Oyna'ya bas: kamera Dördüncü Cadde'den ilk yarığa yürür.",
+        "Nişan al ve ateş için tıkla, telefonda dokun. Altı mermin var: R, sağ tık ya da Doldur düğmesi.",
+        "Saldıracak canavarın üstünde nişangâh yeşilden kırmızıya kapanır. Kilitlenmeden vur, yoksa bir can gider.",
+        "Her durağı temizle, kamera bir sonraki yere döner. Sonda Kaba Kral topuzu kaldırınca parlayan gözlerini vur.",
       ],
       tips: [
-        "Kafaya nişan al: iki kat hasar verir ve Öfke'yi doldurur.",
-        "Asla insanları vurma.",
-        "Önce birini sürükleyen iblisi indir.",
-        "Sakin anlarda doldur.",
+        "Kafaya nişan al: çift hasar, çift puan ve Öfke dolar.",
+        "Önce en kırmızı nişangâhı vur, en yakını değil.",
+        "Gökte bir yarık açılırsa önüne bir iblis düşecek demektir.",
+        "Kamera ilerlerken doldur, nişangâh kırmızıyken değil.",
       ],
       faq: [
-        ["Rift Patrol ücretsiz mi?", "Evet. Tarayıcıda oynanır, indirme veya kayıt gerekmez."],
-        ["Nasıl can kazanırım?", "Bir insanı sürükleyen iblisi vur: kişi kaçar ve bir can kazanırsın."],
-        ["Kaba Kral'ı nasıl yenerim?", "Topuzu kaldırınca parlayan gözlerini vur ve çift hasar için yarığındaki çatlakları kapat."],
+        ["Rift Patrol ücretsiz mi?", "Evet. Tarayıcıda oynanır; indirme ya da kayıt yok, bilgisayarda ve telefonda çalışır."],
+        ["Canavarın üstündeki nişangâh ne demek?", "Saldırmak üzere demek. Geniş ve yeşil başlar, sarıyla daralır ve vuruştan hemen önce kırmızı olur."],
+        ["Kaba Kral'ı nasıl yenerim?", "Topuzu kaldırınca parlayan gözlerini vur: iki isabet onu sendeletir. Çağırdığı iblisleri de vur."],
       ],
     },
     hardest: {

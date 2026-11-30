@@ -1262,23 +1262,23 @@ const fr: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Joue gratuitement à Rift Patrol : un jeu de tir sur rails où des monstres sortent d'une faille ouverte au-dessus d'une rue. La caméra avance toute seule ; tu vises et tu tires. Chaque monstre montre un cercle avant de frapper, et entre les vagues il faut tirer sur les fissures pour refermer la faille. Sauve les gens qu'on traîne et regagne des vies. La carte 1 se termine par le Roi Brute.",
+        "Joue gratuitement à Rift Patrol : un jeu de tir sur rails où des monstres déferlent par des failles ouvertes tout le long d'une rue. La caméra te fait remonter la rue arrêt par arrêt et pivote vers l'endroit d'où ils sortent : une faille sur la chaussée, une déchirure près d'un garage, le portail d'une cour sombre ou un trou dans le ciel qui lâche un diablotin juste devant toi. Tu vises et tu tires. Quand un monstre va frapper, un viseur se resserre sur lui, vert, jaune puis rouge : tire avant qu'il se verrouille. Nettoie un arrêt et sa faille se referme. Les tirs à la tête remplissent la Rage, qui ralentit le temps. La carte 1 se termine avec le Roi Brute.",
       howTo: [
-        "Appuie sur Jouer : la caméra avance jusqu'à la première faille.",
-        "Vise et clique pour tirer, ou touche l'écran sur mobile. Six balles : R, clic droit ou Recharger.",
-        "Tire sur chaque monstre avant que son cercle devienne rouge, sinon tu perds une vie.",
-        "Après chaque vague, tire sur toutes les fissures brillantes avant la fin du temps.",
+        "Appuie sur Jouer : la caméra remonte la Quatrième Rue jusqu'à la première faille.",
+        "Vise et clique pour tirer, ou touche l'écran sur mobile. Six balles : R, clic droit ou le bouton Recharger.",
+        "Quand un monstre va frapper, un viseur se resserre sur lui du vert au rouge. Tire avant qu'il se verrouille, sinon tu perds une vie.",
+        "Nettoie chaque arrêt et la caméra pivote vers le suivant. À la fin, tire dans les yeux du Roi Brute quand il lève la masse.",
       ],
       tips: [
-        "Vise la tête : double dégâts et la Rage se remplit.",
-        "Ne tire jamais sur les gens.",
-        "Abats d'abord le diablotin qui traîne quelqu'un.",
-        "Recharge pendant les moments calmes.",
+        "Vise la tête : dégâts et points doublés, et la Rage se remplit.",
+        "Tire d'abord sur le viseur le plus rouge, pas sur le monstre le plus proche.",
+        "Si une faille s'ouvre dans le ciel, un diablotin va tomber juste devant toi.",
+        "Recharge pendant que la caméra avance, pas quand un viseur est rouge.",
       ],
       faq: [
-        ["Rift Patrol est-il gratuit ?", "Oui. Il se joue dans le navigateur, sans téléchargement ni inscription."],
-        ["Comment regagner des vies ?", "Abats le diablotin qui traîne une personne : elle s'enfuit et tu regagnes une vie."],
-        ["Comment battre le Roi Brute ?", "Tire dans ses yeux brillants quand il lève la masse et referme les fissures de sa faille pour doubler tes dégâts."],
+        ["Rift Patrol est-il gratuit ?", "Oui. Il se joue dans le navigateur, sans téléchargement ni inscription, sur ordinateur ou mobile."],
+        ["Que veut dire le viseur sur un monstre ?", "Qu'il va frapper. Il commence large et vert, se resserre en jaune et devient rouge juste avant le coup."],
+        ["Comment battre le Roi Brute ?", "Tire dans ses yeux brillants quand il lève la masse : deux touches le sonnent. Abats les diablotins qu'il appelle."],
       ],
     },
     hardest: {

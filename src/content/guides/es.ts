@@ -1261,23 +1261,23 @@ const es: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Juega gratis a Rift Patrol: un shooter sobre raíles en el que los monstruos salen de una grieta abierta sobre una calle. La cámara avanza sola; tú apuntas y disparas. Cada monstruo muestra un anillo antes de atacar, y entre oleadas hay que disparar a las grietas para sellarlas. Salva a la gente que arrastran y recupera vidas. El mapa 1 termina con el Rey Bruto.",
+        "Juega gratis a Rift Patrol: un shooter sobre raíles en el que los monstruos salen por grietas abiertas en toda una calle de la ciudad. La cámara te lleva calle arriba, parada a parada, y gira hacia donde aparecen: una grieta en la calzada, otra junto a un garaje, la puerta de un patio oscuro o un agujero en el cielo que deja caer un diablillo delante de ti. Tú apuntas y disparas. Cuando un monstruo va a atacar, una mira se cierra sobre él, verde, amarilla y roja: dispárale antes de que se fije. Despeja una parada y su grieta se cierra. Los tiros a la cabeza llenan la Furia, que ralentiza el tiempo. El mapa 1 termina con el Rey Bruto.",
       howTo: [
-        "Pulsa Jugar: la cámara avanza hasta la primera grieta.",
+        "Pulsa Jugar: la cámara sube por la Calle Cuarta hasta la primera grieta.",
         "Apunta y haz clic para disparar, o toca en el móvil. Tienes seis balas: R, clic derecho o el botón Recargar.",
-        "Dispara a cada monstruo antes de que su anillo se ponga rojo o perderás una vida.",
-        "Tras cada oleada, dispara a todas las grietas brillantes antes de que acabe el tiempo para sellar la grieta.",
+        "Cuando un monstruo va a atacar, una mira se cierra sobre él de verde a rojo. Dispara antes de que se fije o pierdes una vida.",
+        "Despeja cada parada y la cámara gira hacia el siguiente lugar. Al final, dispara a los ojos del Rey Bruto cuando levanta la maza.",
       ],
       tips: [
-        "Apunta a la cabeza: hace el doble de daño y llena la Furia.",
-        "Nunca dispares a la gente.",
-        "Abate primero al diablillo que arrastra a alguien.",
-        "Recarga en los momentos tranquilos.",
+        "Apunta a la cabeza: doble daño, doble puntos y llena la Furia.",
+        "Dispara primero a la mira más roja, no al más cercano.",
+        "Si se abre una grieta en el cielo, un diablillo va a caer delante de ti.",
+        "Recarga mientras la cámara se mueve, no cuando una mira está roja.",
       ],
       faq: [
-        ["¿Rift Patrol es gratis?", "Sí. Se juega en el navegador, sin descargas ni registro."],
-        ["¿Cómo recupero vidas?", "Dispara al diablillo que arrastra a una persona: la persona huye y recuperas una vida."],
-        ["¿Cómo venzo al Rey Bruto?", "Dispara a sus ojos brillantes cuando levanta la maza y sella las grietas de su portal para hacerle daño doble."],
+        ["¿Rift Patrol es gratis?", "Sí. Se juega en el navegador, sin descargas ni registro, en ordenador o móvil."],
+        ["¿Qué significa la mira sobre un monstruo?", "Que va a atacar. Empieza verde y amplia, se cierra en amarillo y se pone roja justo antes del golpe."],
+        ["¿Cómo venzo al Rey Bruto?", "Dispara a sus ojos brillantes cuando levanta la maza: dos impactos lo aturden. Abate a los diablillos que llama."],
       ],
     },
     hardest: {

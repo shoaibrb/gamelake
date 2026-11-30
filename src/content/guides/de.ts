@@ -1261,23 +1261,23 @@ const de: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Spiel Rift Patrol kostenlos: ein Rail-Shooter, in dem Monster aus einem Riss über einer Straße strömen. Die Kamera läuft von selbst; du zielst und schießt. Jedes Monster zeigt vor dem Angriff einen Ring, und zwischen den Wellen musst du auf die Spalten schießen, um den Riss zu schließen. Rette weggeschleifte Menschen und hol dir Leben zurück. Karte 1 endet mit dem Brutalen König.",
+        "Spiel Rift Patrol kostenlos: ein Rail-Shooter, in dem Monster durch Risse quer über eine Straße der Stadt strömen. Die Kamera trägt dich Halt für Halt die Straße hinauf und schwenkt dorthin, wo sie herkommen: ein Riss auf der Fahrbahn, einer neben einem Garagentor, das Tor eines dunklen Hofs oder ein Loch im Himmel, aus dem ein Kobold direkt vor dir landet. Du zielst und schießt. Will ein Monster zuschlagen, zieht sich ein Fadenkreuz um es zusammen, grün, gelb, rot: Schieß, bevor es einrastet. Ist ein Halt sauber, schließt sich sein Riss. Kopftreffer füllen den Rausch, der die Zeit verlangsamt. Karte 1 endet mit dem Brutalen König.",
       howTo: [
-        "Drück auf Spielen: Die Kamera geht bis zum ersten Riss.",
-        "Zielen und klicken zum Schießen, auf dem Handy tippen. Sechs Schuss: R, Rechtsklick oder Nachladen.",
-        "Schieß jedes Monster, bevor sein Ring rot wird, sonst verlierst du ein Leben.",
-        "Schieß nach jeder Welle alle leuchtenden Spalten, bevor die Zeit abläuft.",
+        "Drück Spielen: Die Kamera geht die 4. Straße hinauf zum ersten Riss.",
+        "Ziel und klick zum Schießen, oder tipp aufs Handy. Sechs Schuss: R, Rechtsklick oder der Nachladen-Knopf.",
+        "Will ein Monster zuschlagen, zieht sich das Fadenkreuz von Grün zu Rot zusammen. Schieß, bevor es einrastet, sonst verlierst du ein Leben.",
+        "Räum jeden Halt, dann schwenkt die Kamera zum nächsten. Am Ende schieß dem Brutalen König in die Augen, wenn er die Keule hebt.",
       ],
       tips: [
-        "Ziel auf den Kopf: doppelter Schaden und der Rausch füllt sich.",
-        "Schieß nie auf Menschen.",
-        "Erledige zuerst den Kobold, der jemanden wegschleift.",
-        "Lade in ruhigen Momenten nach.",
+        "Ziel auf den Kopf: doppelter Schaden, doppelte Punkte und der Rausch füllt sich.",
+        "Schieß zuerst auf das röteste Fadenkreuz, nicht auf das nächste Monster.",
+        "Öffnet sich ein Riss im Himmel, landet gleich ein Kobold direkt vor dir.",
+        "Lade nach, während die Kamera fährt, nicht wenn ein Fadenkreuz rot ist.",
       ],
       faq: [
-        ["Ist Rift Patrol kostenlos?", "Ja. Es läuft im Browser, ohne Download und ohne Anmeldung."],
-        ["Wie bekomme ich Leben zurück?", "Schieß den Kobold, der jemanden wegschleift: Die Person flieht und du bekommst ein Leben."],
-        ["Wie besiege ich den Brutalen König?", "Schieß auf seine leuchtenden Augen, wenn er die Keule hebt, und schließ die Spalten seines Risses für doppelten Schaden."],
+        ["Ist Rift Patrol kostenlos?", "Ja. Es läuft im Browser, ohne Download und Anmeldung, am Computer oder Handy."],
+        ["Was bedeutet das Fadenkreuz um ein Monster?", "Dass es gleich zuschlägt. Es beginnt weit und grün, zieht sich gelb zusammen und wird kurz vor dem Schlag rot."],
+        ["Wie besiege ich den Brutalen König?", "Schieß auf seine leuchtenden Augen, wenn er die Keule hebt: Zwei Treffer machen ihn benommen. Erledige die Kobolde, die er ruft."],
       ],
     },
     hardest: {

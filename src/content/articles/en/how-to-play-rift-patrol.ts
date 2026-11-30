@@ -4,14 +4,14 @@ import type { Article } from "../types";
 const article: Article = {
   slug: "how-to-play-rift-patrol",
   game: "riftpatrol",
-  title: "How to Play Rift Patrol: Shoot the Monsters, Seal the Rift",
-  seoTitle: "How to Play Rift Patrol: Rail Shooter Guide, Rifts and the Brute King | GameLake",
+  title: "How to Play Rift Patrol: Read the Sights, Shoot First",
+  seoTitle: "How to Play Rift Patrol: Rail Shooter Guide, Lock-On Sights and the Brute King | GameLake",
   description:
-    "How to play Rift Patrol, the light-gun rail shooter: read the warning rings, land headshots, seal each rift by shooting its cracks, save people from the imps and beat the Brute King at the end of Downtown.",
+    "How to play Rift Patrol, the light-gun rail shooter: read the lock-on sights, land headshots, clear each stop so its rift closes, watch the sky and beat the Brute King at the end of Downtown.",
   published: "2026-11-30",
   updated: "2026-11-30",
   answer:
-    "In Rift Patrol the **camera walks you down a street on rails** and you **aim and shoot** the monsters coming through a rift. **Every monster shows a ring before it strikes**: green, yellow, then red. Shoot it before red or you lose one of your **five lives**. After each wave the **rift cracks**: shoot every glowing crack to **seal it**. **Never shoot people**, and shoot the imp dragging someone to **win a life back**. Map 1, Downtown, ends with the **Brute King**.",
+    "In Rift Patrol the **camera carries you up a street on rails**, stop by stop, and swings round to wherever **monsters come through rifts**. You **aim and shoot**. When a monster is about to strike, a **sight closes on it**: green, yellow, then red. Shoot it before the sight locks or you lose one of your **five lives**. Clear a stop and its **rift closes**, then the camera moves on. Map 1, Downtown, ends with the **Brute King**.",
   sections: [
     {
       heading: "The basics",
@@ -21,9 +21,18 @@ const article: Article = {
           items: [
             "**Aim** with the mouse and click to shoot. On a phone, hold it sideways and tap where you want to shoot.",
             "You have **six rounds**. Press **R**, right click or the **Reload** button to reload; an empty gun can't fire.",
-            "You have **five lives**. A monster whose ring turns red strikes you; a fireball that reaches you does too.",
+            "You have **five lives**. A monster whose sight locks strikes you; a fireball that reaches you does too.",
             "[Play Rift Patrol](/games/rift-patrol/) and press Play.",
           ],
+        },
+      ],
+    },
+    {
+      heading: "Read the sights",
+      blocks: [
+        {
+          type: "p",
+          text: "A monster that has reached its spot stops and gets ready to strike. A **sight** appears around it, wide and green, and spins as it closes in: **yellow** halfway, **red** and blinking just before the strike. The tighter and redder the sight, the sooner it hits you, so shoot the **reddest sight first**, not the nearest monster. Imps and claws leap at you when their sight locks, brutes swing their mace and casters throw a fireball.",
         },
       ],
     },
@@ -34,21 +43,20 @@ const article: Article = {
           type: "table",
           head: ["Monster", "What it does", "How to drop it"],
           rows: [
-            ["Imp (red)", "Runs to a spot, then leaps at you when its ring is red", "Two body shots or one headshot"],
-            ["Claw (grey)", "Small and quick, punches", "Two body shots or one headshot"],
+            ["Imp (red or teal)", "Runs to a spot, then leaps at you when its sight locks", "Two body shots or one headshot"],
+            ["Claw (grey)", "Small and quick, its sight closes fastest", "Two body shots or one headshot"],
             ["Caster (violet)", "Throws fireballs from the back", "Shoot it, and shoot the fireball out of the air"],
             ["Brute (orange)", "Big, slow, swings a mace", "Six body shots or three headshots"],
-            ["Dragger (grey)", "Grabs a person and drags them to the rift", "Shoot it before it reaches the rift"],
           ],
         },
       ],
     },
     {
-      heading: "Seal the rift",
+      heading: "Where they come from",
       blocks: [
         {
           type: "p",
-          text: "When a wave is down, **glowing cracks** open on the rift's edge and a timer runs. Shoot all of them before it runs out and the rift shrinks a step. After the third set it seals for good, with a bonus that starts at 4,000 points and shrinks every second the street took. Miss a crack and the next wave is bigger, so keep your aim on the rim.",
+          text: "Downtown has seven stops before the King. The camera turns to each place a rift tears open: the big rift in the middle of 4th Street, a tear by the garage doors, another behind the green car, the gate of a dark yard, the market rift by the container, and a narrow way where they drop on you. When a **tear opens in the sky**, an imp falls straight down in front of you. Monsters that stop behind a car step out to get a clear swing, so wait for them instead of shooting the car.",
         },
       ],
     },
@@ -59,9 +67,9 @@ const article: Article = {
           type: "ul",
           items: [
             "A **headshot** does double damage and pays double.",
-            "Every five hits in a row raise your **multiplier**, up to ×5. A miss, a hit on a person or a hit on you resets it.",
+            "Every five hits in a row raise your **multiplier**, up to ×5. A miss or a hit on you resets it.",
             "Headshots fill the **Rift Rush** meter. When it's full, time slows for five seconds.",
-            "Shooting a **person** costs a life and 300 points.",
+            "Clear a stop fast: the bonus starts at 1,500 points and drops every second.",
           ],
         },
       ],
@@ -71,15 +79,15 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "At the end of Downtown the Brute King walks out of a red rift. When he **raises his mace**, his eyes glow: shoot them twice to **stagger** him and stop the slam. He calls imps through the rift now and then, and sometimes the rift cracks: **seal the cracks** and he takes double damage for eight seconds.",
+          text: "At the end of Downtown the Brute King walks out of a red rift. When he **raises his mace**, his eyes glow and a dashed sight closes on him: shoot his eyes twice to **stagger** him and stop the slam. Every other swing he calls an imp through his rift and drops a claw from the sky, so clear them between swings.",
         },
       ],
     },
   ],
   faq: [
     ["Is Rift Patrol free?", "Yes. It plays in the browser with no download and no sign-up."],
-    ["How do I get lives back?", "Shoot the imp dragging a person towards the rift. The person runs free and you get a life back, up to five."],
-    ["Why did I lose a life without being hit?", "You shot a person, or a fireball reached you. Shoot fireballs out of the air."],
+    ["What do the circles around the monsters mean?", "They're lock-on sights: the monster is about to strike. Shoot it before the sight turns red and locks."],
+    ["Why did I lose a life without a monster next to me?", "A caster's fireball reached you. Shoot fireballs out of the air."],
     ["Can I play Rift Patrol on my phone?", "Yes. Hold the phone sideways and tap to shoot. The Reload button sits at the bottom right."],
   ],
   related: ["how-to-play-armory-range", "how-to-play-hardest-game", "how-to-play-tower-defense"],

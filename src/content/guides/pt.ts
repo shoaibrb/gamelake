@@ -1261,23 +1261,23 @@ const pt: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Jogue Rift Patrol grátis: um jogo de tiro sobre trilhos em que monstros saem de uma fenda aberta sobre uma rua. A câmera anda sozinha; você mira e atira. Cada monstro mostra um anel antes de atacar, e entre as ondas é preciso atirar nas rachaduras para fechar a fenda. Salve as pessoas arrastadas e ganhe vidas. O mapa 1 termina com o Rei Bruto.",
+        "Jogue Rift Patrol grátis: um jogo de tiro sobre trilhos em que monstros saem de fendas abertas por toda uma rua da cidade. A câmera leva você rua acima, parada a parada, e vira para onde eles surgem: uma fenda no asfalto, outra ao lado de uma garagem, o portão de um pátio escuro ou um buraco no céu que derruba um diabinho na sua frente. Você mira e atira. Quando um monstro vai atacar, uma mira se fecha sobre ele, verde, amarela e vermelha: atire antes que ela trave. Limpe uma parada e a fenda se fecha. Tiros na cabeça enchem a Fúria, que desacelera o tempo. O mapa 1 termina com o Rei Bruto.",
       howTo: [
-        "Toque em Jogar: a câmera vai até a primeira fenda.",
-        "Mire e clique para atirar, ou toque no celular. São seis balas: R, botão direito ou Recarregar.",
-        "Atire em cada monstro antes do anel ficar vermelho ou você perde uma vida.",
-        "Depois de cada onda, atire em todas as rachaduras brilhantes antes do tempo acabar.",
+        "Aperte Jogar: a câmera sobe a Rua Quatro até a primeira fenda.",
+        "Mire e clique para atirar, ou toque no celular. São seis balas: R, botão direito ou o botão Recarregar.",
+        "Quando um monstro vai atacar, uma mira se fecha sobre ele do verde ao vermelho. Atire antes que trave ou você perde uma vida.",
+        "Limpe cada parada e a câmera vira para o próximo lugar. No fim, atire nos olhos do Rei Bruto quando ele ergue a maça.",
       ],
       tips: [
-        "Mire na cabeça: dano dobrado e enche a Fúria.",
-        "Nunca atire nas pessoas.",
-        "Derrube primeiro o diabinho que arrasta alguém.",
-        "Recarregue nos momentos calmos.",
+        "Mire na cabeça: dano dobrado, pontos dobrados e enche a Fúria.",
+        "Atire primeiro na mira mais vermelha, não no monstro mais perto.",
+        "Se abrir uma fenda no céu, um diabinho vai cair bem na sua frente.",
+        "Recarregue enquanto a câmera anda, não quando uma mira está vermelha.",
       ],
       faq: [
-        ["Rift Patrol é grátis?", "Sim. Roda no navegador, sem download nem cadastro."],
-        ["Como ganho vidas?", "Atire no diabinho que arrasta uma pessoa: ela foge e você ganha uma vida."],
-        ["Como venço o Rei Bruto?", "Atire nos olhos brilhantes quando ele ergue a maça e feche as rachaduras do portal para causar dano dobrado."],
+        ["Rift Patrol é grátis?", "Sim. Roda no navegador, sem download e sem cadastro, no computador ou no celular."],
+        ["O que significa a mira sobre um monstro?", "Que ele vai atacar. Ela começa larga e verde, fecha no amarelo e fica vermelha logo antes do golpe."],
+        ["Como venço o Rei Bruto?", "Atire nos olhos brilhantes quando ele ergue a maça: dois acertos o atordoam. Derrube os diabinhos que ele chama."],
       ],
     },
     hardest: {

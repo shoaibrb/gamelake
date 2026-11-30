@@ -1,12 +1,51 @@
-// Rift Patrol's own sounds, synthesized (nothing to download): a light-gun pop, rift hums, imp squeals, the King's slam.
+// Rift Patrol's own sounds: a light-gun pop, rifts tearing open, imp squeals, the King's slam.
 // Everything goes through sfxOut, so the Sound switch mutes it. A loss is a quiet pair of notes, never a boom.
 import { hiss, osc } from "../shared/synth";
+import { sfxOut } from "../shared/sfx";
 
 export type RpSound =
-  | "shot" | "empty" | "reload" | "hit" | "head" | "pop" | "crack" | "cracks" | "seal" | "spawn" | "cast" | "slam"
-  | "hurt" | "civ" | "saved" | "taken" | "rush" | "boss" | "win" | "lose";
+  | "shot" | "empty" | "reload" | "hit" | "head" | "pop" | "seal" | "spawn" | "cast" | "slam" | "die" | "land" | "lock" | "growl"
+  | "hurt" | "rush" | "boss" | "win" | "lose";
+
+/**
+ * Recorded sounds (made for GameLake with ElevenLabs, public/riftpatrol/snd, SOURCE.txt there). They load only once the Sound
+ * switch is on (the first sound asked for starts the download); until they're in, the synthesized ones below play instead.
+ */
+const SND = ["shot", "empty", "reload", "hit", "head", "pop", "seal", "spawn", "cast", "slam", "die", "land", "growl", "hurt", "rush", "boss"] as const;
+type Snd = (typeof SND)[number];
+const bufs: Partial<Record<Snd, AudioBuffer>> = {};
+let loading = false;
+function loadBank(a: AudioContext) {
+  if (loading) return;
+  loading = true;
+  for (const n of SND)
+    fetch(`/riftpatrol/snd/${n}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => a.decodeAudioData(b))
+      .then((b) => (bufs[n] = b))
+      .catch(() => {});
+}
+/** Plays a recording if it's in (false otherwise), a little different in pitch every time. */
+function rec(k: RpSound): boolean {
+  if (!(SND as readonly string[]).includes(k)) return false;
+  const s = sfxOut();
+  if (!s) return false;
+  loadBank(s.a);
+  const b = bufs[k as Snd];
+  if (!b) return false;
+  const src = s.a.createBufferSource();
+  src.buffer = b;
+  src.playbackRate.value = 0.94 + Math.random() * 0.12;
+  const g = s.a.createGain();
+  g.gain.value = VOL[k as Snd] ?? 0.7;
+  src.connect(g).connect(s.out);
+  src.start();
+  return true;
+}
+const VOL: Partial<Record<Snd, number>> = { shot: 0.55, empty: 0.6, reload: 0.6, spawn: 0.45, die: 0.6, growl: 0.55, land: 0.6, boss: 0.8, slam: 0.8 };
 
 export function rpSfx(k: RpSound) {
+  if (rec(k)) return;
   switch (k) {
     case "shot":
       hiss({ f: 2400, to: 700, dur: 0.09, q: 0.7, vol: 0.09, type: "bandpass" });
@@ -31,14 +70,6 @@ export function rpSfx(k: RpSound) {
       osc({ f: 500, to: 1400, dur: 0.12, type: "triangle", vol: 0.06 });
       hiss({ f: 900, to: 300, dur: 0.2, q: 0.6, vol: 0.06, type: "lowpass" });
       break;
-    case "crack":
-      [1320, 1760, 2640].forEach((f, i) => osc({ f, dur: 0.35 - i * 0.08, type: "sine", vol: 0.04 / (i + 1), delay: i * 0.02 }));
-      hiss({ f: 4000, dur: 0.05, q: 2, vol: 0.04 });
-      break;
-    case "cracks":
-      osc({ f: 220, to: 330, dur: 0.5, type: "triangle", vol: 0.05, attack: 0.08 });
-      osc({ f: 330, to: 495, dur: 0.5, type: "triangle", vol: 0.04, attack: 0.08, delay: 0.12 });
-      break;
     case "seal":
       [523, 659, 784, 1047].forEach((f, i) => osc({ f, dur: 0.5, type: "triangle", vol: 0.05, delay: i * 0.08 }));
       hiss({ f: 500, to: 3000, dur: 0.6, q: 0.5, vol: 0.04 });
@@ -57,16 +88,19 @@ export function rpSfx(k: RpSound) {
     case "hurt":
       osc({ f: 200, to: 120, dur: 0.25, type: "square", vol: 0.04, lp: 700 });
       break;
-    case "civ":
-      osc({ f: 660, to: 440, dur: 0.18, type: "square", vol: 0.035, lp: 1800 });
-      osc({ f: 440, to: 330, dur: 0.2, type: "square", vol: 0.03, lp: 1800, delay: 0.16 });
+    case "die":
+      osc({ f: 520, to: 140, dur: 0.3, type: "sawtooth", vol: 0.045, lp: 1400 });
+      hiss({ f: 800, to: 200, dur: 0.3, q: 0.8, vol: 0.04, type: "lowpass" });
       break;
-    case "saved":
-      [784, 988, 1175].forEach((f, i) => osc({ f, dur: 0.22, type: "triangle", vol: 0.05, delay: i * 0.07 }));
+    case "land":
+      osc({ f: 110, to: 50, dur: 0.22, type: "sine", vol: 0.1 });
+      hiss({ f: 300, to: 100, dur: 0.2, q: 0.6, vol: 0.05, type: "lowpass" });
       break;
-    case "taken":
-      osc({ f: 392, dur: 0.3, type: "sine", vol: 0.04, lp: 1200 });
-      osc({ f: 311, dur: 0.45, type: "sine", vol: 0.035, lp: 1200, delay: 0.24 });
+    case "lock":
+      osc({ f: 1180, dur: 0.05, type: "square", vol: 0.02, lp: 3000 });
+      break;
+    case "growl":
+      osc({ f: 120, to: 80, dur: 0.35, type: "sawtooth", vol: 0.05, lp: 500 });
       break;
     case "rush":
       osc({ f: 200, to: 800, dur: 0.4, type: "sawtooth", vol: 0.03, lp: 2000, attack: 0.05 });

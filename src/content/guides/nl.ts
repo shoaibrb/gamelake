@@ -1262,23 +1262,23 @@ const nl: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Speel Rift Patrol gratis: een rail shooter waarin monsters uit een scheur boven een straat stromen. De camera loopt vanzelf; jij richt en schiet. Elk monster toont een ring voordat het toeslaat, en tussen de golven schiet je op de barsten om de scheur te sluiten. Red meegesleurde mensen en krijg levens terug. Kaart 1 eindigt met de Brute Koning.",
+        "Speel Rift Patrol gratis: een rail-shooter waarin monsters door scheuren over een hele straat in de stad stromen. De camera brengt je de straat door, stop voor stop, en draait naar waar ze vandaan komen: een scheur in het wegdek, een scheur bij een garagedeur, de poort van een donkere binnenplaats of een gat in de lucht waar een duiveltje vlak voor je uit valt. Jij richt en schiet. Wil een monster toeslaan, dan trekt er een vizier om hem samen, groen, geel, rood: schiet voordat het vastklikt. Maak een stop schoon en de scheur sluit zich. Kopschoten vullen de Woede, die de tijd vertraagt. Kaart 1 eindigt met de Brute Koning.",
       howTo: [
-        "Druk op Spelen: de camera loopt naar de eerste scheur.",
-        "Richt en klik om te schieten, of tik op je telefoon. Zes kogels: R, rechtermuisknop of Herladen.",
-        "Schiet elk monster voordat zijn ring rood wordt, anders verlies je een leven.",
-        "Schiet na elke golf alle gloeiende barsten voordat de tijd op is.",
+        "Druk op Spelen: de camera loopt de Vierde Straat op naar de eerste scheur.",
+        "Richt en klik om te schieten, of tik op je telefoon. Zes kogels: R, rechtsklik of de knop Herladen.",
+        "Wil een monster toeslaan, dan trekt het vizier van groen naar rood samen. Schiet voordat het vastklikt, anders verlies je een leven.",
+        "Maak elke stop schoon en de camera draait naar de volgende. Schiet aan het eind de Brute Koning in de ogen als hij de knots heft.",
       ],
       tips: [
-        "Richt op het hoofd: dubbele schade en de woede vult zich.",
-        "Schiet nooit op mensen.",
-        "Schakel eerst het duiveltje uit dat iemand meesleurt.",
-        "Herlaad in rustige momenten.",
+        "Richt op het hoofd: dubbele schade, dubbele punten en je Woede loopt op.",
+        "Schiet eerst het roodste vizier, niet het dichtstbijzijnde monster.",
+        "Gaat er een scheur open in de lucht, dan valt er zo een duiveltje vlak voor je.",
+        "Herlaad terwijl de camera rijdt, niet als een vizier rood is.",
       ],
       faq: [
-        ["Is Rift Patrol gratis?", "Ja. Het draait in je browser, zonder download of account."],
-        ["Hoe krijg ik levens terug?", "Schiet het duiveltje dat iemand meesleurt: die persoon rent weg en je krijgt een leven terug."],
-        ["Hoe versla ik de Brute Koning?", "Schiet op zijn gloeiende ogen als hij de knots heft en sluit de barsten in zijn scheur voor dubbele schade."],
+        ["Is Rift Patrol gratis?", "Ja. Je speelt het in de browser, zonder download of account, op een computer of telefoon."],
+        ["Wat betekent het vizier om een monster?", "Dat het gaat toeslaan. Het begint wijd en groen, trekt samen via geel en wordt vlak voor de klap rood."],
+        ["Hoe versla ik de Brute Koning?", "Schiet op zijn gloeiende ogen als hij de knots heft: twee treffers maken hem versuft. Schiet de duiveltjes neer die hij roept."],
       ],
     },
     hardest: {

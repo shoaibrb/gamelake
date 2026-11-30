@@ -1,9 +1,8 @@
 "use client";
 
-// Rift Patrol: a light-gun rail shooter (inspired by the arcade cop shooters). The camera walks down a street on rails; monsters
-// come through a rift, show a ring before they strike, and you shoot them. Between waves the rift cracks: shoot every crack to
-// seal it. Imps drag people towards the rift: shoot the imp and the person runs free (+1 life). Headshots fill Rift Rush (slow
-// motion). Map 1 ends with the Brute King. Single player only (Shoaib, 30 Nov 2026: no dailies or challenges), a playtest.
+// Rift Patrol: a light-gun rail shooter (inspired by the arcade cop shooters). The camera carries you up a street on rails, stop
+// by stop, turning to where monsters come through rifts; a sight closes on each one before it strikes, and you shoot them first.
+// Headshots fill Rift Rush (slow motion). Map 1 ends with the Brute King. Single player only (Shoaib, 30 Nov 2026: no dailies or challenges), a playtest.
 // The 3D game (play/game.ts) mounts behind the start screen (speed budgets); Play fills with what has arrived and a press before
 // it's ready is kept.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -22,7 +21,7 @@ import type { Hud, RpApi, Say, Stats } from "./play/game";
 import { TEXT, fill, type RpText } from "./strings";
 import s from "./riftpatrol.module.css";
 
-const ART = ["/riftpatrol/street.glb", "/riftpatrol/imp.glb", "/riftpatrol/woman.glb", "/riftpatrol/man.glb"];
+const ART = ["/riftpatrol/street.glb", "/riftpatrol/imp.glb"];
 const BEST_KEY = "gl-rp-best";
 const LIVES = 5;
 const MAG = 6;
@@ -81,7 +80,6 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
           fail: () => setFailed(true),
           hud: (h) => setHud(h),
           say: (k, n) => {
-            if (k === "seal") return; // the crack banner says it
             const text = fill(t.say[k], { n: n ?? 0 });
             setToast({ k, text, n: ++toastN.current });
           },
@@ -311,14 +309,6 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
                 {t.reload}
               </button>
             </div>
-            {hud.sealing && (
-              <div className={s.seal}>
-                <b>{fill(t.cracksLeft, { n: hud.cracksLeft })}</b>
-                <span>
-                  <i style={{ width: `${Math.round(hud.crackT * 100)}%` }} />
-                </span>
-              </div>
-            )}
             {toast && (
               <div className={s.toast} data-k={toast.k} key={toast.n}>
                 {toast.text}
@@ -427,12 +417,12 @@ function endCard(parts: EndParts, t: RpText, data: { st: Stats; won: boolean; ne
               <b>{acc}%</b>
             </div>
             <div>
-              <span>{t.rescues}</span>
-              <b>{st.rescues}</b>
+              <span>{t.time}</span>
+              <b>{`${Math.floor(st.secs / 60)}:${String(st.secs % 60).padStart(2, "0")}`}</b>
             </div>
             <div>
               <span>{t.seals}</span>
-              <b>{st.seals.length}</b>
+              <b>{st.seals}</b>
             </div>
             <div>
               <span>{t.score}</span>

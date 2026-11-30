@@ -1259,23 +1259,23 @@ const it: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Gioca gratis a Rift Patrol: uno sparatutto su binari in cui i mostri escono da una frattura aperta sopra una strada. La telecamera avanza da sola; tu miri e spari. Ogni mostro mostra un anello prima di colpire, e tra le ondate devi sparare alle crepe per chiudere la frattura. Salva chi viene trascinato e riguadagna vite. La mappa 1 finisce con il Re Bruto.",
+        "Gioca gratis a Rift Patrol: uno sparatutto su binari in cui i mostri escono da fratture aperte lungo tutta una strada della città. La telecamera ti porta su per la strada, una tappa alla volta, e si gira verso il punto da cui arrivano: una frattura sull'asfalto, uno strappo vicino a un garage, il cancello di un cortile buio o un buco nel cielo che ti fa cadere davanti un diavoletto. Tu miri e spari. Quando un mostro sta per colpire, un mirino si stringe su di lui, verde, giallo e rosso: sparagli prima che si blocchi. Ripulisci una tappa e la sua frattura si chiude. I colpi alla testa riempiono la Furia, che rallenta il tempo. La mappa 1 finisce con il Re Bruto.",
       howTo: [
-        "Premi Gioca: la telecamera arriva alla prima frattura.",
-        "Mira e fai clic per sparare, o tocca sul telefono. Sei colpi: R, clic destro o Ricarica.",
-        "Spara a ogni mostro prima che il suo anello diventi rosso, o perdi una vita.",
-        "Dopo ogni ondata spara a tutte le crepe luminose prima che scada il tempo.",
+        "Premi Gioca: la telecamera sale per la Quarta Strada fino alla prima frattura.",
+        "Mira e fai clic per sparare, o tocca sul telefono. Sei colpi: R, clic destro o il pulsante Ricarica.",
+        "Quando un mostro sta per colpire, un mirino si stringe su di lui dal verde al rosso. Spara prima che si blocchi o perdi una vita.",
+        "Ripulisci ogni tappa e la telecamera si gira verso la prossima. Alla fine spara agli occhi del Re Bruto quando alza la mazza.",
       ],
       tips: [
-        "Mira alla testa: danno doppio e la Furia si riempie.",
-        "Non sparare mai alle persone.",
-        "Abbatti prima il diavoletto che trascina qualcuno.",
-        "Ricarica nei momenti tranquilli.",
+        "Mira alla testa: danno doppio, punti doppi e la Furia si riempie.",
+        "Spara prima al mirino più rosso, non al mostro più vicino.",
+        "Se si apre una frattura nel cielo, un diavoletto sta per caderti davanti.",
+        "Ricarica mentre la telecamera si muove, non quando un mirino è rosso.",
       ],
       faq: [
-        ["Rift Patrol è gratis?", "Sì. Si gioca nel browser, senza download né registrazione."],
-        ["Come riguadagno vite?", "Spara al diavoletto che trascina una persona: lei scappa e riguadagni una vita."],
-        ["Come batto il Re Bruto?", "Spara ai suoi occhi luminosi quando alza la mazza e chiudi le crepe della sua frattura per fare danno doppio."],
+        ["Rift Patrol è gratis?", "Sì. Si gioca nel browser, senza download né registrazione, su computer o telefono."],
+        ["Cosa vuol dire il mirino su un mostro?", "Che sta per colpire. Parte largo e verde, si stringe sul giallo e diventa rosso appena prima del colpo."],
+        ["Come batto il Re Bruto?", "Spara agli occhi luminosi quando alza la mazza: due colpi lo stordiscono. Abbatti i diavoletti che chiama."],
       ],
     },
     hardest: {
