@@ -2055,7 +2055,9 @@ The frame itself is noindex + no-cache in public/_headers.
   `img/p/pc<art>_00.webp` (16:9 frame, spot u 0.5 v 0.3) and `ph<art>_00.webp` (1.841-tall frame, spot u 0.5 v 0.5); `meta.pose[pc|ph]`
   = {a, u, v, g: {art: {"00": {b: box, mz: muzzle}}}} in frame fractions. The pose: grip low-right of the spot, the barrel turned to
   the spot 2.6 m out, 4° cant; pistols closer and lower. The game slides it by (crosshair − spot), so the barrel's line runs through
-  the crosshair (tracers fly from the muzzle), capped `GUN_RIGHT` 0.2 / `GUN_DOWN` 0.16 so it never leaves the screen; a new gun's
+  the crosshair (tracers fly from the muzzle) with no cap (Shoaib, 30 Nov 2026: it may leave the screen, it must never stop short
+  of the crosshair); far right or low it also slides forward along its own barrel line until ~45% shows (stopping 90 px short of the
+  crosshair, its bottom edge never rising into view); a new gun's
   picture replaces the last one only once it has loaded (no blink). Renders run past the frame (`MR`/`MB` 0.6/0.45 pc, 0.75/0.45
   phone) so a slide never shows a cut edge. The crosshair can't go above the highest head any enemy shows (`aimTop`: every kind in
   every lane, 4% margin). The frame = the range's width, bottom-aligned. Rendered on Shoaib's PC (RTX 4060 Ti, OptiX):
@@ -2072,8 +2074,7 @@ The frame itself is noindex + no-cache in public/_headers.
   moves the crosshair by the finger's travel × `PAD_SENS` 1.2 (`padStart`/`padMove`), with light aim assist (`assistTarget`:
   within ~1.6 body widths of a head the crosshair moves at 0.55 and drifts toward the head). A touch player's first mission
   shows the aim pad strip, a moving thumb and "Drag here to aim" (`drawPadTip`) until they have dragged 160 px; then `S.pad`
-  = 1 (saved, account too) and it never shows again. Mouse aiming is unchanged. The gun picture is held so ≥ 60% of it stays
-  on screen (`gunPose`), and the page pads the full-screen frame with the safe areas (notch, home bar).
+  = 1 (saved, account too) and it never shows again. Mouse aiming is unchanged. The page pads the full-screen frame with the safe areas (notch, home bar).
   too; a finger only aims (it never wastes rounds on walls). Phones' only action button is Reload.
 - Coins (29 Nov 2026, Shoaib: "shooting targets has no reward"): every kill pays at once (5 · 1.14^(m−1) · kind pay), ×2 headshot,
   × streak (`streakMult`: +0.25 every 3 kills without taking a hit, up to ×2.5); failing keeps every coin; clearing adds the bonus

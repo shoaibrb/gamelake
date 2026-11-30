@@ -1045,7 +1045,6 @@ function gunFrame() {
   return { F, Fh, left: r.x, top: r.y + r.h - Fh };
 }
 let gunU = 0.5, gunV = 0.45, poseKey = null;
-const GUN_RIGHT = 0.2, GUN_DOWN = 0.16; // frame fractions
 function gunTarget() {
   const r = L.range, f = gunFrame();
   const ax = cross.on ? cross.x : r.x + r.w / 2, ay = cross.on ? cross.y : r.y + r.h * 0.45;
@@ -1068,15 +1067,26 @@ function gunPose(key) {
   }
   const m = P.g[k.art][k.vi + "" + k.ui];
   const kick = recoil * f.F * 0.006;
-  // the picture slides with the crosshair, but never so far right or down that the gun leaves the screen
-  const dx = Math.min(GUN_RIGHT, gunU - P.u[k.ui]), dy = Math.min(GUN_DOWN, gunV - P.v[k.vi]);
+  // the picture slides with the crosshair all the way, so the barrel's line always runs through it (Shoaib, 30 Nov 2026: the
+  // gun may leave the screen on the right or bottom, but it must never stop short of the crosshair). The one limit: its
+  // bottom edge never rises into view, or the cut edge of the render would show.
+  const dx = gunU - P.u[k.ui], dy = gunV - P.v[k.vi];
   let ox = f.left + dx * f.F + kick * 1.4, oy = f.top + dy * f.Fh + kick;
-  // keep at least 60% of the gun on screen: the caps above are frame fractions, and a tall phone frame made them far too big
-  const r = L.range, gw = m.b[2] * f.F, gh = m.b[3] * f.Fh;
-  const maxX = r.x + r.w - gw * 0.6 - m.b[0] * f.F, maxY = r.y + r.h - gh * 0.6 - m.b[1] * f.Fh;
-  const minY = f.top + kick; // never above its resting place
-  if (ox > maxX) ox = Math.max(f.left + kick * 1.4, maxX);
-  if (oy > maxY) oy = Math.max(minY, maxY);
+  const r = L.range, gw = m.b[2] * f.F, gh = m.b[3] * f.Fh, minY = r.y + r.h - (m.b[1] + m.b[3]) * f.Fh;
+  // far right or low, a straight slide pushes a short gun right off the screen: slide it forward along its own barrel
+  // instead (the line still runs through the crosshair) until about 45% of it shows, stopping well short of the crosshair
+  // and before its bottom edge rises into view
+  const bx = (P.u[k.ui] - m.mz[0]) * f.F, by = (P.v[k.vi] - m.mz[1]) * f.Fh, D = Math.hypot(bx, by);
+  if (D > 1) {
+    const ux = bx / D, uy = by / D; // muzzle → aim point
+    const needX = ux < -0.05 ? (ox + m.b[0] * f.F - (r.x + r.w - gw * 0.45)) / -ux : 0;
+    const needY = uy < -0.05 ? (oy + m.b[1] * f.Fh - (r.y + r.h - gh * 0.45)) / -uy : 0;
+    let s = Math.max(0, needX, needY);
+    s = Math.min(s, Math.max(0, D - 90 * (f.F / 1300)));
+    if (uy < 0) s = Math.min(s, Math.max(0, (oy - minY) / -uy));
+    ox += ux * s; oy += uy * s;
+  }
+  if (oy < minY) oy = minY;
   return { k, im: poseImg(k.art, k.vi + "" + k.ui), x: ox + m.b[0] * f.F, y: oy + m.b[1] * f.Fh, w: m.b[2] * f.F, h: m.b[3] * f.Fh, muzzle: { x: ox + m.mz[0] * f.F, y: oy + m.mz[1] * f.Fh } };
 }
 function drawGun() {
