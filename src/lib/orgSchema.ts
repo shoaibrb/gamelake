@@ -24,6 +24,7 @@ export const ORG_SAME_AS: string[] = [
   "https://www.indiehackers.com/product/gamelake",
   "https://www.saashub.com/gamelake",
   "https://launchbuff.com/products/gamelake-sa5mv8",
+  "https://www.linkedin.com/company/gamelake/",
 ];
 
 const LANGS = locales.map((l) => hreflang[l]);

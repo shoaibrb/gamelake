@@ -1153,7 +1153,8 @@ at one entity. Never write a second Organization object for GameLake by hand: im
 that are GameLake's own and link back to gamelake.com; check the address first, a wrong one does more harm than none).
 Live now (29 Nov 2026, URLs from Shoaib): Instagram and Pinterest @gamelake_, Product Hunt, AlternativeTo, Peerlist, Indie Hackers,
 SaaSHub, LaunchBuff. Still to add when Shoaib sends the exact URLs: Uneed, Microlaunch, Fazier, IndieDB, Curlie; later Wikidata,
-Crunchbase, a LinkedIn company page, YouTube/TikTok/X if made. Not personal profiles (shoaibanjum.itch.io is Shoaib's, not GameLake's). After a change: Google's
+Crunchbase, YouTube/TikTok/X if made. LinkedIn company page linkedin.com/company/gamelake added 30 Nov 2026 (schema only,
+no footer icon: Shoaib wants it in `sameAs` and nowhere else on the site). Not personal profiles (shoaibanjum.itch.io is Shoaib's, not GameLake's). After a change: Google's
 Rich Results Test on the home page, then ask Search Console to recrawl it.
 
 ## Authors (27 Nov 2026)
