@@ -223,7 +223,8 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
   ];
   for (const p of (Array.isArray(b.plays) ? b.plays : []).slice(0, 60)) {
     if (!isId(p?.g)) continue;
-    const seq = Math.max(1, Math.min(100000, Number(p.seq) | 0));
+    // per-load numbers from visit.ts (a random base × 1000 + the round), up to ~2e9
+    const seq = Math.max(1, Math.min(2_147_483_647, Math.trunc(Number(p.seq)) || 1));
     const r = p.r === "finish" || p.r === "quit" ? p.r : "";
     const at = Math.min(t, Math.max(t - 86400, Number(p.at) | 0));
     stmts.push(

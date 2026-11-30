@@ -39,7 +39,10 @@ let views = 0;
 let active = 0;
 let lastInput = 0;
 let dirty = false;
-let seq = 0;
+// Rounds are keyed (visit, seq) on the server, and a visit outlives a page load (gl-sid is per tab), so each load numbers
+// its rounds from its own random base. Counting from 0 on every load made a reload's rounds overwrite the visit's first ones
+// (30 Nov 2026: a player's 41 rows kept the first load's times with later rounds' durations). Fits the server's 32-bit clamp.
+let seq = (1 + Math.floor(Math.random() * 2_000_000)) * 1000;
 let src = "";
 let landing = "";
 let locale = "en";

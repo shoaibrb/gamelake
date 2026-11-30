@@ -4076,7 +4076,9 @@ never with GPC; `c: 0` deletes it; Shoaib chose a cookie over page storage on 17
 storage to 7 days), else the visit. Rounds: opened (page open), started (first tap in `[data-player]`),
 finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round after a finished one), active seconds
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
-rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
+rematch / join (`useTable`). Round numbers (`seq`, key (sid, seq)) start from a random base per page load (30 Nov 2026: they
+restarted at 1 on every load, so a reload in the same tab overwrote the visit's first rounds: old times, later durations, rounds lost;
+rows before that fix stay merged). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
 `src/components/admin/Insights.tsx`. The privacy page describes all of this in 11 locales: change it with the code.
 "Who leaves fast" (21 Nov 2026) on Players and returns: per page language and per country (top 12, per visit): visits, share under
 1 min, share that played, quit rate of started rounds (`byLang`/`byCountry` from `leaving()` in insights()); a translation problem
