@@ -55,6 +55,21 @@ let armed: (() => void) | null = null;
 
 const rand = (n: number) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+/** Swap a browser method for our wrapper; where the browser won't allow it, share counting just stays off. */
+function hook(obj: object, key: string, fn: unknown) {
+  try {
+    (obj as Record<string, unknown>)[key] = fn;
+    if ((obj as Record<string, unknown>)[key] === fn) return;
+  } catch {
+    /* read-only: try an own property below */
+  }
+  try {
+    Object.defineProperty(obj, key, { value: fn, configurable: true, writable: true });
+  } catch {
+    /* frozen: leave it */
+  }
+}
+
 function store(kind: "s" | "l", key: string, val?: string): string | null {
   try {
     const s = kind === "s" ? sessionStorage : localStorage;
@@ -207,22 +222,23 @@ export function startVisit(loc: string) {
   // database). Leaving the page, table acts, sponsor clicks and notices still send at once, so only the active-seconds of
   // a tab killed without a "hidden" event can be up to 3 minutes short.
   setInterval(() => send(), REPORT_MS);
-  // shares: the system share sheet, or copying a gamelake.com link
+  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && send(true));
+  // shares: the system share sheet, or copying a gamelake.com link. Some browsers (Firefox with privacy add-ons) make these
+  // read-only and an assignment throws: it used to stop startVisit before the hide and pagehide handlers were set (30 Nov 2026).
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (nav.share) {
     const orig = nav.share.bind(nav);
     // (a share the person closed without picking an app rejects, so it isn't counted)
-    nav.share = (d: ShareData) => orig(d).then(() => visitAct("share", "", tableCode(`${d.url ?? ""} ${d.text ?? ""}`), "sheet"));
+    hook(nav, "share", (d: ShareData) => orig(d).then(() => visitAct("share", "", tableCode(`${d.url ?? ""} ${d.text ?? ""}`), "sheet")));
   }
   const clip = navigator.clipboard;
   if (clip?.writeText) {
     const orig = clip.writeText.bind(clip);
-    clip.writeText = (t: string) => {
+    hook(clip, "writeText", (t: string) => {
       if (/gamelake\.com/.test(t)) visitAct("share", "", tableCode(t), "copy");
       return orig(t);
-    };
+    });
   }
-  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && send(true));
   addEventListener("pagehide", () => {
     // a start card is up: its Play ([data-gl-play]) or, on cards without one (Velvet, Escape Room's case files), `data-gl-menu`
     const menu = document.querySelector("[data-player] [data-gl-play], [data-player] [data-gl-menu]") ? 1 : 0;
