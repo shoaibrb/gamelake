@@ -1192,6 +1192,9 @@ person in one role at once from the sticky bar; phones open a guide in a bottom 
 Roles (Shoaib, 30 Nov 2026: credit each person only for what they did on that page; Editor dropped the same day): Written by
 and Playtested by count on EVERY language (the guide is written once, the game is the same everywhere); Reviewed by and Translated
 by are per page language (reviewing checks the text): `Credit = { written, playtested, reviewed: {en, de …}, translated: {de …} }`.
+A page may name its OWN writer (Shoaib, 1 Dec 2026: `writtenOn: {de …}`): it replaces the every-language writer on that page
+only (`onPage`, `pageOwn`); set it in the guide's "On the <language> page" box (Wrote) or the bulk bar's "Writer of the <language> page
+only". Author pages count a guide as written if any of its languages credits them.
 Old data (`reviewed` as one list, the per-person "Playtests the games" tick, `edited`) is read by `cleanCredit` as English
 reviewers + playtesters + writers; the tick is gone from profiles. One person in several roles on a page gets ONE combined credit
 ("Reviewed and translated by", "Geprüft, getestet und übersetzt von"): `bylineParts` (authorsData.ts) groups people by their set of

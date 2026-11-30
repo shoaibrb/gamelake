@@ -23,14 +23,15 @@ export type Author = {
  * reviewing and translating check the text, so they are per page language (`reviewed.en` is the English page; translations
  * have no English). Each person is credited only for what they did on that page, and someone in several roles gets one
  * combined credit ("Reviewed and translated by"): see `bylineParts`. There is no Editor role (Shoaib, 30 Nov 2026).
+ * A page may name its own writer (Shoaib, 1 Dec 2026: `writtenOn`): it replaces the every-language writer on that page only.
  */
 export type Role = "written" | "reviewed" | "playtested" | "translated";
 export const ROLE_ORDER: Role[] = ["written", "reviewed", "playtested", "translated"];
 /** Roles that count on every language of a guide. */
 export const SHARED_ROLES = ["written", "playtested"] as const;
 export type SharedRole = (typeof SHARED_ROLES)[number];
-/** Roles named per page language. */
-export type PageRole = "reviewed" | "translated";
+/** Roles named per page language (`written` there is the page's own writer, an exception to the shared one). */
+export type PageRole = "written" | "reviewed" | "translated";
 /** The page languages (kept in step with src/lib/i18n.ts). */
 export const PAGE_LOCALES = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja", "ko"] as const;
 export type PageLocale = (typeof PAGE_LOCALES)[number];
@@ -39,22 +40,32 @@ export const TRANSLATION_LOCALES = ["es", "pt", "tr", "fr", "de", "it", "pl", "n
 export type TranslationLocale = (typeof TRANSLATION_LOCALES)[number];
 export type Credit = {
   written: string[];
+  /** A page's own writer, by page language: replaces `written` on that page only. */
+  writtenOn: Partial<Record<PageLocale, string[]>>;
   playtested: string[];
   reviewed: Partial<Record<PageLocale, string[]>>;
   translated: Partial<Record<TranslationLocale, string[]>>;
 };
-export const emptyCredit = (): Credit => ({ written: [], playtested: [], reviewed: {}, translated: {} });
-const perPage = (c: Credit) => [...Object.values(c.reviewed), ...Object.values(c.translated)].flatMap((v) => v ?? []);
+export const emptyCredit = (): Credit => ({ written: [], writtenOn: {}, playtested: [], reviewed: {}, translated: {} });
+const perPage = (c: Credit) => [...Object.values(c.writtenOn), ...Object.values(c.reviewed), ...Object.values(c.translated)].flatMap((v) => v ?? []);
 /** Nobody named in any role. */
 export const isEmptyCredit = (c: Credit) => !c.written.length && !c.playtested.length && !perPage(c).length;
 /** Every person named anywhere in a credit. */
 export const peopleIn = (c: Credit) => [...new Set([...c.written, ...c.playtested, ...perPage(c)])];
 /** The people in one role on one page language. */
 export function onPage(c: Credit, role: Role, locale: string): string[] {
-  if (role === "written" || role === "playtested") return c[role];
+  if (role === "written") return c.writtenOn[locale as PageLocale]?.length ? c.writtenOn[locale as PageLocale]! : c.written;
+  if (role === "playtested") return c.playtested;
   if (role === "translated") return locale === "en" ? [] : (c.translated[locale as TranslationLocale] ?? []);
   return c.reviewed[locale as PageLocale] ?? [];
 }
+/** A page's own list for a per-page role (no fallback: a page with no writer of its own gives []). */
+export function pageOwn(c: Credit, role: PageRole, locale: string): string[] {
+  if (role === "written") return c.writtenOn[locale as PageLocale] ?? [];
+  if (role === "translated") return locale === "en" ? [] : (c.translated[locale as TranslationLocale] ?? []);
+  return c.reviewed[locale as PageLocale] ?? [];
+}
+
 export type AuthorsData = {
   v: 1;
   people: Record<string, Author>;
@@ -149,6 +160,7 @@ function cleanCredit(raw: unknown, people: Record<string, Author>, legacyPlaytes
   const legacy = Array.isArray(c.reviewed) ? ids(c.reviewed) : null;
   return {
     written: ids([...list(c.written), ...list(c.edited)]),
+    writtenOn: byLocale(c.writtenOn, PAGE_LOCALES),
     playtested: legacy ? legacy.filter((i) => legacyPlaytesters.has(i)) : ids(c.playtested),
     reviewed: legacy ? (legacy.length ? { en: legacy } : {}) : byLocale(c.reviewed, PAGE_LOCALES),
     translated: byLocale(c.translated, TRANSLATION_LOCALES),

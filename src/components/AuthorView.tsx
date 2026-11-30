@@ -32,16 +32,17 @@ function allGuides(): LocalizedArticle[] {
 type Done = { written: LocalizedArticle[]; playtested: LocalizedArticle[]; reviewed: LocalizedArticle[]; translated: LocalizedArticle[] };
 
 /**
- * What a person did: each guide once under their biggest role across its languages (wrote > playtested), and every page
+ * What a person did: each guide once under their biggest role across its languages (wrote > playtested; wrote = on any
+ * language's page), and every page
  * they reviewed or translated (in its own language: those roles are per page language).
  */
 export function guidesOf(id: string): Done {
   const out: Done = { written: [], playtested: [], reviewed: [], translated: [] };
   const has = (ps: Person[]) => ps.some((p) => p.id === id);
   for (const g of allGuides()) {
-    const c = creditsFor(g.source);
-    if (has(c.written)) out.written.push(g);
-    else if (has(c.playtested)) out.playtested.push(g);
+    // a page may name its own writer: the guide counts as written if any of its languages credits them
+    if (locales.some((l) => has(creditsFor(g.source, l).written))) out.written.push(g);
+    else if (has(creditsFor(g.source).playtested)) out.playtested.push(g);
   }
   for (const l of locales) {
     for (const g of localizedArticles(l)) {

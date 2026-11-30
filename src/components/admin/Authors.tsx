@@ -17,6 +17,7 @@ import {
   emptyCredit,
   isEmptyCredit,
   onPage,
+  pageOwn,
   pageCredit,
   peopleIn,
   type Author,
@@ -45,8 +46,8 @@ const PER_PAGE = 25;
 const ROLE_LABEL: Record<Role, string> = { written: "Wrote", reviewed: "Reviewed", playtested: "Playtested", translated: "Translated" };
 const ROLE_COUNT: Record<Role, string> = { written: "written", reviewed: "reviewed", playtested: "playtested", translated: "translated" };
 const ROLE_PERSON: Record<Role, string> = { written: "writer", reviewed: "reviewer", playtested: "playtester", translated: "translator" };
-/** Roles named per page language: English pages have reviewers only. */
-const pageRoles = (l: Locale): PageRole[] => (l === "en" ? ["reviewed"] : ["reviewed", "translated"]);
+/** Roles named per page language: a page's own writer, its reviewers and (translations only) its translators. */
+const pageRoles = (l: Locale): PageRole[] => (l === "en" ? ["written", "reviewed"] : ["written", "reviewed", "translated"]);
 /** English names of the page languages ("Translated into Spanish"). */
 const LANG_EN: Record<Locale, string> = {
   en: "English", es: "Spanish", pt: "Portuguese", tr: "Turkish", fr: "French", de: "German", pl: "Polish", it: "Italian", nl: "Dutch", sv: "Swedish", ja: "Japanese", ko: "Korean",
@@ -66,9 +67,10 @@ const initials = (n: string) =>
 const colourOf = (id: string) => FACE_COLOURS[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FACE_COLOURS.length];
 const isTr = (l: Locale): l is TranslationLocale => l !== "en";
 const copyLists = <T extends Partial<Record<string, string[]>>>(o: T): T => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [...(v ?? [])]])) as T;
-const copyCredit = (c: Credit): Credit => ({ written: [...c.written], playtested: [...c.playtested], reviewed: copyLists(c.reviewed), translated: copyLists(c.translated) });
+const copyCredit = (c: Credit): Credit => ({ written: [...c.written], writtenOn: copyLists(c.writtenOn), playtested: [...c.playtested], reviewed: copyLists(c.reviewed), translated: copyLists(c.translated) });
 /** The page-language list of a per-page role, made if missing (`translated` only for translations). */
 function pageListOf(c: Credit, role: PageRole, l: Locale): string[] | null {
+  if (role === "written") return (c.writtenOn[l] ??= []);
   if (role === "reviewed") return (c.reviewed[l] ??= []);
   return isTr(l) ? (c.translated[l] ??= []) : null;
 }
@@ -148,7 +150,7 @@ const bylineIn = (c: Credit, l: Locale, nameOf: (id: string) => string) => bylin
 const creditLine = (c: Credit, l: Locale, nameOf: (id: string) => string) => bylineText(c, l, "en", nameOf);
 
 const sharedRowsOf = (c: Credit): RoleRow[] => SHARED_ROLES.flatMap((role) => c[role].map((id) => ({ id, role })));
-const pageRowsOf = (c: Credit, l: Locale): RoleRow[] => pageRoles(l).flatMap((role) => onPage(c, role, l).map((id) => ({ id, role })));
+const pageRowsOf = (c: Credit, l: Locale): RoleRow[] => pageRoles(l).flatMap((role) => pageOwn(c, role, l).map((id) => ({ id, role })));
 
 /** One box of people, each with a role picked from `roles` (a person may hold several roles: one row each). */
 function RoleBox({
@@ -263,6 +265,7 @@ function CreditEditor({
     const c = copyCredit(start);
     c.written = [];
     c.playtested = [];
+    delete c.writtenOn[lang];
     delete c.reviewed[lang];
     if (isTr(lang)) delete c.translated[lang];
     for (const row of sh) {
@@ -273,6 +276,7 @@ function CreditEditor({
       const list = pageListOf(c, row.role as PageRole, lang);
       if (list && !list.includes(row.id) && list.length < AUTHOR_LIMITS.perGuide) list.push(row.id);
     }
+    if (!c.writtenOn[lang]?.length) delete c.writtenOn[lang];
     if (!c.reviewed[lang]?.length) delete c.reviewed[lang];
     if (isTr(lang) && !c.translated[lang]?.length) delete c.translated[lang];
     return c;
@@ -286,13 +290,13 @@ function CreditEditor({
         roles={pageRoles(lang)}
         rows={mine}
         people={people}
-        addLabel={isTr(lang) ? "Add a reviewer or translator" : "Add a reviewer"}
+        addLabel={isTr(lang) ? "Add a writer, reviewer or translator" : "Add a writer or reviewer"}
         stack={stack}
         tr
         setRows={(r) => (setMine(r), onChange(build(shared, r)))}
       >
         <p className={x.boxNote}>
-          Shows only on the {LANG_EN[lang]} page.
+          Shows only on the {LANG_EN[lang]} page. A writer here replaces the every-language writer on this page.
           {!stack && (
             <>
               {" "}
@@ -388,7 +392,7 @@ export function AuthorsPanel() {
   const [open, setOpen] = useState("");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [bulkWho, setBulkWho] = useState("");
-  const [bulkRole, setBulkRole] = useState<Role>("written");
+  const [bulkRole, setBulkRole] = useState<Role | "writtenPage">("written");
   const [editDefault, setEditDefault] = useState(false);
   const [filters, setFilters] = useState(false);
   /** Bumped when credits change from outside an editor (bulk, back to default, a person removed): open editors start again. */
@@ -472,10 +476,14 @@ export function AuthorsPanel() {
   /** What a person did across every guide (a guide with nobody named counts its default): guides for the shared roles, pages for the rest. */
   const statsOf = (pid: string) => {
     const n: Record<Role, number> = { written: 0, reviewed: 0, playtested: 0, translated: 0 };
-    const langs: Record<PageRole, Set<string>> = { reviewed: new Set(), translated: new Set() };
+    const langs: Record<PageRole, Set<string>> = { written: new Set(), reviewed: new Set(), translated: new Set() };
     for (const g of guides) {
       const c = effective(g.s);
       for (const k of SHARED_ROLES) if (c[k].includes(pid)) n[k]++;
+      // a page's own writer: the guide counts once, its languages listed
+      const pages = Object.entries(c.writtenOn).filter(([l, v]) => v?.includes(pid) && g.t[l as Locale]);
+      if (pages.length && !c.written.includes(pid)) n.written++;
+      for (const [l] of pages) langs.written.add(l.toUpperCase());
       for (const k of ["reviewed", "translated"] as const)
         for (const [l, v] of Object.entries(c[k])) if (v?.includes(pid) && g.t[l as Locale]) {
             n[k]++;
@@ -485,7 +493,7 @@ export function AuthorsPanel() {
     return { n, langs };
   };
   const inDefault = (pid: string): Role[] =>
-    ROLE_ORDER.filter((k) => (k === "written" || k === "playtested" ? data.defaults[k] : Object.values(data.defaults[k]).flat()).includes(pid));
+    ROLE_ORDER.filter((k) => (k === "written" ? [...data.defaults.written, ...Object.values(data.defaults.writtenOn).flat()] : k === "playtested" ? data.defaults[k] : Object.values(data.defaults[k]).flat()).includes(pid));
 
   const save = () => {
     setBusy(true);
@@ -517,6 +525,7 @@ export function AuthorsPanel() {
     const off = <T extends Partial<Record<string, string[]>>>(o: T): T => Object.fromEntries(Object.entries(o).map(([l, v]) => [l, (v ?? []).filter((i) => i !== sel)]).filter(([, v]) => v.length)) as T;
     const strip = (c: Credit): Credit => ({
       written: c.written.filter((i) => i !== sel),
+      writtenOn: off(c.writtenOn),
       playtested: c.playtested.filter((i) => i !== sel),
       reviewed: off(c.reviewed),
       translated: off(c.translated),
@@ -553,7 +562,7 @@ export function AuthorsPanel() {
       const credits = { ...d.credits };
       for (const slug of picked) {
         const c = copyCredit(credits[slug] ?? d.defaults);
-        const list = bulkRole === "written" || bulkRole === "playtested" ? c[bulkRole] : pageListOf(c, bulkRole, lang);
+        const list = bulkRole === "written" || bulkRole === "playtested" ? c[bulkRole] : pageListOf(c, bulkRole === "writtenPage" ? "written" : bulkRole, lang);
         if (!list) continue;
         if (!list.includes(bulkWho) && list.length < AUTHOR_LIMITS.perGuide) list.push(bulkWho);
         credits[slug] = c;
@@ -636,7 +645,7 @@ export function AuthorsPanel() {
         .map((pid) => {
           const p = people[pid]!;
           const { n, langs } = statsOf(pid);
-          const parts = ROLE_ORDER.filter((k) => n[k]).map((k) => `${n[k]} ${ROLE_COUNT[k]}${k === "reviewed" || k === "translated" ? ` (${[...langs[k]].join(", ")})` : ""}`);
+          const parts = ROLE_ORDER.filter((k) => n[k]).map((k) => `${n[k]} ${ROLE_COUNT[k]}${k === "reviewed" || k === "translated" || (k === "written" && langs.written.size) ? ` (${[...langs[k as PageRole]].join(", ")})` : ""}`);
           const dflt = inDefault(pid);
           return (
             <button
@@ -1119,8 +1128,9 @@ export function AuthorsPanel() {
                 ))}
               </select>
               <span>as</span>
-              <select className={x.in} aria-label="Role" value={bulkRole === "translated" && !isTr(lang) ? "written" : bulkRole} onChange={(e) => setBulkRole(e.target.value as Role)}>
+              <select className={x.in} aria-label="Role" value={bulkRole === "translated" && !isTr(lang) ? "written" : bulkRole} onChange={(e) => setBulkRole(e.target.value as Role | "writtenPage")}>
                 <option value="written">Writer (every language)</option>
+                <option value="writtenPage">Writer of the {LANG_EN[lang]} page only</option>
                 <option value="playtested">Playtester (every language)</option>
                 <option value="reviewed">Reviewer of the {LANG_EN[lang]} page</option>
                 {isTr(lang) && <option value="translated">Translated into {LANG_EN[lang]}</option>}
