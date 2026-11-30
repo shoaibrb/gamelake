@@ -17,12 +17,13 @@ import { MenuClose } from "../shared/MenuClose";
 import { TurnSideways, lockLandscape } from "../shared/TurnSideways";
 import { addFontCss } from "../shared/fontLink";
 import { unlock } from "../shared/sfx";
-import type { Hud, RpApi, Say, Stats } from "./play/game";
+import type { Hud, Mode, RpApi, Say, Stats } from "./play/game";
 import { TEXT, fill, type RpText } from "./strings";
 import s from "./riftpatrol.module.css";
 
-const ART = ["/riftpatrol/street.glb", "/riftpatrol/imp.glb"];
+const ART = ["/riftpatrol/downtown.glb", "/riftpatrol/imp.glb"];
 const BEST_KEY = "gl-rp-best";
+const WAVE_KEY = "gl-rp-wave";
 const LIVES = 5;
 const MAG = 6;
 
@@ -43,7 +44,9 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [stats, setStats] = useState<{ st: Stats; won: boolean; newBest: boolean } | null>(null);
   const [best, setBest] = useState(0);
-  const [queued, setQueued] = useState(false);
+  const [bestWave, setBestWave] = useState(0);
+  const [queued, setQueued] = useState<Mode | null>(null);
+  const modeRef = useRef<Mode>("story");
   const full = useFull();
   const { touch } = useSideways();
   const upright = useUprightPhone();
@@ -53,6 +56,8 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
   const toastN = useRef(0);
   const bestRef = useRef(0);
   bestRef.current = best;
+  const bestWaveRef = useRef(0);
+  bestWaveRef.current = bestWave;
   const touchRef = useRef(touch);
   touchRef.current = touch;
 
@@ -61,6 +66,7 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     try {
       setBest(Number(localStorage.getItem(BEST_KEY)) || 0);
+      setBestWave(Number(localStorage.getItem(WAVE_KEY)) || 0);
     } catch {
       /* storage off */
     }
@@ -99,46 +105,58 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
   // a toast fades on its own
   useEffect(() => {
     if (!toast) return;
-    const id = window.setTimeout(() => setToast((c) => (c && c.n === toast.n ? null : c)), toast.k === "boss" ? 2600 : 1500);
+    const long = toast.k === "boss" || toast.k === "boss2" || toast.k === "harbour" || toast.k === "perkDmg" || toast.k === "perkReload";
+    const id = window.setTimeout(() => setToast((c) => (c && c.n === toast.n ? null : c)), long ? 2600 : 1500);
     return () => clearTimeout(id);
   }, [toast]);
 
   // a press made while it was loading plays as soon as it can
   useEffect(() => {
     if (ready && queued) {
-      setQueued(false);
-      begin();
+      const m = queued;
+      setQueued(null);
+      begin(m);
     }
   }, [ready, queued]);
 
-  function begin() {
+  function begin(m: Mode = modeRef.current) {
+    modeRef.current = m;
     setEnd(null);
     setStats(null);
     setToast(null);
-    api.current?.start();
+    api.current?.start(m);
     setPhase("play");
   }
 
-  function play() {
+  function play(m: Mode) {
     unlock();
     if (touchRef.current && !full) toggleFull(false, true, "landscape");
     else if (touchRef.current) lockLandscape();
     if (!ready) {
-      setQueued(true);
+      setQueued(m);
       return;
     }
-    begin();
+    begin(m);
   }
 
   function finish(won: boolean, st: Stats) {
     const p = loadProfile();
-    const res = recordGame(p, { won, score: st.score, difficulty: "riftpatrol-solo", secs: st.secs });
+    const endless = st.mode === "endless";
+    // Endless ranks the wave reached (score breaks no ties there); Story the score
+    const res = endless
+      ? recordGame(p, { won: st.wave >= 10, score: st.score, difficulty: "riftpatrol-endless", board: st.wave, secs: st.secs })
+      : recordGame(p, { won, score: st.score, difficulty: "riftpatrol-solo", secs: st.secs });
     setProfile({ ...p });
-    const nb = st.score > bestRef.current;
+    const nb = endless ? st.wave > bestWaveRef.current : st.score > bestRef.current;
     if (nb) {
-      setBest(st.score);
       try {
-        localStorage.setItem(BEST_KEY, String(st.score));
+        if (endless) {
+          setBestWave(st.wave);
+          localStorage.setItem(WAVE_KEY, String(st.wave));
+        } else {
+          setBest(st.score);
+          localStorage.setItem(BEST_KEY, String(st.score));
+        }
       } catch {
         /* storage off */
       }
@@ -148,7 +166,7 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
     setHud(null);
     setEnd({
       result: won ? "won" : "lost",
-      title: won ? t.winTitle : t.loseTitle,
+      title: endless ? fill(t.endlessOver, { n: st.wave }) : won ? t.winTitle : t.loseTitle,
       body: fill(t.endBody, { n: st.score.toLocaleString(locale) }),
       cells: [],
       xp: res.xpGained,
@@ -218,7 +236,8 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
   );
 
   const playing = (phase === "play" || phase === "pause") && hud;
-  const areaName = hud ? (hud.area === "boss" ? t.areas.boss : t.areas[hud.area as "fourth" | "market"]) : "";
+  const areaName = hud ? (t.areas[hud.area as keyof RpText["areas"]] ?? "") : "";
+  const bossName = hud?.map === 1 ? t.bossName2 : t.bossName;
 
   return (
     <GameShell
@@ -272,11 +291,13 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
               </div>
             </div>
             <div className={s.top}>
-              <span className={s.area}>{hud.boss !== null ? t.bossName : areaName}</span>
+              <span className={s.area}>
+                {hud.boss !== null ? bossName : hud.wave !== null ? `${fill(t.wave, { n: hud.wave })} · ${areaName}` : areaName}
+              </span>
               <b className={s.score}>{hud.score.toLocaleString(locale)}</b>
               {hud.mult > 1 && <span className={s.mult}>×{hud.mult}</span>}
               {hud.boss !== null && (
-                <span className={s.bossBar} role="img" aria-label={t.bossName}>
+                <span className={s.bossBar} role="img" aria-label={bossName}>
                   <i style={{ width: `${Math.round(hud.boss * 100)}%` }} />
                 </span>
               )}
@@ -312,7 +333,7 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
             {toast && (
               <div className={s.toast} data-k={toast.k} key={toast.n}>
                 {toast.text}
-                {toast.k === "boss" && <small>{t.weakPoint}</small>}
+                {(toast.k === "boss" || toast.k === "boss2") && <small>{t.weakPoint}</small>}
               </div>
             )}
           </>
@@ -371,11 +392,15 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
               data-gl-play=""
               data-loading={!ready || undefined}
               style={{ ["--p" as string]: ready ? 1 : pct / 100 } as CSSProperties}
-              onClick={play}
+              onClick={() => play("story")}
               disabled={failed}
             >
               <b>{t.play}</b>
-              <small>{failed ? t.loadFail : ready ? t.playSub : queued ? `${t.loading} ${pct}%` : t.loading}</small>
+              <small>{failed ? t.loadFail : ready || queued !== "story" ? t.storySub : `${t.loading} ${pct}%`}</small>
+            </button>
+            <button type="button" className={s.endlessBtn} onClick={() => play("endless")} disabled={failed}>
+              <b>{t.endless}</b>
+              <small>{queued === "endless" && !ready ? `${t.loading} ${pct}%` : bestWave > 0 ? fill(t.bestWave, { n: bestWave }) : t.endlessSub}</small>
             </button>
           </div>
         )}
@@ -420,10 +445,17 @@ function endCard(parts: EndParts, t: RpText, data: { st: Stats; won: boolean; ne
               <span>{t.time}</span>
               <b>{`${Math.floor(st.secs / 60)}:${String(st.secs % 60).padStart(2, "0")}`}</b>
             </div>
-            <div>
-              <span>{t.seals}</span>
-              <b>{st.seals}</b>
-            </div>
+            {st.mode === "endless" ? (
+              <div>
+                <span>{t.waves}</span>
+                <b>{st.wave}</b>
+              </div>
+            ) : (
+              <div>
+                <span>{t.seals}</span>
+                <b>{st.seals}</b>
+              </div>
+            )}
             <div>
               <span>{t.score}</span>
               <b>{st.score.toLocaleString(locale)}</b>

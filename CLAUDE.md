@@ -2061,39 +2061,41 @@ The frame itself is noindex + no-cache in public/_headers.
 
 ## Rift Patrol (light-gun rail shooter, playtest, 30 Nov 2026)
 `src/games/riftpatrol/` (id `riftpatrol`, /games/rift-patrol/ in every language, `playtest: true`, `indexIn: ["en"]`, genre `shooting`).
-Shoaib's brief: like the arcade cop shooters but our own story (rifts over the city, monsters pour through, you patrol), 3 maps each
-with a boss, no gun on screen, the camera on rails. Single player only (no dailies or challenges; an exception to the online rule).
-Shoaib, 30 Nov 2026 (second pass): "just monsters coming in and the player shooting them; the entertainment is the camera movement":
-no people, no rescue, no crack-shooting; a Virtua Cop lock-on sight (not rings); monsters never sink into the floor; ElevenLabs sounds.
-Free assets only: Quaternius Bestiary Standard Imp (QAL licence, the only monster; recoloured in code: red imp, ash claw, violet caster,
-ember brute, tide imp), Universal Animation Library (CC0), Kenney Retro Urban Kit + GGBot PSX Style Cars (CC0) for the street.
-Look: "a step above full pixel": the 3D renders 300–360 px tall with nearest filtering, Lambert materials, fog, blob shadows.
-- Blender on Shoaib's PC (`Downloads\fps 2\_work\scripts\`: rift.py, scenes_rift.py, export_rift.py WHAT imp|street → `_work\export\`),
-  packed in the cloud by `/home/claude/rp_tools/pack.mjs`. The packed street has no normals on flat walls: game.ts rebuilds them.
-- `play/level.ts`: `RIFTS` (named tears: `turn` in degrees, 0 faces down the street) and MAP1 `stops` (7 before the King): each stop
-  = camera `cam`/`look`/`secs`(/`via`), rifts it `open`s and `seal`s once clear, `spawns` (`from` a rift, or `drop` = a tear in the sky
-  above its mark, the monster falls through). The street: road x ±3.4, walls x ±6; the "alleys" are closed gates. Pick views with the
-  harness's free camera (`__rp.free(cam, look)`, `/home/claude/rp_tools/views.sh "n;cam;look" …` → /tmp/views.png) and check sight lines
-  with `__rp.clear(a, b)` before moving anything.
-- `play/game.ts`: stop flow goStop → beginStop (rifts tear open) → fight → stopClear (kill-cam: 0.55 s slow motion + vignette, its rifts
-  seal, bonus 1500 − 60/s) → next stop; then the King. Camera = the show: eased path moves (cubic), whip pans, roll into turns, FOV kicks
-  on kills/hits, recoil, footstep bob, shake on landings and slams. Lock-on (`LOCK` per kind, −2.5% a stop): a sight spins and shrinks
-  green → yellow → red (blinks white at the end, capped size), then imps/claws leap, brutes swing, casters throw shootable fireballs.
-  Deaths: the death clip, then the unit's own see-through material copies fade (`fadeOut`) plus a 2D pixel burst; nothing moves down.
-  Rift lights are a pool of two PointLights (a changing light count recompiles every material); the warm-up compiles a fading imp and
-  a sky tear and keeps them hidden, never disposed. Brute King: windup 3.3 s with a dashed sight, 2 eye hits stagger him, every other
-  cycle he calls an imp from his rift and drops a claw. Touch shots snap to the nearest target within 30 px.
-- Sounds: `public/riftpatrol/snd/*.mp3` (ElevenLabs Sound Effects v3 on GameLake's account, generated with the page's own API call from
-  the built-in browser, moved out of Downloads with Blender's Python, ffmpeg: silence trim, loudnorm, mono 96k). audio.ts loads them once
-  Sound is on; the synth plays until they're in.
-- Page `RiftPatrol.tsx`: floating HUD (Menu = pause card, hearts, score + multiplier, boss bar, Rush meter, rounds + Reload on touch),
-  start screen over the street (attract view behind it), own end card (kills, headshots, accuracy, time, rifts sealed, score). Board
-  `riftpatrol-solo` = best score. Phones play sideways (TurnSideways + landscape lock on Play).
-- Harness without a site build: `npx esbuild /home/claude/rp_tools/entry.ts --bundle --outfile=/tmp/rph/b.js --format=iife
-  --alias:@=./src`, serve /tmp/rph on 8795 (it links /riftpatrol and /fonts), `bot.py <w> <h> <out> <skill>` plays a whole run and
-  shoots the most urgent target first (skill 1 = perfect: wins untouched in ~90 s; 0.7 = a fair player who loses at the King),
-  `page.py pc|ph` plays the real page on out/ (8791).
-- Next: Map 2 (harbour, its own boss) and Map 3; the per-market SEO check before it leaves playtest.
+Shoaib's brief: like the arcade cop shooters but our own story (rifts over the city, monsters pour through, you patrol), the camera
+on rails is the show, no gun on screen, monsters only (no people), a Virtua Cop lock-on, two maps that last a while, then Endless.
+Single player only (no dailies or challenges; an exception to the online rule). Free assets only: Quaternius Bestiary Standard Imp
+(QAL; the only monster, recoloured in code: red imp, ash claw, violet caster, ember brute, tide imp; the kings are it scaled up with
+horns made in code), Universal Animation Library (CC0), Kenney Retro Urban Kit + Retro PSX Shipyard Kit + GGBot PSX cars + SBS Tiny
+Texture Pack 2 (CC0). Look: "a step above full pixel": 300–360 px tall render, nearest filtering, anisotropy 8 (the maps' 64 px tiling
+textures went flat without it), Lambert materials keep the files' colour factors, fog.
+- Maps (30 Nov 2026, Shoaib: "the round ends too quickly, not many places to go"): `public/riftpatrol/downtown.glb` (dusk, 14 stops:
+  South Street, crossroads, plaza, back alley, car park, Main Avenue, Civic Square, the Brute King) and `harbour.glb` (night, 13 stops:
+  dock gate, quay, container yard, warehouse inside, shore road, pier, the Deep King over the sea). Built in Blender on Shoaib's PC by
+  `Downloads\fps 2\_work\scripts\city_v8.py` (MAP=downtown|harbour: a PAINTED GRID, one cell = 3.5 m, cell (i, j) centre = (i*S,
+  j*S); rectangles of road/pavement/plaza/alley/quay/hall/pier are painted, every empty cell within 3 of a walkable one becomes a
+  building with Kenney facades facing the open side, heights per 3×3 chunk; props, cars, containers by list) and exported by
+  `export_maps6.py` (joins everything; every mesh must have ONE uv layer named UVMap first or the Kenney pieces lose their UVs),
+  then packed in the cloud by `/home/claude/rp_tools/pack.mjs <in> <out> downtown.glb,harbour.glb` (dedup + join per material, lamp
+  emission kept). Copies of the scripts: rp_tools/city.py. `<map>_plan.json` (export\) has the grid, cars and props for planning.
+  Downtown loads with the imp behind the start screen; the harbour loads after and is compiled hidden.
+- `play/level.ts`: `MAPS` (rifts, stops, boss, look per map). Rifts never sit behind a car or a container: the line from each rift to
+  the marks it feeds is clear. Stop `turn` degrees: 0 faces south (−y), 90 east, −90 west. `endlessWave(stop, n, rnd)` makes a wave
+  from a stop's own marks and rifts. Free-camera checks: `/home/claude/rp_tools/look.py out.png "cx,cy,cz;lx,ly,lz" …` (MAP=1 for the
+  harbour; the harness's `__rp.show(i)`), `bot.py <w> <h> <out> <skill> story|endless <secs>`.
+- `play/game.ts`: stop flow goStop → beginStop → fight → stopClear (kill-cam, rifts seal, bonus) → next stop → boss. The punch-in
+  (Shoaib, 30 Nov: "zoom in on that monster, a little slo-mo, then zoom out and onto the next"): when a sight starts closing, the unit
+  joins `focusQ`; one at a time the camera swings 80% of the way onto it and the lens closes in by distance (`FOCUS_S` 0.8 s, time at
+  `FOCUS_SLOW` 0.42), then lets go. Monsters stand 9–16 m off; an imp past 9 m throws a rock (shootable, arcs) instead of leaping, a
+  leap's length grows with distance. A king's death in Story Map 1 (and every king in Endless) keeps his rift open: `jump()` walks the
+  camera into it, white-out, `showMap` swaps the world, fog, sky and lights (no new lights: nothing recompiles), lives refill (Endless
+  +1). Story ends at the Deep King. Endless: a wave per stop, more and faster monsters, tougher (`1 + wave*0.07` hp), shorter locks;
+  every third wave a perk (damage +35%, reload ×0.85, a life every ninth). Boards: `riftpatrol-solo` (story score), `riftpatrol-endless`
+  (`board` = wave reached; tab ∞ Endless). Sounds `public/riftpatrol/snd/*.mp3` (ElevenLabs, see SOURCE.txt), synth fallback.
+- Page `RiftPatrol.tsx`: start screen with PLAY (story) and ENDLESS, floating HUD (area or wave · area, boss bar with the map's king),
+  end card in the game's own colours (the shell's share button, XP line and See the board are restyled in riftpatrol.module.css).
+  Phones play sideways. Harness: `npx esbuild /home/claude/rp_tools/entry.ts --bundle --outfile=/tmp/rph/b.js --format=iife
+  --alias:@=./src`, serve /tmp/rph on 8795 (it links /riftpatrol and /fonts).
+- Next: the per-market SEO check before it leaves playtest; translate the page guides' new lines (only English names the Harbour).
 
 ## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)
 `src/games/streetfootball/` (id `streetfootball`, `playtest: true`, genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest

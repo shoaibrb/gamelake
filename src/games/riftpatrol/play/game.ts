@@ -1,12 +1,14 @@
-// Rift Patrol's 3D game: a pixel-sized render of the street, the rail camera that carries you from stop to stop, the monsters
-// that come through the rifts, and the Brute King. The page (RiftPatrol.tsx) draws the HUD from `hud` reports and the cards;
-// everything that moves is here.
+// Rift Patrol's 3D game: a pixel-sized render of the two maps, the rail camera that carries you from stop to stop, the
+// monsters that come through the rifts, the two kings and the jump through the rift between the maps. Story plays Downtown
+// then the Harbour; Endless loops both with waves that grow, and perks that grow with them. When a monster's sight starts
+// closing, the camera punches in on it for a beat of slow motion, then lets go and moves on to the next (the Virtua Cop feel).
+// The page (RiftPatrol.tsx) draws the HUD from `hud` reports and the cards; everything that moves is here.
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { releaseGL } from "../../shared/gl";
-import { MAP1, RIFTS, type Kind, type Look, type RiftDef, type Spawn, type Stop } from "./level";
+import { MAPS, endlessWave, type Kind, type Look, type MapDef, type RiftDef, type Spawn, type Stop } from "./level";
 import { Rift } from "./rift";
 import { rpSfx } from "../audio";
 
@@ -21,13 +23,18 @@ const RUSH_SLOW = 0.35;
 /** how long each kind takes to lock on before it strikes (the sight closing on it) */
 const LOCK: Record<Kind | "boss", number> = { imp: 2.7, claw: 2.3, caster: 2.5, brute: 3.3, boss: 3.3 };
 const FOV = 42;
+/** the punch-in on a monster whose sight starts closing: how long it holds (real seconds), how slow time runs meanwhile */
+const FOCUS_S = 0.8;
+const FOCUS_SLOW = 0.42;
+const BOSS_HP = [96, 120];
+export type Mode = "story" | "endless";
 
 export type Hud = {
   lives: number; score: number; ammo: number; reloading: boolean; mult: number; rush: number; rushOn: boolean;
-  area: string; stop: number; stops: number; boss: number | null;
+  area: string; map: number; stop: number; stops: number; boss: number | null; wave: number | null; dmg: number; quick: number;
 };
-export type Say = "reload" | "sealed" | "clear" | "rush" | "boss" | "stagger" | "hurt" | "go";
-export type Stats = { score: number; kills: number; heads: number; shots: number; hits: number; seals: number; secs: number };
+export type Say = "reload" | "sealed" | "clear" | "rush" | "boss" | "boss2" | "stagger" | "hurt" | "go" | "jump" | "harbour" | "perkDmg" | "perkReload" | "life" | "wave";
+export type Stats = { score: number; kills: number; heads: number; shots: number; hits: number; seals: number; secs: number; wave: number; map: number; mode: Mode };
 export type RpHost = {
   hud: (h: Hud) => void;
   say: (s: Say, n?: number) => void;
@@ -38,7 +45,7 @@ export type RpHost = {
   words: { head: string; sealed: string; clear: string; king: string; stagger: string };
 };
 export type RpApi = {
-  start: () => void;
+  start: (mode: Mode) => void;
   pause: (on: boolean) => void;
   reload: () => void;
   attract: () => void;
@@ -93,19 +100,23 @@ function tinted(src: THREE.Texture, look: Look): THREE.Texture {
 }
 
 /** Every material becomes a cheap lit one with crisp pixels (the retro look, and fast on any phone). */
+/** the maps' small tiling textures (bricks, windows) melt into flat colour on walls seen side-on without anisotropic filtering */
+let ANISO = 1;
 function retro(m: THREE.Material, map?: THREE.Texture | null, emissive = 0): THREE.MeshLambertMaterial {
   const s = m as THREE.MeshStandardMaterial;
   const tex = map ?? s.map;
   if (tex) {
     tex.magFilter = THREE.NearestFilter;
     tex.minFilter = THREE.NearestMipmapLinearFilter;
+    tex.anisotropy = ANISO;
   }
-  const out = new THREE.MeshLambertMaterial({ map: tex ?? null, color: tex ? 0xffffff : s.color, side: THREE.FrontSide });
+  const cut = s.transparent || s.alphaTest > 0; // leaves on the map's trees are cut-outs
+  const out = new THREE.MeshLambertMaterial({ map: tex ?? null, color: map ? 0xffffff : s.color, side: cut ? THREE.DoubleSide : THREE.FrontSide, alphaTest: cut ? 0.5 : 0 });
   if (emissive && tex) {
     out.emissiveMap = tex;
     out.emissive = new THREE.Color(0xffffff);
     out.emissiveIntensity = emissive;
-  }
+  } else if (!tex && s.emissive && s.emissive.getHex() !== 0) out.emissive = s.emissive.clone(); // the harbour's yard lamps
   return out;
 }
 
@@ -126,6 +137,9 @@ type Unit = {
   /** how long the sight takes to lock on, and how far it has got */
   ring: number;
   ringT: number;
+  /** the camera has punched in on it already; how long its leap takes */
+  focused?: boolean;
+  dash?: number;
   mark: THREE.Vector3;
   from: THREE.Vector3;
   shadow: THREE.Mesh;
@@ -137,7 +151,8 @@ type Unit = {
   fade?: THREE.Material[];
 };
 
-type Proj = { pos: THREE.Vector3; vel: THREE.Vector3; mesh: THREE.Mesh; t: number; life: number };
+/** a fireball or a thrown rock; `arc` lifts a rock along a curve (it still lands where it was aimed) */
+type Proj = { pos: THREE.Vector3; vel: THREE.Vector3; mesh: THREE.Mesh; t: number; life: number; arc: number; last?: number };
 type Bit = { x: number; y: number; vx: number; vy: number; t: number; life: number; c: string; s: number };
 
 /** The colours a monster bursts into when it falls. */
@@ -153,32 +168,44 @@ const BURST: Record<Look | "boss", string[]> = {
 export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasElement, host: RpHost): RpApi {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(1);
+  ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
-  const FOG = new THREE.Color(0x3a2a55);
-  scene.fog = new THREE.Fog(FOG, 22, 70);
-  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.1, 140);
-  // dusk sky: a gradient behind everything
-  {
+  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.1, 160);
+  const fog = new THREE.Fog(0x3a2a55, 22, 70);
+  scene.fog = fog;
+  const hemi = new THREE.HemisphereLight(0xc4b8ff, 0x4a3a30, 1.6);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffc59a, 2.0);
+  scene.add(sun);
+  const skies = MAPS.map((m) => {
     const c = document.createElement("canvas");
     c.width = 4;
     c.height = 128;
     const x = c.getContext("2d")!;
     const g = x.createLinearGradient(0, 0, 0, 128);
-    g.addColorStop(0, "#241a48");
-    g.addColorStop(0.55, "#6b3f78");
-    g.addColorStop(0.78, "#e3746a");
-    g.addColorStop(1, "#f2a26a");
+    m.look.sky.forEach((col, i) => g.addColorStop([0, 0.55, 0.78, 1][i], col));
     x.fillStyle = g;
     x.fillRect(0, 0, 4, 128);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    scene.background = t;
+    return t;
+  });
+  /** dusk downtown, night at the harbour: fog, sky and lights change with the map (no new lights, so nothing recompiles) */
+  function applyLook(m: MapDef) {
+    const L = m.look;
+    fog.color.setHex(L.fog);
+    fog.near = L.near;
+    fog.far = L.far;
+    scene.background = skies[MAPS.indexOf(m)];
+    hemi.color.setHex(L.hemi[0]);
+    hemi.groundColor.setHex(L.hemi[1]);
+    hemi.intensity = L.hemi[2];
+    sun.color.setHex(L.sun[0]);
+    sun.intensity = L.sun[1];
+    sun.position.set(...L.sun[2]);
   }
-  scene.add(new THREE.HemisphereLight(0xc4b8ff, 0x4a3a30, 1.6));
-  const sun = new THREE.DirectionalLight(0xffc59a, 2.0);
-  sun.position.set(-6, 10, 4);
-  scene.add(sun);
+  applyLook(MAPS[0]);
   // the rifts' lights: always two in the scene (a changing number of lights would recompile every material mid-run)
   const lights = [0, 1].map(() => {
     const l = new THREE.PointLight(0xffffff, 0, 16, 1.4);
@@ -189,40 +216,58 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   const ctx = overlay.getContext("2d")!;
   let W = 1, H = 1, dpr = 1, lowH = 360;
 
-  // ---------------------------------------------------------------- loading
+  // ---------------------------------------------------------------- loading: Downtown and the imp first, the Harbour behind it
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   let impG: GLTF | null = null;
-  const streetMeshes: THREE.Mesh[] = [];
+  const worlds: (THREE.Object3D | null)[] = [null, null];
+  const worldMeshes: THREE.Mesh[][] = [[], []];
+  let streetMeshes: THREE.Mesh[] = [];
+  let mapIx = 0;
   const impTex: Partial<Record<Look, THREE.Texture[]>> = {};
   let alive = true;
+  let onHarbour: (() => void) | null = null;
 
-  Promise.all(["/riftpatrol/street.glb", "/riftpatrol/imp.glb"].map((u) => loader.loadAsync(u)))
+  function addWorld(i: number, g: GLTF) {
+    const w = g.scene;
+    w.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        // the packed maps keep no normals on their flat-shaded walls (smaller files): rebuild them, one per face
+        if (!m.geometry.getAttribute("normal")) {
+          const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry;
+          geo.computeVertexNormals();
+          m.geometry = geo;
+        }
+        m.material = Array.isArray(m.material) ? m.material.map((x) => retro(x)) : retro(m.material);
+        worldMeshes[i].push(m);
+      }
+    });
+    w.visible = i === mapIx;
+    scene.add(w);
+    worlds[i] = w;
+    if (i === mapIx) streetMeshes = worldMeshes[i];
+  }
+  function showMap(i: number) {
+    mapIx = i;
+    worlds.forEach((w, k) => w && (w.visible = k === i));
+    streetMeshes = worldMeshes[i];
+    applyLook(MAPS[i]);
+  }
+  const map = () => MAPS[mapIx];
+
+  Promise.all([MAPS[0].glb, "/riftpatrol/imp.glb"].map((u) => loader.loadAsync(u)))
     .then(([st, imp]) => {
       if (!alive) return;
-      const street = st.scene;
-      street.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (m.isMesh) {
-          // the packed street keeps no normals on its flat-shaded walls (smaller file): rebuild them, one per face
-          if (!m.geometry.getAttribute("normal")) {
-            const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry;
-            g.computeVertexNormals();
-            m.geometry = g;
-          }
-          m.material = Array.isArray(m.material) ? m.material.map((x) => retro(x)) : retro(m.material);
-          streetMeshes.push(m);
-        }
-      });
-      scene.add(street);
+      addWorld(0, st);
       impG = imp;
       // warm up behind the start screen: every look, a fading monster and a tear in the sky, compiled once
       dress();
       const w = makeUnit("imp", "red", 1);
-      w.root.position.copy(B(0, 8));
+      w.root.position.copy(B(43.75, 20));
       for (const l of Object.keys(LOOKS) as Look[]) impMats(l);
       fadeOut(w, 0.5);
-      const sky = new Rift(B(0, 8, 3.5), 0.8, new THREE.Color(0xb04dff), 3, 0, true);
+      const sky = new Rift(B(43.75, 20, 3.5), 0.8, new THREE.Color(0xb04dff), 3, 0, true);
       scene.add(sky.group);
       renderer.compile(scene, camera);
       // kept (hidden, never disposed) so their shaders stay compiled for the whole visit
@@ -232,6 +277,17 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       units.length = 0;
       host.ready();
       ready = true;
+      // the harbour comes in behind, compiled while it's hidden
+      return loader.loadAsync(MAPS[1].glb).then((hb) => {
+        if (!alive) return;
+        addWorld(1, hb);
+        worlds[1]!.visible = true;
+        renderer.compile(scene, camera);
+        worlds[1]!.visible = mapIx === 1;
+        const f = onHarbour;
+        onHarbour = null;
+        f?.();
+      });
     })
     .catch(() => host.fail());
 
@@ -404,10 +460,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   let running = false;
   let paused = false;
   let attract = true;
+  let mode: Mode = "story";
   let stopIx = 0;
   let toBoss = false;
-  let stop: Stop = MAP1.stops[0];
-  let phase: "move" | "fight" | "clear" | "boss" | "win" | "over" = "move";
+  let stop: Stop = MAPS[0].stops[0];
+  let phase: "move" | "fight" | "clear" | "boss" | "portal" | "win" | "over" = "move";
   let waveT = 0;
   let waveSpawns: Spawn[] = [];
   let stopT = 0;
@@ -423,13 +480,27 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   let shake = 0;
   let clock = 0;
   let playT = 0;
+  /** Endless: the wave reached, and the perks it has given (damage ×, reload time ×) */
+  let wave = 0;
+  let dmgMult = 1;
+  let reloadMult = 1;
+  let seed = 1;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   /** the camera's feel: a short slow-motion on the last kill of a stop, zoom kicks, recoil and the roll on turns */
   let killCam = 0;
   let zoom = 0;
   let recoil = 0;
   let roll = 0;
   let lastYaw = 0;
-  const st: Stats = { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0 };
+  /** the punch-in: who the camera is on, how far in (0–1), the ones waiting their turn */
+  let focus: { u: Unit; t: number; out: boolean } | null = null;
+  let focusK = 0;
+  let focusGap = 0;
+  const focusQ: Unit[] = [];
+  const focusAt = new THREE.Vector3();
+  /** the jump through the king's rift: 0–1 white-out */
+  let flash = 0;
+  const st: Stats = { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0, wave: 0, map: 1, mode: "story" };
   // rail camera
   const camFrom = new THREE.Vector3(), lookFrom = new THREE.Vector3(), lookTo = new THREE.Vector3();
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmpLook = new THREE.Vector3();
@@ -437,7 +508,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   // boss
   let boss: Unit | null = null;
   let bossHp = 0;
-  const BOSS_HP = 96;
+  let bossMax = BOSS_HP[0];
   let bossEyes = 0;
   let bossCycle = 0;
   const marks: { x: number; y: number; t: number; c: string }[] = [];
@@ -445,19 +516,25 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   const bits: Bit[] = [];
 
   const mult = () => Math.min(5, 1 + Math.floor(combo / 5));
+  const riftDef = (id: string): RiftDef => map().rifts[id];
+  /** how long a sight takes to close: shorter stop by stop, shorter again at the harbour and as Endless goes on */
+  const lockTime = (k: Kind) =>
+    LOCK[k] * (mode === "endless" ? Math.max(0.6, 1 - wave * 0.018) : (1 - 0.018 * stopIx) * (mapIx === 0 ? 1 : 0.9));
 
   function clearUnits() {
     for (const u of [...units]) removeUnit(u);
     units.length = 0;
     for (const p of projs) scene.remove(p.mesh);
     projs.length = 0;
+    focus = null;
+    focusQ.length = 0;
   }
 
-  /** The street before the run: the camera at the first stop, the big rift already open. */
+  /** The map before its first stop: the camera there, its first rift already open. */
   function dress() {
     clearRifts();
-    openRift("street", RIFTS.street, false, true);
-    stop = MAP1.stops[0];
+    stop = map().stops[0];
+    for (const id of stop.open ?? []) openRift(id, riftDef(id), false, true);
     camPos.copy(B(...stop.cam));
     camLook.copy(B(...stop.look));
     moveT = 1;
@@ -481,7 +558,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   function goStop(i: number) {
     stopIx = i;
-    stop = MAP1.stops[i];
+    stop = map().stops[i];
     moveTo(B(...stop.cam), B(...stop.look), stop.secs, beginStop, stop.via);
   }
 
@@ -489,9 +566,35 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     phase = "fight";
     waveT = 0;
     stopT = 0;
-    for (const id of stop.open ?? []) openRift(id, RIFTS[id]);
-    waveSpawns = stop.spawns.map((s) => ({ ...s }));
-    if (stopIx === 0) host.say("go");
+    for (const id of stop.open ?? []) openRift(id, riftDef(id));
+    if (mode === "endless") {
+      wave++;
+      st.wave = wave;
+      // a wave that needs a rift opens the stop's rifts even if story opened them earlier
+      for (const s of stop.spawns) if (s.from && !rifts.has(s.from)) openRift(s.from, riftDef(s.from));
+      waveSpawns = endlessWave(stop, wave, rnd);
+      if (wave > 1 && wave % 3 === 1) perk();
+      else host.say("wave", wave);
+    } else {
+      waveSpawns = stop.spawns.map((s) => ({ ...s }));
+      if (stopIx === 0) host.say(mapIx === 0 ? "go" : "harbour");
+    }
+  }
+
+  /** Endless: every third wave makes the patrol stronger, damage and reload in turn, a life every ninth. */
+  function perk() {
+    const n = Math.floor((wave - 1) / 3);
+    if (n % 3 === 2 && lives < LIVES) {
+      lives++;
+      host.say("life");
+    } else if (n % 2 === 1) {
+      reloadMult = Math.max(0.35, reloadMult * 0.85);
+      host.say("perkReload", Math.round((1 / reloadMult - 1) * 100));
+    } else {
+      dmgMult += 0.35;
+      host.say("perkDmg", Math.round((dmgMult - 1) * 100));
+    }
+    rpSfx("rush");
   }
 
   /** The last one fell: a beat of slow motion on it, the rifts here close, and the camera moves on. */
@@ -505,6 +608,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       st.seals++;
       rpSfx("seal");
     }
+    if (mode === "endless") for (const id of [...rifts.keys()]) if (sealRift(id)) sealed = true;
     const bonus = Math.max(200, 1500 - Math.round(stopT) * 60);
     score += bonus;
     pops.push({ x: W / 2, y: H * 0.36, t: 0, text: `${sealed ? host.words.sealed : host.words.clear} +${bonus}`, c: sealed ? "#9ff5ff" : "#ffd23f" });
@@ -513,18 +617,52 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   function nextStop() {
     clearUnits();
-    if (stopIx + 1 < MAP1.stops.length) goStop(stopIx + 1);
+    if (stopIx + 1 < map().stops.length) goStop(stopIx + 1);
     else {
-      const b = MAP1.boss;
+      const b = map().boss;
       toBoss = true;
       moveTo(B(...b.cam), B(...b.look), b.secs, startBoss, b.via);
     }
   }
 
+  /** The king is down and his rift stays open: walk into it, white out, come out at the other map's first stop. */
+  function jump() {
+    phase = "portal";
+    const r = rifts.get(map().boss.rift);
+    host.say("jump");
+    const into = r ? r.at.clone() : camLook.clone();
+    setTimeout(() => {
+      if (!alive || !running) return;
+      rpSfx("rush");
+      moveTo(into.clone().setY(into.y * 0.85), into.clone().add(new THREE.Vector3(0, 0, -6)), 1.7, () => {
+        flash = 1;
+        const go = () => {
+          if (!alive || !running) return;
+          clearUnits();
+          clearRifts();
+          boss = null;
+          toBoss = false;
+          showMap((mapIx + 1) % MAPS.length);
+          // the jump heals: story starts the new map fresh, Endless gives one life back
+          lives = mode === "story" ? LIVES : Math.min(LIVES, lives + 1);
+          st.map = Math.max(st.map, mapIx + 1);
+          dress();
+          camPos.copy(B(...map().start));
+          camLook.copy(B(...map().stops[0].look));
+          lastYaw = yawOf(tmp.copy(camLook).sub(camPos));
+          goStop(0);
+        };
+        if (worlds[(mapIx + 1) % MAPS.length]) go();
+        else onHarbour = go;
+      });
+    }, 1600);
+  }
+
   function spawn(s: Spawn) {
     const size = s.kind === "brute" ? 1.45 : s.kind === "claw" ? 0.88 : 1.0;
     const u = makeUnit(s.kind, s.look ?? "red", size);
-    u.hp = s.kind === "brute" ? 6 : 2;
+    const tough = mode === "endless" ? 1 + wave * 0.07 : 1 + mapIx * 0.25;
+    u.hp = (s.kind === "brute" ? 6 : 2) * tough;
     u.mark.copy(B(s.mark[0], s.mark[1]));
     u.t = 0;
     if (s.drop) {
@@ -539,7 +677,8 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       face(u, camPos);
       play(u, "Jump_Loop");
     } else {
-      const r = rifts.get(s.from ?? "street") ?? [...rifts.values()].pop()!;
+      const r = (s.from && rifts.get(s.from)) || [...rifts.values()].filter((x) => !x.flat && !x.sealing).pop() || [...rifts.values()].pop();
+      if (!r) return;
       u.from.copy(r.foot());
       const side = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), r.turn);
       u.from.addScaledVector(side, (Math.random() - 0.5) * r.r * 0.8);
@@ -577,6 +716,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     running = false;
     st.score = score;
     st.secs = Math.round(playT);
+    st.mode = mode;
     rpSfx(won ? "win" : "lose");
     setTimeout(() => host.over(won, { ...st }), won ? 1800 : 900);
   }
@@ -612,7 +752,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   }
 
   function shoot(px: number, py: number) {
-    if (!running || paused || phase === "move" || phase === "win" || phase === "over") return;
+    if (!running || paused || phase === "move" || phase === "portal" || phase === "win" || phase === "over") return;
     if (reloadT > 0) return;
     if (ammo <= 0) {
       rpSfx("empty");
@@ -694,7 +834,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     if (u.kind === "boss") {
       combo++;
       const eyes = part === "head" && bossWindup();
-      const dmg = eyes ? 4 : part === "head" ? 2 : 1;
+      const dmg = (eyes ? 4 : part === "head" ? 2 : 1) * dmgMult;
       bossHp = Math.max(0, bossHp - dmg);
       if (eyes) {
         bossEyes++;
@@ -721,15 +861,18 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         addScore(5000, u.bones.chest.getWorldPosition(new THREE.Vector3()), host.words.king);
         burst(toScreen(u.bones.chest.getWorldPosition(new THREE.Vector3())), BURST.boss, 40);
         for (const x of units) if (x !== u && shootable(x)) kill(x, false);
-        if (sealRift("king")) st.seals++;
-        rpSfx("seal");
-        end(true);
+        // the last map in story: the city is safe. Otherwise his rift stays open and the patrol jumps through it
+        if (mode === "story" && mapIx === MAPS.length - 1) {
+          if (sealRift(map().boss.rift)) st.seals++;
+          rpSfx("seal");
+          end(true);
+        } else jump();
       }
       return;
     }
     combo++;
     const head = part === "head";
-    u.hp -= head ? 2 : 1;
+    u.hp -= (head ? 2 : 1) * dmgMult;
     rpSfx(head ? "head" : "hit");
     if (head) rush = Math.min(1, rush + 0.26);
     if (u.hp <= 0) kill(u, head);
@@ -790,9 +933,9 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   // ---------------------------------------------------------------- the Brute King
   function startBoss() {
     clearRifts();
-    const b = MAP1.boss;
-    const r = openRift(b.rift, RIFTS[b.rift]);
-    boss = makeUnit("boss", "red", 1.85);
+    const b = map().boss;
+    const r = openRift(b.rift, riftDef(b.rift));
+    boss = makeUnit("boss", b.look2, mapIx === 0 ? 1.85 : 2.05);
     hornsOn(boss);
     boss.from.copy(r.foot());
     boss.from.z -= 1.4;
@@ -802,11 +945,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     boss.t = 0;
     boss.root.scale.setScalar(0.01);
     play(boss, "Walk_Loop", { speed: 0.8 });
-    bossHp = BOSS_HP;
+    bossMax = Math.round(BOSS_HP[mapIx] * (mode === "endless" ? 1 + wave * 0.04 : 1));
+    bossHp = bossMax;
     bossCycle = 0;
     phase = "boss";
     shake = 0.5;
-    host.say("boss");
+    host.say(mapIx === 0 ? "boss" : "boss2");
     rpSfx("boss");
   }
 
@@ -870,12 +1014,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       bossCycle++;
       if (bossCycle % 2 === 0) {
         // he calls two through: one out of the rift, one from the sky
-        spawn({ at: 0, kind: "imp", mark: [-2.2, 50.0], from: "king" });
-        spawn({ at: 0, kind: "claw", mark: [2.3, 49.6], look: "ash", drop: true });
+        for (const sp of map().boss.summon) spawn(sp);
       }
       u.state = "windup";
       u.t = 0;
-      u.ring = LOCK.boss;
+      u.ring = LOCK.boss * (mapIx === 0 ? 1 : 0.88) * (mode === "endless" ? Math.max(0.7, 1 - wave * 0.01) : 1);
       bossEyes = 0;
       play(u, "Sword_Attack", { once: true, speed: 0.001, at: 0.18 });
     } else if (u.state === "windup" && u.t > u.ring) {
@@ -965,10 +1108,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         } else if (d < 0.15) {
           u.state = "ready";
           u.t = 0;
-          u.ring = LOCK[u.kind as Kind] * (1 - 0.025 * stopIx);
+          u.ring = lockTime(u.kind as Kind);
           u.ringT = 0;
           play(u, u.kind === "brute" ? "Sword_Idle" : "Idle_Loop");
           rpSfx("lock");
+          if (!u.focused) focusQ.push(u);
         } else {
           if (u.cur !== (u.kind === "brute" ? "Walk_Loop" : "Sprint_Loop")) play(u, u.kind === "brute" ? "Walk_Loop" : "Sprint_Loop");
           dir.normalize();
@@ -990,14 +1134,29 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
             play(u, "Sword_Attack", { once: true });
             u.state = "swing";
             u.t = 0;
+          } else if (u.kind === "imp" && p.distanceTo(camPos) > 9) {
+            // too far to leap: it hurls something at you instead (shoot it out of the air)
+            play(u, "Punch_Cross", { once: true });
+            u.state = "throw";
+            u.t = 0;
           } else {
             // locked on: it leaps at you
             u.state = "charge";
             u.t = 0;
             u.from.copy(p);
+            u.dash = 0.35 + p.distanceTo(camPos) * 0.045;
             play(u, "Sprint_Loop", { speed: 1.4 });
             rpSfx("growl");
           }
+        }
+        break;
+      }
+      case "throw": {
+        if (u.t > 0.3 && u.t - dt <= 0.3) fireball(u, true);
+        if (u.t > 0.9) {
+          u.state = "ready";
+          u.ring = 3.0;
+          play(u, "Idle_Loop");
         }
         break;
       }
@@ -1026,7 +1185,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         // dash to just in front of the camera and strike
         const fwd = tmp2.copy(camLook).sub(camPos).setY(0).normalize();
         const target = tmp.copy(camPos).setY(0).addScaledVector(fwd, 1.5);
-        const k = Math.min(1, u.t / 0.6);
+        const k = Math.min(1, u.t / (u.dash ?? 0.6));
         p.lerpVectors(u.from, target, k * k);
         face(u, camPos);
         if (k >= 1) {
@@ -1063,16 +1222,50 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   const ballGeo = new THREE.IcosahedronGeometry(0.22, 1);
   const ballMat = new THREE.MeshBasicMaterial({ color: 0xff7b2e, fog: false });
-  function fireball(u: Unit) {
-    const from = u.bones.chest.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.2, 0));
+  const rockGeo = new THREE.DodecahedronGeometry(0.2, 0);
+  const rockMat = new THREE.MeshBasicMaterial({ color: 0x8a6a52, fog: false });
+  function fireball(u: Unit, rock = false) {
+    const from = u.bones.chest.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, rock ? 0.5 : 0.2, 0));
     const to = tmp.copy(camPos).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, -0.15, 0));
-    const life = Math.max(1.2, from.distanceTo(to) / 9);
+    const life = Math.max(1.3, from.distanceTo(to) / (rock ? 10 : 9));
     const vel = to.clone().sub(from).divideScalar(life);
-    const mesh = new THREE.Mesh(ballGeo, ballMat);
+    const mesh = new THREE.Mesh(rock ? rockGeo : ballGeo, rock ? rockMat : ballMat);
     mesh.position.copy(from);
     scene.add(mesh);
-    projs.push({ pos: from, vel, mesh, t: 0, life });
-    rpSfx("cast");
+    projs.push({ pos: from, vel, mesh, t: 0, life, arc: rock ? 1.6 : 0 });
+    rpSfx(rock ? "growl" : "cast");
+  }
+
+  // ---------------------------------------------------------------- the punch-in on a monster about to strike
+  /** One at a time: in (0.18 s), hold, out (0.28 s), a short breath, then the next one whose sight is closing. */
+  function stepFocus(dt: number) {
+    if (focusGap > 0) focusGap -= dt;
+    const fighting = running && (phase === "fight" || phase === "boss");
+    if (focus) {
+      const u = focus.u;
+      focus.t += dt;
+      if (!fighting || !shootable(u) || focus.t > FOCUS_S || (u.state !== "ready" && u.state !== "throw" && u.state !== "cast")) focus.out = true;
+      if (shootable(u)) focusAt.copy(u.bones.chest.getWorldPosition(tmp2));
+      focusK = focus.out ? Math.max(0, focusK - dt / 0.28) : Math.min(1, focusK + dt / 0.18);
+      if (focus.out && focusK <= 0) {
+        focus = null;
+        focusGap = 0.12;
+      }
+      return;
+    }
+    focusK = 0;
+    if (!fighting || focusGap > 0 || moveT < 1) return;
+    while (focusQ.length) {
+      const u = focusQ.shift()!;
+      if (!shootable(u) || u.state !== "ready" || u.focused) continue;
+      // never hold on one that's about to hit you: the player needs the wide view then
+      if (u.ringT > u.ring * 0.6) continue;
+      u.focused = true;
+      focus = { u, t: 0, out: false };
+      focusAt.copy(u.bones.chest.getWorldPosition(tmp2));
+      rpSfx("lock");
+      break;
+    }
   }
 
   // ---------------------------------------------------------------- the frame
@@ -1089,7 +1282,8 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     if (paused) dt = 0;
     clock += dt;
     if (killCam > 0) killCam -= dt;
-    const slow = rushT > 0 ? RUSH_SLOW : killCam > 0 ? 0.3 : 1;
+    stepFocus(dt);
+    const slow = Math.min(rushT > 0 ? RUSH_SLOW : killCam > 0 ? 0.3 : 1, 1 - (1 - FOCUS_SLOW) * focusK);
     const gdt = dt * slow;
     if (running) {
       playT += dt;
@@ -1145,7 +1339,16 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     lastYaw = yaw;
     const want = dt > 0 ? Math.max(-0.16, Math.min(0.16, (-dy / dt) * 0.045)) : roll;
     roll += (want - roll) * Math.min(1, dt * 6);
-    camera.fov = FOV - zoom * 2.2;
+    // the punch-in: the eyes swing onto the monster and the lens closes in, by how far away it stands
+    let fov = FOV - zoom * 2.2;
+    let lookAt = tmpLook.copy(camLook);
+    if (focusK > 0 && focus) {
+      const e = focusK * focusK * (3 - 2 * focusK);
+      const d = Math.max(4, focusAt.distanceTo(camPos));
+      lookAt = tmpLook.copy(camLook).lerp(focusAt, 0.8 * e);
+      fov += (Math.max(19, Math.min(FOV, (FOV * 8.5) / d)) - FOV) * e;
+    }
+    camera.fov = fov;
     camera.updateProjectionMatrix();
     if (free) {
       camera.position.copy(B(...free.c));
@@ -1153,7 +1356,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       camera.lookAt(B(...free.l));
       camera.up.set(0, 1, 0);
     } else {
-      camera.lookAt(tmpLook.copy(camLook).add(new THREE.Vector3(0, recoil * 0.06, 0)));
+      camera.lookAt(lookAt.add(new THREE.Vector3(0, recoil * 0.06, 0)));
       camera.rotateZ(roll);
     }
 
@@ -1170,6 +1373,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       clearT -= dt;
       if (clearT <= 0) nextStop();
     } else if (running && phase === "boss" && boss) bossStep(gdt);
+    if (flash > 0) flash = Math.max(0, flash - dt * 0.9);
     for (const u of [...units]) if (u.alive && u !== boss) stepUnit(u, gdt);
     for (const u of units) {
       if (!u.alive) continue;
@@ -1182,6 +1386,9 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       const p = projs[i];
       p.t += gdt;
       p.pos.addScaledVector(p.vel, gdt);
+      const lift = p.arc * 4 * (p.t / p.life) * (1 - p.t / p.life);
+      p.pos.y += lift - (p.last ?? 0);
+      p.last = lift;
       p.mesh.position.copy(p.pos);
       p.mesh.rotation.x += gdt * 6;
       if (p.t >= p.life) {
@@ -1211,8 +1418,9 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
   function report() {
     host.hud({
       lives, score, ammo, reloading: reloadT > 0, mult: mult(), rush, rushOn: rushT > 0,
-      area: toBoss ? "boss" : stop.area,
-      stop: Math.min(stopIx + 1, MAP1.stops.length), stops: MAP1.stops.length, boss: boss && phase === "boss" ? bossHp / BOSS_HP : null,
+      area: toBoss ? (mapIx === 0 ? "boss" : "boss2") : stop.area, map: mapIx,
+      stop: Math.min(stopIx + 1, map().stops.length), stops: map().stops.length, boss: boss && phase === "boss" ? bossHp / bossMax : null,
+      wave: mode === "endless" ? wave : null, dmg: dmgMult, quick: 1 / reloadMult,
     });
   }
 
@@ -1347,6 +1555,12 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
+    if (flash > 0 || (phase === "portal" && moveT < 1)) {
+      // the jump: the rift's light fills the screen, then fades on the other side
+      const k = flash > 0 ? flash : Math.max(0, (moveT - 0.45) / 0.55);
+      ctx.fillStyle = `rgba(235,215,255,${Math.min(1, k)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
     if (!host.coarse && aim.on) {
       const { x, y } = aim;
       ctx.lineWidth = 4 * dpr;
@@ -1422,7 +1636,7 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
 
   function reload() {
     if (!running || reloadT > 0 || ammo === MAG) return;
-    reloadT = RELOAD_S;
+    reloadT = RELOAD_S * reloadMult;
     rpSfx("reload");
   }
 
@@ -1452,13 +1666,23 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       },
       /** a free camera, Blender metres (null gives the rail back) */
       free: (c: [number, number, number] | null, l: [number, number, number]) => (free = c ? { c, l } : null),
-      state: () => ({ phase, lives, score, ammo, stopIx, bossHp, units: units.filter((u) => u.alive).map((u) => [u.kind, u.state]) }),
+      /** show a map behind the start screen (harness) */
+      show: (i: number) => { if (worlds[i]) { showMap(i); dress(); } },
+      state: () => ({ phase, mapIx, wave, focusK, lives, score, ammo, stopIx, bossHp, units: units.filter((u) => u.alive).map((u) => [u.kind, u.state]) }),
     };
 
   // ---------------------------------------------------------------- api
   return {
-    start() {
+    start(m: Mode) {
       if (!ready) return;
+      mode = m;
+      wave = 0;
+      dmgMult = 1;
+      reloadMult = 1;
+      seed = 1 + Math.floor(Math.random() * 2147483000);
+      flash = 0;
+      focusK = 0;
+      if (mapIx !== 0) showMap(0);
       clearUnits();
       boss = null;
       toBoss = false;
@@ -1475,10 +1699,10 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       killCam = 0;
       playT = 0;
       bits.length = 0;
-      Object.assign(st, { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0 });
+      Object.assign(st, { score: 0, kills: 0, heads: 0, shots: 0, hits: 0, seals: 0, secs: 0, wave: 0, map: 1, mode: m });
       dress();
       // a short walk up the street to the first stop
-      camPos.copy(B(...MAP1.start));
+      camPos.copy(B(...map().start));
       lastYaw = yawOf(tmp.copy(camLook).sub(camPos));
       goStop(0);
       report();
@@ -1492,7 +1716,11 @@ export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       boss = null;
       running = false;
       attract = true;
-      if (ready) dress();
+      flash = 0;
+      if (ready) {
+        if (mapIx !== 0) showMap(0);
+        dress();
+      }
     },
     destroy() {
       alive = false;

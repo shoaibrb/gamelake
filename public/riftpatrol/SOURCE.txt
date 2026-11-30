@@ -3,9 +3,11 @@ Rift Patrol art (internal note).
 imp.glb      Quaternius "Bestiary - Dungeon Monsters Kit" (Standard, free), the Imp. Licence: Quaternius QAL (commercial use
              allowed, no attribution needed, the raw asset is not redistributed on its own). Animations from Quaternius
              "Universal Animation Library" (Standard, CC0). Recoloured per monster type in the game.
-street.glb   Laid out for GameLake in Blender (Shoaib's PC, Downloads\fps 2\_work\rail_street.blend) from Kenney "Retro Urban
-             Kit" (CC0) and "PSX Style Cars" by GGBot (OpenGameArt, CC0), joined and packed with gltf-transform + meshopt.
-The Brute King is the Imp scaled up with horns made in code. Rifts and the sky are drawn in code.
+downtown.glb, harbour.glb
+             Built for GameLake in Blender (Shoaib's PC, Downloads\fps 2\_work\scripts\city_v8.py + export_maps6.py, a painted grid,
+             one cell = 3.5 m) from Kenney "Retro Urban Kit" (CC0), the "Retro PSX Style Shipyard Kit" (CC0), "PSX Style Cars" by
+             GGBot (OpenGameArt, CC0) and SBS "Tiny Texture Pack 2" (CC0), joined and packed with gltf-transform + meshopt.
+The Brute King and the Deep King are the Imp scaled up with horns made in code. Rifts and the sky are drawn in code.
 snd/         Sound effects generated for GameLake with ElevenLabs (Sound Effects v3, GameLake's account, 30 Nov 2026), trimmed,
              levelled and made mono mp3 with ffmpeg. Prompts: a retro light-gun pistol shot, dry fire, reload, monster hits,
              headshot, fireball cast and burst, a rift tearing open and closing, an imp's death screech, landing, snarl,

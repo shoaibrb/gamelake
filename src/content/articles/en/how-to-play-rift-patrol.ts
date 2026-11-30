@@ -5,13 +5,13 @@ const article: Article = {
   slug: "how-to-play-rift-patrol",
   game: "riftpatrol",
   title: "How to Play Rift Patrol: Read the Sights, Shoot First",
-  seoTitle: "How to Play Rift Patrol: Rail Shooter Guide, Lock-On Sights and the Brute King | GameLake",
+  seoTitle: "How to Play Rift Patrol: Rail Shooter Guide, Lock-On Sights and the Two Kings | GameLake",
   description:
-    "How to play Rift Patrol, the light-gun rail shooter: read the lock-on sights, land headshots, clear each stop so its rift closes, watch the sky and beat the Brute King at the end of Downtown.",
+    "How to play Rift Patrol, the light-gun rail shooter: read the lock-on sights, land headshots, clear each stop so its rift closes, watch the sky, beat both kings and survive Endless.",
   published: "2026-11-30",
   updated: "2026-11-30",
   answer:
-    "In Rift Patrol the **camera carries you up a street on rails**, stop by stop, and swings round to wherever **monsters come through rifts**. You **aim and shoot**. When a monster is about to strike, a **sight closes on it**: green, yellow, then red. Shoot it before the sight locks or you lose one of your **five lives**. Clear a stop and its **rift closes**, then the camera moves on. Map 1, Downtown, ends with the **Brute King**.",
+    "In Rift Patrol the **camera carries you through the city on rails**, stop by stop, and swings round to wherever **monsters come through rifts**. You **aim and shoot**. When a monster is about to strike, the camera **punches in on it in slow motion** and a **sight closes on it**: green, yellow, then red. Shoot it before the sight locks or you lose one of your **five lives**. Clear a stop and its **rift closes**, then the camera moves on. Map 1, Downtown, ends with the **Brute King**; his rift takes you to Map 2, **the Harbour**, and the **Deep King**. **Endless** loops both maps with waves that keep growing.",
   sections: [
     {
       heading: "The basics",
@@ -56,7 +56,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Downtown has seven stops before the King. The camera turns to each place a rift tears open: the big rift in the middle of 4th Street, a tear by the garage doors, another behind the green car, the gate of a dark yard, the market rift by the container, and a narrow way where they drop on you. When a **tear opens in the sky**, an imp falls straight down in front of you. Monsters that stop behind a car step out to get a clear swing, so wait for them instead of shooting the car.",
+          text: "Downtown has fourteen stops before the King: South Street with a rift up the road and a doorway on each side, the crossroads, the plaza, a back alley, the car park, Main Avenue and Civic Square. The Harbour has thirteen more: the dock gate, the quay, the container yard, the warehouse, the shore road and the pier. Each map gets harder stop by stop. When a **tear opens in the sky**, an imp falls straight down in front of you. Imps that stop far away **throw rocks**: shoot them out of the air. Monsters that stop behind cover step out to get a clear swing, so wait for them.",
         },
       ],
     },
@@ -79,7 +79,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "At the end of Downtown the Brute King walks out of a red rift. When he **raises his mace**, his eyes glow and a dashed sight closes on him: shoot his eyes twice to **stagger** him and stop the slam. Every other swing he calls an imp through his rift and drops a claw from the sky, so clear them between swings.",
+          text: "In Civic Square the Brute King walks out of a red rift. When he **raises his mace**, his eyes glow and a dashed sight closes on him: shoot his eyes twice to **stagger** him and stop the slam. Every other swing he calls an imp through his rift and drops a claw from the sky, so clear them between swings. Beat him and you **jump through his rift** to the Harbour with your lives full again; the **Deep King** rises at the end of the pier and fights the same way, only faster. In **Endless** every stop is a wave, and every third wave gives you a perk: more damage, a quicker reload or a life back.",
         },
       ],
     },

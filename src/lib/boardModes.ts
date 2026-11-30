@@ -55,7 +55,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   candycounter: [{ id: "solo", label: SOLO }],
   lanternnight: [{ id: "solo", label: SOLO }],
   // Armory Range: missions cleared (the next mission minus one), recorded at each new mission cleared
-  riftpatrol: [{ id: "solo", label: { en: "🎯 Best score", es: "🎯 Mejor puntuación", pt: "🎯 Melhor pontuação", tr: "🎯 En iyi puan", fr: "🎯 Meilleur score", de: "🎯 Bester Punktestand", pl: "🎯 Najlepszy wynik", it: "🎯 Miglior punteggio", nl: "🎯 Beste score", sv: "🎯 Bästa poäng", ja: "🎯 ベストスコア", ko: "🎯 최고 점수" } }],
+  riftpatrol: [{ id: "solo", label: { en: "🎯 Best score", es: "🎯 Mejor puntuación", pt: "🎯 Melhor pontuação", tr: "🎯 En iyi puan", fr: "🎯 Meilleur score", de: "🎯 Bester Punktestand", pl: "🎯 Najlepszy wynik", it: "🎯 Miglior punteggio", nl: "🎯 Beste score", sv: "🎯 Bästa poäng", ja: "🎯 ベストスコア", ko: "🎯 최고 점수" } }, { id: "endless", label: ENDLESS }],
   armory: [{ id: "solo", label: { en: "🎯 Missions cleared", es: "🎯 Misiones superadas", pt: "🎯 Missões concluídas", tr: "🎯 Biten görevler", fr: "🎯 Missions réussies", de: "🎯 Geschaffte Missionen", pl: "🎯 Ukończone misje", it: "🎯 Missioni superate", nl: "🎯 Gehaalde missies", sv: "🎯 Klarade uppdrag", ja: "🎯 クリアしたミッション", ko: "🎯 깬 임무" } }],
   puddle: [{ id: "solo", label: { en: "💧 Widest lake (m)", es: "💧 Lago más ancho (m)", pt: "💧 Lago mais largo (m)", tr: "💧 En geniş göl (m)", fr: "💧 Lac le plus large (m)", de: "💧 Breitester See (m)", pl: "💧 Najszersze jezioro (m)", it: "💧 Lago più largo (m)", nl: "💧 Breedste meer (m)", sv: "💧 Bredast sjö (m)", ja: "💧 いちばん広い湖 (m)", ko: "💧 가장 넓은 호수 (m)" } }],
   // Endless: the most waves held in one game, any map

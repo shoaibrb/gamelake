@@ -441,7 +441,45 @@
   grid-column: 1;
   justify-self: start;
 }
+/* the second way to play: Endless, beside Play */
+.endlessBtn {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25em;
+  min-height: 48px;
+  padding: 0.7em 1.4em;
+  border-radius: 0.5em;
+  border: 2px solid #ffd23f;
+  background: rgba(26, 18, 48, 0.85);
+  color: #fff3c4;
+  cursor: pointer;
+}
+.endlessBtn b {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 0.95em;
+  color: #ffd23f;
+}
+.endlessBtn small {
+  font: 700 0.8em "Rubik", sans-serif;
+}
+.endlessBtn:hover {
+  background: rgba(60, 40, 100, 0.92);
+}
+.endlessBtn:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
 @container (max-width: 620px) {
+  .endlessBtn {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .start {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
@@ -609,4 +647,43 @@
   .end {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   }
+}
+
+/* the shell's parts on the dark end card: every line readable (WCAG AA on #251a44) */
+.end {
+  --card-ghost: #3d2d6b;
+}
+.end :global([data-skin-badges]) > * {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #3d2d6b;
+  color: #f4efff;
+  font: 700 13px var(--font-sans, sans-serif);
+}
+.end :global([data-skin-badges]) > :first-child {
+  background: #ffd23f;
+  color: #1a0b2e;
+}
+.three > button {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 200, 255, 0.35);
+  background: #3d2d6b;
+  color: #f4efff;
+  box-shadow: none;
+}
+.three > button:hover {
+  background: #4b3883;
+}
+.end :global([data-skin-foot]) {
+  color: #d9c8ff;
+}
+.end :global([data-skin-foot]) :global(a),
+.end :global([data-skin-foot]) :global(button) {
+  color: #d9c8ff;
+}
+.end :global([data-skin-foot]) :global(a:hover),
+.end :global([data-skin-foot]) :global(button:hover) {
+  color: #ffffff;
 }

@@ -538,14 +538,15 @@ const en: GuideSet = {
     },
     riftpatrol: {
       intro:
-        "Play Rift Patrol free online: a light-gun rail shooter where monsters pour through rifts torn open all over a city street. The camera carries you up the street stop by stop and swings round to wherever they come from: a rift in the road, a tear by a garage door, the gate of a dark yard, or a hole in the sky that drops an imp right at your feet. You aim and shoot. When a monster is about to strike, a sight closes on it, green, then yellow, then red; shoot it before the sight locks. Clear a stop and its rift snaps shut, and the camera moves on. Headshots fill Rift Rush, which slows time for a few seconds. Map 1, Downtown, ends with the Brute King. No download, and it plays on a computer or a phone held sideways.",
+        "Play Rift Patrol free online: a light-gun rail shooter where monsters pour through rifts torn open all over a city. The camera carries you through two maps stop by stop and swings round to wherever they come from: a rift in the road, a doorway, a back alley, a container yard, a warehouse, or a hole in the sky that drops an imp right at your feet. You aim and shoot. When a monster is about to strike, the camera punches in on it in slow motion and a sight closes on it, green, then yellow, then red; shoot it before the sight locks. Clear a stop and its rift snaps shut, and the camera moves on. Headshots fill Rift Rush, which slows time for a few seconds. Map 1, Downtown, ends with the Brute King; jump through his rift to Map 2, the Harbour, and the Deep King on the pier. Endless mode loops both maps with waves that keep growing, and makes you stronger as they do. No download, and it plays on a computer or a phone held sideways.",
       howTo: [
-        "Press Play. The camera walks up 4th Street to the first rift.",
+        "Press Play for the story, or Endless for waves that never stop. The camera walks up South Street to the first rift.",
         "Aim with the mouse and click to shoot, or tap where you want to shoot on a phone. You have six rounds: press R, right click or the Reload button to reload.",
         "When a monster stops to strike, a sight appears around it and shrinks, green to yellow to red. Shoot it before the sight locks, or it hits you and you lose a life. You have five.",
-        "Casters throw fireballs: shoot the fireball out of the air. Brutes take six hits, or three to the head.",
+        "Casters throw fireballs and imps far away throw rocks: shoot them out of the air. Brutes take six hits, or three to the head.",
         "When every monster at a stop is down, its rifts close and the camera turns to the next place they come from. Clear a stop fast for a bigger bonus.",
-        "At the end of the street the Brute King steps out of a red rift. When he raises his mace, shoot his glowing eyes twice to stagger him, and drop the imps he calls.",
+        "In Civic Square the Brute King steps out of a red rift. When he raises his mace, shoot his glowing eyes twice to stagger him, and drop the imps he calls. Beat him and you jump through his rift to the Harbour, where the Deep King waits at the end of the pier.",
+        "In Endless every stop is a wave, bigger and faster than the last. Every third wave gives you a perk: more damage, a quicker reload or a life back.",
       ],
       tips: [
         "Aim for the head: a headshot does double damage, pays double and fills Rift Rush.",
@@ -560,6 +561,7 @@ const en: GuideSet = {
         ["What do the sights around the monsters mean?", "The monster is about to strike. The sight starts wide and green, closes in through yellow and turns red just before the hit. Shoot it before it locks."],
         ["How do I close a rift?", "Shoot every monster that comes through it. When a stop is clear its rift snaps shut and the camera moves on; the quicker you clear it, the bigger the bonus."],
         ["How do I beat the Brute King?", "Shoot his glowing eyes while he raises his mace: two eye hits stagger him and stop the slam. Drop the imps he calls between swings."],
+        ["What is Endless mode?", "Waves at every stop of both maps, on and on. They grow in number and speed; every third wave makes you stronger with more damage, a quicker reload or a life back. The leaderboard ranks the wave you reach."],
         ["Can I play on a phone?", "Yes. Hold the phone sideways and tap to shoot; the Reload button sits at the bottom right."],
       ],
     },
