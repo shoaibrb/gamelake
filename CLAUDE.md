@@ -864,7 +864,9 @@ use the old strip, in batches of 10.
   `tools` = `[data-room-online]` before the sound button, and `chat` = `[data-room-chat]`, an aside beside the felt; Gomoku provides its
   own bar slot and no chat slot, so its chat drops down from the bar). Only notices and between-games settings stay under the game.
 - The chat panel opens beside the table on a computer (`.slotted`, absolute in the slot so it never makes the table taller); on a phone
-  it is a sheet portalled to <body> (the shell's scaled box traps fixed layers) in the frame's colours read off the bar button.
+  it is a sheet portalled to <body> (the shell's scaled box traps fixed layers) in the colours of the frame's chat slot (the bar
+  button only when there is no slot; 30 Nov 2026: Go, Shogi, Janggi and Gomoku showed navy, a dark ✕ and a lime Send). Theme a new
+  game's chat slot and the sheet follows.
 - Phones: a room bar at an online table puts its buttons on a row under the name (room.module.css `.bar:has(.online > *)`).
 - Each game hides its own vs-Hops stats online (`stats={online ? null : …}`) and shrinks its board to leave the plates room
   (`.withPlates` / `.plates` rules in its CSS, page and full screen). Test: `/home/claude/t/b1/cap2.py <slugs>` (wrangler dev 8788 +

@@ -1049,6 +1049,7 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 .olChat,
+.olTools,
 .plates {
   --ink: var(--cz-ink);
   --ink-muted: color-mix(in srgb, var(--cz-sub) 70%, var(--cz-ink));
@@ -1062,6 +1063,7 @@
 }
 .olTools {
   display: contents;
+  --accent: var(--cz-accent);
 }
 .olTools button:not([data-on]) {
   background: var(--cz-tool);

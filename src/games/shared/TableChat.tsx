@@ -282,10 +282,14 @@ export function TableChat({
 
   const toggle = (e: { currentTarget: HTMLElement }) => {
     if (bar) {
-      const cs = getComputedStyle(e.currentTarget);
+      // The frame's chat slot carries the colours the chat has beside the table on a computer; the sheet takes the
+      // same ones (30 Nov 2026: read off the bar button alone, Go, Shogi, Janggi and Gomoku got the site's navy, a
+      // dark ✕, unreadable lines and a lime Send). The button is the fallback for frames without a slot.
+      const cs = getComputedStyle(slot ?? e.currentTarget);
+      const btn = slot ? getComputedStyle(e.currentTarget) : cs;
       const look: Record<string, string> = {};
       for (const k of ["--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans"]) {
-        const val = cs.getPropertyValue(k).trim();
+        const val = cs.getPropertyValue(k).trim() || btn.getPropertyValue(k).trim();
         if (val) look[k] = val;
       }
       // Send, Sign up and your own lines take the frame's accent, as in the panel beside the table on a computer
