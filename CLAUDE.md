@@ -4271,7 +4271,9 @@ https://gamelake.com/icon-192.png (mail apps don't show SVG).
 Ahrefs Web Analytics (1 Dec 2026, Shoaib asked; Ahrefs project "Gamelake", key `AHREFS_KEY` in consent.ts): loaded by
 `loadAnalytics` together with Google Analytics, so it follows the same consent (opt-in regions, GPC, staff/test browsers never).
 Cookieless, but it sends page views and the IP to Ahrefs (Singapore): the privacy page's data-sharing paragraph names it (12 languages);
-the report-only CSP allows analytics.ahrefs.com.
+the report-only CSP allows analytics.ahrefs.com. Ahrefs' "Recheck installation" always says "Script isn't found" (it reads raw HTML
+and the tag is added after consent): Data collection is what proves it works. Ahrefs site ownership is verified through
+Google Search Console (1 Dec 2026), so no verification tag or file is on the site.
 Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first-party visits (Shoaib approved the
 "GameLake admin redesign" canvas): `src/lib/visit.ts` (client, started by `PageTracker`; gamelake.com only) →
 POST `/api/visit` → `server/insights.ts` (tables `visits`, `rounds`, `visit_acts`, `filtered`; 400-day cleanup).
