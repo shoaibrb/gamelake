@@ -40,7 +40,10 @@ export function FramedAvatar({
   const svg = avatarSvg(avatar, uid);
   return (
     <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${fx ? m[fx] : ""}`} style={style} aria-hidden="true">
-      {svg ? (
+      {avatar === "hops" ? (
+        // eslint-disable-next-line @next/next/no-img-element -- static export; Hops as an offline opponent
+        <img className={m.favIn} src="/hop/face-happy.svg" alt="" style={{ objectFit: "cover" }} />
+      ) : svg ? (
         <span className={`${m.favIn} ${m.favArt}`} dangerouslySetInnerHTML={{ __html: svg }} />
       ) : (
         <span className={m.favIn} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>

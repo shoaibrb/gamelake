@@ -24,6 +24,7 @@ import {
 } from "./engine";
 import { LIVE_HZ, type KidRow, type TagSnap } from "./live";
 import { botNames } from "./names";
+import { easyRoom, hopsSeatName } from "../shared/hopsRoom";
 import { LOOKS, Renderer, type VKid } from "./render";
 import { tagSfx } from "./audio";
 import { shadowStrings } from "./strings";
@@ -112,6 +113,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
   const modeRef = useRef<Mode>("solo");
+  /** This "solo" room is a game with no internet (Hops' room at Easy, practice), not the room behind the start card. */
+  const hopsRoom = useRef(false);
   const phaseRef = useRef<Phase>("menu");
   const lookRef = useRef(look);
   lookRef.current = look;
@@ -221,7 +224,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   const labelOf = useCallback(
     (i: number) => {
       if (i === ME.current) return x.you;
-      if (modeRef.current === "solo") return names.current[i];
+      if (modeRef.current === "solo") return hopsRoom.current ? hopsSeatName(locale, i) : names.current[i];
       const v = tviewRef.current;
       const p = v?.seats[i];
       const gv = v?.g as { names?: string[] } | undefined;
@@ -229,7 +232,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
       const bot = (gv?.names?.[i] ?? names.current[i]).slice(0, 14);
       return modeRef.current === "online" ? `${bot} · ${x.bot}` : bot;
     },
-    [x],
+    [x, locale],
   );
 
   onEmote.current = (seatNo, id) => {
@@ -430,6 +433,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
       playSolo();
       return;
     }
+    hopsRoom.current = false;
     if (modeRef.current !== "solo") table.leave();
     netReset();
     setMode("public");
@@ -459,6 +463,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   /** Hops' yard right here (no table server: embeds, or tables unavailable), with you in one seat. */
   const playSolo = () => {
     unlock();
+    hopsRoom.current = true;
+    easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
@@ -589,7 +595,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
       /* storage unavailable */
     }
     const p = profile ?? loadProfile();
-    const res = recordGame(p, { won: peak >= 100, score: peak, difficulty: "shadowtag-solo", secs, practice: false });
+    const res = recordGame(p, { won: peak >= 100, score: peak, difficulty: "shadowtag-solo", secs, practice: modeRef.current === "solo" });
     setProfile(loadProfile());
     setEnd({
       result: "lost",

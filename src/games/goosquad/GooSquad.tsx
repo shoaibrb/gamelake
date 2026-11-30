@@ -22,6 +22,7 @@ import { No3d } from "../shared/No3d";
 import { CS, N, newGame, respawn, SEATS, SELF_GRACE, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type BlobRow, type GooSnap } from "./live";
 import { botNames } from "./names";
+import { easyRoom, hopsSeatName } from "../shared/hopsRoom";
 import { cellOf, Renderer, TEAMS, type VBlob } from "./render";
 import { gooSfx } from "./audio";
 import { gooStrings } from "./strings";
@@ -99,6 +100,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
   const modeRef = useRef<Mode>("solo");
+  /** This "solo" room is a game with no internet (Hops' room at Easy, practice), not the room behind the start card. */
+  const hopsRoom = useRef(false);
   const phaseRef = useRef<Phase>("menu");
   const follow = useRef(Math.floor(Math.random() * SEATS));
   const aim = useRef<number | null>(null);
@@ -196,7 +199,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const labelOf = useCallback(
     (i: number) => {
       if (i === ME.current) return x.you;
-      if (modeRef.current === "solo") return names.current[i];
+      if (modeRef.current === "solo") return hopsRoom.current ? hopsSeatName(locale, i) : names.current[i];
       const v = tviewRef.current;
       const p = v?.seats[i];
       const gv = v?.g as { names?: string[] } | undefined;
@@ -205,7 +208,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       // public rooms: Hops' blobs go by their names; party rooms made by friends mark his seats
       return modeRef.current === "online" ? `${bot} · ${x.bot}` : bot;
     },
-    [x],
+    [x, locale],
   );
 
   // quick emotes (every room; typed chat only in party rooms made by friends): a line in the feed and a bubble over the sender's blob
@@ -445,6 +448,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       playSolo();
       return;
     }
+    hopsRoom.current = false;
     if (modeRef.current !== "solo") table.leave();
     netReset();
     setMode("public");
@@ -476,6 +480,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
    *  squad's seat. */
   const playSolo = () => {
     unlock();
+    hopsRoom.current = true;
+    easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
@@ -607,7 +613,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       /* storage unavailable */
     }
     const p = profile ?? loadProfile();
-    const res = recordGame(p, { won: rr.peak >= N * N * 0.02, score: rr.peak, difficulty: "goosquad-solo", secs, practice: false });
+    const res = recordGame(p, { won: rr.peak >= N * N * 0.02, score: rr.peak, difficulty: "goosquad-solo", secs, practice: modeRef.current === "solo" });
     setProfile(loadProfile());
     setTimeout(
       () =>
@@ -1069,7 +1075,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const closeCtl = useCallback(() => setCtlOpen(false), []);
   const meTeam = ME.current >= 0 ? ME.current >> 1 : pick >> 1;
   const squad = x.squadOf(x.squads[meTeam]);
-  const mateName = names.current[(ME.current >= 0 ? ME.current : pick) ^ 1];
+  const mateSeat = (ME.current >= 0 ? ME.current : pick) ^ 1;
+  const mateName = hopsRoom.current && mode === "solo" ? hopsSeatName(locale, mateSeat) : names.current[mateSeat];
 
   const startCard = (pk: PeekProps = {}) => (
     <CozyStart

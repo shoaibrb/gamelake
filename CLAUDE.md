@@ -557,8 +557,8 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   board IS the setup: your yard coloured, open seats with "?", a red PLAY die in the middle; "More ways to play": Play a friend,
   Friends here = 2–4 on one device). NO difficulty levels (Shoaib: a dice game): Play = `table.quickMatch(false, 4)` (functions/rt
   /match now takes `size`), a 4-seat quick table where real people sit first and fillers take the rest 5–9 s in; while it looks,
-  the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (static, embeds)
-  = three personas on this device (`newBots`, practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
+  the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (no internet, embeds)
+  = Hops 1–3 at Easy on this device, straight away (practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
   left), the one playing holds the die and the line; phones stack them above/below the board (yours wide). Teach me only in Friends
   here. Typed chat at its quick tables too (`GameMeta.quickChat`, the approved mockup has it; same filter and gates as private
   tables). Never use a comma list in `@container` (`(a), (b)`): Safari drops the whole rule (30 Nov 2026 it broke Ludo's phone
@@ -1963,6 +1963,20 @@ src/games/shared/persona.ts, a new one every Play, the same one on Rematch; its 
 Football's `browserOnline`). Hops appears ONLY to give hints, and only where a hint makes sense for that game (never in a match).
 And no game borrows the old frames' header or layout: each is designed fresh as a UX designer would, with its own identity, familiar
 to players at a glance, easy to use, and fast to start (the first screen is the game, one tap to play).
+
+## Offline opponents are Hops (30 Nov 2026)
+Shoaib: online players meet disguised players; with no internet (or an embed, which can't reach the tables) they get Hops
+by name, at Easy, or same-device play. `src/games/shared/hopsRoom.ts` (`hopsName` 12 locales, `hopsSeatName`, `hopsRival`, `easyRoom`; board games import
+only this, to stay light) and `streetfootball/rivals.ts` (`offlineNow`, `matchRival`, `rivalBadge` = flag or Hops' face; `Rival.hops`).
+- Tic-Tac-Toe, Dots and Boxes, Sea Battle, Ludo: no table server = Hops straight away (no "Finding…"), Easy; recorded as
+  `<game>-easy` (Ludo practice).
+- Football/quiz match games (Street Football, Football Grid, Guess the Footballer, Football Bingo, Football Quiz, Goalkeeper,
+  General Knowledge Quiz): `matchRival` checks `navigator.onLine`/embed; Hops plays at Easy (level 1 = band 0) and the game is
+  practice (`finishVs(..., "online", ..., true)`), never the Online board.
+- io games: `playSolo` (no table server) sets `hopsRoom`, softens the room once (`easyRoom`: agg ×0.5, skill ×0.7; engines
+  unchanged) and names the blobs "Hops n"; solo runs are practice. Party rooms keep "name · bot".
+- `FramedAvatar` draws Hops' face for avatar "hops". The inline reload-on-chunk-error script never reloads while offline
+  (it used to throw offline players onto the browser's error page). Test `/home/claude/tests/hopsoff/run.py` (out/ on 8791).
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game

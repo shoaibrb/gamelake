@@ -24,7 +24,7 @@ import { EmoteBubble, OnlineBar, OnlineOverlay, useTick } from "../shared/Online
 import { onlineStrings } from "../shared/onlineStrings";
 import { equippedOf } from "../shared/profile";
 import { levelFromXp } from "../shared/level";
-import { persona } from "../shared/persona";
+import { hopsName } from "../shared/hopsRoom";
 import { HopFace } from "../shared/HopFace";
 import { chatOpen } from "../shared/roomSlots";
 import { FramedAvatar, nameClass } from "@/components/Flair";
@@ -69,20 +69,8 @@ type OnlineGame = {
   roll: { seat: number; die: number; n: number; then: "pick" | "none" | "three" } | null;
   last: { seat: number; token: number; from: number; to: number; caps: [number, number][]; n: number } | null;
 };
-/** A player sitting at your table in a 4-player game on this device (Play with no table server): looks like anyone else. */
+/** Another seat in a 4-player game on this device (Play with no table server): Hops (avatar "hops"). */
 type Bot = { name: string; level: number; cc: string; frame: string; avatar: string };
-/** The country a page's language most likely plays from (one bot in three comes from there). Two letters a language, kept as one
- *  string so the per-language text slicer leaves it alone. */
-const NEAR = new Map("es:ES pt:BR tr:TR fr:FR de:DE pl:PL it:IT nl:NL sv:SE ja:JP ko:KR".split(" ").map((x) => x.split(":") as [string, string]));
-const newBots = (locale: Locale): Bot[] => {
-  const taken: string[] = [];
-  return [0, 1, 2].map(() => {
-    const p = persona(Math.random, NEAR.get(locale) ?? null, taken);
-    taken.push(p.name);
-    const [frame = "none", , avatar = "letter"] = p.hat.split("~");
-    return { name: p.name, level: p.level, cc: p.cc, frame, avatar };
-  });
-};
 type Save = {
   mode: VsMode;
   count: number;
@@ -378,7 +366,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   };
 
   /** Play: three others for a 4-player game, at a quick table when the table server answers (fillers take the seats nobody
-   *  comes for), else three players sit down here. Hops never plays in a match (Shoaib, 30 Nov 2026). */
+   *  comes for); with no table server (no internet, or an embed) Hops takes the three seats here, at Easy (Shoaib, 30 Nov 2026). */
   function startMatch() {
     unlock();
     clearTimers();
@@ -394,12 +382,14 @@ export function Ludo({ locale }: { locale: Locale }) {
   }
   function startLocalMatch() {
     clearTimers();
-    modeRef.current = "medium";
-    setMode("medium");
+    // no table server (no internet, or an embed): Hops takes the other three seats, at Easy, straight away (Shoaib, 30 Nov 2026)
+    modeRef.current = "easy";
+    setMode("easy");
     countRef.current = 4;
     setCount(4);
-    setBots(newBots(locale));
-    setMatching({ local: true, at: Date.now() });
+    setMatching(null);
+    setBots([1, 2, 3].map((n) => ({ name: `${hopsName(locale)} ${n}`, level: 1, cc: "", frame: "none", avatar: "hops" })));
+    begin();
   }
   function cancelMatch() {
     if (matchingRef.current && !matchingRef.current.local) table.leave();
@@ -1027,7 +1017,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       avatar: <FramedAvatar name={b.name} frame={b.frame} avatar={b.avatar} size="sm" />,
       name: b.name,
       flag: b.cc,
-      sub: `Lv ${b.level}`,
+      sub: b.avatar === "hops" ? "" : `Lv ${b.level}`,
     };
   });
   const dieFor = (color: string) =>

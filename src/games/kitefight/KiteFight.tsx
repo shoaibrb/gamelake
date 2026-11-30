@@ -21,6 +21,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { BOOST, EAT_R, HEAD_R, M, MIN_LEN, NECK, newGame, R, respawn, SEATS, SEG, SP_MAX, SPEED, START_LEN, step, STEP, stringOf, takeEvents, takeSpools, TUMBLE_S, TURN, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type KiteRow, type KiteSnap } from "./live";
 import { botNames } from "./names";
+import { easyRoom, hopsSeatName } from "../shared/hopsRoom";
 import { Renderer, type VKite } from "./render";
 import { kiteSprite, PAINTS, type Shape } from "./art/kite";
 import { kiteSfx } from "./audio";
@@ -159,6 +160,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
   const modeRef = useRef<Mode>("solo");
+  /** This "solo" room is a game with no internet (Hops' room at Easy, practice), not the room behind the start card. */
+  const hopsRoom = useRef(false);
   const phaseRef = useRef<Phase>("menu");
   const lookRef = useRef(look);
   lookRef.current = look;
@@ -267,7 +270,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const labelOf = useCallback(
     (i: number) => {
       if (i === ME.current) return x.you;
-      if (modeRef.current === "solo") return names.current[i];
+      if (modeRef.current === "solo") return hopsRoom.current ? hopsSeatName(locale, i) : names.current[i];
       const v = tviewRef.current;
       const p = v?.seats[i];
       const gv = v?.g as { names?: string[] } | undefined;
@@ -275,7 +278,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
       const bot = (gv?.names?.[i] ?? names.current[i]).slice(0, 14);
       return modeRef.current === "online" ? `${bot} · ${x.bot}` : bot;
     },
-    [x],
+    [x, locale],
   );
 
   onEmote.current = (seatNo, id) => {
@@ -469,6 +472,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
       playSolo();
       return;
     }
+    hopsRoom.current = false;
     if (modeRef.current !== "solo") table.leave();
     netReset();
     setMode("public");
@@ -496,6 +500,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
   /** Hops' sky right here (no table server: embeds, or tables unavailable), with you in one squad's seat. */
   const playSolo = () => {
     unlock();
+    hopsRoom.current = true;
+    easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
@@ -630,7 +636,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
       /* storage unavailable */
     }
     const p = profile ?? loadProfile();
-    const res = recordGame(p, { won: rr.cuts > 0 || peakM >= 80, score: peakM, difficulty: "kitefight-solo", secs, practice: false });
+    const res = recordGame(p, { won: rr.cuts > 0 || peakM >= 80, score: peakM, difficulty: "kitefight-solo", secs, practice: modeRef.current === "solo" });
     setProfile(loadProfile());
     setEnd({
       result: "lost",
@@ -1210,7 +1216,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const findSteps: (string | null)[] =
     mode === "public"
       ? [x.stepRoom, !others ? null : x.stepPeople(others), you >= 0 && skyReady ? x.stepSquad(labelOf(you ^ 1)) : null, x.stepGo]
-      : [x.stepRoom, x.stepSquad(names.current[(follow.current ^ 1) % SEATS] ?? ""), x.stepGo];
+      : [x.stepRoom, x.stepSquad(labelOf((follow.current ^ 1) % SEATS) ?? ""), x.stepGo];
   const findingCard = (
     <div className={s.finding} role="status">
       <div className={s.flyer} aria-hidden="true">

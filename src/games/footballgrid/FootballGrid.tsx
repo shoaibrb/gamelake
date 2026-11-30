@@ -22,7 +22,8 @@ import { addFontCss } from "../shared/fontLink";
 import { dailyNumber, takeDailyLink, todayKey } from "../shared/dailies";
 import { unlock } from "../shared/sfx";
 import { peekPlayLink } from "../shared/playLink";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import { findMs, type Rival, matchRival, rivalBadge } from "../streetfootball/rivals";
+import { useEmbed } from "../shared/EmbedContext";
 import {
   TURN_S, answers, botGuess, dailyGrid, dailyGuess, hintFor, lineOf, makeGrid, matchGuess, named, newDaily, newMatch,
   prepare, rng, search, type Daily, type Db, type Grid, type Match, type Pre,
@@ -57,6 +58,7 @@ type Stats = Map<number, { total: number; by: Map<number, number> }>;
 type Phase = "daily" | "finding" | "found" | "match";
 
 export function FootballGrid({ locale }: { locale: Locale }) {
+  const embedded = !!useEmbed();
   const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement | null>(null);
   const [pre, setPre] = useState<Pre | null>(null);
@@ -353,12 +355,12 @@ export function FootballGrid({ locale }: { locale: Locale }) {
     setEnd(null);
     setPop(null);
     setNote(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name, "footballgrid");
+    const r = keep && rival ? rival : matchRival(locale, rival?.name, "footballgrid", embedded);
     setRival(r);
     const m = newMatch(makeGrid(pre, `fgm-${Date.now()}-${Math.random()}`), Math.random() < 0.5 ? 0 : 1);
     setMatch(m);
-    setPhase(keep ? "found" : "finding");
-    if (!keep) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
+    setPhase(keep || r.hops ? "found" : "finding");
+    if (!keep && !r.hops) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
   };
   // found: a short count to kick-off
   useEffect(() => {
@@ -468,7 +470,7 @@ export function FootballGrid({ locale }: { locale: Locale }) {
     const won = match.winner === 0, drew = match.winner === "draw";
     fgSfx(won ? "win" : "end");
     const id = window.setTimeout(() => {
-      const r = finishVs("footballgrid", "online", drew ? "draw" : won ? "won" : "lost", profile);
+      const r = finishVs("footballgrid", "online", drew ? "draw" : won ? "won" : "lost", profile, !!rival?.hops);
       setProfile(r.profile);
       const mine = match.own.filter((o) => o === 0).length, theirs = match.own.filter((o) => o === 1).length;
       setEnd({
@@ -893,12 +895,12 @@ export function FootballGrid({ locale }: { locale: Locale }) {
                 <div className={s.vsMark}>VS</div>
                 <div className={s.player}>
                   <div className={s.ava} style={{ background: "#7fd3ff" }}>
-                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                    {rival.hops ? <img src="/hop/face-happy.svg" alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit" }} /> : rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                    <img className={s.avaFlag} src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" />
+                    <img className={s.avaFlag} src={rivalBadge(rival)} alt="" />
                   </div>
                   <b>{rival.name}</b>
-                  <span>{fill(t.level, { n: rival.level })}</span>
+                  {!rival.hops && <span>{fill(t.level, { n: rival.level })}</span>}
                 </div>
               </div>
               <div className={s.bigCount}>{count}</div>

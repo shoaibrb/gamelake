@@ -31,7 +31,8 @@ import { chatOpen } from "../shared/roomSlots";
 import { FramedAvatar } from "@/components/Flair";
 import { parseFlair } from "@/lib/rewards";
 import { addFontCss } from "../shared/fontLink";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
 import { N, aim, allSunk, boatAt, cellsOf, fire, fitsAt, isSunk, randomFleet, FLEET, type Boat, type Board } from "./engine";
 import { Chart, cellName, gridInset, kindOf, shipIndex } from "./art";
 import { bsStrings } from "./strings";
@@ -251,15 +252,10 @@ export function Battleship({ locale }: { locale: Locale }) {
       table.setProblem(null);
       void table.quickMatch(false, 2);
     } else {
+      // no table server (no internet, or an embed): Hops is the other side, at Easy, straight away
       setMode("local");
-      setRival(null);
-      setFinding({ local: true });
-      const r = newRival(locale, rival?.name);
-      later(() => {
-        setRival(r);
-        setFinding(null);
-        bsSfx.knock();
-      }, findMs());
+      setFinding(null);
+      setRival(hopsRival(locale));
     }
   }
   /** Ready: lock the fleet. Offline the battle starts (once the opponent is there); online it goes to the table. */
@@ -330,7 +326,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   function theirShot() {
     if (phaseRef.current !== "them") return;
     const m = mineRef.current;
-    const cell = aim(m, "medium");
+    const cell = aim(m, "easy");
     const r = fire(m, cell);
     mineRef.current = r.board;
     setMine(r.board);
@@ -353,7 +349,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   }
   function finishLocal(result: "won" | "lost") {
     setPhase("over");
-    const r = finishVs(ID, "medium", result, profile);
+    const r = finishVs(ID, "easy", result, profile);
     setProfile(r.profile);
     if (result === "won") bsSfx.won();
     else bsSfx.lost();
@@ -428,6 +424,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   // names, faces and flags
   const them = online ? (themSeat ? (round.nameOf(1 - me) || "…") : "…") : (rival?.name ?? "…");
   const themLevel = online ? (themSeat?.level ?? 1) : (rival?.level ?? 1);
+  const lvTag = !online && rival?.hops ? "" : `Lv ${themLevel} · `;
   const themCc = online ? (themSeat?.cc && /^[A-Z]{2}$/.test(themSeat.cc) ? themSeat.cc : undefined) : rival?.cc;
   const themFlair = online && themSeat ? parseFlair(themSeat.hat) : null;
   const themFace: ReactNode = online
@@ -701,7 +698,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   let body: ReactNode;
   if (placing && !battleOver) {
     const cart = opponentHere ? (
-      <Cartouche title={u.joined(them)} sub={`Lv ${themLevel} · ${themReady ? u.theyReady : u.placing}`} face={themFace} flag={themCc} />
+      <Cartouche title={u.joined(them)} sub={`${lvTag}${themReady ? u.theyReady : u.placing}`} face={themFace} flag={themCc} />
     ) : (
       <Cartouche title={u.looking} sub={u.lookingSub} face={<Letter ch="?" tone="wait" />} />
     );
@@ -769,7 +766,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     const theirCart = (
       <Cartouche
         title={u.waters(them)}
-        sub={battleOver ? `Lv ${themLevel} · ${theirAfloat === 0 ? u.allSunk : u.leftHidden(theirAfloat)}` : `Lv ${themLevel} · ${myTurn ? u.yourTarget : u.aimingYou}`}
+        sub={battleOver ? `${lvTag}${theirAfloat === 0 ? u.allSunk : u.leftHidden(theirAfloat)}` : `${lvTag}${myTurn ? u.yourTarget : u.aimingYou}`}
         face={themFace}
         flag={themCc}
         left={theirAfloat}

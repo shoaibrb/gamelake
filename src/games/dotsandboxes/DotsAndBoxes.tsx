@@ -40,7 +40,8 @@ import { COZY } from "../shared/cozy/Cozy";
 import { chatOpen } from "../shared/roomSlots";
 import { FramedAvatar } from "@/components/Flair";
 import { parseFlair } from "@/lib/rewards";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
 import { advise, botLine, geo, isOver, lineBetween, newGame, play, safeCount, scores, thirdSides, winners, type Advice, type Player, type Size, type State } from "./engine";
 import { Board, COLORS, Face } from "./Board";
 import { dbStrings, dbUi } from "./strings";
@@ -194,11 +195,11 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
   const ask = (req: { id: number; state: State } & ({ kind: "bot" } | { kind: "teach" }), cb: (r: BotReply) => void) => {
     const w = worker.current;
     if (!w) {
-      window.setTimeout(() => cb(req.kind === "bot" ? { id: req.id, line: botLine(req.state, "medium") } : { id: req.id, advice: advise(req.state) }), 30);
+      window.setTimeout(() => cb(req.kind === "bot" ? { id: req.id, line: botLine(req.state, "easy") } : { id: req.id, advice: advise(req.state) }), 30);
       return;
     }
     waiting.current.set(req.id, cb);
-    w.postMessage(req.kind === "bot" ? { ...req, level: "medium" } : req);
+    w.postMessage(req.kind === "bot" ? { ...req, level: "easy" } : req);
   };
 
   /* ---------------- the online table ---------------- */
@@ -384,7 +385,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     const w = winners(g) ?? [];
     const tie = w.length > 1;
     const result: Over["result"] = two ? (tie ? "draw" : "won") : tie && w.includes(0) ? "draw" : w.length === 1 && w[0] === 0 ? "won" : "lost";
-    const r = finishVs(ID, two ? "2p" : "medium", result, profile);
+    const r = finishVs(ID, two ? "2p" : "easy", result, profile);
     setProfile(r.profile);
     if (result === "won") dbSfx.won();
     else if (result === "lost") dbSfx.lost();
@@ -414,20 +415,12 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       void table.quickMatch(false, countRef.current, { size: String(sizeRef.current) });
     } else {
       setKind("play");
-      const taken: string[] = [];
-      const rs = Array.from({ length: countRef.current - 1 }, () => {
-        const r = newRival(locale, taken[taken.length - 1]);
-        taken.push(r.name);
-        return r;
-      });
+      // no table server (no internet, or an embed): the other seats are Hops, at Easy, straight away
+      const rs = Array.from({ length: countRef.current - 1 }, (_, i) => hopsRival(locale, countRef.current > 2 ? i + 1 : 1));
       rivalsRef.current = rs;
       setRivals(rs);
       setGame(newGame(sizeRef.current, playersFor(countRef.current, false)));
-      setFinding({ local: true });
-      later(() => {
-        setFinding(null);
-        begin(false);
-      }, findMs());
+      begin(false);
     }
   }
   function startFriends() {
@@ -458,7 +451,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     clearTimers();
     playingRef.current = false;
     setPlaying(false);
-    const r = finishVs(ID, "medium", "lost", profile);
+    const r = finishVs(ID, "easy", "lost", profile);
     setProfile(r.profile);
     dbSfx.lost();
     setOver({ result: "lost", winner: null });
@@ -716,7 +709,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       const rv = kind === "play" && i > 0 ? rivals[i - 1] : null;
       rows.push({
         name: nameOf(i),
-        sub: kind === "2p" ? "" : i === 0 ? (profile ? lvOf(profile.xp) : "") : rv ? `Lv ${rv.level}` : "",
+        sub: kind === "2p" ? "" : i === 0 ? (profile ? lvOf(profile.xp) : "") : rv && !rv.hops ? `Lv ${rv.level}` : "",
         char: charOf(i),
         score: boardScores[i] ?? 0,
         face: (k) => (rv ? <FramedAvatar name={rv.name} frame={rv.frame} avatar={rv.avatar} size="sm" /> : <Face char={charOf(i)} uid={k} />),

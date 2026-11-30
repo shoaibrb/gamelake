@@ -32,7 +32,8 @@ import { COZY } from "../shared/cozy/Cozy";
 import { FramedAvatar } from "@/components/Flair";
 import { parseFlair } from "@/lib/rewards";
 import { chatOpen } from "../shared/roomSlots";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
 import { botMove, empty, teach, winner, type Cell, type Mark } from "./engine";
 import { tttUi } from "./strings";
 import { TttStart } from "./TttStart";
@@ -146,11 +147,10 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       table.setProblem(null);
       void table.quickMatch(false, 2);
     } else {
+      // no table server (no internet, or an embed): Hops plays, at Easy, straight away
       setKind("play");
       newMatch();
-      const r = newRival(locale);
-      setRival(r);
-      setFinding({ local: true, at: Date.now() });
+      setRival(hopsRival(locale));
     }
   }
   function startFriends() {
@@ -169,16 +169,6 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   /** Bumped to ask the room for its start screen again (after Cancel or Leave). */
   const [openStart, setOpenStart] = useState(0);
 
-  // offline finding: a moment, then the opponent sits down
-  useEffect(() => {
-    if (!finding?.local) return;
-    const id = setTimeout(() => {
-      setFinding(null);
-      if (rival) setFound({ name: rival.name, lv: rival.level, until: Date.now() + 1800 });
-      tttSfx.knock();
-    }, findMs());
-    return () => clearTimeout(id);
-  }, [finding, rival]);
 
   // ---- the online table ----
   const view = online ? table.view : null;
@@ -296,7 +286,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   function endMatch(sc: [number, number], resigned = false) {
     const two = kindRef.current === "2p";
     const won = sc[0] > sc[1] && !resigned;
-    const r = finishVs("tictactoe", two ? "2p" : "medium", two ? "won" : won ? "won" : "lost", profile);
+    const r = finishVs("tictactoe", two ? "2p" : "easy", two ? "won" : won ? "won" : "lost", profile);
     setProfile(r.profile);
     setEnd({
       result: two || won ? "won" : "lost",
@@ -334,7 +324,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   // the opponent's move (a player found offline plays the O's)
   useEffect(() => {
     if (kind !== "play" || finding || found || turn !== "O" || result || end) return;
-    const id = setTimeout(() => place(botMove(board, "O", "medium"), "O"), 650 + Math.random() * 700);
+    const id = setTimeout(() => place(botMove(board, "O", "easy"), "O"), 650 + Math.random() * 700);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, turn, result, finding, found, end]);
@@ -459,7 +449,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     them = rival
       ? {
           name: rival.name,
-          sub: `Lv ${rival.level}`,
+          sub: rival.hops ? "" : `Lv ${rival.level}`,
           mark: "O",
           wins: score[1],
           face: <FramedAvatar name={rival.name} frame={rival.frame} avatar={rival.avatar} size="sm" />,

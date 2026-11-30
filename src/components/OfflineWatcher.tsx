@@ -22,7 +22,9 @@ export function OfflineWatcher({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (online || gamePaths) return;
-    void import("@/lib/offlinePaths").then((m) => setGamePaths(m.allGamePaths()));
+    import("@/lib/offlinePaths")
+      .then((m) => setGamePaths(m.allGamePaths()))
+      .catch(() => {}); // offline and not saved: links just stay as they are
   }, [online, gamePaths]);
 
   useEffect(() => {

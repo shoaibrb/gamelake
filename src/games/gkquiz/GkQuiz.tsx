@@ -22,7 +22,8 @@ import { addFontCss } from "../shared/fontLink";
 import { msToReset, takeDailyLink, todayKey } from "../shared/dailies";
 import { unlock } from "../shared/sfx";
 import { peekPlayLink } from "../shared/playLink";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import { findMs, type Rival, matchRival, rivalBadge } from "../streetfootball/rivals";
+import { useEmbed } from "../shared/EmbedContext";
 import { CATS, Q_MS, ROUND, botAnswer, catOf, crossOut, dailyRound, points, quizNo, rightOf, seededRound, type Cat, type Q, type Row } from "./engine";
 import { TEXT, fill, type T } from "./strings";
 import { gkSfx } from "./audio";
@@ -78,6 +79,7 @@ type Live = {
 type OnMine = { n: number; res: { pick: number; right: number; ok: boolean; pts: number }[]; pts: number };
 
 export function GkQuiz({ locale }: { locale: Locale }) {
+  const embedded = !!useEmbed();
   const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement | null>(null);
   const [bank, setBank] = useState<Row[] | null>(null);
@@ -353,7 +355,7 @@ export function GkQuiz({ locale }: { locale: Locale }) {
       const won = total > theirs;
       const draw = total === theirs;
       gkSfx(won ? "win" : "lost");
-      const r = finishVs("gkquiz", "online", won ? "won" : draw ? "draw" : "lost", profile);
+      const r = finishVs("gkquiz", "online", won ? "won" : draw ? "draw" : "lost", profile, !!rival?.hops);
       setProfile(r.profile);
       window.setTimeout(() => {
         setEnd({
@@ -462,7 +464,7 @@ export function GkQuiz({ locale }: { locale: Locale }) {
     clearTimers();
     setEnd(null);
     setCur(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name, "gkquiz");
+    const r = keep && rival ? rival : matchRival(locale, rival?.name, "gkquiz", embedded);
     setRival(r);
     const list = seededRound(Math.floor(Math.random() * 2 ** 31));
     setQs(list);
@@ -470,8 +472,8 @@ export function GkQuiz({ locale }: { locale: Locale }) {
     setBotAns([]);
     setHintsLeft(0);
     setMode("match");
-    setPhase(keep ? "found" : "finding");
-    if (!keep) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
+    setPhase(keep || r.hops ? "found" : "finding");
+    if (!keep && !r.hops) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
   };
   useEffect(() => {
     if (phase !== "found") return;
@@ -598,7 +600,7 @@ export function GkQuiz({ locale }: { locale: Locale }) {
           <span>
             {mode === "match" && rival && (
               // eslint-disable-next-line @next/next/no-img-element -- static export
-              <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" className={s.flag} />
+              <img src={rivalBadge(rival)} alt="" className={s.flag} />
             )}
             {theirName}
           </span>
@@ -751,12 +753,12 @@ export function GkQuiz({ locale }: { locale: Locale }) {
                 <div className={s.vsMark}>vs</div>
                 <div className={s.player}>
                   <div className={`${s.ava} ${s.avaThem}`}>
-                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                    {rival.hops ? <img src="/hop/face-happy.svg" alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit" }} /> : rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                    <img className={s.avaFlag} src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" />
+                    <img className={s.avaFlag} src={rivalBadge(rival)} alt="" />
                   </div>
                   <b>{rival.name}</b>
-                  <span>{fill(t.level, { n: rival.level })}</span>
+                  {!rival.hops && <span>{fill(t.level, { n: rival.level })}</span>}
                 </div>
               </div>
               <p className={s.lead}>{fill(t.foundSub, { n: count })}</p>

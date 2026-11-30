@@ -26,7 +26,8 @@ import { TurnSideways, lockLandscape } from "../shared/TurnSideways";
 import { addFontCss } from "../shared/fontLink";
 import { unlock } from "../shared/sfx";
 import { TEXT, fill } from "./strings";
-import { findMs, newRival, type Rival } from "./rivals";
+import { findMs, type Rival, matchRival, rivalBadge } from "./rivals";
+import { useEmbed } from "../shared/EmbedContext";
 import s from "./street.module.css";
 import { byBand } from "../shared/rivalSkill";
 
@@ -51,6 +52,7 @@ const REMAKE_MS = 50 * 60 * 1000;
 const FOUND_MS = 1300;
 
 export function StreetFootball({ locale }: { locale: Locale }) {
+  const embedded = !!useEmbed();
   const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -176,10 +178,10 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     setEnd(null);
     api.current?.pause(false);
     api.current?.menu();
-    const r = newRival(locale, rival?.name, "streetfootball");
+    const r = matchRival(locale, rival?.name, "streetfootball", embedded);
     setRival(r);
-    setPhase("finding");
-    timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));
+    setPhase(r.hops ? "found" : "finding");
+    if (!r.hops) timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));
   };
   // found and the court is in: kick off a moment later (a slow load keeps "Finding…" up until it is)
   useEffect(() => {
@@ -215,7 +217,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     ended.current = info;
     const won = info.winner === 0, drew = info.winner < 0;
     // a match against a rival counts on the Online board, like a match against a person
-    const r = finishVs("streetfootball", "online", drew ? "draw" : won ? "won" : "lost", profile);
+    const r = finishVs("streetfootball", "online", drew ? "draw" : won ? "won" : "lost", profile, !!rivalRef.current?.hops);
     setProfile(r.profile);
     const name = rivalRef.current?.name ?? t.opp;
     setEnd({
@@ -506,15 +508,15 @@ export function StreetFootball({ locale }: { locale: Locale }) {
                 <span className={s.tape}>{t.found}</span>
                 <div className={s.vs}>
                   <span className={s.face} data-frame={rival.frame}>
-                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                    {rival.hops ? <img src="/hop/face-happy.svg" alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit" }} /> : rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
                   </span>
                   <div>
                     <b>
                       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                      <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" className={s.flag} />
+                      <img src={rivalBadge(rival)} alt="" className={s.flag} />
                       {rival.name}
                     </b>
-                    <small>{fill(t.level, { n: rival.level })}</small>
+                    {!rival.hops && <small>{fill(t.level, { n: rival.level })}</small>}
                   </div>
                 </div>
               </>

@@ -21,6 +21,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { BEAT_S, FADE_S, MISS_MUTE, nearestBeat, newGame, PERFECT, pulseOf, R, respawn, SEATS, speedOf, START_N, step, STEP, takeEvents, takeWild, TURN, W_MAX, WINDOW, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type ChoirSnap, type LeadRow } from "./live";
 import { botNames } from "./names";
+import { easyRoom, hopsSeatName } from "../shared/hopsRoom";
 import { GLOWS, Renderer, type VLead } from "./render";
 import { choirMusic, choirSfx, setClock } from "./audio";
 import { choirStrings } from "./strings";
@@ -110,6 +111,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
   const modeRef = useRef<Mode>("solo");
+  /** This "solo" room is a game with no internet (Hops' room at Easy, practice), not the room behind the start card. */
+  const hopsRoom = useRef(false);
   const phaseRef = useRef<Phase>("menu");
   const glowRef = useRef(glow);
   glowRef.current = glow;
@@ -232,7 +235,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   const labelOf = useCallback(
     (i: number) => {
       if (i === ME.current) return x.you;
-      if (modeRef.current === "solo") return names.current[i];
+      if (modeRef.current === "solo") return hopsRoom.current ? hopsSeatName(locale, i) : names.current[i];
       const v = tviewRef.current;
       const p = v?.seats[i];
       const gv = v?.g as { names?: string[] } | undefined;
@@ -240,7 +243,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
       const bot = (gv?.names?.[i] ?? names.current[i]).slice(0, 14);
       return modeRef.current === "online" ? `${bot} · ${x.bot}` : bot;
     },
-    [x],
+    [x, locale],
   );
 
   onEmote.current = (seatNo, id) => {
@@ -527,6 +530,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
       playSolo();
       return;
     }
+    hopsRoom.current = false;
     if (modeRef.current !== "solo") table.leave();
     netReset();
     setMode("public");
@@ -556,6 +560,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   /** Hops' garden right here (no table server: embeds, or tables unavailable), with you in one seat. */
   const playSolo = () => {
     unlock();
+    hopsRoom.current = true;
+    easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
@@ -688,7 +694,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
     }
     const lit = Math.round((ren.current?.litShare() ?? 0) * 100);
     const p = profile ?? loadProfile();
-    const res = recordGame(p, { won: peak >= 40, score: peak, difficulty: "fireflychoir-solo", secs, practice: false });
+    const res = recordGame(p, { won: peak >= 40, score: peak, difficulty: "fireflychoir-solo", secs, practice: modeRef.current === "solo" });
     setProfile(loadProfile());
     setEnd({
       result: "lost",

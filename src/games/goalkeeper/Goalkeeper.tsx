@@ -30,7 +30,8 @@ import { addFontCss } from "../shared/fontLink";
 import { dailyNumber, takeDailyLink, todayKey } from "../shared/dailies";
 import { unlock } from "../shared/sfx";
 import { peekPlayLink } from "../shared/playLink";
-import { findMs, newRival, type Rival } from "../streetfootball/rivals";
+import { findMs, type Rival, matchRival, rivalBadge } from "../streetfootball/rivals";
+import { useEmbed } from "../shared/EmbedContext";
 import {
   DAILY_SHOTS, GOALS_OUT, hashStr, isGoal, isSave, multOf, newRun, pointsFor, record, rivalRun, shotFor,
   type Run, type Shot, type Verdict,
@@ -53,6 +54,7 @@ type Mode = "match" | "daily" | "online";
 type Pop = { kind: "save" | "goal" | "miss"; title: string; sub: string; chips: string[] };
 
 export function Goalkeeper({ locale }: { locale: Locale }) {
+  const embedded = !!useEmbed();
   const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -277,7 +279,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     setPeek(false);
     setEnd(null);
     setOnline(false);
-    const r = keep && rival ? rival : newRival(locale, rival?.name, "goalkeeper");
+    const r = keep && rival ? rival : matchRival(locale, rival?.name, "goalkeeper", embedded);
     setRival(r);
     const seed = `gk-m-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6)}`;
     // he faces the same shots; how good he is comes from his level, so the scoreboard is fair from shot one
@@ -285,8 +287,8 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     setRiv(rivalRun(seed, skill, hashStr(seed + r.name)));
     setRun(newRun(seed));
     setMode("match");
-    setPhase(keep ? "found" : "finding");
-    if (!keep) timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));
+    setPhase(keep || r.hops ? "found" : "finding");
+    if (!keep && !r.hops) timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));
   };
   useEffect(() => {
     if (phase !== "found" || !ready || !run) return;
@@ -417,7 +419,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     const his = riv?.saves ?? 0;
     const won = r.saves > his, drew = r.saves === his;
     if (!won) api.current?.defeat();
-    const res = finishVs("goalkeeper", "online", drew ? "draw" : won ? "won" : "lost", profile);
+    const res = finishVs("goalkeeper", "online", drew ? "draw" : won ? "won" : "lost", profile, !!rival?.hops);
     setProfile(res.profile);
     timers.current.push(
       window.setTimeout(() => {
@@ -506,7 +508,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
         <div className={s.them}>
           <span className={s.who}>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-            <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" className={s.flag} />
+            <img src={rivalBadge(rival)} alt="" className={s.flag} />
             {rival.name}
           </span>
           <span className={s.num}>
@@ -702,15 +704,15 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
                 <span className={s.kicker}>{t.found}</span>
                 <div className={s.vs}>
                   <span className={s.face} data-frame={rival.frame}>
-                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                    {rival.hops ? <img src="/hop/face-happy.svg" alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit" }} /> : rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
                   </span>
                   <div>
                     <b>
                       {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                      <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" className={s.flag} />
+                      <img src={rivalBadge(rival)} alt="" className={s.flag} />
                       {rival.name}
                     </b>
-                    <small>{fill(t.level, { n: rival.level })}</small>
+                    {!rival.hops && <small>{fill(t.level, { n: rival.level })}</small>}
                   </div>
                 </div>
               </>

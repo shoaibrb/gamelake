@@ -22,7 +22,8 @@ import { addFontCss } from "../shared/fontLink";
 import { dailyNumber, takeDailyLink, todayKey } from "../shared/dailies";
 import { unlock } from "../shared/sfx";
 import { peekPlayLink } from "../shared/playLink";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import { findMs, type Rival, matchRival, rivalBadge } from "../streetfootball/rivals";
+import { useEmbed } from "../shared/EmbedContext";
 import {
   DAILY_KICKS, KICKS, SHOT_MS, botAnswer, dailySeed, goalsOf, kick, newShoot, nextBy, prepare, questions, type Db, type Feats,
   type Pre, type Q, type Shoot,
@@ -68,6 +69,7 @@ type Live = {
 type OnMine = { n: number; res: { pick: number; right: number; ok: boolean }[] };
 
 export function FootballQuiz({ locale }: { locale: Locale }) {
+  const embedded = !!useEmbed();
   const t = TEXT[locale];
   const boxRef = useRef<HTMLDivElement | null>(null);
   const [pre, setPre] = useState<Pre | null>(null);
@@ -416,13 +418,13 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
     clearTimers();
     setEnd(null);
     setCur(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name, "footballquiz");
+    const r = keep && rival ? rival : matchRival(locale, rival?.name, "footballquiz", embedded);
     setRival(r);
     setQs(questions(pre, Math.floor(Math.random() * 2 ** 31), 2 * (KICKS + 10)));
     setShoot(newShoot());
     setSaves(0);
-    setPhase(keep ? "found" : "finding");
-    if (!keep) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
+    setPhase(keep || r.hops ? "found" : "finding");
+    if (!keep && !r.hops) timers.current.push(window.setTimeout(() => setPhase((ph) => (ph === "finding" ? "found" : ph)), findMs()));
   };
   useEffect(() => {
     if (phase !== "found") return;
@@ -445,7 +447,7 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
     setCur(null);
     const won = sh.winner === 0;
     fqSfx(won ? "win" : "lost");
-    const r = finishVs("footballquiz", "online", won ? "won" : "lost", profile);
+    const r = finishVs("footballquiz", "online", won ? "won" : "lost", profile, !!rival?.hops);
     setProfile(r.profile);
     window.setTimeout(() => {
       setEnd({
@@ -515,7 +517,7 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
         <div className={s.bName}>
           {mode === "match" && rival && (
             // eslint-disable-next-line @next/next/no-img-element -- static export
-            <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" />
+            <img src={rivalBadge(rival)} alt="" />
           )}
           {rightName.toUpperCase()}
         </div>
@@ -667,12 +669,12 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
                 <div className={s.vsMark}>VS</div>
                 <div className={s.player}>
                   <div className={`${s.ava} ${s.avaThem}`}>
-                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                    {rival.hops ? <img src="/hop/face-happy.svg" alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit" }} /> : rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                    <img className={s.avaFlag} src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" />
+                    <img className={s.avaFlag} src={rivalBadge(rival)} alt="" />
                   </div>
                   <b>{rival.name}</b>
-                  <span>{fill(t.level, { n: rival.level })}</span>
+                  {!rival.hops && <span>{fill(t.level, { n: rival.level })}</span>}
                 </div>
               </div>
               <div className={s.bigCount}>{count}</div>
