@@ -149,7 +149,7 @@ export function CozyBar({
     <header className={cz.bar} data-gl-bar>
       <div className={cz.brand}>
         {onMenu ? (
-          <button type="button" className={cz.tool} onClick={onMenu} aria-label={t.menu} title={t.menu}>
+          <button type="button" className={cz.tool} data-gl-menu-btn="" onClick={onMenu} aria-label={t.menu} title={t.menu}>
             {icon(ICONS.menu)}
           </button>
         ) : null}

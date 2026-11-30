@@ -967,6 +967,12 @@
 .plateStrip {
   margin-top: 8px;
 }
+/* the table menu under a frame's Menu button (its parent holds it) */
+.menuUnder {
+  left: 0;
+  right: auto;
+}
+
 /* phones: the score leaves the bar's tight row (the plates still show who is ahead) */
 @media (max-width: 640px) {
   .barScore {

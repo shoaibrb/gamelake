@@ -55,7 +55,7 @@ export type RoomSpec = {
   /** A hand is going: Play with the same mode and options just goes back to it. */
   inPlay?: boolean;
   /** The game wants its setup (after New game, or at the end of a match): the start card opens. */
-  ask?: boolean;
+  ask?: boolean | number;
   /** A board game (Chess, Ludo …): "Daily puzzle" wording, and its own upright card covers sideways phones. */
   board?: boolean;
   /** The start card's picture when it isn't the game's cover (Bingo's festive and caller pages). */
@@ -323,7 +323,7 @@ export function RoomFrame({
     <div {...ctl.rootProps} className={r.room} data-room={room.id} data-own-start={showStart && room.startScreen ? "" : undefined}>
       <header className={r.bar} data-gl-bar data-float={room.floatBar || undefined}>
         <div className={r.brand}>
-          <button type="button" className={r.tool} onClick={() => {
+          <button type="button" className={r.tool} data-gl-menu-btn="" onClick={() => {
               setFromMenu(true);
               setOpen(true);
             }} aria-label={c.menu} title={c.menu} disabled={showStart}>

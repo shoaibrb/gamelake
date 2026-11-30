@@ -2,7 +2,7 @@ import { botLine, geo, isOver, newGame, play, winners, type State } from "../../
 import type { TurnPlugin } from "./types";
 
 /**
- * Dots and Boxes for 2–4 seats on the 5×5 grid. Table seat i is engine player i. A move is `{ line }`:
+ * Dots and Boxes for 2–4 seats on a 3×3, 5×5 or 7×7 grid (option `size`, 5 by default). Table seat i is engine player i. A move is `{ line }`:
  * the server checks the line is free, fills any box it completes for that seat and keeps the turn with
  * them after a claim. Nothing is hidden.
  */
@@ -20,10 +20,11 @@ type M = { line: number };
 
 export const dotsandboxes: TurnPlugin<S, M> = {
   kind: "turn",
-  init(size, _r, round) {
+  init(size, _r, round, ctx) {
     const seats = size >= 2 && size <= 4 ? size : 2;
+    const grid = Number(ctx?.options?.size);
     const g = newGame(
-      ONLINE_SIZE,
+      grid === 3 || grid === 7 ? grid : ONLINE_SIZE,
       Array.from({ length: seats }, (_, i) => ({ kind: "human" as const, char: i })),
     );
     // seats take turns going first, round by round

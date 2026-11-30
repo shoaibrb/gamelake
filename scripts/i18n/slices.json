@@ -120,7 +120,8 @@
    "ALL"
   ],
   "src/games/dotsandboxes/strings.ts": [
-   "dbStrings"
+   "dbStrings",
+   "dbUi"
   ],
   "src/games/drawtogether/strings.ts": [
    "dtStrings",
@@ -386,6 +387,9 @@
   "src/games/shared/chatStrings.ts": [
    "chatStrings"
   ],
+  "src/games/shared/friendCode.ts": [
+   "FRIEND_WORDS"
+  ],
   "src/games/shared/gameStrings.ts": [
    "vsStrings"
   ],
@@ -470,7 +474,8 @@
    "ALL"
   ],
   "src/games/tictactoe/strings.ts": [
-   "tttStrings"
+   "tttStrings",
+   "tttUi"
   ],
   "src/games/toepen/strings.ts": [
    "toepStrings"

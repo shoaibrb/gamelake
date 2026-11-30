@@ -464,3 +464,8 @@ html[data-fr] {
   html[data-gl-print] body > *:not([data-gl-print-me]) { display: none !important; }
   html[data-gl-print] body > [data-gl-print-me] { display: block !important; }
 }
+
+/* a frame's Menu button holds the online table's menu under it (Online.tsx TableMenu) */
+:has(> [data-gl-menu-btn]) {
+  position: relative;
+}

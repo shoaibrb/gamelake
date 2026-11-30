@@ -1,63 +1,57 @@
 "use client";
 
+/**
+ * Dots and Boxes "Notebook" (Shoaib approved the canvas "Dots and Boxes: start, game, online and chat", 30 Nov 2026).
+ * An open spiral notebook on the desk: the left page is a handwritten
+ * score table (a highlighter stripe and a pen on whoever is drawing), the right page is the graph paper with the grid; on a
+ * phone it's a pad bound at the top with the players as chips across it. Index tabs along the top edge are the buttons
+ * (the room's floating bar). The end of a game is written on the score page (no separate card).
+ *
+ * Play finds opponents for the picked grid and number of players (a quick table; filler players take the seats nobody comes
+ * for), Friends here is 2–4 people on one device (Hops only gives hints there), and a friend code is ready on the start
+ * screen. No confetti at a win, no sharp sound at a loss (Shoaib, 30 Nov 2026).
+ */
+
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent as RKeyboardEvent,
   type PointerEvent as RPointerEvent,
+  type ReactNode,
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { chrome, vsStrings } from "../shared/gameStrings";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
-import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
-import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "../shared/vs";
+import { levelFromXp } from "../shared/level";
+import { haptic, unlock } from "../shared/sfx";
+import { finishVs } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
-import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
+import { OnlineBar, OnlineOverlay, useTick } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import {
-  advise,
-  botLine,
-  geo,
-  isOver,
-  lineBetween,
-  newGame,
-  play,
-  safeCount,
-  scores,
-  SIZES,
-  thirdSides,
-  winners,
-  type Advice,
-  type Kind,
-  type Level,
-  type Player,
-  type Size,
-  type State,
-} from "./engine";
+import { useOnlineRound } from "../shared/useOnlineRound";
+import { HopChip } from "../shared/HopChip";
+import { COZY } from "../shared/cozy/Cozy";
+import { chatOpen } from "../shared/roomSlots";
+import { FramedAvatar } from "@/components/Flair";
+import { parseFlair } from "@/lib/rewards";
+import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import { advise, botLine, geo, isOver, lineBetween, newGame, play, safeCount, scores, thirdSides, winners, type Advice, type Player, type Size, type State } from "./engine";
 import { Board, COLORS, Face } from "./Board";
-import { dbStrings } from "./strings";
+import { dbStrings, dbUi } from "./strings";
+import { DotsStart } from "./DotsStart";
+import { dbSfx } from "./audio";
+import { addFontCss } from "../shared/fontLink";
 import s from "./dotsandboxes.module.css";
 
-type Phase = "setup" | "play" | "over";
-type Hint = Advice & { text: string };
-/** Lines drawn in the current (or last) turn, by player `pi`. */
+type Kind = "play" | "2p" | "online";
 type Trail = { pi: number; lines: number[] };
-type Stats = { best: number[]; run: number[] };
-type Save = { mode: VsMode; count: number; size: Size; game: State; stats: Stats };
 type Setup = { size: Size; count: number };
-/** What the table server sends (tables/src/plugins/dotsandboxes.ts). Seat i is engine player i. */
 type OnlineG = {
   size: number;
   lines: number[];
@@ -68,10 +62,10 @@ type OnlineG = {
   last: { seat: number; line: number; boxes: number[]; n: number } | null;
 };
 type BotReply = { id: number; line?: number; advice?: Advice };
+/** A finished game, written on the score page. */
+type Over = { result: "won" | "lost" | "draw"; winner: number | null };
 
 const ID = "dotsandboxes";
-const SAVE = "gl-dotsandboxes-save";
-const FAST = "gl-dotsandboxes-fast";
 const SETUP = "gl-dotsandboxes-setup";
 const COUNTS = [2, 3, 4];
 
@@ -88,17 +82,9 @@ function store<V>(k: string, v?: V | null): V | null {
   }
   return null;
 }
-
-function pick<V>(l: readonly V[]) {
-  return l[Math.floor(Math.random() * l.length)];
-}
-
-const kindFor = (m: AnyVsMode) => (i: number): Kind => (m === "2p" || i === 0 ? "human" : "bot");
-const playersFor = (n: number, m: AnyVsMode): Player[] => Array.from({ length: n }, (_, i) => ({ kind: kindFor(m)(i), char: i }));
-const freshStats = (n: number): Stats => ({ best: new Array(n).fill(0), run: new Array(n).fill(0) });
 const isSize = (x: unknown): x is Size => x === 3 || x === 5 || x === 7;
+const playersFor = (n: number, two: boolean): Player[] => Array.from({ length: n }, (_, i) => ({ kind: two || i === 0 ? "human" : "bot", char: i }));
 
-/** Distance from point (x, y) to the segment of line l, in box units. */
 function distTo(n: number, l: number, x: number, y: number) {
   const g = geo(n);
   const x1 = g.ends[4 * l];
@@ -110,7 +96,6 @@ function distTo(n: number, l: number, x: number, y: number) {
   const t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
   return Math.hypot(x - (x1 + t * dx), y - (y1 + t * dy));
 }
-/** The free line nearest to (x, y), if the point is close enough to count as on it. */
 function nearestLine(n: number, lines: number[], x: number, y: number, reach = 0.42): number | null {
   let best: number | null = null;
   let bd = reach;
@@ -129,70 +114,71 @@ const mid = (n: number, l: number): [number, number] => {
   return [(g.ends[4 * l] + g.ends[4 * l + 2]) / 2, (g.ends[4 * l + 1] + g.ends[4 * l + 3]) / 2];
 };
 
+/** One player as the score page shows them. */
+type Row = { name: string; sub: string; char: number; score: number; face: ((uid: string) => ReactNode) | null; flag?: string; active: boolean; note?: string | null; waiting?: boolean; bubble?: string | null };
+
 export function DotsAndBoxes({ locale }: { locale: Locale }) {
-  const c = chrome(locale);
-  const v = vsStrings[locale];
   const t = dbStrings[locale];
+  const u = dbUi[locale];
   const o = onlineStrings[locale];
+  const cz = COZY[locale];
+  const title = gameName(ID, locale);
   const embedded = !!useEmbed();
-  const [mode, setModeState] = useState<AnyVsMode>("easy");
-  const [count, setCount] = useState(2);
+
+  const [kind, setKindState] = useState<Kind>("play");
+  const kindRef = useRef<Kind>("play");
+  const setKind = (k: Kind) => {
+    kindRef.current = k;
+    setKindState(k);
+  };
   const [size, setSize] = useState<Size>(5);
-  const [game, setGameState] = useState<State>(() => newGame(5, playersFor(2, "easy")));
-  const [phase, setPhaseState] = useState<Phase>("setup");
+  const [count, setCount] = useState(2);
+  const sizeRef = useRef<Size>(5);
+  const countRef = useRef(2);
+  const [game, setGameState] = useState<State>(() => newGame(5, playersFor(2, false)));
+  const gameRef = useRef(game);
+  const setGame = (g: State) => {
+    gameRef.current = g;
+    setGameState(g);
+  };
+  const [playing, setPlaying] = useState(false);
+  const playingRef = useRef(false);
+  const [over, setOver] = useState<Over | null>(null);
   const [trail, setTrailState] = useState<Trail | null>(null);
-  const [hint, setHint] = useState<Hint | null>(null);
+  const trailRef = useRef<Trail | null>(null);
+  const setTrail = (x: Trail | null) => {
+    trailRef.current = x;
+    setTrailState(x);
+  };
+  const [hint, setHint] = useState<number | null>(null);
   const [thinking, setThinking] = useState(false);
   const [teachBusy, setTeachBusy] = useState(false);
   const [press, setPress] = useState<number | null>(null);
   const [kb, setKb] = useState<number | null>(null);
   const [kbOn, setKbOn] = useState(false);
-  const [fast, setFast] = useState(false);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.setupTitle);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [tally, setTally] = useState<Tally>({ w: 0, l: 0, d: 0 });
   const [end, setEnd] = useState<EndCard | null>(null);
-  const particles = useRef<ParticlesHandle>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const [rivals, setRivals] = useState<Rival[]>([]);
+  const rivalsRef = useRef<Rival[]>([]);
+  /** Looking for opponents: `local` when there's no table server (the others then play on this device). */
+  const [finding, setFinding] = useState<{ local: boolean } | null>(null);
+  const [armed, setArmed] = useState(false);
+  /** The 2-players-here history, for Undo. */
+  const undoStack = useRef<State[]>([]);
+  /** Longest run of boxes per player this game. */
+  const best = useRef<number[]>([0, 0, 0, 0]);
+  const run = useRef<number[]>([0, 0, 0, 0]);
+  const [openStart, setOpenStart] = useState(0);
+
   const boardRef = useRef<HTMLDivElement>(null);
   const worker = useRef<Worker | null>(null);
   const waiting = useRef(new Map<number, (r: BotReply) => void>());
   const reqId = useRef(0);
   const teachSeq = useRef(0);
   const timers = useRef<number[]>([]);
-
-  // the latest values, for timers
-  const gameRef = useRef(game);
-  const phaseRef = useRef<Phase>("setup");
-  const modeRef = useRef<AnyVsMode>("easy");
-  const countRef = useRef(2);
-  const sizeRef = useRef<Size>(5);
-  const fastRef = useRef(false);
-  const trailRef = useRef<Trail | null>(null);
-  const stats = useRef<Stats>(freshStats(2));
-  /** Hops already said there are no safe lines left. */
-  const saidNoSafe = useRef(false);
-  /** Hops just said something worth reading: don't cover it with "… is thinking". */
-  const remark = useRef(false);
   const pressRef = useRef<{ x0: number; y0: number; dot: [number, number] | null; drag: boolean } | null>(null);
-
-  const setGame = (g: State) => {
-    gameRef.current = g;
-    setGameState(g);
-  };
-  const setPhase = (p: Phase) => {
-    phaseRef.current = p;
-    setPhaseState(p);
-  };
-  const setMode = (m: AnyVsMode) => {
-    modeRef.current = m;
-    setModeState(m);
-  };
-  const setTrail = (x: Trail | null) => {
-    trailRef.current = x;
-    setTrailState(x);
-  };
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -205,91 +191,70 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     setQuip(text);
   }, []);
 
-  const level = (): Level => {
-    const m = modeRef.current;
-    return m === "easy" || m === "medium" || m === "hard" ? m : "medium";
-  };
-
-  /** Ask the worker for a bot line or a hint (worked out here if workers aren't available). */
-  const ask = (req: { id: number; state: State } & ({ kind: "bot"; level: Level } | { kind: "teach" }), cb: (r: BotReply) => void) => {
+  const ask = (req: { id: number; state: State } & ({ kind: "bot" } | { kind: "teach" }), cb: (r: BotReply) => void) => {
     const w = worker.current;
     if (!w) {
-      window.setTimeout(
-        () => cb(req.kind === "bot" ? { id: req.id, line: botLine(req.state, req.level) } : { id: req.id, advice: advise(req.state) }),
-        30,
-      );
+      window.setTimeout(() => cb(req.kind === "bot" ? { id: req.id, line: botLine(req.state, "medium") } : { id: req.id, advice: advise(req.state) }), 30);
       return;
     }
     waiting.current.set(req.id, cb);
-    w.postMessage(req);
+    w.postMessage(req.kind === "bot" ? { ...req, level: "medium" } : req);
   };
 
-  /* ---------------- online table ---------------- */
-
-  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
-  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /* ---------------- the online table ---------------- */
+  const [bubble, setBubble] = useState<{ seat: number; text: string } | null>(null);
   const table = useTable({
     game: ID,
     locale,
-    // quick match found nobody: a normal Medium game against Hops
-    onNoOpponent: () => {
-      countRef.current = 2;
-      setCount(2);
-      setMode("medium");
-      setTally(readTally(`${ID}-medium`));
-      begin();
-      say("happy", o.hopSits);
-    },
     onEmote: (seat, id) => {
-      const mine = seat === table.view?.you;
-      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
-      if (emoteTimer.current) clearTimeout(emoteTimer.current);
-      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+      if (seat !== table.view?.you) dbSfx.knock();
+      setBubble({ seat, text: o.emotes[id] ?? "" });
     },
   });
-  const online = mode === "online";
+  const online = kind === "online";
   const round = useOnlineRound({
     table,
     locale,
     game: ID,
     active: online,
     profile,
-    setProfile: (p) => {
-      setProfile(p);
-      setTally(readTally(`${ID}-online`));
+    setProfile,
+    // the end of a game is written on the score page (the approved mockup: no separate card)
+    setEnd: (e) => {
+      if (!e) return;
+      const v = table.view;
+      setOver({ result: e.result ?? "draw", winner: typeof v?.winner === "number" ? v.winner : null });
     },
-    setEnd,
     say,
-    fireworks: () => particles.current?.fireworks(),
-    // Hops says whose turn it is himself, with the pond friends' names
+    sounds: { won: dbSfx.won, lost: dbSfx.lost },
     narrate: false,
   });
-  const view = round.view;
+  const view = online ? table.view : null;
   const og = online && view?.g ? (view.g as OnlineG) : null;
   const me = view?.you ?? 0;
-  /** Bots at the table get pond-friend names: the first is Hops, then Pip, Shelly. */
-  const oName = (i: number) => {
-    if (i === me) return o.you;
-    const seats = view?.seats ?? [];
-    if (seats[i]?.bot) {
-      const k = seats.slice(0, i).filter((p) => p?.bot).length;
-      return t.names[1 + (k % 3)];
-    }
-    return round.nameOf(i);
-  };
 
-  const nameOf = (g: State, pi: number) => {
-    if (modeRef.current === "online") return oName(pi);
-    if (modeRef.current === "2p") return t.player(pi + 1);
-    return t.names[g.players[pi].char];
+  const lastChat = table.chat[table.chat.length - 1];
+  useEffect(() => {
+    if (!lastChat || lastChat.seat === table.view?.you || chatOpen.now || Date.now() - lastChat.at > 10_000) return;
+    setBubble({ seat: lastChat.seat, text: lastChat.text });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastChat]);
+  useEffect(() => {
+    if (!bubble) return;
+    const id = setTimeout(() => setBubble(null), 3800);
+    return () => clearTimeout(id);
+  }, [bubble]);
+
+  const nameOf = (pi: number) => {
+    const k = kindRef.current;
+    if (k === "online") return pi === me ? o.you : round.nameOf(pi);
+    if (k === "2p") return t.player(pi + 1);
+    return pi === 0 ? o.you : (rivalsRef.current[pi - 1]?.name ?? t.player(pi + 1));
   };
 
   useEffect(() => {
+    addFontCss("/fonts/velvet.css");
     setProfile(loadProfile());
-    const f = store<boolean>(FAST);
-    fastRef.current = !!f;
-    setFast(!!f);
     const su = store<Setup>(SETUP);
     if (su && isSize(su.size)) {
       sizeRef.current = su.size;
@@ -311,34 +276,10 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     } catch {
       worker.current = null;
     }
-    // opened from an invite link: go straight to that table
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
-      setMode("online");
-      setTally(readTally(`${ID}-online`));
-      say("idle", o.pickTitle);
+      setKind("online");
       void table.join(code.toUpperCase());
-    } else {
-      const sv = store<Save>(SAVE);
-      if (sv && sv.game?.players?.length && isSize(sv.size) && sv.game.lines?.length === geo(sv.size).L && !isOver(sv.game)) {
-        countRef.current = sv.count;
-        setCount(sv.count);
-        sizeRef.current = sv.size;
-        setSize(sv.size);
-        setMode(sv.mode);
-        setTally(readTally(`${ID}-${sv.mode}`));
-        stats.current = sv.stats ?? freshStats(sv.game.players.length);
-        setGame(sv.game);
-        setPhase("play");
-        saidNoSafe.current = safeCount(sv.game) === 0;
-        say("happy", t.resume);
-        remark.current = true;
-        if (sv.game.players[sv.game.cur].kind === "bot") later(() => botTurn(), 800);
-      } else {
-        setTally(readTally(`${ID}-easy`));
-        setGame(newGame(sizeRef.current, playersFor(countRef.current, "easy")));
-        say("idle", t.setupTitle);
-      }
     }
     return () => {
       clearTimers();
@@ -348,142 +289,84 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* ---------------- drawing lines ---------------- */
-
-  /** Where a board point is on the stage, for particles. */
-  const stageXY = (n: number, x: number, y: number) => {
-    const b = boardRef.current?.getBoundingClientRect();
-    const st = stage.current?.getBoundingClientRect();
-    if (!b || !st) return { x: 0, y: 0 };
-    const u = b.width / (n + 1);
-    return { x: b.left - st.left + (x + 0.5) * u, y: b.top - st.top + (y + 0.5) * u };
+  const remember = () => store<Setup>(SETUP, { size: sizeRef.current, count: countRef.current });
+  const pickSize = (n: Size) => {
+    sizeRef.current = n;
+    setSize(n);
+    remember();
+    dbSfx.tick();
+  };
+  const pickCount = (n: number) => {
+    countRef.current = n;
+    setCount(n);
+    remember();
+    dbSfx.tick();
   };
 
-  /** Sound and sparkle for a line and the boxes it closes. `chain`: boxes this player has closed this turn so far. */
-  function effects(n: number, line: number, claimed: number[], char: number, chain: number, mine: boolean) {
-    const [mx, my] = mid(n, line);
-    const pt = stageXY(n, mx, my);
-    particles.current?.ripple(pt.x, pt.y, 10, COLORS[char % 4]);
-    sfx.snap();
-    if (mine) haptic(6);
-    if (!claimed.length) return;
-    // calm effects: a soft ring per box, and one splash when a run reaches five boxes
-    claimed.forEach((b) => {
-      const p = stageXY(n, (b % n) + 0.5, Math.floor(b / n) + 0.5);
-      particles.current?.ripple(p.x, p.y, 16, COLORS[char % 4]);
-    });
-    if (chain < 5 && chain + claimed.length >= 5) {
-      const b = claimed[claimed.length - 1];
-      const p = stageXY(n, (b % n) + 0.5, Math.floor(b / n) + 0.5);
-      particles.current?.burst(p.x, p.y);
-    }
-    sfx.pop(Math.min(9, 2 + chain));
-    if (chain + claimed.length >= 3) sfx.cascade(Math.min(10, chain + claimed.length));
-    if (mine) haptic([12, 30, 12]);
-  }
-
-  /** Follow the turn's lines for the highlight. */
-  const extendTrail = (pi: number, line: number) => {
-    const tr = trailRef.current;
-    setTrail(tr && tr.pi === pi && tr.lines.length < 60 ? { pi, lines: [...tr.lines, line] } : { pi, lines: [line] });
-  };
-
-  function commit(g: State, line: number) {
-    if (phaseRef.current !== "play") return;
-    const pi = g.cur;
-    const safeBefore = safeCount(g);
-    const gives = thirdSides(g, line);
-    const r = play(g, line);
-    if (!r) return;
-    const g2 = r.state;
-    const st = stats.current;
-    const runBefore = st.run[pi];
-    // a new turn starts a new trail
-    if (trailRef.current?.pi !== pi || runBefore === 0) setTrail({ pi, lines: [line] });
-    else extendTrail(pi, line);
+  /* ---------------- a game on this device ---------------- */
+  function begin(two: boolean) {
+    unlock();
+    clearTimers();
+    reqId.current++;
+    const n = countRef.current;
+    const g = newGame(sizeRef.current, playersFor(n, two));
+    best.current = [0, 0, 0, 0];
+    run.current = [0, 0, 0, 0];
+    undoStack.current = [];
+    playingRef.current = true;
+    setPlaying(true);
+    setOver(null);
+    setEnd(null);
+    setTrail(null);
     setHint(null);
     setPress(null);
-    const p = g.players[pi];
-    effects(g.n, line, r.claimed, p.char, runBefore, p.kind === "human");
-    st.run[pi] += r.claimed.length;
-    if (!r.claimed.length) {
-      st.best[pi] = Math.max(st.best[pi], st.run[pi]);
-      st.run[pi] = 0;
-    }
-    if (isOver(g2)) {
-      st.best[pi] = Math.max(st.best[pi], st.run[pi]);
-      setGame(g2);
-      setPhase("over");
-      store(SAVE, null);
-      later(() => finish(g2), 650);
-      return;
-    }
-    setGame(g2);
-    store<Save>(SAVE, { mode: modeRef.current as VsMode, count: countRef.current, size: sizeRef.current, game: g2, stats: st });
-    remark.current = narrate(g, r.claimed, g2, safeBefore, gives, runBefore);
-    const next = g2.players[g2.cur];
-    if (next.kind === "bot") later(() => botTurn(), r.claimed.length ? (fastRef.current ? 140 : 420) : fastRef.current ? 180 : 520);
+    setThinking(false);
+    setGame(g);
+    dbSfx.page();
+    say("idle", two ? t.passTo(nameOf(0)) : t.pick);
   }
 
-  /** Hops' running commentary after a line. True if he said something worth leaving up. */
-  function narrate(before: State, claimed: number[], next: State, safeBefore: number, gives: number[], runBefore: number): boolean {
-    const pi = before.cur;
-    const p = before.players[pi];
-    const md = modeRef.current;
-    const human = p.kind === "human";
-    const q = next.players[next.cur];
-    const run = runBefore + claimed.length;
-    // took boxes, then handed two back on purpose: double-dealing
-    if (!claimed.length && runBefore > 0 && gives.length && safeBefore === 0) {
-      if (human && md !== "2p") say("happy", t.youDealt);
-      else if (q.kind === "human" && md !== "2p") say(p.char === 1 ? "happy" : "think", t.dealt(nameOf(before, pi)));
-      else say("think", t.dealt(nameOf(before, pi)));
-      return true;
+  function commit(g: State, line: number) {
+    if (!playingRef.current) return;
+    const pi = g.cur;
+    const r = play(g, line);
+    if (!r) return;
+    if (kindRef.current === "2p") undoStack.current.push(g);
+    const g2 = r.state;
+    const before = run.current[pi];
+    if (trailRef.current?.pi !== pi || before === 0) setTrail({ pi, lines: [line] });
+    else setTrail({ pi, lines: [...(trailRef.current?.lines ?? []), line].slice(-60) });
+    setHint(null);
+    setPress(null);
+    dbSfx.line();
+    if (r.claimed.length) {
+      dbSfx.box(before + r.claimed.length);
+      if (g.players[pi].kind === "human") haptic([12, 30, 12]);
+      run.current[pi] += r.claimed.length;
+    } else {
+      best.current[pi] = Math.max(best.current[pi], run.current[pi]);
+      run.current[pi] = 0;
     }
-    // a third side while safe lines were still around
-    if (!claimed.length && gives.length && safeBefore > 0) {
-      if (human) say(md === "2p" ? "think" : "nervous", t.thirdSide);
-      else if (q.kind === "human") say("happy", md === "2p" ? t.thirdSide : t.gave(nameOf(before, pi)));
-      else say("think", t.thirdSide);
-      return true;
+    setGame(g2);
+    if (isOver(g2)) {
+      best.current[pi] = Math.max(best.current[pi], run.current[pi]);
+      playingRef.current = false;
+      setPlaying(false);
+      later(() => finishLocal(g2), 500);
+      return;
     }
-    if (!saidNoSafe.current && safeCount(next) === 0 && !claimed.length) {
-      saidNoSafe.current = true;
-      say("think", t.noSafe);
-      return true;
-    }
-    // the end of a big turn
-    if (!claimed.length && runBefore >= 3) {
-      if (human && md !== "2p") say("nervous", t.youTook(runBefore));
-      else say(p.char === 1 && md !== "2p" ? "happy" : "think", t.took(nameOf(before, pi), runBefore));
-      return true;
-    }
-    if (claimed.length && q.kind === "human") {
-      if (md === "2p") say("happy", t.againName(nameOf(next, next.cur)));
-      else say(run >= 3 ? "nervous" : "happy", run >= 3 ? t.youTook(run) : t.again);
-      return true;
-    }
-    if (q.kind === "human") {
-      if (md === "2p") say("idle", t.passTo(nameOf(next, next.cur)));
-      else say("idle", t.pick);
-      return false;
-    }
-    // the next player is Hops or a friend: say so straight away
-    say(q.char === 1 ? "think" : "idle", t.thinking(nameOf(next, next.cur)));
-    return true;
+    const next = g2.players[g2.cur];
+    if (kindRef.current === "2p") say("idle", r.claimed.length ? t.againName(nameOf(g2.cur)) : t.passTo(nameOf(g2.cur)));
+    if (next.kind === "bot") later(() => botTurn(), r.claimed.length ? 420 : 560);
   }
 
   function botTurn() {
     const g = gameRef.current;
-    if (phaseRef.current !== "play") return;
-    const p = g.players[g.cur];
-    if (p.kind !== "bot") return;
+    if (!playingRef.current || g.players[g.cur].kind !== "bot") return;
     const id = ++reqId.current;
     setThinking(true);
-    if (!remark.current) say(p.char === 1 ? "think" : "idle", t.thinking(nameOf(g, g.cur)));
-    remark.current = false;
     const started = Date.now();
-    ask({ id, kind: "bot", state: g, level: level() }, (r) => {
+    ask({ id, kind: "bot", state: g }, (r) => {
       if (id !== reqId.current) return;
       later(
         () => {
@@ -491,125 +374,138 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
           setThinking(false);
           if (typeof r.line === "number") commit(g, r.line);
         },
-        Math.max(0, (fastRef.current ? 40 : 160) - (Date.now() - started)),
+        Math.max(0, 260 + Math.random() * 380 - (Date.now() - started)),
       );
     });
   }
 
-  function finish(g: State) {
-    const m = modeRef.current;
+  function finishLocal(g: State) {
+    const two = kindRef.current === "2p";
     const w = winners(g) ?? [];
-    const sc = scores(g);
     const tie = w.length > 1;
-    const youWon = m === "2p" ? !tie : w.length === 1 && w[0] === 0;
-    const draw = m === "2p" ? tie : tie && w.includes(0);
-    const result: "won" | "lost" | "draw" = draw ? "draw" : youWon ? "won" : "lost";
-    const r = finishVs(ID, m, result, null);
+    const result: Over["result"] = two ? (tie ? "draw" : "won") : tie && w.includes(0) ? "draw" : w.length === 1 && w[0] === 0 ? "won" : "lost";
+    const r = finishVs(ID, two ? "2p" : "medium", result, profile);
     setProfile(r.profile);
-    setTally(r.tally);
-    const winName = w.length ? nameOf(g, w[0]) : "";
-    if (result === "won") {
-      later(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
-      }, 300);
-      say(m === "2p" ? "win" : "lost", m === "2p" ? t.wins(winName) : pick(v.hop.lost));
-    } else if (result === "draw") {
-      sfx.flag();
-      say("think", t.tie);
-    } else {
-      sfx.boom();
-      haptic([60, 40, 120]);
-      const hops = g.players[w[0]]?.char === 1;
-      say(hops ? "win" : "think", hops ? pick(v.hop.win) : t.wins(winName));
-    }
-    const who = m === "2p" ? (w[0] ?? 0) : 0;
-    const rival = Math.max(0, ...sc.filter((_, i) => i !== who));
-    const margin = sc[who] - rival;
-    const B = g.n * g.n;
-    const stars = margin >= Math.ceil(B * 0.3) ? 3 : margin >= Math.ceil(B * 0.1) ? 2 : 1;
-    const st = stats.current;
-    later(
-      () =>
-        setEnd({
-          result,
-          title: m === "2p" ? (tie ? t.tie : t.wins(winName)) : result === "won" ? v.youWin : result === "draw" ? t.tie : t.wins(winName),
-          body: result === "won" ? (m === "2p" ? undefined : v.winBody) : result === "draw" ? v.drawBody : v.loseBody,
-          stars: m === "2p" ? undefined : result === "won" ? stars : 0,
-          cells: [
-            { label: t.boxes, value: `${sc[who]}–${rival}` },
-            { label: t.bestTurn, value: String(st.best[who] ?? 0) },
-            m === "2p" ? { label: t.grid, value: `${g.n}×${g.n}` } : { label: v.wins, value: String(r.tally.w) },
-          ],
-          xp: r.xp,
-          hats: r.hats,
-          leveled: r.leveled,
-          primary: { label: c.playAgain, onClick: begin },
-          secondary: { label: t.changePlayers, onClick: () => toSetup(m) },
-        }),
-      1200,
-    );
+    if (result === "won") dbSfx.won();
+    else if (result === "lost") dbSfx.lost();
+    else dbSfx.draw();
+    setOver({ result, winner: w.length === 1 ? w[0] : null });
   }
 
-  /** Back to the setup card for a mode. */
-  const toSetup = (m: AnyVsMode) => {
-    clearTimers();
-    reqId.current++;
-    setMode(m);
-    setTally(readTally(`${ID}-${m}`));
-    setEnd(null);
-    setHint(null);
+  const undo = () => {
+    const prev = undoStack.current.pop();
+    if (!prev || !playingRef.current) return;
+    setGame(prev);
     setTrail(null);
-    setPress(null);
-    setThinking(false);
-    store(SAVE, null);
-    setGame(newGame(sizeRef.current, playersFor(countRef.current, m)));
-    setPhase("setup");
-    say("idle", m === "online" ? o.pickTitle : t.setupTitle);
+    setHint(null);
+    dbSfx.undo();
   };
 
-  const remember = () => store<Setup>(SETUP, { size: sizeRef.current, count: countRef.current });
-  const pickCount = (n: number) => {
-    countRef.current = n;
-    setCount(n);
-    sfx.tap();
-    remember();
-  };
-  const pickSize = (n: Size) => {
-    sizeRef.current = n;
-    setSize(n);
-    sfx.tap();
-    remember();
-    setGame(newGame(n, playersFor(countRef.current, modeRef.current)));
-  };
-
-  function begin() {
+  /* ---------------- Play / Friends here ---------------- */
+  function startMatch() {
     unlock();
     clearTimers();
-    reqId.current++;
-    const n = countRef.current;
-    const g = newGame(sizeRef.current, playersFor(n, modeRef.current));
-    stats.current = freshStats(n);
-    saidNoSafe.current = false;
-    remark.current = false;
+    setOver(null);
     setEnd(null);
-    setTrail(null);
-    setHint(null);
-    setPress(null);
-    setThinking(false);
-    setGame(g);
-    setPhase("play");
-    sfx.flag();
-    store<Save>(SAVE, { mode: modeRef.current as VsMode, count: n, size: sizeRef.current, game: g, stats: stats.current });
-    say("idle", modeRef.current === "2p" ? t.passTo(nameOf(g, 0)) : t.pick);
+    if (!embedded && table.available !== false) {
+      setKind("online");
+      setFinding({ local: false });
+      table.setProblem(null);
+      void table.quickMatch(false, countRef.current, { size: String(sizeRef.current) });
+    } else {
+      setKind("play");
+      const taken: string[] = [];
+      const rs = Array.from({ length: countRef.current - 1 }, () => {
+        const r = newRival(locale, taken[taken.length - 1]);
+        taken.push(r.name);
+        return r;
+      });
+      rivalsRef.current = rs;
+      setRivals(rs);
+      setGame(newGame(sizeRef.current, playersFor(countRef.current, false)));
+      setFinding({ local: true });
+      later(() => {
+        setFinding(null);
+        begin(false);
+      }, findMs());
+    }
   }
+  function startFriends() {
+    unlock();
+    if (table.view || table.phase !== "idle") table.leave();
+    setFinding(null);
+    setKind("2p");
+    begin(true);
+  }
+  function cancelFind() {
+    clearTimers();
+    if (finding && !finding.local) table.leave();
+    setFinding(null);
+    setKind("play");
+    setOpenStart((n) => n + 1);
+  }
+  const resign = () => {
+    if (!armed) {
+      setArmed(true);
+      window.setTimeout(() => setArmed(false), 3000);
+      return;
+    }
+    setArmed(false);
+    if (online) {
+      table.leave();
+      return;
+    }
+    clearTimers();
+    playingRef.current = false;
+    setPlaying(false);
+    const r = finishVs(ID, "medium", "lost", profile);
+    setProfile(r.profile);
+    dbSfx.lost();
+    setOver({ result: "lost", winner: null });
+  };
+  const toMenu = () => {
+    clearTimers();
+    if (online) table.leave();
+    setOver(null);
+    setKind("play");
+    setOpenStart((n) => n + 1);
+  };
+  const again = () => {
+    if (online) {
+      table.send({ t: "rematch" });
+      return;
+    }
+    begin(kindRef.current === "2p");
+  };
+  const newOpponent = () => {
+    if (online) table.leave();
+    startMatch();
+  };
+
+  // the table is gone (Leave, or it closed): back to the start screen
+  const wasAtTable = useRef(false);
+  useEffect(() => {
+    if (!online) return;
+    if (table.phase !== "idle") wasAtTable.current = true;
+    else if (wasAtTable.current && !finding) {
+      wasAtTable.current = false;
+      setOver(null);
+      setKind("play");
+      setOpenStart((n) => n + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, table.phase]);
+  // the quick table started: the looking page becomes the game
+  useEffect(() => {
+    if (finding && !finding.local && view?.status === "playing") setFinding(null);
+  }, [finding, view?.status]);
+  // a new round at the table clears the result
+  useEffect(() => {
+    if (online && view?.status === "playing") setOver(null);
+  }, [online, view?.status, view?.round]);
 
   /* ---------------- online: follow the table ---------------- */
-
-  /** The line this browser just sent, shown until the table answers. */
   const [pending, setPending] = useState<number | null>(null);
-  // if the table never answers (a move it refused), free the board again
   useEffect(() => {
     if (pending === null) return;
     const id = window.setTimeout(() => setPending(null), 3000);
@@ -618,16 +514,8 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
   const oSeen = useRef<{ round: number; n: number } | null>(null);
   const oLast = useRef<OnlineG["last"]>(null);
   useEffect(() => {
-    if (!online) {
+    if (!online || !og || !view) {
       oSeen.current = null;
-      return;
-    }
-    if (!og || !view) {
-      if (oSeen.current) {
-        oSeen.current = null;
-        setTrail(null);
-        setPending(null);
-      }
       return;
     }
     const prev = oSeen.current;
@@ -635,73 +523,43 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     if (same && prev.n === og.n) return;
     oSeen.current = { round: view.round, n: og.n };
     setPending(null);
-    const playing = view.status === "playing";
-    const sayTurn = () => {
-      if (!playing) return;
-      if (og.cur === me) say("idle", t.pick);
-      else say("think", o.theirTurn(oName(og.cur)));
-    };
     const L = og.last;
     const prevL = oLast.current;
     oLast.current = L;
     if (!same || !L || og.n !== prev.n + 1 || L.n !== og.n) {
-      // a new round, or (re)joining: just show it
       setTrail(L && og.n ? { pi: L.seat, lines: [L.line] } : null);
-      if (og.n === 0 && playing) {
-        sfx.flag();
-        say("idle", `${t.onlineStart} ${t.onlineGrid}`);
-      } else sayTurn();
+      if (og.n === 0) dbSfx.page();
       return;
     }
-    // a turn goes on after a claim: keep the trail going
     const tr = trailRef.current;
-    const cont = !!tr && !!prevL && prevL.seat === L.seat && prevL.boxes.length > 0 && tr.pi === L.seat && tr.lines.length < 60;
-    setTrail(cont && tr ? { pi: L.seat, lines: [...tr.lines, L.line] } : { pi: L.seat, lines: [L.line] });
-    const ownLine = L.seat === me;
-    effects(og.size, L.line, L.boxes, L.seat, 0, ownLine);
-    if (L.boxes.length && playing && og.cur === me && ownLine) say("happy", t.again);
-    else sayTurn();
+    const cont = !!tr && !!prevL && prevL.seat === L.seat && prevL.boxes.length > 0 && tr.pi === L.seat;
+    setTrail(cont && tr ? { pi: L.seat, lines: [...tr.lines, L.line].slice(-60) } : { pi: L.seat, lines: [L.line] });
+    dbSfx.line();
+    if (L.boxes.length) dbSfx.box(L.boxes.length);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, og?.n, view?.round, !!og, view?.status]);
-
-  // a player left mid-game and Hops took their seat: say so
-  const bots = view ? view.seats.map((p) => !!p?.bot) : [];
-  const botsSeen = useRef("");
-  useEffect(() => {
-    if (!online || !view) return;
-    const key = `${view.round}:${bots.join()}`;
-    const before = botsSeen.current;
-    botsSeen.current = key;
-    if (view.status !== "playing" || !before.startsWith(`${view.round}:`)) return;
-    const was = before.slice(before.indexOf(":") + 1).split(",");
-    const i = bots.findIndex((b, k) => b && was[k] === "false");
-    if (i >= 0) say("happy", t.onlineHopTakes(view.seats[i]?.name ?? ""));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.round, bots.join()]);
+  }, [online, og?.n, view?.round, !!og]);
 
   /* ---------------- what's on the board ---------------- */
-
-  const bn = online ? (og?.size ?? 5) : game.n;
+  const bn = online ? (og?.size ?? size) : game.n;
   let bLines: number[] = online ? (og?.lines ?? new Array<number>(geo(bn).L).fill(-1)) : game.lines;
   let bBoxes: number[] = online ? (og?.boxes ?? new Array<number>(bn * bn).fill(-1)) : game.boxes;
   if (online && og && pending !== null && og.lines[pending] === -1) {
-    // show our own line straight away; the table's answer confirms it
     const r = play({ n: og.size, lines: og.lines, boxes: og.boxes, players: [], cur: me, moves: og.n }, pending);
     if (r) {
       bLines = r.state.lines;
       bBoxes = r.state.boxes;
     }
   }
-  const nPlayers = online ? (og?.seats ?? view?.size ?? 2) : game.players.length;
+  const nPlayers = online ? (og?.seats ?? view?.size ?? countRef.current) : game.players.length;
   const charOf = (pi: number) => (online ? pi : (game.players[pi]?.char ?? pi));
-  const nameFor = (pi: number) => (online ? oName(pi) : nameOf(game, pi));
-  const curPi = online ? (og && view?.status === "playing" ? og.cur : -1) : phase === "play" ? game.cur : -1;
+  const curPi = online ? (og && view?.status === "playing" ? og.cur : -1) : playing ? game.cur : -1;
   const myTurn = online
-    ? !!og && round.myTurn && og.cur === me && pending === null
-    : phase === "play" && !thinking && game.players[game.cur]?.kind === "human";
+    ? !!og && view?.status === "playing" && og.cur === me && pending === null
+    : playing && !thinking && !finding && game.players[game.cur]?.kind === "human";
   const myChar = online ? me : charOf(game.cur);
   const boardScores = new Array<number>(nPlayers).fill(0);
   for (const b of bBoxes) if (b >= 0 && b < nPlayers) boardScores[b]++;
+  const left = bBoxes.filter((b) => b < 0).length;
 
   const playHuman = (line: number) => {
     unlock();
@@ -712,19 +570,16 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       return;
     }
     if (!og) return;
-    const gives = thirdSides({ n: og.size, lines: og.lines, boxes: og.boxes, players: [], cur: me, moves: og.n }, line);
     table.send({ t: "move", m: { line } });
     setPending(line);
-    if (gives.length && safeCount({ n: og.size, lines: og.lines, boxes: og.boxes, players: [], cur: me, moves: og.n }) > 0) say("nervous", t.thirdSide);
   };
 
   /* ---------------- input ---------------- */
-
   const toBoard = (cx: number, cy: number): [number, number] => {
     const b = boardRef.current?.getBoundingClientRect();
     if (!b || !b.width) return [-9, -9];
-    const u = b.width / (bn + 1);
-    return [(cx - b.left) / u - 0.5, (cy - b.top) / u - 0.5];
+    const un = b.width / (bn + 1);
+    return [(cx - b.left) / un - 0.5, (cy - b.top) / un - 0.5];
   };
   const dotNear = (x: number, y: number, reach: number): [number, number] | null => {
     const dx = Math.round(x);
@@ -732,7 +587,6 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     if (dx < 0 || dy < 0 || dx > bn || dy > bn || Math.hypot(x - dx, y - dy) > reach) return null;
     return [dx, dy];
   };
-  /** What a press at (x, y) would draw: a drag from one dot to the next, or the nearest free line. */
   const candidate = (x: number, y: number): number | null => {
     const pr = pressRef.current;
     if (pr?.drag && pr.dot) {
@@ -753,14 +607,13 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
-      /* pointer already gone */
+      /* gone */
     }
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     const [x, y] = toBoard(e.clientX, e.clientY);
     const pr = pressRef.current;
     if (!pr) {
-      // mouse hover: show the line a click would draw
       if (e.pointerType === "mouse" && myTurn) setPress(nearestLine(bn, bLines, x, y));
       return;
     }
@@ -776,12 +629,6 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
     setPress(e.pointerType === "mouse" ? l : null);
     if (l !== null) playHuman(l);
   };
-  const onCancel = () => {
-    pressRef.current = null;
-    setPress(null);
-  };
-
-  // keyboard: arrows move along the free lines, Enter or Space draws
   const onKey = (e: RKeyboardEvent<HTMLDivElement>) => {
     const free = bLines.map((x, l) => (x === -1 ? l : -1)).filter((l) => l >= 0);
     if (!free.length) return;
@@ -801,7 +648,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       setKb(near);
       return;
     }
-    let best: number | null = null;
+    let bestL: number | null = null;
     let bd = Infinity;
     for (const l of free) {
       if (l === kb) continue;
@@ -809,240 +656,327 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       const along = (x - from[0]) * d[0] + (y - from[1]) * d[1];
       if (along <= 0.01) continue;
       const side = Math.abs((x - from[0]) * d[1] - (y - from[1]) * d[0]);
-      const score = along + side * 2;
-      if (score < bd) {
-        bd = score;
-        best = l;
+      const sc = along + side * 2;
+      if (sc < bd) {
+        bd = sc;
+        bestL = l;
       }
     }
-    if (best !== null) setKb(best);
+    if (bestL !== null) setKb(bestL);
   };
 
-  /* ---------------- Teach me ---------------- */
-
-  const teachText = (a: Advice, g: State) => {
-    const tt = t.teach;
-    const rival = nameOf(g, (g.cur + 1) % g.players.length);
-    switch (a.reason) {
-      case "take":
-        return tt.take(Math.max(1, a.count));
-      case "takeAll":
-        return tt.takeAll(a.count);
-      case "double":
-        return tt.double(rival);
-      case "doubleLoop":
-        return tt.doubleLoop(rival);
-      case "control":
-        return tt.control(rival);
-      case "safe":
-        return tt.safe;
-      case "giveOne":
-        return tt.giveOne;
-      case "giveMiddle":
-        return tt.giveMiddle;
-      case "giveLoop":
-        return tt.giveLoop(a.count);
-      case "giveChain":
-        return tt.giveChain(a.count);
-      case "sacrifice":
-        return tt.sacrifice(Math.max(1, a.count));
-      case "least":
-        return tt.least(a.count);
-      default:
-        return tt.only;
-    }
-  };
+  /* ---------------- Hops' hint (Friends here only) ---------------- */
+  const canTeach = kind === "2p" && playing && !over;
   const useTeach = () => {
     unlock();
-    if (online || !myTurn) return;
+    if (!canTeach || !myTurn) return;
     const g = gameRef.current;
     const id = -1 - teachSeq.current++;
     setTeachBusy(true);
     ask({ id, kind: "teach", state: g }, (r) => {
       setTeachBusy(false);
       if (gameRef.current !== g || !r.advice) return;
-      const text = teachText(r.advice, g);
-      setHint({ ...r.advice, text });
-      setKb(null);
-      say("think", text);
-      sfx.flag();
+      setHint(r.advice.line);
+      say("think", u.hint);
+      dbSfx.tick();
     });
   };
 
-  const toggleFast = () => {
-    const f = !fastRef.current;
-    fastRef.current = f;
-    setFast(f);
-    store(FAST, f);
-  };
+  /* ---------------- the score page ---------------- */
+  useTick(online && view?.status === "playing", 500);
+  const rows: Row[] = [];
+  const lvOf = (xp: number | undefined) => `Lv ${levelFromXp(xp ?? 0).level}`;
+  if (online && view) {
+    for (let i = 0; i < view.size; i++) {
+      const p = view.seats[i];
+      if (!p) {
+        rows.push({ name: u.looking, sub: u.another, char: i, score: 0, face: null, active: false, waiting: true });
+        continue;
+      }
+      const fl = !p.bot ? parseFlair(p.hat) : null;
+      const active = view.status === "playing" && curPi === i;
+      const secs = active && i !== me && view.turnEnds ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000)) : null;
+      rows.push({
+        name: i === me ? o.you : p.name,
+        sub: `Lv ${p.level ?? 1}`,
+        char: i,
+        score: boardScores[i] ?? 0,
+        face: (k) => (fl ? <FramedAvatar name={p.name} frame={fl.frame} avatar={fl.avatar} size="sm" /> : <Face char={i} uid={k} />),
+        flag: p.cc && /^[A-Z]{2}$/.test(p.cc) ? p.cc : undefined,
+        active,
+        note: view.status === "waiting" && i !== me ? u.joined : secs !== null ? u.thinking(`0:${String(secs).padStart(2, "0")}`) : null,
+        bubble: bubble?.seat === i ? bubble.text : null,
+      });
+    }
+  } else if (online || finding) {
+    rows.push({ name: o.you, sub: profile ? lvOf(profile.xp) : "", char: 0, score: 0, face: (k) => <Face char={0} uid={k} />, active: false });
+    for (let i = 1; i < countRef.current; i++) rows.push({ name: u.looking, sub: u.another, char: i, score: 0, face: null, active: false, waiting: true });
+  } else {
+    for (let i = 0; i < game.players.length; i++) {
+      const rv = kind === "play" && i > 0 ? rivals[i - 1] : null;
+      rows.push({
+        name: nameOf(i),
+        sub: kind === "2p" ? "" : i === 0 ? (profile ? lvOf(profile.xp) : "") : rv ? `Lv ${rv.level}` : "",
+        char: charOf(i),
+        score: boardScores[i] ?? 0,
+        face: (k) => (rv ? <FramedAvatar name={rv.name} frame={rv.frame} avatar={rv.avatar} size="sm" /> : <Face char={charOf(i)} uid={k} />),
+        flag: rv?.cc,
+        active: curPi === i,
+        note: kind === "play" && curPi === i && i > 0 ? u.thinking("") .replace(/\s+$/, "") : null,
+      });
+    }
+  }
 
-  /* ---------------- drawing ---------------- */
+  const n2 = bn * bn;
+  const shownCount = online ? (view?.size ?? countRef.current) : rows.length;
+  const titleLine = shownCount === 2 ? u.firstTo(bn, Math.floor(n2 / 2) + 1) : u.players(bn, shownCount);
+  const lastBy = online ? (og?.last ? og.last.seat : null) : trail ? trail.pi : null;
 
-  const modes: { id: AnyVsMode; label: string }[] = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "2p", label: t.friends },
-    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
-  ];
+  // the result on the score page
+  const winScore = over?.winner !== null && over?.winner !== undefined ? (boardScores[over.winner] ?? 0) : Math.max(0, ...boardScores);
+  const rest = over?.winner !== null && over?.winner !== undefined ? Math.max(0, ...boardScores.filter((_, i) => i !== over.winner)) : winScore;
+  let headline = "";
+  if (over) {
+    const myIdx = online ? me : 0;
+    if (over.result === "draw" || over.winner === null) headline = u.tie(winScore);
+    else if (kind !== "2p" && over.winner === myIdx) headline = u.youWin(winScore, rest);
+    else headline = u.wins(online ? nameOf(over.winner) : nameOf(over.winner), winScore, rest);
+  }
+  const myBest = Math.max(best.current[online ? me : 0] ?? 0, 0);
 
-  const turnLabel =
-    curPi < 0
-      ? "—"
-      : online
-        ? curPi === me
-          ? v.yourTurn
-          : o.theirTurn(oName(curPi))
-        : mode === "2p"
-          ? t.turnOf(nameFor(curPi))
-          : game.players[curPi]?.kind === "human"
-            ? v.yourTurn
-            : t.turnOf(nameFor(curPi));
+  let line = "";
+  let sub = "";
+  if (finding || (online && view?.status === "waiting")) {
+    line = u.finding;
+  } else if (!over && curPi >= 0) {
+    const mine = online ? curPi === me : game.players[curPi]?.kind === "human";
+    line = kind === "2p" ? t.turnOf(nameOf(curPi)) : mine ? u.yourTurn : t.turnOf(nameOf(curPi));
+    sub = [u.boxesLeft(left), lastBy !== null && lastBy !== curPi ? u.drewLast(nameOf(lastBy)) : ""].filter(Boolean).join(" · ");
+  }
 
-  const showBoard = !online || !!og;
-  /** Online plates: each player's pen stroke between two dots. */
-  const plateLine = (seat: number) => (
-    <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true">
-      <circle cx="3" cy="7" r="2.5" fill="currentColor" />
-      <circle cx="25" cy="7" r="2.5" fill="currentColor" />
-      <path d="M6 7h16" stroke={COLORS[seat % 4]} strokeWidth="3.5" strokeLinecap="round" />
-    </svg>
-  );
+  const btns: ReactNode[] = [];
+  if (over) {
+    btns.push(
+      <button key="again" type="button" className={`${s.btn} ${s.btnGo}`} onClick={again} data-wide="">
+        {online ? o.rematch : kind === "2p" ? cz.play : o.rematch}
+      </button>,
+    );
+    if (kind !== "2p")
+      btns.push(
+        <button key="new" type="button" className={s.btn} onClick={newOpponent}>
+          {u.newOpponent}
+        </button>,
+      );
+    btns.push(
+      <button key="menu" type="button" className={s.btn} onClick={toMenu}>
+        {cz.menu}
+      </button>,
+    );
+  } else if (finding || (online && view?.status === "waiting")) {
+    btns.push(
+      <button key="cancel" type="button" className={s.btn} onClick={cancelFind}>
+        {o.cancel}
+      </button>,
+    );
+  } else if (kind === "2p" && playing) {
+    btns.push(
+      <button key="undo" type="button" className={s.btn} onClick={undo} disabled={!undoStack.current.length}>
+        <Ico d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" />
+        {u.undo}
+      </button>,
+    );
+  } else if ((online && view?.status === "playing") || (kind === "play" && playing)) {
+    btns.push(
+      <button key="resign" type="button" className={`${s.btn} ${armed ? s.btnArmed : ""}`} onClick={resign}>
+        <Ico d="M5 21V4h11l-2 4 2 4H5" />
+        {armed ? `${u.resign}?` : u.resign}
+      </button>,
+    );
+  }
+
   const trailLines = trail ? trail.lines.filter((l) => bLines[l] >= 0) : [];
+  const showGrid = !online || !!og || !!view;
+  const modes = useMemo(
+    () => [
+      { id: "play", label: cz.play },
+      { id: "2p", label: u.here },
+      ...(!embedded ? [{ id: "online", label: u.online }] : []),
+    ],
+    [cz.play, u.here, u.online, embedded],
+  );
+  const youWon = !!over && over.result === "won" && kind !== "2p";
 
   return (
     <GameShell
       locale={locale}
       room={{
         id: "dotsandboxes",
-        title: gameName(ID, locale),
+        title,
         board: true,
-        options: online
-          ? undefined
-          : [
-              { label: t.grid, items: SIZES.map((n, i) => ({ id: String(n), label: `${t.sizes[i]} · ${n}×${n}` })), value: String(size), onPick: (id) => pickSize(Number(id) as Size) },
-              { label: t.playersLabel, items: COUNTS.map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id) => pickCount(Number(id)) },
-            ],
-        onPlay: online
-          ? undefined
-          : (md) => {
-              toSetup(md as AnyVsMode);
-              begin();
-            },
-        inPlay: !online && phase === "play",
-        ask: !online && phase === "setup",
+        flat: true,
+        floatBar: true,
+        hopInGame: true,
+        ask: openStart || undefined,
+        onPlay: (m) => (m === "2p" ? startFriends() : startMatch()),
+        startScreen: (api) => (
+          <DotsStart
+            api={api}
+            locale={locale}
+            title={title}
+            table={table}
+            canOnline={!embedded && table.available !== false}
+            size={size}
+            count={count}
+            onSize={pickSize}
+            onCount={pickCount}
+            onPlay={() => api.play()}
+            onFriends={() => api.goTwo?.()}
+            onJoined={() => {
+              setOver(null);
+              setFinding(null);
+              setKind("online");
+              api.close();
+            }}
+          />
+        ),
       }}
-      scene="tictactoe"
+      scene="dotsandboxes"
       modes={modes}
-      mode={mode}
-      onMode={(m) => {
-        if (online && m !== "online") table.leave();
-        if (m === "online") table.setProblem(null);
-        toSetup(m as AnyVsMode);
-      }}
-      stats={
-        online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span className={sh.turnDot} style={{ background: curPi >= 0 ? COLORS[charOf(curPi) % 4] : "var(--surface-raised)" }} />
-            {turnLabel}
-          </span>
-          {mode !== "2p" && (
-            <Stat label={`${v.wins} / ${v.losses}`}>
-              <span className={sh.score3}>
-                <b>{tally.w}</b>–<b>{tally.l}</b>
-              </span>
-            </Stat>
-          )}
-        </>
-        )
-      }
+      mode={kind}
+      onMode={(m) => (m === "2p" ? startFriends() : m === "play" ? startMatch() : undefined)}
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
-      stageRef={stage}
       end={end}
       help={t.help}
-      lesson={online ? null : (hint?.text ?? null)}
-      teach={!online ? { onClick: useTeach, disabled: !myTurn, busy: teachBusy } : null}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={COLORS} plates />
-        ) : (
-          <div className={sh.controls}>
-            <button data-newgame type="button" className={sh.btn} onClick={() => toSetup(mode)}>
-              {c.newGame}
-            </button>
-            <button type="button" className={`${sh.btn} ${fast ? s.fastOn : ""}`} aria-pressed={fast} onClick={toggleFast}>
-              <span aria-hidden="true">⏩</span> {t.fast}
-            </button>
-          </div>
-        )
-      }
-      overlay={
-        online ? (
-          end ? null : (
-            <OnlineOverlay table={table} locale={locale} game={ID} />
-          )
-        ) : null
-      }
+      teach={canTeach ? { onClick: useTeach, disabled: !myTurn, busy: teachBusy } : null}
+      overlay={online && !finding && table.phase !== "live" && !table.isQuick ? <OnlineOverlay table={table} locale={locale} game={ID} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} plates /> : undefined}
     >
-      <div className={s.wrap}>
-        <PlateStack on={table.phase === "live" && online && showBoard} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}>
-        {showBoard && !online && (
-          <div className={`${s.bars} ${nPlayers > 2 ? s.barsMany : ""}`}>
-            {Array.from({ length: nPlayers }, (_, i) => (
-              <div
-                key={i}
-                className={`${s.bar} ${curPi === i ? s.barOn : ""}`}
-                style={{ "--pc": COLORS[charOf(i) % 4] } as CSSProperties}
-              >
-                <span className={s.barAva}>
-                  <Face char={charOf(i)} />
-                </span>
-                <span className={s.barName}>{nameFor(i)}</span>
-                <b className={s.barScore}>{boardScores[i]}</b>
-              </div>
-            ))}
+      <div className={s.desk} data-kind={kind}>
+        {kind === "2p" && <HopChip className={s.hop} quiet />}
+        <div className={s.book}>
+          <div className={s.left}>
+            <span className={s.kicker}>{over ? u.finalScore : u.score}</span>
+            <h3 className={s.headline}>{over ? headline : titleLine}</h3>
+            <ol className={s.rows}>
+              {rows.map((r, i) => (
+                <li key={i} className={s.row} data-active={r.active || undefined} data-waiting={r.waiting || undefined}>
+                  {r.active && (
+                    <svg className={s.pen} viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke={COLORS[r.char % 4]} strokeWidth="2" strokeLinejoin="round" />
+                      <path d="M14 7l3 3" stroke={COLORS[r.char % 4]} strokeWidth="2" />
+                    </svg>
+                  )}
+                  <span className={s.rowFace}>{r.face?.("r") ?? <span className={s.empty} aria-hidden="true" />}</span>
+                  <span className={s.rowWho}>
+                    <span className={s.rowName}>
+                      <b>{r.name}</b>
+                      {r.flag && <img className={s.flag} src={`/flags/${r.flag.toLowerCase()}.svg`} alt={r.flag} width={18} height={13} loading="lazy" />}
+                    </span>
+                    {r.sub && <small>{r.sub}</small>}
+                    {(over && i === (online ? me : 0) && myBest >= 3 && !r.waiting) || r.note ? (
+                      <em className={s.rowNote} style={{ color: COLORS[r.char % 4] }}>
+                        {r.note ?? u.chain(myBest)}
+                      </em>
+                    ) : null}
+                  </span>
+                  <span className={s.rowScore} style={{ color: r.waiting ? "#5a6478" : COLORS[r.char % 4] }}>
+                    {r.waiting ? "?" : r.score}
+                  </span>
+                  {r.bubble && (
+                    <p className={s.bubble} role="status">
+                      {r.bubble}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {/* phones: the players as chips across the top of the pad */}
+            <div className={s.chips}>
+              {rows.map((r, i) => (
+                <div key={i} className={s.chip} data-active={r.active || undefined} style={{ ["--pc" as string]: COLORS[r.char % 4] }}>
+                  <span className={s.chipFace}>{r.face?.("c") ?? <span className={s.empty} aria-hidden="true" />}</span>
+                  <b>{r.name}</b>
+                  {r.flag && <img className={s.flag} src={`/flags/${r.flag.toLowerCase()}.svg`} alt={r.flag} width={16} height={12} loading="lazy" />}
+                  <span className={s.chipScore}>{r.waiting ? "?" : r.score}</span>
+                  {r.bubble && (
+                    <p className={s.bubble} role="status">
+                      {r.bubble}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className={s.lineBox}>
+              {line && (
+                <p className={s.line}>
+                  {line}
+                  {(finding || (online && view?.status === "waiting")) && (
+                    <i className={s.dots} aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </i>
+                  )}
+                </p>
+              )}
+              {sub && <p className={s.sub}>{sub}</p>}
+            </div>
+            <div className={s.btns}>{btns}</div>
           </div>
-        )}
-        <div
-          ref={boardRef}
-          className={`${s.board} ${myTurn ? s.boardLive : ""}`}
-          role="group"
-          aria-label={t.board}
-          tabIndex={0}
-          onKeyDown={onKey}
-          onBlur={() => setKbOn(false)}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onCancel}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse" && !pressRef.current) setPress(null);
-          }}
-        >
-          {/* the sponsor's logo in the middle of the grid, under the lines */}
-          {showBoard && (
-            <Board
-              n={bn}
-              lines={bLines}
-              boxes={bBoxes}
-              charOf={charOf}
-              trail={trailLines}
-              hint={hint && !online ? hint.line : null}
-              preview={myTurn ? press : null}
-              previewChar={myChar}
-              kb={kbOn && myTurn ? kb : null}
-              live={myTurn}
-            />
-          )}
+          <div className={s.spiral} aria-hidden="true" />
+          <div className={s.right}>
+            <div className={s.boardBox}>
+              <div
+                ref={boardRef}
+                className={`${s.board} ${myTurn ? s.boardLive : ""}`}
+                role="group"
+                aria-label={t.board}
+                tabIndex={0}
+                onKeyDown={onKey}
+                onBlur={() => setKbOn(false)}
+                onPointerDown={onDown}
+                onPointerMove={onMove}
+                onPointerUp={onUp}
+                onPointerCancel={() => {
+                  pressRef.current = null;
+                  setPress(null);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse" && !pressRef.current) setPress(null);
+                }}
+              >
+                {showGrid && (
+                  <Board
+                    n={bn}
+                    lines={bLines}
+                    boxes={bBoxes}
+                    charOf={charOf}
+                    trail={trailLines}
+                    hint={hint}
+                    preview={myTurn ? press : null}
+                    previewChar={myChar}
+                    kb={kbOn && myTurn ? kb : null}
+                    live={myTurn}
+                  />
+                )}
+              </div>
+              {youWon && <span className={s.stamp}>{u.stamp}</span>}
+            </div>
+          </div>
         </div>
-        </PlateStack>
       </div>
-      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-      <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+function Ico({ d }: { d: string }) {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
   );
 }

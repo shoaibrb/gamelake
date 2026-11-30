@@ -598,6 +598,10 @@
   .podRow[data-row="bottom"] {
     align-items: flex-start;
   }
+  /* the corner placement of the wide layout doesn't apply in a row: each seat sits against the board */
+  .pod[data-corner] {
+    align-self: auto;
+  }
   .pod[data-corner="tr"] {
     margin-left: auto;
   }

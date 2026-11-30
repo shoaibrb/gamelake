@@ -130,8 +130,8 @@ const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | "timeout"> =>
   });
 
 /** Quick match pairs players by game; a crossword race also needs the same language. Shard 0 keeps the old name. */
-const lobbyName = (game: TableGame, locale: string, shard = 0) =>
-  `${metaOf(game).byLocale ? `${game}:${locale}` : game}${shard ? `#${shard}` : ""}`;
+const lobbyName = (game: TableGame, locale: string, shard = 0, variant = "") =>
+  `${metaOf(game).byLocale ? `${game}:${locale}` : game}${variant ? `~${variant}` : ""}${shard ? `#${shard}` : ""}`;
 const shardsOf = (env: Env) => Math.max(1, Math.min(16, Math.floor(Number(env.LOBBY_SHARDS) || 1)));
 
 export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
@@ -421,7 +421,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const id = env.TABLE!.idFromName(code);
     return hint ? env.TABLE!.get(id, { locationHint: hint }) : env.TABLE!.get(id);
   };
-  const create = async (size?: number, invite?: { options: unknown }, room?: string) => {
+  const create = async (size?: number, invite?: { options: unknown }, room?: string, quickOptions?: unknown) => {
     // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables).
     // A brand-new table that doesn't answer within INIT_MS is given up on and another code (another table) is tried:
     // on 19 Nov 2026 some new tables stalled for 15 s+ and players sat on "waiting" forever. A late one just closes unused.
@@ -430,7 +430,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       const r = await withTimeout(
         newTableStub(code).fetch("https://table/init", {
           method: "POST",
-          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}), ...(room ? { room } : {}) }),
+          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : quickOptions ? { options: quickOptions } : {}), ...(room ? { room } : {}) }),
         }),
         INIT_MS,
       );
@@ -447,7 +447,12 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     return null;
   };
   const shards = shardsOf(env);
-  const lobbyAt = (k: number) => env.LOBBY!.get(env.LOBBY!.idFromName(lobbyName(game, locale, k)));
+  // a quick match with options (Dots and Boxes' grid) waits in its own queue per options and seats, so people meet only
+  // those who picked the same
+  const quickOpts = path === "match" && b.options !== undefined ? checkOptions(game, b.options) : null;
+  const variant = quickOpts ? [Number(b.size) || 0, ...Object.keys(quickOpts).sort().map((k) => `${k}=${quickOpts[k]}`)].join(",") : "";
+  if (variant && !/^[0-9a-z=,]{1,40}$/.test(variant)) return json({ error: "bad_options" }, 400);
+  const lobbyAt = (k: number) => env.LOBBY!.get(env.LOBBY!.idFromName(lobbyName(game, locale, k, variant)));
 
   if (path === "new") {
     if (b.options !== undefined && !checkOptions(game, b.options)) return json({ error: "bad_options" }, 400);
@@ -467,7 +472,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // a quick table for more than two (Ludo's Play: four seats), within the game's own seat range
     const seats = metaOf(game).seats;
     const size = Number(b.size) || 0;
-    const fresh = await create(size >= seats.min && size <= seats.max ? size : undefined);
+    const fresh = await create(size >= seats.min && size <= seats.max ? size : undefined, undefined, undefined, quickOpts ?? undefined);
     if (!fresh) return json({ error: "tables_offline" }, 503);
     const r = await lobbyAt(start).fetch("https://lobby/match", {
       method: "POST",
@@ -478,7 +483,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // player asked for real people only (the longer wait)
     if (r.ok && out.host && out.code === fresh && !b.wait && fillable(game))
       await tableStub(fresh)
-        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, queue: lobbyName(game, locale, start) }) })
+        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, queue: lobbyName(game, locale, start, variant) }) })
         .catch(() => null);
     return json(out, r.status);
   }

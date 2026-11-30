@@ -345,7 +345,8 @@ export class Table extends DurableObject<Env> {
       const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean; room?: string };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
       // a private table takes the host's choices (checked here); quick match always plays the defaults
-      const options = b.invite ? checkOptions(b.game, b.options, defaultOptions(b.game, true, b.locale)) : defaultOptions(b.game, false, b.locale);
+      // a quick table may carry the options its players picked (Dots and Boxes' grid: Play matches people who picked the same)
+      const options = b.invite || b.options !== undefined ? checkOptions(b.game, b.options ?? {}, defaultOptions(b.game, !!b.invite, b.locale)) : defaultOptions(b.game, false, b.locale);
       if (!options) return json({ error: "bad_options" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
       await this.ctx.storage.delete("tomb");

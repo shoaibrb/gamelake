@@ -685,6 +685,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
           <button
             type="button"
             className={s.barBtn}
+            data-gl-menu-btn=""
             onClick={peek.open}
             aria-label={g.menu}
             title={g.menu}

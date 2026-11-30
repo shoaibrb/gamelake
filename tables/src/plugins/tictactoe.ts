@@ -1,12 +1,13 @@
 import { botMove, empty, full, winner, type Cell } from "../../../src/games/tictactoe/engine";
 import type { TurnPlugin } from "./types";
 
-/** Seat 0 plays the bamboo X, seat 1 the rings; the seats take turns going first. */
-type S = { board: Cell[]; turn: 0 | 1; last: number | null; line: number[] | null; over: number | "draw" | null };
+/** Seat 0 chalks the X, seat 1 the O; the seats take turns going first. `{ resign: true }` (act) gives up the match:
+ *  `resigned` = that seat (the pages end the first-to-3 match there). */
+type S = { board: Cell[]; turn: 0 | 1; last: number | null; line: number[] | null; over: number | "draw" | null; resigned?: number | null };
 
 export const tictactoe: TurnPlugin<S, { i: number }> = {
   kind: "turn",
-  init: (_n, _r, round) => ({ board: empty(), turn: round % 2 === 1 ? 0 : 1, last: null, line: null, over: null }),
+  init: (_n, _r, round) => ({ board: empty(), turn: round % 2 === 1 ? 0 : 1, last: null, line: null, over: null, resigned: null }),
   turn: (s) => s.turn,
   move(s, seat, m) {
     const i = Number(m?.i);
@@ -20,7 +21,13 @@ export const tictactoe: TurnPlugin<S, { i: number }> = {
       line: w?.line ?? null,
       turn: seat === 0 ? 1 : 0,
       over: w ? seat : full(board) ? "draw" : null,
+      resigned: null,
     };
+  },
+  /** At any time: `{ resign: true }` ends it, the other seat wins. */
+  act(s, seat, d) {
+    if (s.over !== null || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    return { ...s, over: seat === 0 ? 1 : 0, resigned: seat };
   },
   bot: (s, seat, rand) => {
     if (s.over !== null || s.turn !== seat) return null;
@@ -28,5 +35,5 @@ export const tictactoe: TurnPlugin<S, { i: number }> = {
     return i >= 0 ? { i } : null;
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),
-  view: (s) => ({ board: s.board, last: s.last, line: s.line }),
+  view: (s) => ({ board: s.board, last: s.last, line: s.line, resigned: s.resigned ?? null }),
 };

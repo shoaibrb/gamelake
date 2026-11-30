@@ -1,192 +1,881 @@
-/* "Chalkboard" (Shoaib approved the "Board games part 2: own frame" canvas, 21 Nov 2026): a green slate in a wooden frame,
-   chalk lines, white X, yellow O, a chalk tray along the bottom edge. */
-.board {
+/* "Classroom chalkboard" (Shoaib approved the canvas "Tic-Tac-Toe: start, game, online and chat", 30 Nov 2026): the frame is the
+   green slate in its wooden frame; magnets for buttons (the room's floating bar, room.module.css), players chalked either side of
+   the grid (above and below it on phones), a wooden chalk tray along the bottom. Kalam for the chalk writing. */
+
+.frame {
+  --ch: #f4f1e6;
+  --yel: #f6d36b;
+  --dim: rgba(244, 241, 230, 0.74);
+  --hand: Kalam, "Patrick Hand", system-ui, sans-serif;
+  /* the frame's height: like 4 in a Row, so on a computer it ends where the covers column beside it ends */
+  --gh: calc(clamp(480px, calc(100dvh - 306px), 680px) + 65px);
+  /* the layout switches on the frame's size (a container query can't style the container itself, so not on the slate's) */
+  container: tframe / size;
   position: relative;
-  z-index: 1;
-  width: min(100%, 460px, max(300px, calc(100dvh - 380px)));
-  aspect-ratio: 1;
-  margin: 8px auto 18px;
   box-sizing: border-box;
-  border-radius: 14px;
-  border: 14px solid transparent;
+  width: 100%;
+  height: var(--gh);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 56px;
+  padding: 14px 14px 0;
+  background: linear-gradient(180deg, #b78550, #7c532d);
+  color: var(--ch);
+  font-family: var(--hand);
+}
+@media (min-width: 1100px) {
+  .frame {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px);
+  }
+}
+@media (max-width: 640px) {
+  .frame {
+    --gh: clamp(600px, calc(100svh - 170px), 800px);
+    padding: 10px 10px 0;
+    grid-template-rows: minmax(0, 1fr) 64px;
+  }
+}
+:global(html.gl-full) [data-room-table] .frame {
+  --gh: var(--room-h, 100dvh);
+}
+
+/* the chalk grain on every chalked line and mark: one fixed tiled picture as a mask (cheap on phones) */
+.chalk {
+  -webkit-mask-image: url("/tictactoe/chalk.png");
+  mask-image: url("/tictactoe/chalk.png");
+  -webkit-mask-size: 80px;
+  mask-size: 80px;
+}
+
+.slate {
+  container: slate / size;
+  position: relative;
+  min-height: 0;
+  border-radius: 6px;
   background:
     radial-gradient(ellipse 40% 9% at 30% 74%, rgba(255, 255, 255, 0.05), transparent 70%),
     radial-gradient(ellipse 38% 8% at 70% 26%, rgba(255, 255, 255, 0.045), transparent 70%),
-    radial-gradient(circle at 50% 45%, #3f5f4c, #243b2f 75%) padding-box,
-    linear-gradient(180deg, #b78550, #7c532d) border-box;
+    radial-gradient(circle at 50% 45%, #3f5f4c, #243b2f 75%);
   box-shadow:
     inset 0 0 0 2px rgba(0, 0, 0, 0.25),
-    inset 0 0 40px rgba(0, 0, 0, 0.35),
-    0 18px 34px rgba(30, 14, 4, 0.5);
+    inset 0 0 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  /* phones (and narrow frames): them, the round, the grid, you, whose turn */
+  display: grid;
+  --bs: clamp(200px, min(calc(100cqw - 40px), calc(100cqh - 330px)), 420px);
+  grid-template-columns: minmax(0, 1fr);
+  /* the board's own track is auto: --bs holds container units, which resolve against the slate only on its children */
+  grid-template-rows: auto auto auto auto auto;
+  grid-template-areas: "them" "label" "board" "me" "line";
+  align-content: center;
+  justify-items: center;
+  row-gap: 14px;
+  padding: 72px 18px 14px;
 }
-/* the chalk tray: a stick of white and one of yellow on the frame's bottom edge */
-.board::after {
-  content: "";
+@container tframe (min-width: 648px) and (min-aspect-ratio: 11/10) {
+  .slate {
+    --bs: clamp(220px, min(calc(100cqh - 190px), calc(100cqw - 520px)), 440px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: ". label ." "me board them" ". line .";
+    row-gap: 20px;
+    column-gap: 36px;
+    padding: 60px 40px 24px;
+    align-items: start;
+  }
+}
+/* Hops (Friends here: the hint) beside the Menu magnet */
+.hop {
   position: absolute;
-  bottom: -11px;
-  right: 14%;
-  width: 26%;
-  height: 7px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #fbf8ef 0 52%, transparent 52% 60%, #f6d36b 60%);
+  top: 16px;
+  left: 78px;
+  z-index: 6;
+}
+@media (max-width: 640px) {
+  .hop {
+    left: 66px;
+    top: 14px;
+  }
+}
+
+.label {
+  grid-area: label;
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--dim);
+  font: 700 19px/1.2 var(--hand);
+  text-align: center;
+}
+
+/* ---------- a player chalked on the board ---------- */
+.seat {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.seat[data-side="them"] {
+  grid-area: them;
+}
+.seat[data-side="me"] {
+  grid-area: me;
+}
+.seatMark {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+.seatMark > .mark {
+  width: 100%;
+  height: 100%;
+}
+.circle {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
   pointer-events: none;
 }
-/* The cells and the chalk lines share this box, so they line up at any size (the board's old % padding was measured
-   against the PARENT's width: in full screen the room is wide, the cells shrank to the middle and the lines didn't). */
+.clock {
+  position: absolute;
+  top: -10px;
+  left: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 2px var(--ch);
+  color: var(--ch);
+  font: 700 14px/1.5 var(--hand);
+  white-space: nowrap;
+}
+.seatWho {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.seatName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.seatName b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 24px/1.1 var(--hand);
+  color: var(--ch);
+}
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.flag {
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.seatSub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+  font: 700 16px/1.2 var(--hand);
+}
+.seatSub[data-line="x"] {
+  color: var(--ch);
+}
+.seatSub[data-line="o"] {
+  color: var(--yel);
+}
+.seatWins {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 48px;
+}
+.seatWins > span {
+  color: var(--dim);
+  font: 700 12px var(--hand);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tally {
+  display: block;
+  min-height: 27px;
+}
+.letter {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #c8f53b;
+  box-shadow: 0 0 0 2.5px var(--ch);
+  color: #1f2a24;
+  font: 700 14px var(--hand);
+}
+.letter[data-o] {
+  background: var(--yel);
+}
+.bubble {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 70px;
+  z-index: 4;
+  margin: 0;
+  max-width: 220px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #fbf6d8;
+  color: #2a2a2a;
+  font: 700 15px/1.25 var(--hand);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-2deg);
+}
+/* wide frames: the players stand either side of the grid, their mark big over their name */
+@container tframe (min-width: 648px) and (min-aspect-ratio: 11/10) {
+  .seat {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    row-gap: 8px;
+    max-width: 220px;
+  }
+  .seat[data-side="them"] {
+    justify-items: end;
+    justify-self: end;
+    text-align: right;
+  }
+  .seat[data-side="me"] {
+    justify-self: start;
+  }
+  .seatMark {
+    width: 86px;
+    height: 86px;
+  }
+  .seat[data-side="them"] .seatName {
+    flex-direction: row-reverse;
+  }
+  .seatName b {
+    font-size: 30px;
+  }
+  .seatSub {
+    font-size: 17px;
+  }
+  .seatWins {
+    align-items: flex-start;
+    margin-top: 6px;
+  }
+  .seat[data-side="them"] .seatWins {
+    align-items: flex-end;
+  }
+  .clock {
+    left: auto;
+    right: -14px;
+  }
+  .bubble {
+    left: 0;
+    top: calc(100% + 6px);
+  }
+  .seat[data-side="them"] .bubble {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* ---------- the grid ---------- */
+.board {
+  grid-area: board;
+  position: relative;
+  width: var(--bs);
+  height: var(--bs);
+}
 .cells {
   position: absolute;
-  inset: 11%;
+  inset: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 .grid {
   position: absolute;
-  inset: -4%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
   pointer-events: none;
 }
-/* the chalk grain on the lines and marks: one fixed tiled picture as a mask (cheap on phones, unlike a noise filter) */
-.grid,
-.mark {
-  -webkit-mask-image: url("/tictactoe/chalk.png");
-  mask-image: url("/tictactoe/chalk.png");
-  -webkit-mask-size: 80px;
-  mask-size: 80px;
-}
-.groove {
-  position: absolute;
-  border-radius: 999px;
-  background: #f3f0e6;
-  opacity: 0.92;
-}
-.groove.v {
-  top: 2%;
-  bottom: 2%;
-  width: 2.4%;
-  margin-left: -1.2%;
-  transform: rotate(0.6deg);
-}
-.groove.h {
-  left: 2%;
-  right: 2%;
-  height: 2.4%;
-  margin-top: -1.2%;
-  transform: rotate(-0.5deg);
-}
-
 .cell {
   position: relative;
   z-index: 1;
+  display: grid;
+  place-items: center;
   min-width: 0;
   min-height: 0;
   padding: 0;
-  display: grid;
-  place-items: center;
   border: 0;
-  background: transparent;
+  background: none;
   cursor: pointer;
-  border-radius: 14px;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-/* Pieces are taken out of layout so they can never stretch their row. */
-.mark {
-  position: absolute;
-  top: 10%;
-  left: 10%;
-  width: 80% !important;
-  height: 80% !important;
 }
 .cell:disabled {
   cursor: default;
 }
 .cell:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
 }
 .cell:focus-visible {
-  outline: 3px solid var(--splash);
-  outline-offset: -6px;
+  outline: 3px dashed var(--yel);
+  outline-offset: -10px;
 }
+.cell > .mark {
+  width: 78%;
+  height: 78%;
+}
+.mark {
+  display: block;
+  overflow: visible;
+}
+/* a new mark is chalked in, stroke by stroke */
 .stroke {
   stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: chalkStroke 0.13s ease-out both;
+  stroke-dashoffset: 1;
+  animation: chalkIn 0.22s ease-out forwards;
 }
 .stroke2 {
-  animation-delay: 0.12s;
+  animation-delay: 0.16s;
 }
 .ring {
-  animation-duration: 0.24s;
+  animation-duration: 0.36s;
 }
-.winCell {
-  background: radial-gradient(circle, rgba(233, 196, 106, 0.35), rgba(233, 196, 106, 0) 70%);
-  animation: glow 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes chalkStroke {
-  from {
-    stroke-dashoffset: 1;
-  }
+@keyframes chalkIn {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes glow {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.05);
-  }
-}
-@media (max-width: 640px) {
-  .board {
-    width: min(100%, max(300px, calc(100dvh - 400px)));
-  }
-}
-:global(html.gl-full) [data-room-table] .board {
-  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 56px));
-}
-
-/* "Teach me": the square Hops suggests gets a dashed gold chalk ring, the marks that explain it a fainter one */
-.teachGo::after,
-.teachSrc::after {
-  content: "";
-  position: absolute;
-  inset: 10%;
+.hint {
+  width: 76%;
+  height: 76%;
+  box-sizing: border-box;
   border-radius: 50%;
+  border: 3px dashed var(--yel);
+  opacity: 0.85;
+  animation: hintPulse 1.4s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.winLine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-.teachGo::after {
-  border: 4px dashed #e9c46a;
-  background: rgba(233, 196, 106, 0.12);
-  animation: teachPulse 0.9s ease-in-out infinite alternate;
+.winLine path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chalkIn 0.45s 0.15s ease-out forwards;
 }
-.teachSrc::after {
-  border: 3px dashed rgba(233, 196, 106, 0.55);
+.turnLine {
+  grid-area: line;
+  margin: 0;
+  min-height: 1.3em;
+  color: var(--ch);
+  font: 700 26px/1.2 var(--hand);
+  text-align: center;
 }
-@keyframes teachPulse {
-  to {
-    opacity: 0.55;
-  }
+.turnLine[data-o] {
+  color: var(--yel);
 }
 @media (prefers-reduced-motion: reduce) {
-  .teachGo::after,
-  .winCell {
+  .stroke,
+  .winLine path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hint {
     animation: none;
   }
 }
-/* online: the players' plates above and below the chalkboard */
-.plates {
-  --plates-w: 520px;
+
+/* ---------- finding an opponent / opponent found: a note chalked in a box over the grid ---------- */
+.note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: min(380px, calc(100% - 40px));
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2.5px solid rgba(244, 241, 230, 0.78);
+  background: rgba(24, 38, 30, 0.94);
+  text-align: center;
 }
-.board.withPlates {
-  width: min(100%, 460px, max(300px, calc(100dvh - 380px)));
+.noteTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 27px/1.15 var(--hand);
 }
-:global(html.gl-full) [data-room-table] .board.withPlates {
-  width: min(calc(var(--room-w, 480px) - 40px), calc(var(--room-h, 640px) - 200px), 640px);
+.note small {
+  color: var(--dim);
+  font: 700 16px/1.3 var(--hand);
 }
-/* online: the chalk tray would lie over your plate */
-.board.withPlates::after {
+.noteGo {
+  color: var(--yel);
+  font: 700 20px var(--hand);
+  font-style: normal;
+}
+.noteBtn {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 2.5px rgba(244, 241, 230, 0.8);
+  color: var(--ch);
+  font: 800 15px var(--font-sans);
+  cursor: pointer;
+}
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 4px;
+}
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ch);
+  animation: dot 1.2s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* ---------- the chalk tray along the bottom ---------- */
+.tray {
+  position: relative;
+  margin: 0 -14px;
+  box-sizing: border-box;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #c99a63 0, #a3743f 18%, #7c532d);
+  box-shadow:
+    0 -3px 0 #d9ad74 inset,
+    0 -6px 14px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 640px) {
+  .tray {
+    margin: 0 -10px;
+    padding: 0 16px;
+  }
+}
+.sticks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stick {
+  display: block;
+  width: 62px;
+  height: 11px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fff, #fbf8ef);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.stickO {
+  background: linear-gradient(180deg, #fff, var(--yel));
+}
+.stick[data-up] {
+  transform: translateY(-9px) rotate(-6deg);
+  filter: drop-shadow(0 0 6px #fbf8ef);
+}
+.stickO[data-up] {
+  filter: drop-shadow(0 0 6px var(--yel));
+}
+.trayActs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trayBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(30, 16, 6, 0.4);
+  box-shadow: inset 0 0 0 1.5px rgba(246, 234, 211, 0.6);
+  color: #f6ead3;
+  font: 800 15px var(--font-sans);
+  cursor: pointer;
+}
+.trayBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.trayGo {
+  background: var(--yel);
+  box-shadow: 0 2px 0 #b8902e;
+  color: #2a1a0e;
+}
+.trayArmed {
+  background: #f6ead3;
+  color: #2a1a0e;
+}
+.trayNote {
+  color: #fdf3df;
+  font: 700 15px var(--font-sans);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- the start screen ---------- */
+.start {
+  container: tstart / size;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 56px;
+  padding: 14px 14px 0;
+  background: linear-gradient(180deg, #b78550, #7c532d);
+  color: #f4f1e6;
+  font-family: Kalam, "Patrick Hand", system-ui, sans-serif;
+  --ch: #f4f1e6;
+  --yel: #f6d36b;
+  --dim: rgba(244, 241, 230, 0.74);
+  --hand: Kalam, "Patrick Hand", system-ui, sans-serif;
+}
+.startSlate {
+  container: startslate / size;
+  position: relative;
+  min-height: 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 40% 9% at 30% 74%, rgba(255, 255, 255, 0.05), transparent 70%),
+    radial-gradient(circle at 50% 45%, #3f5f4c, #243b2f 75%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.25),
+    inset 0 0 40px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+  /* phones: the name, the grid, Play, the friend code, Friends here */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "grid" "play" "more";
+  align-content: center;
+  justify-items: center;
+  row-gap: 16px;
+  padding: 64px 16px 16px;
+}
+@container tstart (min-width: 668px) and (min-aspect-ratio: 6/5) {
+  .startSlate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "grid head" "grid play" "grid more";
+    align-content: center;
+    justify-items: start;
+    column-gap: 48px;
+    row-gap: 18px;
+    padding: 40px 48px;
+  }
+}
+.startTools {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+}
+.startGrid {
+  grid-area: grid;
+  position: relative;
+  width: clamp(200px, min(70cqw, 34cqh), 300px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@container tstart (min-width: 668px) and (min-aspect-ratio: 6/5) {
+  .startGrid {
+    justify-self: end;
+    align-self: center;
+    width: clamp(220px, min(40cqw, 64cqh), 360px);
+  }
+}
+.startCell {
+  display: grid;
+  place-items: center;
+}
+.startCell > .mark {
+  width: 78%;
+  height: 78%;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 440px;
+}
+.startTitle {
+  margin: 0;
+  color: var(--ch);
+  font: 700 clamp(40px, 7.4cqw, 76px) / 1 var(--hand);
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+.underline {
+  width: min(330px, 80%);
+  height: 16px;
+}
+.startTag {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font: 700 20px/1.4 var(--hand);
+  white-space: pre-line;
+}
+.startTag[data-short],
+.codeBtn [data-short],
+.friendsHere [data-short] {
   display: none;
+}
+@media (max-width: 640px) {
+  .startTag[data-long],
+  .codeBtn [data-long],
+  .friendsHere [data-long] {
+    display: none;
+  }
+  .startTag[data-short],
+  .codeBtn [data-short],
+  .friendsHere [data-short] {
+    display: inline;
+  }
+  .startTag {
+    font-size: 17px;
+    text-align: center;
+  }
+  .startHead {
+    align-items: center;
+  }
+}
+.startPlay {
+  grid-area: play;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+@container tstart (min-width: 668px) and (min-aspect-ratio: 6/5) {
+  .startPlay {
+    align-items: flex-start;
+  }
+}
+.startPlay small {
+  color: var(--dim);
+  font: 700 18px var(--hand);
+}
+.bigPlay {
+  min-height: 72px;
+  padding: 0 48px 4px;
+  border: 0;
+  border-radius: 22px 30px 24px 28px;
+  background: var(--yel);
+  color: #22301f;
+  font: 700 42px var(--hand);
+  box-shadow:
+    0 5px 0 #b8902e,
+    0 12px 22px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+}
+.bigPlay:active {
+  transform: rotate(-1.5deg) translateY(3px);
+  box-shadow:
+    0 2px 0 #b8902e,
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+.startMore {
+  grid-area: more;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(440px, 100%);
+}
+.codeBox {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 16px 20px 14px 18px;
+  border: 2.5px dashed rgba(244, 241, 230, 0.7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+.codeHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.codeLabel {
+  color: var(--dim);
+  font: 700 13px var(--hand);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.code {
+  color: var(--ch);
+  font: 700 34px/1 var(--hand);
+  letter-spacing: 0.08em;
+}
+.codeJoined {
+  color: var(--yel);
+  font: 700 24px/1.1 var(--hand);
+}
+.codeNote {
+  color: var(--dim);
+  font: 700 16px/1.3 var(--hand);
+}
+.codeBtns {
+  display: flex;
+  gap: 8px;
+}
+.codeBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px 16px 11px 15px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 2px rgba(244, 241, 230, 0.75);
+  color: var(--ch);
+  font: 700 18px var(--hand);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.codeBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.codeSend {
+  background: var(--yel);
+  box-shadow: 0 3px 0 #b8902e;
+  color: #22301f;
+}
+.codeSub {
+  grid-column: 1 / -1;
+  color: var(--dim);
+  font: 700 14px var(--hand);
+}
+@media (max-width: 640px) {
+  .codeBtn {
+    padding: 0 10px;
+    font-size: 17px;
+  }
+  .code {
+    font-size: 30px;
+  }
+}
+.friendsHere {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ch);
+  font: 700 20px var(--hand);
+  text-align: left;
+  cursor: pointer;
+}
+.friendsHere:hover span {
+  text-decoration: underline;
+}
+
+/* the magnets on the start screen (the game's own ones are the room's floating bar, styled in room.module.css) */
+.mag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #1f2a24;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    0 6px 10px rgba(0, 0, 0, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+.magBlue {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #5aa6e8 38%, #5aa6e8 70%);
+}
+.magYellow {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #f6d36b 38%, #f6d36b 70%);
+}
+.magWhite {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #f4f1e6 38%, #f4f1e6 70%);
+}
+@media (max-width: 640px) {
+  .start {
+    padding: 10px 10px 0;
+    grid-template-rows: minmax(0, 1fr) 64px;
+  }
+  .startTools {
+    top: 12px;
+    right: 12px;
+    gap: 10px;
+  }
+  .mag {
+    width: 44px;
+    height: 44px;
+  }
+  .start .tray {
+    margin: 0 -10px;
+  }
 }

@@ -412,7 +412,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   );
 
   /** `size`: a quick table for more than two (Ludo's Play looks for three others); fillers take the seats nobody comes for. */
-  const quickMatch = useCallback((realOnly = false, size?: number) => sitDown("match", size, undefined, realOnly), [sitDown]);
+  const quickMatch = useCallback((realOnly = false, size?: number, options?: TableOptions) => sitDown("match", size, options, realOnly), [sitDown]);
   /** After a real-players-only quick match found nobody: play Hops instead. */
   const playHopsInstead = useCallback(() => {
     setWaitedOut(false);

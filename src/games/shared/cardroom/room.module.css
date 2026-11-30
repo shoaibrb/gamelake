@@ -750,24 +750,37 @@
 .rail[data-flat] > .chatSlot {
   margin-left: 0;
 }
-/* a phone at an online table: the bar's buttons (score, reactions, chat, table, sound, full screen) take a row of their
-   own under the game's name, so the name never gets squeezed */
+/* a phone at an online table: ONE row (Shoaib, 30 Nov 2026: two rows ate the board's room): Menu and the name, which
+   gives way, then the round buttons; Hops (no help in a match) and the score pill (the plates show it) step out */
 @media (max-width: 640px) {
   .bar:has(.online > *) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "brand"
-      "tools"
-      "stats"
-      "acts";
-  }
-  .bar:has(.online > *) .tools {
-    justify-content: flex-end;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand tools";
     gap: 6px;
   }
-  .bar:has(.online > *) .stats:empty,
-  .bar:has(.online > *) .acts:empty {
+  .bar:has(.online > *) .tools {
+    gap: 5px;
+  }
+  .bar:has(.online > *) .stats,
+  .bar:has(.online > *) .acts,
+  .bar:has(.online > *) .hop,
+  .bar:has(.online > *) :global([data-bar-score]) {
     display: none;
+  }
+  .bar:has(.online > *) .tool,
+  .bar:has(.online > *) .online :global([class*="barTool"]) {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+  .bar:has(.online > *) .titles {
+    min-width: 0;
+  }
+  .bar:has(.online > *) .title,
+  .bar:has(.online > *) .mode {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -991,4 +1004,132 @@
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas: "brand stats tools";
   }
+}
+
+/* Tic-Tac-Toe's buttons are magnets stuck on the slate (its approved canvas, 30 Nov 2026): Menu red, sound blue, the eye green,
+   full screen yellow, the table's emotes and chat white; they sit inside the wooden frame's edge */
+.room[data-room="tictactoe"] > .bar[data-float] {
+  padding: 28px 30px;
+}
+.room[data-room="tictactoe"] > .bar[data-float] .tool,
+.room[data-room="tictactoe"] > .bar[data-float] .online :global([class*="barTool"]) {
+  border: 0;
+  color: #1f2a24;
+  background: radial-gradient(circle at 38% 32%, #fff 0, #f4f1e6 38%, #f4f1e6 70%);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    0 6px 10px rgba(0, 0, 0, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.room[data-room="tictactoe"] > .bar[data-float] .brand .tool {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #e8574a 38%, #e8574a 70%);
+}
+.room[data-room="tictactoe"] > .bar[data-float] .tools > div > .tool {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #5aa6e8 38%, #5aa6e8 70%);
+}
+.room[data-room="tictactoe"] > .bar[data-float] .tools > :global(.gl-dnd-eye) {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #7fcf86 38%, #7fcf86 70%);
+}
+.room[data-room="tictactoe"] > .bar[data-float] .fullBtn {
+  color: #1f2a24;
+  background: radial-gradient(circle at 38% 32%, #fff 0, #f6d36b 38%, #f6d36b 70%);
+}
+.room[data-room="tictactoe"] > .bar[data-float] .online :global([class*="barTool"][data-on]) {
+  background: radial-gradient(circle at 38% 32%, #fff 0, #f6d36b 38%, #f6d36b 70%);
+}
+@media (max-width: 640px) {
+  .room[data-room="tictactoe"] > .bar[data-float],
+  .room[data-room="tictactoe"] > .bar[data-float]:has(.online > *) {
+    padding: 20px 22px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand tools";
+  }
+  .room[data-room="tictactoe"] > .bar[data-float] .tool,
+  .room[data-room="tictactoe"] > .bar[data-float] .online :global([class*="barTool"]) {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+}
+/* its chat: notes on a cork board beside the slate, in the frame's wood */
+.room[data-room="tictactoe"] .chatSlot {
+  --surface-raised: linear-gradient(180deg, #c89a62, #a5743e);
+  --surface: #fffaf0;
+  --ink: #2a1a0e;
+  --ink-muted: #5a4024;
+  --accent: #2f4a3b;
+  --line: rgba(42, 26, 14, 0.25);
+  background: linear-gradient(180deg, #c89a62, #a5743e);
+}
+.room[data-room="tictactoe"] .chatSlot > * {
+  border-left: 0;
+}
+
+/* Dots and Boxes' buttons are paper index tabs sticking up from the notebook's top edge (its approved canvas, 30 Nov 2026):
+   Menu yellow, sound blue, the eye green, full screen pink, the table's emotes and chat white */
+.room[data-room="dotsandboxes"] > .bar[data-float] {
+  padding: 16px 38px 0;
+  align-items: end;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .tools,
+.room[data-room="dotsandboxes"] > .bar[data-float] .brand {
+  gap: 6px;
+  align-items: end;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .tool,
+.room[data-room="dotsandboxes"] > .bar[data-float] .online :global([class*="barTool"]) {
+  width: 50px;
+  min-width: 50px;
+  height: 40px;
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  color: #1f2a44;
+  background: #fbf7ec;
+  box-shadow:
+    inset 0 -6px 6px -4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .brand .tool {
+  background: #ffd84d;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .tools > div > .tool {
+  background: #c9d6ff;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .tools > :global(.gl-dnd-eye) {
+  background: #cdeed7;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .fullBtn {
+  color: #1f2a44;
+  background: #ffd2cc;
+}
+.room[data-room="dotsandboxes"] > .bar[data-float] .online :global([class*="barTool"][data-on]) {
+  background: #ffe24a;
+}
+@media (max-width: 640px) {
+  .room[data-room="dotsandboxes"] > .bar[data-float],
+  .room[data-room="dotsandboxes"] > .bar[data-float]:has(.online > *) {
+    padding: 28px 18px 0;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand tools";
+  }
+  .room[data-room="dotsandboxes"] > .bar[data-float] .tool,
+  .room[data-room="dotsandboxes"] > .bar[data-float] .online :global([class*="barTool"]) {
+    width: 44px;
+    min-width: 44px;
+    height: 42px;
+  }
+}
+/* its chat: sticky notes on the desk beside the notebook */
+.room[data-room="dotsandboxes"] .chatSlot {
+  --surface-raised: #fff4a8;
+  --surface: #fffdf6;
+  --ink: #1f2a44;
+  --ink-muted: #55607a;
+  --accent: #2c4fb8;
+  --line: rgba(31, 42, 68, 0.2);
+  background: #1c2645;
+}
+.room[data-room="dotsandboxes"] .chatSlot > * {
+  border-left: 0;
 }

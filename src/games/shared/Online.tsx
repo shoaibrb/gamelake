@@ -896,7 +896,6 @@ export function OnlineBar({
         )}
         <EmotePicker table={table} locale={locale} className={o.barTool} down />
         {v.chat && !ownChat && <TableChat table={table} locale={locale} colors={colors} slot={slots?.chat} bar={o.barTool} />}
-        <TableMenu table={table} locale={locale} className={o.barTool} people={hostMatters && isHost ? people : []} startNext={isHost && v.status === "over" && v.size > 2} />
       </>
     );
     const strip = (
@@ -916,6 +915,7 @@ export function OnlineBar({
     );
     return (
       <>
+        <TableMenu table={table} locale={locale} people={hostMatters && isHost ? people : []} startNext={isHost && v.status === "over" && v.size > 2} />
         {slots?.tools ? createPortal(tools, slots.tools) : <div className={o.actions}>{tools}</div>}
         {(notes.length > 0 || (hasOptions && v.status === "over" && v.invite)) && <div className={`${o.bar} ${o.plateStrip}`} data-ol="strip">{strip}</div>}
       </>
@@ -993,52 +993,58 @@ export function OnlineBar({
   );
 }
 
-/** The table's menu (⋯ in a frame's bar): hand the host role on, start the next game, leave. */
-function TableMenu({ table, locale, className, people, startNext }: { table: TableApi; locale: Locale; className: string; people: number[]; startNext: boolean }) {
+/** The table's menu, opened from the frame's own Menu button while a table is live (Shoaib, 30 Nov 2026: no ⋯ button in the
+ *  bar). A frame marks its Menu button `data-gl-menu-btn`; while this is mounted a tap on it opens Leave (and, for the host,
+ *  start the next game and hand the host role on) in a list under the button, instead of the frame's start card. */
+function TableMenu({ table, locale, people, startNext }: { table: TableApi; locale: Locale; people: number[]; startNext: boolean }) {
   const t = onlineStrings[locale];
   const v = table.view;
-  const [open, setOpen] = useState(false);
+  const [at, setAt] = useState<HTMLElement | null>(null);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const off = (e: PointerEvent) => {
-      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    const click = (e: MouseEvent) => {
+      const btn = (e.target as Element | null)?.closest?.("[data-gl-menu-btn]") as HTMLElement | null;
+      if (!btn || !btn.parentElement) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setAt((cur) => (cur ? null : btn.parentElement));
     };
-    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("click", click, true);
+    return () => document.removeEventListener("click", click, true);
+  }, []);
+  useEffect(() => {
+    if (!at) return;
+    const off = (e: PointerEvent) => {
+      const el = e.target as Node;
+      if (!box.current?.contains(el) && !(el instanceof Element && el.closest("[data-gl-menu-btn]"))) setAt(null);
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setAt(null);
     document.addEventListener("pointerdown", off);
     document.addEventListener("keydown", key);
     return () => {
       document.removeEventListener("pointerdown", off);
       document.removeEventListener("keydown", key);
     };
-  }, [open]);
-  if (!v) return null;
-  return (
-    <div className={o.emoteBox} ref={box}>
-      <button type="button" className={className} aria-label={t.tableScore} title={t.tableScore} aria-expanded={open} data-on={open ? "" : undefined} onClick={() => setOpen((x) => !x)}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-          <path d="M5 12h.01M12 12h.01M19 12h.01" />
-        </svg>
-      </button>
-      {open && (
-        <div className={o.tableMenu} role="menu">
-          {startNext && (
-            <button type="button" role="menuitem" onClick={() => (setOpen(false), table.start())}>
-              {t.startNext}
-            </button>
-          )}
-          {people.length > 0 && <span className={o.menuLabel}>{t.makeHost}</span>}
-          {people.map((i) => (
-            <button key={i} type="button" role="menuitem" aria-label={t.makeHostOf(v.seats[i]?.name ?? "")} onClick={() => (setOpen(false), table.makeHost(i))}>
-              {v.seats[i]?.name}
-            </button>
-          ))}
-          <button type="button" role="menuitem" className={o.menuLeave} onClick={table.leave}>
-            {t.leave}
-          </button>
-        </div>
+  }, [at]);
+  if (!v || !at) return null;
+  return createPortal(
+    <div className={`${o.tableMenu} ${o.menuUnder}`} role="menu" ref={box}>
+      {startNext && (
+        <button type="button" role="menuitem" onClick={() => (setAt(null), table.start())}>
+          {t.startNext}
+        </button>
       )}
-    </div>
+      {people.length > 0 && <span className={o.menuLabel}>{t.makeHost}</span>}
+      {people.map((i) => (
+        <button key={i} type="button" role="menuitem" aria-label={t.makeHostOf(v.seats[i]?.name ?? "")} onClick={() => (setAt(null), table.makeHost(i))}>
+          {v.seats[i]?.name}
+        </button>
+      ))}
+      <button type="button" role="menuitem" className={startNext || people.length > 0 ? o.menuLeave : undefined} onClick={() => (setAt(null), table.leave())}>
+        {t.leave}
+      </button>
+    </div>,
+    at,
   );
 }
 

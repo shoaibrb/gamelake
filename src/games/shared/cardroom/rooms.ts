@@ -216,15 +216,14 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#6a4a30", "#2a1c12"],
     theme: { bar: ["#2c2f33", "#1b1d20"], line: "#c98a55", ink: "#f1ece4", muted: "#c4beb4", card: ["#2c2f33", "#1b1d20"], serif: 'Cinzel, Georgia, serif', font: "/fonts/boardroom.css" },
   },
+  // Dots and Boxes and Tic-Tac-Toe (30 Nov 2026 redesigns): no music, their own quiet sounds
   dotsandboxes: {
-    felt: ["#b98a5c", "#6e4a2c"],
+    felt: ["#2f3d6b", "#141b33"],
     theme: { bar: ["#243156", "#18223f"], line: "#ffd84d", ink: "#f5f1e6", muted: "#c6cde0", card: ["#243156", "#18223f"], serif: 'Fraunces, Georgia, serif', font: "/fonts/letterpress.css" },
-    tune: { key: 53, prog: [[0, "maj7"], [9, "m7"], [5, "maj7"], [7, "sus"]], bpm: 84, meter: 4, comp: "ep", pat: "arp", bass: "pluck", groove: "brush", lead: "whistle", scale: MAJOR, seed: 401, busy: 0.4, gain: 1.3 },
   },
   tictactoe: {
     felt: ["#9c7650", "#4e3420"],
     theme: { bar: ["#3a2a1e", "#271b12"], line: "#e9c46a", ink: "#f4efe2", muted: "#cfc4b0", card: ["#3a2a1e", "#271b12"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
-    tune: { key: 55, prog: [[0, "maj"], [5, "maj"], [9, "min"], [7, "7"]], bpm: 112, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 409, busy: 0.5, gain: 1.8 },
   },
   // dice and party games (Shoaib approved the "Dice and party games: own frame" canvas, 21 Nov 2026; Bingo = option A "Seaside Pier")
   yatzy: {

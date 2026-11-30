@@ -45,9 +45,9 @@ function Glyph({ char }: { char: number }) {
 }
 
 /** A player's round badge (bars, setup, end of the board). */
-export const Face = memo(function Face({ char }: { char: number }) {
+export const Face = memo(function Face({ char, uid = "" }: { char: number; uid?: string }) {
   const c = char % 4;
-  const id = `gl-db-f${c}`;
+  const id = `gl-db-f${c}${uid}`;
   return (
     <svg viewBox="-20 -20 40 40" width="100%" height="100%" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
       <defs>

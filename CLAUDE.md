@@ -550,6 +550,31 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   no SeatPlates), then the turn line and Undo / New game (online: Resign; the plugin takes `act {resign: true}`). Undo never on Hard.
   No music (no `tune`, no gameMusic entry), no confetti or fireworks, its own soft sounds `audio.ts` (`c4Sfx`; a loss is two settling
   notes, never `boom`); `useOnlineRound` takes `sounds` for that. Tests `/home/claude/t/c4/play.py pc|ph|pcfull|phfull`, `net.py`.
+- Tic-Tac-Toe (30 Nov 2026, Shoaib approved the canvas "Tic-Tac-Toe: start, game, online and chat"; built exactly as drawn): the frame
+  IS the green slate in a wooden frame, room `flat` + `floatBar` + `hopInGame`; the bar's buttons are magnets (room.module.css
+  `[data-room="tictactoe"]`: Menu red, sound blue, eye green, full yellow). Own start screen `TttStart.tsx` (preview grid, yellow Play,
+  the friend code, Friends here), players chalked either side of the grid (above/below on phones) with tally marks, the chalk tray
+  holds the sticks (the lifted one = whose turn) and the round's button. Matches are first to 3 rounds (`TO_WIN`); online each round
+  is a table round and the page keeps the match score (`useOnlineRound` `setEnd` only at match end). Play = quick match (persona
+  filler) or a local persona; Friends here = 2 on one device with Undo and Hops' hint. Own quiet sounds `audio.ts` (`tttSfx`), no
+  confetti, no music. Plugin takes `act {resign: true}`. Layout switches on the FRAME's size (`container: tframe`): a container query
+  never styles the container itself, and container units in a custom property resolve where it's USED (so grid tracks are `auto`
+  and the board sizes itself from `--bs`).
+- Dots and Boxes (30 Nov 2026, Shoaib approved the canvas "Dots and Boxes: start, game, online and chat"): an open spiral notebook on a
+  navy desk, left page the handwritten score table (highlighter on whose turn, pen, Caveat from `/fonts/velvet.css`), right page the
+  graph paper; phones a top-bound pad with player chips. Buttons are paper index tabs (room.module.css `[data-room="dotsandboxes"]`).
+  Own start screen `DotsStart.tsx` (Grid 3/5/7 and Players 2–4 ticked like a form, Play, friend code, Friends here). No difficulty:
+  Play = `quickMatch(false, players, {size})` (fillers fill the seats) or local personas without a table server; Friends here = 2–4
+  on one device with Undo and Hops' hint. The end is written on the score page (Final score, WIN stamp, Rematch / New opponent /
+  Menu), no end card. Quiet sounds `audio.ts` (`dbSfx`), no music, no fireworks. Option `size` on the table (`dotsandboxes` meta).
+- Friend code on the start screen (30 Nov 2026, Shoaib: "like couple games"): `useFriendCode` (`src/games/shared/friendCode.ts`, words
+  `FRIEND_WORDS` 12 locales) makes a private table as the start screen shows (not for crawlers, not when the page came from a
+  `?table=`/`?play=` link), sends option changes to it, remakes it when the seat count changes, after 50 min or when it closes, and
+  calls `onJoined` when the friend sits; Play / Friends here / leaving the screen drops it.
+- Quick match with options: `quickMatch(realOnly, size, options)`; functions/rt keeps a separate lobby queue per seats+options
+  (`lobbyName(..., variant)`), so a 3×3 player never meets a 7×7 one. The table's `/init` takes options for quick tables too.
+- The table menu (Leave, Start next, Make host) opens under the frame's own Menu button (`[data-gl-menu-btn]`, `TableMenu` in
+  Online.tsx). Shoaib, 30 Nov 2026: never add a ⋯ button to a game's bar. Online room bars on phones are ONE row.
 - 4 in a Row's board: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
   margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
   (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,
@@ -576,7 +601,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Nine Men's Morris "Slate & River Stones" (slate in an oak frame, chalk lines, quartz/basalt pebbles, copper hints; "No flying" Off/On on
   the start card), Dots and Boxes "Notebook" (graph paper, blue ink you, red pencil Hops, hatched boxes, yellow highlighter for Teach me;
   grid + players on the start card), Tic-Tac-Toe "Chalkboard" (green slate, wooden frame, white chalk X, yellow chalk O, rough edge =
-  `#ttt-chalk` SVG filter). Chinese Checkers and Morris have no music; Dots ("Study Hall") and Tic-Tac-Toe ("Recess") have room tracks.
+  `#ttt-chalk` SVG filter). Chinese Checkers, Morris, Dots and Tic-Tac-Toe have no music (the last two since their 30 Nov 2026 redesigns, below).
   Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
   diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
 

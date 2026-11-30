@@ -263,7 +263,8 @@ export const TABLE_GAMES = {
   // 2–4 people; a turn is up to three rolls and a score
   yatzy: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people on the 5×5 grid; Hops' pond friends play the seats nobody sits at. A turn is one line.
-  dotsandboxes: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // the grid is picked on the start screen; Play's quick tables match people who picked the same grid and seats
+  dotsandboxes: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, options: { size: { values: ["3", "5", "7"], default: "5", tag: true } } },
   morris: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   // one round is a match to 15 (quick match) or 30; a turn is one card, call or answer
   truco: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30, options: { points: { values: ["15", "30"], default: "15", tag: true } } },
