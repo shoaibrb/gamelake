@@ -24,7 +24,7 @@ import { unlock, haptic } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import {
   FLAVOURS, MACHINES, MIXES, ORDER_LIFE, RUSH_X, SLOTS, STAR_BONUS, BOOK_BONUS, UPS, advise, buy, buyUp, canBuy, canBuyUp, canMove, canRush,
-  canServe, costOf, fmt, further, mixBase, orderPay, machineRate, mdef, move, newShop, newState, offline, pairs, sanitize, serve, stage, stageAt, starsFor,
+  canServe, costOf, fmt, further, gift, mixBase, orderPay, machineRate, mdef, move, newShop, newState, offline, pairs, sanitize, serve, stage, stageAt, starsFor,
   startRush, step, tap, tapValue, totalRate, upCost, type Advice, type Flavour, type MachineId, type MixId, type State, type UpId,
 } from "./engine";
 import { PLATES, SPRITES } from "./art";
@@ -40,6 +40,7 @@ import { candyStrings, fill, townName } from "./strings";
 import s from "./candycounter.module.css";
 
 const SAVE = "gl-candycounter";
+const GOLD_LIFE = 9;
 const SAVE_GAME = "candycounter";
 const ART = [0, 1, 2, 3, 4].map((k) => `/candycounter/plate${k}.webp`).concat(MACHINES.flatMap((m) => [0, 1, 2].map((i) => `/candycounter/m_${m.id}_${i}.webp`)));
 /** phones load the copies in /candycounter/m/ (every picture has one: plates 1280 wide, machines at 0.3 of the render) */
@@ -53,6 +54,12 @@ const FLAV_COL: Record<Flavour, string> = {
 type Pop = { id: number; x: number; y: number; n: string; big?: boolean };
 type Toast = { id: number; kind: "stage" | "mix" | "order" | "rush"; text: string; sub?: string };
 type Drag = { id: MachineId; from: number; x0: number; dx: number; on: boolean; pid: number };
+/** a sweet in flight (k "f": to the sugar jar, "b": a burst that falls away), in the effects layer's pixels; times in s */
+type Part = { id: number; k: "f" | "b"; x: number; y: number; dx: number; dy: number; up: number; col: string; d: number; born: number; landed?: boolean };
+type Conf = { id: number; x: number; y: number; dx: number; dy: number; r: number; col: string; born: number };
+const GOLD = "#ffce5c";
+const CONF_COL = ["#ff4f72", "#ffd12e", "#4f7cff", "#3fd39a", "#ff8a2a", "#fff3e6"];
+const secs = () => performance.now() / 1000;
 
 function load(): { st: State; at: number } | null {
   try {
@@ -150,6 +157,22 @@ export function CandyCounter({ locale }: { locale: Locale }) {
   const [dockH, setDockH] = useState(0);
   const embedded = !!useEmbed();
   const o = onlineStrings[locale];
+  // ---- juice: sweets flying to the jar, bursts, confetti, the combo, the golden candy (all looks; the sugar comes from the engine)
+  const fxRef = useRef<HTMLDivElement>(null);
+  const sugarRef = useRef<HTMLDivElement>(null);
+  const parts = useRef<Part[]>([]);
+  const confs = useRef<Conf[]>([]);
+  const fxId = useRef(0);
+  const shown = useRef(0);
+  const bump = useRef({ n: 0, at: -9 });
+  const lastLand = useRef(0);
+  const emitAt = useRef<Record<string, number>>({});
+  const hit = useRef({ id: "" as string, n: 0, at: -9 });
+  const dropIn = useRef({ id: "" as string, at: -9 });
+  const combo = useRef({ v: 0, last: -9 });
+  const golden = useRef<{ x: number; y: number; vx: number; born: number } | null>(null);
+  const nextGold = useRef(0);
+  const [cele, setCele] = useState<{ id: MachineId; key: number } | null>(null);
 
   // ---- Challenge: a new stall each for 3 minutes; the page sends its log of actions, the table replays it
   const [mode, setMode] = useState<"solo" | "race">("solo");
@@ -291,8 +314,115 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         st.current.candy += n;
         st.current.made += n;
       },
+      gold: () => {
+        nextGold.current = secs();
+      },
     };
   }, []);
+
+  // ---- effects: positions in the effects layer (it covers the whole game)
+  const fxXY = (cx: number, cy: number): [number, number] => {
+    const r = fxRef.current?.getBoundingClientRect();
+    return r ? [cx - r.left, cy - r.top] : [cx, cy];
+  };
+  const jarXY = (): [number, number] => {
+    const p = sugarRef.current?.querySelector("svg")?.getBoundingClientRect();
+    return p ? fxXY(p.left + p.width / 2, p.top + p.height / 2) : [60, 40];
+  };
+  /** the top of machine id on screen, or null when it's scrolled out of sight */
+  const machineXY = (id: string): [number, number, number] | null => {
+    const el = sceneRef.current?.querySelector<HTMLElement>(`[data-cc-m="${id}"]`);
+    const f = fxRef.current?.getBoundingClientRect();
+    if (!el || !f) return null;
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2 - f.left;
+    if (x < 0 || x > f.width) return null;
+    return [x, r.top + r.height * 0.28 - f.top, r.height];
+  };
+  const fly = (x: number, y: number, col: string, delay = 0) => {
+    const [jx, jy] = jarXY();
+    if (parts.current.length > 70) parts.current.shift();
+    parts.current.push({ id: ++fxId.current, k: "f", x, y, dx: jx - x, dy: jy - y, up: -40 - Math.random() * 55, col, d: 0.62 + Math.random() * 0.2, born: secs() + delay });
+  };
+  const burst = (x: number, y: number, col: string, n: number) => {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      if (parts.current.length > 70) parts.current.shift();
+      parts.current.push({ id: ++fxId.current, k: "b", x, y, dx: Math.cos(a) * (40 + Math.random() * 70), dy: 40 + Math.random() * 80, up: -30 - Math.random() * 60, col, d: 0.85, born: secs() });
+    }
+  };
+  const confetti = () => {
+    const f = fxRef.current?.getBoundingClientRect();
+    if (!f) return;
+    const now = secs();
+    confs.current = [];
+    for (let i = 0; i < 60; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 100 + Math.random() * Math.min(420, f.width * 0.55);
+      confs.current.push({ id: ++fxId.current, x: f.width / 2, y: f.height * 0.36, dx: Math.cos(a) * sp, dy: Math.sin(a) * sp * 0.6 + 160 + Math.random() * 200, r: Math.random() * 900 - 450, col: CONF_COL[i % CONF_COL.length], born: now });
+    }
+  };
+  /** a step of the effects, with the clock: sweets from every machine, landings, the combo fading, the golden candy */
+  const stepFx = (dt: number, live: boolean) => {
+    const now = secs(), g = st.current;
+    if (live) {
+      const rush = g.rushLeft > 0;
+      for (const id of g.row) {
+        const at = emitAt.current[id];
+        if (at === undefined) emitAt.current[id] = now + Math.random();
+        else if (now >= at) {
+          emitAt.current[id] = now + (rush ? 0.35 : 0.85 + Math.random() * 0.5);
+          const p = machineXY(id);
+          if (p) fly(p[0], p[1], rush ? GOLD : FLAV_COL[mdef(id).flavour]);
+        }
+      }
+    }
+    for (const p of parts.current)
+      if (p.k === "f" && !p.landed && now - p.born >= p.d) {
+        p.landed = true;
+        bump.current = { n: bump.current.n + 1, at: now };
+        if (now - lastLand.current > 0.09) {
+          lastLand.current = now;
+          sfx.land();
+        }
+      }
+    parts.current = parts.current.filter((p) => now - p.born < p.d + 0.1);
+    confs.current = confs.current.filter((c) => now - c.born < 2.7);
+    if (now - combo.current.last > 0.7) combo.current.v = Math.max(0, combo.current.v - dt * 0.55);
+    // the shown sugar rolls up to the real number (and drops at once when it's spent)
+    const real = g.candy;
+    shown.current = real < shown.current ? real : shown.current + (real - shown.current) * Math.min(1, dt * 7);
+    if (Math.abs(real - shown.current) < 0.5) shown.current = real;
+    // the golden candy: solo only, now and then, drifting over the shop for a few seconds
+    const gd = golden.current;
+    if (gd) {
+      gd.x += gd.vx * dt;
+      if (now - gd.born > GOLD_LIFE) {
+        golden.current = null;
+        nextGold.current = now + 60 + Math.random() * 60;
+      }
+    } else if (live && !raceRef.current && g.row.length && nextGold.current && now >= nextGold.current) {
+      const f = fxRef.current?.getBoundingClientRect();
+      if (f) {
+        const narrowF = f.width < 760;
+        golden.current = { x: f.width * (0.2 + Math.random() * 0.6), y: narrowF ? f.height * (0.36 + Math.random() * 0.08) : f.height * (0.3 + Math.random() * 0.12), vx: (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 14), born: now };
+      }
+    }
+  };
+  const tapGolden = () => {
+    const gd = golden.current;
+    if (!gd || busy()) return;
+    unlock();
+    golden.current = null;
+    nextGold.current = secs() + 70 + Math.random() * 60;
+    const got = Math.max(50, (totalRate(st.current) / Math.max(1, st.current.rushLeft > 0 ? RUSH_X : 1)) * 60);
+    gift(st.current, got);
+    burst(gd.x, gd.y, GOLD, 12);
+    for (let i = 0; i < 14; i++) fly(gd.x + Math.random() * 30 - 15, gd.y, GOLD, i * 0.04);
+    sfx.golden();
+    haptic(30);
+    pushToast({ kind: "rush", text: t.fx.lucky, sub: "+" + fmt(got) });
+    setTick((k) => k + 1);
+  };
 
   // ---- the clock: the engine steps 10 times a second, the HUD redraws with it; saves every 5 s and when hidden
   useEffect(() => {
@@ -316,18 +446,20 @@ export function CandyCounter({ locale }: { locale: Locale }) {
           save(g);
         }
       }
+      stepFx(dt, !busyRef.current());
       const g = st.current;
       const sg = stage(g);
       if (sg > lastStage.current) {
         lastStage.current = sg;
         sfx.grow();
+        confetti();
         haptic(30);
         pushToast({ kind: "stage", text: sg < 4 ? t.newStage : t.moveReady, sub: stName(sg) });
         say("win", stName(sg));
       }
       if (g.order && g.order !== lastOrder.current) {
         sfx.order();
-        pushToast({ kind: "order", text: fill(t.order, { x: t.mixes[g.order] }) });
+        if (!narrowRef.current) pushToast({ kind: "order", text: fill(t.order, { x: t.mixes[g.order] }) });
       }
       lastOrder.current = g.order;
       setTick((k) => (k + 1) % 1e9);
@@ -359,6 +491,9 @@ export function CandyCounter({ locale }: { locale: Locale }) {
     setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), 900);
   };
   const busy = () => phase !== "play" || menuOver || book || away !== null || moveCard || opened !== null || (race && !raceLive);
+  const narrowRef = useRef(false);
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
 
   /** One action in the race: logged with its time and applied to what the log built (the table does the same). */
   const raceAct = (code: number, val?: number): boolean => {
@@ -391,7 +526,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
   };
 
   // ---- taps, drags, orders
-  const onTap = (cx: number, cy: number) => {
+  const onTap = (cx: number, cy: number, on?: MachineId) => {
     if (busy()) return;
     unlock();
     const g0 = st.current;
@@ -400,11 +535,30 @@ export function CandyCounter({ locale }: { locale: Locale }) {
       const v0 = tapValue(g0);
       if (!raceAct(TAP)) return;
       got = v0;
-    } else got = tap(g0);
+    } else {
+      got = tap(g0);
+      // quick taps build a combo (solo only: a Challenge is the same rules for both)
+      const c = combo.current, now = secs();
+      c.v = Math.min(1, c.v + 0.075);
+      c.last = now;
+      const mult = 1 + Math.floor(c.v * 4);
+      if (mult > 1) {
+        gift(g0, got * (mult - 1));
+        got *= mult;
+      }
+    }
     sfx.tap();
+    const [x, y] = fxXY(cx, cy);
+    const col = on ? FLAV_COL[mdef(on).flavour] : GOLD;
+    if (on) hit.current = { id: on, n: hit.current.n + 1, at: secs() };
+    burst(x, y, col, on ? 5 : 3);
+    fly(x, y, col);
+    if (on) fly(x + 6, y, col, 0.05);
+    sfx.burst();
     const r = sceneRef.current?.parentElement?.getBoundingClientRect();
-    if (r) pop(cx - r.left, cy - r.top, "+" + fmt(got), st.current.rushLeft > 0);
+    if (r) pop(cx - r.left, cy - r.top, "+" + fmt(got), st.current.rushLeft > 0 || combo.current.v >= 0.25);
     if (hint?.kind === "tap") setHint(null);
+    setTick((k) => (k + 1) % 1e9);
   };
   const doMove = (id: MachineId, to: number) => {
     const before = st.current.book.slice();
@@ -422,9 +576,18 @@ export function CandyCounter({ locale }: { locale: Locale }) {
     const g = st.current;
     if (!canServe(g)) return sfx.nope();
     const before = g.made;
+    const order = g.order;
     const ok = race ? raceAct(SERVE) : serve(g) !== null;
     if (!ok) return;
     sfx.serve();
+    sfx.till();
+    const b = fxRef.current?.parentElement?.querySelector<HTMLElement>(`.${s.serve}`)?.getBoundingClientRect();
+    if (b && order) {
+      const [x, y] = fxXY(b.left + b.width / 2, b.top + b.height / 2);
+      const [fa, fb] = order.split("_") as [Flavour, Flavour];
+      burst(x, y, FLAV_COL[fa], 6);
+      for (let i = 0; i < 10; i++) fly(x + Math.random() * 30 - 15, y, FLAV_COL[i % 2 ? fa : fb], i * 0.05);
+    }
     haptic(20);
     pushToast({ kind: "order", text: t.orderPaid, sub: "+" + fmt(st.current.made - before) });
     if (hint?.kind === "serve" || hint?.kind === "order") setHint(null);
@@ -457,6 +620,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
       if (got > 0) setAway(got);
     }
     setQuip(t.tapHint);
+    nextGold.current = secs() + 30 + Math.random() * 20;
   };
   const toSolo = () => {
     if (solo.current) st.current = solo.current;
@@ -550,12 +714,32 @@ export function CandyCounter({ locale }: { locale: Locale }) {
     if (busy()) return;
     const g = st.current;
     const before = g.book.slice();
+    const lv0 = kind === "machine" ? g.lv[id as MachineId] : 0;
     let ok = false;
     if (race) ok = raceAct(kind === "machine" ? buyCode(MACHINES.findIndex((m) => m.id === id)) : upCode(UPS.findIndex((u) => u.id === id)));
     else if (kind === "machine") ok = buy(g, id as MachineId) !== null;
     else ok = buyUp(g, id as UpId);
     if (ok) {
-      sfx.buy();
+      if (kind === "machine") {
+        const mid = id as MachineId;
+        if (!lv0) {
+          // a new machine: it drops onto the counter, a fanfare and confetti
+          dropIn.current = { id: mid, at: secs() };
+          setCele({ id: mid, key: Date.now() });
+          setTimeout(() => setCele((c) => (c && c.id === mid ? null : c)), 2600);
+          confetti();
+          sfx.fanfare();
+        } else {
+          sfx.levelUp();
+          requestAnimationFrame(() => {
+            const p = machineXY(mid);
+            if (!p) return;
+            burst(p[0], p[1] + p[2] * 0.2, GOLD, 8);
+            const r = sceneRef.current?.parentElement?.getBoundingClientRect(), f = fxRef.current?.getBoundingClientRect();
+            if (r && f) pop(p[0] + f.left - r.left, p[1] + f.top - r.top - 20, fill(t.fx.levelUp, { n: st.current.lv[mid] }), true);
+          });
+        }
+      } else sfx.buy();
       haptic(10);
       noteMixes(before);
       if (hint && (hint.kind === "buy" || hint.kind === "up") && hint.id === id) setHint(null);
@@ -628,15 +812,28 @@ export function CandyCounter({ locale }: { locale: Locale }) {
   const rowShown: MachineId[] = showcase ? ["taffy", "kettle", "gummy", "choc", "mint", "lolly", "cotton"] : g.row;
   const slotsXY = PLATES[plateK];
   const W = box.w, H = box.h;
+  const narrow = W < 760;
+  narrowRef.current = narrow;
   let ph = H, pw = (H * 16) / 9;
   if (pw < W) {
     pw = W;
     ph = (W * 9) / 16;
   }
+  // narrow screens: zoom out until the whole counter fits the width, but keep machines at least 66 px apart (then it scrolls)
+  if (narrow && slotsXY.length > 1) {
+    const n = slotsXY.length, along = slotsXY[n - 1][0] - slotsXY[0][0];
+    const fit = Math.max(W / (along + 0.13), 66 / (along / (n - 1)), W);
+    if (fit < pw) {
+      pw = fit;
+      ph = (pw * 9) / 16;
+    }
+  }
   const counterV = slotsXY[0][1];
   // the counter's top a little above the dock (room for the mix chips under it), never lower than 60% down
-  const want = Math.min(H * 0.6, H - dockH - (W < 760 ? 46 : 54));
-  const top = Math.min(W < 760 ? H * 0.12 : 0, Math.max(H - ph, want - counterV * ph));
+  const want = narrow ? H - dockH - 46 : Math.min(H * 0.6, H - dockH - 54);
+  // narrow: the counter line sits just above the dock even when the picture is shorter than the screen (a blurred copy fills above)
+  const top = narrow && ph < H ? want - counterV * ph : Math.min(narrow ? H * 0.12 : 0, Math.max(H - ph, want - counterV * ph));
+  const backdrop = narrow && (top > 0 || ph < H);
   const span = [slotsXY[0][0] - 0.07, slotsXY[slotsXY.length - 1][0] + 0.07];
   const scrolls = pw > W + 1;
   // centre the counter once per stage and size
@@ -683,7 +880,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
     if (!drag || e.pointerId !== drag.pid) return;
     const d = drag;
     setDrag(null);
-    if (!d.on) return onTap(e.clientX, e.clientY);
+    if (!d.on) return onTap(e.clientX, e.clientY, d.id);
     const to = dropAt(d);
     if (to !== d.from) doMove(d.id, to);
   };
@@ -700,6 +897,9 @@ export function CandyCounter({ locale }: { locale: Locale }) {
   };
 
   const prs = pairs(g);
+  // the next machine to buy (a free spot and an open one not owned yet): a bar that fills as the sugar comes in
+  const goalM = phase === "play" && g.row.length < SLOTS[sg] ? MACHINES.find((m) => sg >= m.stage && !g.lv[m.id]) : undefined;
+  const goal = goalM ? { id: goalM.id, name: t.machines[goalM.id], frac: Math.min(1, g.candy / costOf(goalM.id, 0)) } : null;
   const nextAt = sg < 4 ? stageAt(g, sg + 1) : null;
   const endSkin = useMemo(() => cozyEnd({ kicker: t.tagline }), [t.tagline]);
   const showCard = phase === "menu" || menuOver;
@@ -792,12 +992,13 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         >
           {W > 0 && (
             <div className={s.plate} style={{ width: pw, height: Math.max(ph + top, H) }}>
+              {backdrop && <img className={s.backdrop} src={phone ? texPath(`/candycounter/plate${plateK}.webp`) : `/candycounter/plate${plateK}.webp`} alt="" draggable={false} />}
               <img className={s.bg} src={phone ? texPath(`/candycounter/plate${plateK}.webp`) : `/candycounter/plate${plateK}.webp`} alt="" draggable={false} style={{ top, width: pw, height: ph }} />
               {/* empty spots */}
               {phase === "play" &&
                 slotsXY.slice(g.row.length).map(([u, v], j) => (
-                  <span key={"e" + j} className={s.empty} style={{ left: u * pw, top: v * ph + top }}>
-                    {t.emptySpot}
+                  <span key={"e" + j} className={`${s.empty} ${narrow ? s.emptyS : ""}`} style={{ left: u * pw, top: v * ph + top }} aria-label={t.emptySpot}>
+                    {narrow ? "+" : t.emptySpot}
                   </span>
                 ))}
               {/* where a dragged or hinted machine would go */}
@@ -805,12 +1006,15 @@ export function CandyCounter({ locale }: { locale: Locale }) {
               {hintSlot && !dragging && <span className={`${s.dropGlow} ${s.hintGlow}`} style={{ left: slotX(hintSlot.to), top: slotsXY[hintSlot.to][1] * ph + top }} />}
               {machines.map((m) => {
                 const isDrag = dragging?.id === m.id;
+                const nowS = secs();
+                const squash = hit.current.id === m.id && nowS - hit.current.at < 0.34 ? (hit.current.n % 2 ? s.hitA : s.hitB) : "";
+                const drop = dropIn.current.id === m.id && nowS - dropIn.current.at < 0.8 ? s.dropIn : "";
                 return (
                   <button
                     key={m.id}
                     type="button"
                     data-cc-m={m.id}
-                    className={`${s.machine} ${isDrag ? s.lifted : ""} ${hintSlot?.id === m.id ? s.hintM : ""}`}
+                    className={`${s.machine} ${isDrag ? s.lifted : ""} ${hintSlot?.id === m.id ? s.hintM : ""} ${squash} ${drop}`}
                     style={{ left: m.x, top: m.y, width: m.w, height: m.h, transform: isDrag ? `translate(${dragging.dx}px, -10px)` : undefined, zIndex: isDrag ? 5 : 2 + m.i }}
                     aria-label={`${t.machines[m.id]} · ${t.flavours[mdef(m.id).flavour]} · Lv ${g.lv[m.id]}. ${t.dragHint}`}
                     onPointerDown={(e) => onMachineDown(e, m.id, m.i)}
@@ -831,9 +1035,15 @@ export function CandyCounter({ locale }: { locale: Locale }) {
               {/* the mixes, on the counter's front under each pair */}
               {phase === "play" &&
                 prs.map((p, i) => (
-                  <span key={p.mix} className={`${s.mixChip} ${g.order === p.mix ? s.orderChip : ""}`} style={{ left: (slotX(i) + slotX(i + 1)) / 2, top: slotsXY[i][1] * ph + top + ph * 0.045 }}>
-                    <MixSweet mix={p.mix} size={18} />
-                    <b>{t.mixes[p.mix]}</b> ×{fmtX(p.x, locale)}
+                  <span
+                    key={p.mix}
+                    className={`${s.mixChip} ${g.order === p.mix ? s.orderChip : ""}`}
+                    style={{ left: (slotX(i) + slotX(i + 1)) / 2, top: slotsXY[i][1] * ph + top + ph * 0.045 }}
+                    title={t.mixes[p.mix]}
+                    aria-label={`${t.mixes[p.mix]} ×${fmtX(p.x, locale)}`}
+                  >
+                    <MixSweet mix={p.mix} size={narrow ? 20 : 24} />
+                    <b>×{fmtX(p.x, locale)}</b>
                   </span>
                 ))}
             </div>
@@ -848,9 +1058,15 @@ export function CandyCounter({ locale }: { locale: Locale }) {
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">{ICONS.menu}</svg>
                 </button>
                 <HopChip quiet className={s.hop} />
-                <div className={s.sugar}>
+                <div ref={sugarRef} className={`${s.sugar} ${secs() - bump.current.at < 0.22 ? (bump.current.n % 2 ? s.bumpA : s.bumpB) : ""}`}>
                   <Sugar size={26} />
-                  <span className={s.big}>{fmt(g.candy)}</span>
+                  <span className={s.big}>{fmt(shown.current)}</span>
+                  {combo.current.v >= 0.25 && !race && (
+                    <span className={s.combo}>
+                      {fill(t.fx.combo, { x: 1 + Math.floor(combo.current.v * 4) })}
+                      <i style={{ width: `${combo.current.v * 100}%` }} />
+                    </span>
+                  )}
                   <span className={s.rate}>
                     {t.sugar}
                     <b>{fill(t.perSec, { n: fmt(totalRate(g)) })}</b>
@@ -866,7 +1082,18 @@ export function CandyCounter({ locale }: { locale: Locale }) {
                     <span key={i} className={i < sg ? s.barDone : i === sg ? s.barNow : s.bar} style={{ "--c": STAGE_COL[i] } as CSSProperties} />
                   ))}
                 </div>
-                <div className={s.next}>{nextAt ? fill(t.next, { stage: stName(sg + 1), n: fmt(nextAt) }) : t.moveReady}</div>
+                {!(narrow && goal) && <div className={s.next}>{nextAt ? fill(t.next, { stage: stName(sg + 1), n: fmt(nextAt) }) : t.moveReady}</div>}
+                {goal && (
+                  <div className={`${s.goal} ${goal.frac >= 1 ? s.goalReady : ""}`}>
+                    <span className={s.goalLine}>
+                      <span className={s.ri} style={{ backgroundImage: `url(/candycounter/i_${goal.id}.webp)` }} aria-hidden="true" />
+                      {fill(t.fx.goal, { x: goal.name })}
+                    </span>
+                    <span className={s.goalBar}>
+                      <i style={{ width: `${goal.frac * 100}%` }} />
+                    </span>
+                  </div>
+                )}
                 {g.stars > 0 && (
                   <span className={s.starChip}>
                     <Star /> {fill(t.stars, { n: g.stars })} · +{Math.round(g.stars * STAR_BONUS * 100)}%
@@ -893,8 +1120,22 @@ export function CandyCounter({ locale }: { locale: Locale }) {
             </div>
 
             {g.order && (
-              <div className={`${s.order} ${canServe(g) ? s.orderReady : ""}`} role="status">
-                <MixSweet mix={g.order} size={40} />
+              <div key={g.orderAt} className={`${s.order} ${canServe(g) ? s.orderReady : ""}`} role="status">
+                <span className={s.recipeIcons} aria-hidden="true">
+                  {(() => {
+                    const [fa, fb] = g.order.split("_") as [Flavour, Flavour];
+                    const ma = MACHINES.find((m) => m.flavour === fa)!, mb = MACHINES.find((m) => m.flavour === fb)!;
+                    return (
+                      <>
+                        <span className={s.ri} style={{ backgroundImage: `url(/candycounter/i_${ma.id}.webp)` }} />
+                        <i>+</i>
+                        <span className={s.ri} style={{ backgroundImage: `url(/candycounter/i_${mb.id}.webp)` }} />
+                        <i>=</i>
+                        <MixSweet mix={g.order} size={30} />
+                      </>
+                    );
+                  })()}
+                </span>
                 <div className={s.orderText}>
                   <b>{fill(t.order, { x: t.mixes[g.order] })}</b>
                   <small>
@@ -998,6 +1239,56 @@ export function CandyCounter({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
+
+        {/* effects: sweets in flight, bursts, confetti, the golden candy, the combo and a new machine's moment */}
+        <div ref={fxRef} className={s.fx} aria-hidden={!golden.current}>
+          {phase === "play" && !showCard && (
+            <>
+              {parts.current.map((p) =>
+                secs() < p.born ? null : (
+                  <span
+                    key={p.id}
+                    className={p.k === "f" ? s.fly : s.fall}
+                    style={{ left: p.x, top: p.y, "--dx": `${p.dx}px`, "--dy": `${p.dy}px`, "--up": `${p.up}px`, "--d": `${p.d}s` } as CSSProperties}
+                  >
+                    <span>
+                      <i className={s.candy} style={{ color: p.col }} />
+                    </span>
+                  </span>
+                ),
+              )}
+              {golden.current && (
+                <button
+                  type="button"
+                  className={s.golden}
+                  style={{ left: golden.current.x, top: golden.current.y, opacity: secs() - golden.current.born > GOLD_LIFE - 1.5 ? 0.45 : 1 }}
+                  aria-label={t.fx.golden}
+                  title={t.fx.golden}
+                  onClick={tapGolden}
+                >
+                  <span>
+                    <i className={s.candy} style={{ color: GOLD }} />
+                    <b />
+                    <b />
+                  </span>
+                </button>
+              )}
+            </>
+          )}
+          {confs.current.map((c) => (
+            <i key={c.id} className={s.conf} style={{ left: c.x, top: c.y, background: c.col, "--dx": `${c.dx}px`, "--dy": `${c.dy}px`, "--r": `${c.r}deg` } as CSSProperties} />
+          ))}
+          {cele && (
+            <div key={cele.key} className={s.cele}>
+              <span className={s.rays} />
+              <div className={s.celeText}>
+                <small>{t.fx.newMachine}</small>
+                <b>{t.machines[cele.id]}</b>
+                <span>{t.flavours[mdef(cele.id).flavour]}</span>
+              </div>
+            </div>
+          )}
+        </div>
 
         {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
 

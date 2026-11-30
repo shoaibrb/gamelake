@@ -77,6 +77,8 @@ export type T = {
   rules: string[];
   gotIt: string;
   race: { title: string; sub: string; help: string };
+  /** combo "Combo ×{x}", goal "Next: {x}", golden (the golden candy's label), lucky (its toast), newMachine, levelUp "Level {n}" */
+  fx: { combo: string; goal: string; golden: string; lucky: string; newMachine: string; levelUp: string };
   play: string;
   carryOn: string;
   loading: string;
@@ -168,6 +170,7 @@ const en: T = {
   ],
   gotIt: "Got it",
   race: { title: "Challenge a friend", sub: "The same new stall for 3 minutes. Most sugar made wins.", help: "Make the most sugar in 3 minutes. Tap, buy machines, put good mixes side by side and serve orders." },
+  fx: { combo: "Combo ×{x}", goal: "Next: {x}", golden: "Golden candy: tap it!", lucky: "Lucky candy!", newMachine: "New machine", levelUp: "Level {n}" },
   play: "Play",
   carryOn: "Carry on",
   loading: "Opening the shop…",
@@ -259,6 +262,7 @@ const es: T = {
   ],
   gotIt: "Entendido",
   race: { title: "Reta a un amigo", sub: "El mismo puesto nuevo durante 3 minutos. Gana quien haga más azúcar.", help: "Haz el máximo de azúcar en 3 minutos. Toca, compra máquinas, junta buenas mezclas y sirve pedidos." },
+  fx: { combo: "Combo ×{x}", goal: "Siguiente: {x}", golden: "Caramelo dorado: ¡tócalo!", lucky: "¡Caramelo de la suerte!", newMachine: "Máquina nueva", levelUp: "Nivel {n}" },
   play: "Jugar",
   carryOn: "Continuar",
   loading: "Abriendo la tienda…",
@@ -350,6 +354,7 @@ const pt: T = {
   ],
   gotIt: "Entendi",
   race: { title: "Desafie um amigo", sub: "A mesma banquinha nova por 3 minutos. Ganha quem fizer mais açúcar.", help: "Faça o máximo de açúcar em 3 minutos. Toque, compre máquinas, junte boas misturas e sirva pedidos." },
+  fx: { combo: "Combo ×{x}", goal: "Próximo: {x}", golden: "Bala dourada: toque nela!", lucky: "Bala da sorte!", newMachine: "Máquina nova", levelUp: "Nível {n}" },
   play: "Jogar",
   carryOn: "Continuar",
   loading: "Abrindo a loja…",
@@ -441,6 +446,7 @@ const tr: T = {
   ],
   gotIt: "Anladım",
   race: { title: "Arkadaşına meydan oku", sub: "3 dakika boyunca aynı yeni tezgâh. En çok şekeri yapan kazanır.", help: "3 dakikada en çok şekeri yap. Dokun, makine al, iyi karışımları yan yana koy ve siparişleri servis et." },
+  fx: { combo: "Kombo ×{x}", goal: "Sıradaki: {x}", golden: "Altın şeker: dokun!", lucky: "Şanslı şeker!", newMachine: "Yeni makine", levelUp: "Seviye {n}" },
   play: "Oyna",
   carryOn: "Devam et",
   loading: "Dükkân açılıyor…",
@@ -532,6 +538,7 @@ const fr: T = {
   ],
   gotIt: "Compris",
   race: { title: "Défier un ami", sub: "La même échoppe neuve pendant 3 minutes. Le plus de sucre gagne.", help: "Produis le plus de sucre en 3 minutes. Touche, achète des machines, place les bons mélanges côte à côte et sers les commandes." },
+  fx: { combo: "Combo ×{x}", goal: "Prochain : {x}", golden: "Bonbon doré : touche-le !", lucky: "Bonbon porte-bonheur !", newMachine: "Nouvelle machine", levelUp: "Niveau {n}" },
   play: "Jouer",
   carryOn: "Continuer",
   loading: "Ouverture de la boutique…",
@@ -623,6 +630,7 @@ const de: T = {
   ],
   gotIt: "Verstanden",
   race: { title: "Freund herausfordern", sub: "Derselbe neue Stand für 3 Minuten. Wer am meisten Zucker macht, gewinnt.", help: "Mach in 3 Minuten den meisten Zucker. Tippe, kauf Maschinen, stell gute Mischungen nebeneinander und serviere Bestellungen." },
+  fx: { combo: "Kombo ×{x}", goal: "Als Nächstes: {x}", golden: "Goldbonbon: tipp drauf!", lucky: "Glücksbonbon!", newMachine: "Neue Maschine", levelUp: "Stufe {n}" },
   play: "Spielen",
   carryOn: "Weiterspielen",
   loading: "Laden wird geöffnet…",
@@ -714,6 +722,7 @@ const it: T = {
   ],
   gotIt: "Capito",
   race: { title: "Sfida un amico", sub: "Lo stesso banchetto nuovo per 3 minuti. Vince chi fa più zucchero.", help: "Fai più zucchero possibile in 3 minuti. Tocca, compra macchine, metti vicine le miscele buone e servi gli ordini." },
+  fx: { combo: "Combo ×{x}", goal: "Prossimo: {x}", golden: "Caramella d’oro: toccala!", lucky: "Caramella fortunata!", newMachine: "Nuova macchina", levelUp: "Livello {n}" },
   play: "Gioca",
   carryOn: "Continua",
   loading: "Apertura del negozio…",
@@ -805,6 +814,7 @@ const pl: T = {
   ],
   gotIt: "Jasne",
   race: { title: "Wyzwij znajomego", sub: "Ta sama nowa budka przez 3 minuty. Wygrywa ten, kto zrobi więcej cukru.", help: "Zrób jak najwięcej cukru w 3 minuty. Stukaj, kupuj maszyny, stawiaj dobre mieszanki obok siebie i podawaj zamówienia." },
+  fx: { combo: "Kombo ×{x}", goal: "Następne: {x}", golden: "Złoty cukierek: dotknij go!", lucky: "Szczęśliwy cukierek!", newMachine: "Nowa maszyna", levelUp: "Poziom {n}" },
   play: "Graj",
   carryOn: "Graj dalej",
   loading: "Otwieramy sklep…",
@@ -896,6 +906,7 @@ const nl: T = {
   ],
   gotIt: "Begrepen",
   race: { title: "Daag een vriend uit", sub: "Hetzelfde nieuwe kraampje voor 3 minuten. Wie de meeste suiker maakt, wint.", help: "Maak in 3 minuten de meeste suiker. Tik, koop machines, zet goede mengsels naast elkaar en serveer bestellingen." },
+  fx: { combo: "Combo ×{x}", goal: "Volgende: {x}", golden: "Gouden snoepje: tik erop!", lucky: "Geluksnoepje!", newMachine: "Nieuwe machine", levelUp: "Niveau {n}" },
   play: "Spelen",
   carryOn: "Verder spelen",
   loading: "De winkel gaat open…",
@@ -987,6 +998,7 @@ const sv: T = {
   ],
   gotIt: "Uppfattat",
   race: { title: "Utmana en vän", sub: "Samma nya stånd i 3 minuter. Mest socker vinner.", help: "Gör mest socker på 3 minuter. Tryck, köp maskiner, ställ bra blandningar bredvid varandra och servera beställningar." },
+  fx: { combo: "Kombo ×{x}", goal: "Nästa: {x}", golden: "Guldgodis: tryck på den!", lucky: "Turgodis!", newMachine: "Ny maskin", levelUp: "Nivå {n}" },
   play: "Spela",
   carryOn: "Fortsätt",
   loading: "Butiken öppnar…",
@@ -1078,6 +1090,7 @@ const ja: T = {
   ],
   gotIt: "わかった",
   race: { title: "友だちに挑戦", sub: "同じ新しい屋台で3分間。砂糖をいちばん多く作った人の勝ち。", help: "3分間で砂糖をいちばん多く作りましょう。タップ、機械の購入、いいミックスを隣に並べ、注文に応えます。" },
+  fx: { combo: "コンボ ×{x}", goal: "次: {x}", golden: "金色のキャンディ。タップしましょう！", lucky: "ラッキーキャンディ！", newMachine: "新しい機械", levelUp: "レベル {n}" },
   play: "遊ぶ",
   carryOn: "続ける",
   loading: "お店を開けています…",
@@ -1169,6 +1182,7 @@ const ko: T = {
   ],
   gotIt: "알겠어요",
   race: { title: "친구에게 도전", sub: "같은 새 노점으로 3분. 설탕을 가장 많이 만든 사람이 이겨요.", help: "3분 동안 설탕을 가장 많이 만드세요. 탭하고, 기계를 사고, 좋은 믹스를 나란히 두고, 주문을 내주세요." },
+  fx: { combo: "콤보 ×{x}", goal: "다음: {x}", golden: "황금 사탕. 탭해 보세요!", lucky: "행운의 사탕!", newMachine: "새 기계", levelUp: "레벨 {n}" },
   play: "플레이",
   carryOn: "계속하기",
   loading: "가게 문을 여는 중…",

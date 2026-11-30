@@ -1892,6 +1892,17 @@ mockups on the canvas "Idle game 3" (839fcb11…, boards Main … NewShop); rena
 - Challenge: race plugin `tables/src/plugins/candycounter.ts` (score = sugar made in 3 min), log in race.ts (moves "~" + machine + place).
   Sim `/home/claude/tools/candy/plugsim.ts` (table score = replay).
 - Guides: page guides in 12 (`/home/claude/tools/candy/guides*.py`), how-to-play-candy-counter and best-idle-games (US 4.5K KD 5) in English.
+- Juice (30 Nov 2026, Shoaib: idle games "not stimulating enough"; approved the playable canvas https://claude.ai/artifact/5tT9tAhoeoDKNnap1RcC3c):
+  every machine throws sweets that arc into the sugar pill (`stepFx` in the clock: looks only, the sugar comes from the engine; a soft
+  `land` tick, the pill bumps, the number rolls up), a tapped machine squashes and bursts, quick taps build a combo ×2–×5 (tag on the
+  sugar pill, the extra via `gift`), a golden candy drifts by every 60–120 s (first 30–50 s in) worth 60 s of sugar, a new machine
+  drops in with rays, its name, confetti and a fanfare, a level up sparkles with "Level n", orders swing in and Serve throws the two
+  flavours into the jar with a till. Combo and golden candy are solo only (a Challenge keeps the engine's rules for both players).
+  Names on screen are icons (Shoaib: the name chips crushed each other): mix chips = the mix's sweet + ×n (name in its label, the
+  recipe book and the order), the order shows machine icon + machine icon = sweet, the goal bar the next machine's icon. Phones zoom
+  out until the whole counter fits the width (machines ≥ 66 px apart, else it scrolls) with a blurred copy of the shop above, and
+  stack the HUD in one compact strip at a time (no order toast). Test hook `__cc.gold()`. Tests `/home/claude/idlemock/juice.py`,
+  `flow.py` (out/ on 8791).
   Cover from `/home/claude/tools/candy/cover.py` (stage 1 with its four machines).
 
 ## Lantern Night (idle clicker 4, chain reactions, 27 Nov 2026)

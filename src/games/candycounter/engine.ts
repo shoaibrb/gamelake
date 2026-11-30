@@ -179,6 +179,10 @@ function gain(s: State, n: number) {
   s.candy += n;
   s.made += n;
 }
+/** sugar that isn't from the clock or a tap (a combo's extra, the golden candy): solo play only, never in a Challenge */
+export function gift(s: State, n: number) {
+  if (n > 0 && isFinite(n)) gain(s, n);
+}
 /** put every mix on the counter in the book */
 function note(s: State): MixId[] {
   const got: MixId[] = [];
