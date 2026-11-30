@@ -376,7 +376,7 @@ export function RiftPatrol({ locale }: { locale: Locale }) {
             {tools}
             <div className={s.logo}>
               <p className={s.kicker}>{t.kicker}</p>
-              <h1 className={s.big}>{t.title}</h1>
+              <h2 className={s.big}>{t.title}</h2>
               <p className={s.sub}>{t.sub}</p>
               {best > 0 && <span className={s.best}>{fill(t.best, { n: best.toLocaleString(locale) })}</span>}
             </div>

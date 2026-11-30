@@ -314,7 +314,7 @@ export function Penalty({ locale }: { locale: Locale }) {
             <div className="over show">
               <div className="card" ref={cardRef}>
                 {peek && <MenuClose locale={locale} onClose={closePeek} />}
-                <h1>{t.title}</h1>
+                <h2 className="pkTitle">{t.title}</h2>
                 <div className="lbl">{t.vsHops}</div>
                 <div className="lvs">
                   {LEVELS.map((l) => (

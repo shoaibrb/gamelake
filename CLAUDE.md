@@ -944,6 +944,16 @@ use the old strip, in batches of 10.
 so every page, script and image paid a Worker call first (~109k invocations a day; Ahrefs measured TTFB > 500 ms on most pages).
 A new file in `functions/` must add its path there too, or it never runs.
 
+## SEO audit rules (1 Dec 2026, from the Ahrefs site audit)
+- One `<h1>` a page: GameView's title. A game's own start screen or HUD titles are `<h2>` (13 games had an h1).
+- hreflang (`applyPlan` in seo.ts, `planned` in sitemap.ts): a noindex page lists NO alternates (one-way lists broke
+  groups), every group of 2+ gets an x-default (`withDefault`: English, else the first language listed), and an address
+  belongs to one group only (the New Year page leaves out Turkish: `newYearOwn`, Turkey's page is the Christmas page).
+- Descriptions: `fitDescription` (src/lib/fitText.ts) cuts past 160 at a sentence, else at a word with "…";
+  `padDescription` (gameTitles.ts) tops up game/variant descriptions under 110 with what they don't already say
+  (browser, free, no download). Japanese and Korean are left short on purpose (double-width characters).
+- Internal links carry no `rel="nofollow"` (robots.txt and noindex already keep /me/ and /leaderboard/ out).
+
 ## Online tables
 Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey, Drift Racing and the Mini Golf party) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron

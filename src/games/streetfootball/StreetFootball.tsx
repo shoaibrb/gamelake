@@ -458,7 +458,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
             {peek && <MenuClose locale={locale} onClose={closePeek} className={s.close} />}
             <div className={s.logo}>
               <span className={s.tape}>{t.street}</span>
-              <h1 className={s.big}>{t.title}</h1>
+              <h2 className={s.big}>{t.title}</h2>
               <button type="button" className={s.ghost} onClick={() => setCtl(true)}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="2" y="6" width="20" height="12" rx="3" />

@@ -1292,7 +1292,7 @@ export function Puddle({ locale }: { locale: Locale }) {
                   ×
                 </button>
               )}
-              <h1 className={s.logo}>{gameName("puddle", locale)}</h1>
+              <h2 className={s.logo}>{gameName("puddle", locale)}</h2>
               <p className={s.sub}>{t.tagline}</p>
               {(hasSave || phase === "play") && (
                 <div className={s.saveLine}>

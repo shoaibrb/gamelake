@@ -925,10 +925,10 @@ export function CrosswordFull({ locale }: { locale: Locale }) {
 
   const gameNameText = gameName("crossword", locale);
   const title = (big?: boolean) => (
-    <h1 className={f.title} style={big ? { fontSize: 56 } : undefined} aria-label={gameNameText}>
+    <h2 className={f.title} style={big ? { fontSize: 56 } : undefined} aria-label={gameNameText}>
       {s.titleA}
       <span className={f.hl}>{s.titleB}</span>
-    </h1>
+    </h2>
   );
   const hopsBtn = (
     <span style={{ position: "relative" }}>

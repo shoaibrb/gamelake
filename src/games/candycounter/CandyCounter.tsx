@@ -1390,7 +1390,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
                 </button>
               )}
               <div className={s.k}>Idle · Candy</div>
-              <h1 className={s.logo}>{gameName("candycounter", locale)}</h1>
+              <h2 className={s.logo}>{gameName("candycounter", locale)}</h2>
               <p className={s.p}>{t.tagline}</p>
               {(hasSave || phase === "play") && (
                 <div className={s.saveLine}>

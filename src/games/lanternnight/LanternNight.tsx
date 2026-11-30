@@ -1322,7 +1322,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
                 </button>
               )}
               <div className={s.k}>Idle · {t.towns.river[0]}</div>
-              <h1 className={s.logo}>{gameName("lanternnight", locale)}</h1>
+              <h2 className={s.logo}>{gameName("lanternnight", locale)}</h2>
               <p className={s.p}>{t.tagline}</p>
               {(hasSave || phase === "play") && (
                 <div className={s.saveLine}>

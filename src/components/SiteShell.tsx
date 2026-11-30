@@ -170,14 +170,14 @@ export function SiteShell({
             <CouplesHeart size={16} />
             <span className={s.navLabel}>{valentineWords[locale].nav}</span>
           </Link>
-          <Link href={localePath(locale, "leaderboard/")} rel="nofollow" className={s.navItem}>
+          <Link href={localePath(locale, "leaderboard/")} className={s.navItem}>
             <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
               <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" />
             </svg>
             <span className={s.navLabel}>{t.tabs.leaderboard}</span>
           </Link>
-          <Link href={localePath(locale, "me/")} rel="nofollow" className={s.navItem} style={{ position: "relative" }}>
+          <Link href={localePath(locale, "me/")} className={s.navItem} style={{ position: "relative" }}>
             <HeaderMe className={s.navIcon} />
             <span className={s.meDot} aria-hidden="true" />
             <span className={s.navLabel}>{t.tabs.me}</span>

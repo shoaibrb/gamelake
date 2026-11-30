@@ -14,7 +14,7 @@ import {
   validateTranslations,
 } from "@/lib/guides";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
-import { defaultGameDescription, defaultGameTitle, gameSeoFor } from "@/lib/gameTitles";
+import { defaultGameDescription, defaultGameTitle, gameSeoFor, padDescription } from "@/lib/gameTitles";
 import type { Viewport } from "next";
 import { indexOnly, pageMetadata, partialMetadata, textViewport, viewport } from "@/lib/seo";
 import { variantIndexIn } from "@/lib/variantIndex";
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: { params: Params }) {
       pageMetadata({
         locale: lang,
         title: `${variant.seo[lang].title} | GameLake`,
-        description: variant.seo[lang].description,
+        description: padDescription(variant.seo[lang].description, lang),
         alternates: variantAlternates(variant),
         image: variantImage(variant, coverImage(parentOf(variant), lang), lang),
       }),
@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     pageMetadata({
       locale: lang,
       title: `${seo?.title ?? defaultGameTitle(game.name[lang], lang)} | GameLake`,
-      description: seo?.description ?? defaultGameDescription(game.blurb[lang], lang),
+      description: seo ? padDescription(seo.description, lang) : defaultGameDescription(game.blurb[lang], lang),
       alternates: gameAlternates(game),
       image: coverImage(game, lang),
     }),

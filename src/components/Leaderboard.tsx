@@ -160,7 +160,7 @@ export function Leaderboard({
               {shown(board.me.value)}
             </>
           ) : guest ? (
-            <Link href={localePath(locale, "me/")} rel="nofollow">
+            <Link href={localePath(locale, "me/")}>
               {t.guest}
             </Link>
           ) : (

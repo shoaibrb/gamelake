@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { fitDescription } from "./fitText";
 
 /**
  * Search titles and meta descriptions for game pages that need more than the default
@@ -4417,5 +4418,41 @@ export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
 }
 export function defaultGameDescription(blurb: string, locale: Exclude<Locale, "en">) {
   const d = `${blurb} ${PLAY_ANYWHERE[locale]}`;
-  return d.length <= 155 ? d : blurb;
+  return d.length <= 155 ? d : padDescription(blurb, locale);
+}
+
+/**
+ * Game and variation pages: a description under ~110 characters (Ahrefs: "Meta description too short") gets the page's
+ * plain facts added (plays in the browser, free, no download), saying only what the text doesn't already say and
+ * never past 160 characters. Japanese and Korean are left as they are: their characters take twice the room in a
+ * search result, so 60-90 of them already fill it.
+ */
+const PAD: Record<Exclude<Locale, "ja" | "ko">, { browser: string; both: string; free: string; nodl: string }> = {
+  en: { browser: "Play in your browser on phone or computer.", both: "Free, no download.", free: "Free to play.", nodl: "No download." },
+  es: { browser: "Juega en el navegador, en el móvil o el ordenador.", both: "Gratis y sin descargas.", free: "Gratis.", nodl: "Sin descargas." },
+  pt: { browser: "Jogue no navegador, no celular ou no computador.", both: "Grátis e sem download.", free: "Grátis.", nodl: "Sem download." },
+  tr: { browser: "Tarayıcında oyna; telefonda ya da bilgisayarda.", both: "Ücretsiz, indirme yok.", free: "Ücretsiz.", nodl: "İndirme yok." },
+  fr: { browser: "Jouez dans votre navigateur, sur mobile ou ordinateur.", both: "Gratuit, sans téléchargement.", free: "Gratuit.", nodl: "Sans téléchargement." },
+  de: { browser: "Im Browser spielen, auf Handy oder Computer.", both: "Kostenlos, ohne Download.", free: "Kostenlos.", nodl: "Ohne Download." },
+  pl: { browser: "Graj w przeglądarce, na telefonie lub komputerze.", both: "Za darmo, bez pobierania.", free: "Za darmo.", nodl: "Bez pobierania." },
+  it: { browser: "Gioca nel browser, su telefono o computer.", both: "Gratis, senza scaricare nulla.", free: "Gratis.", nodl: "Senza scaricare nulla." },
+  nl: { browser: "Speel in je browser, op je telefoon of computer.", both: "Gratis, zonder downloads.", free: "Gratis.", nodl: "Zonder downloads." },
+  sv: { browser: "Spela i webbläsaren, på mobilen eller datorn.", both: "Gratis, utan nedladdning.", free: "Gratis.", nodl: "Utan nedladdning." },
+};
+const SAYS_FREE = /\bfree\b|gratis|grátis|gratuit|ücretsiz|kostenlos|za darmo|darmow|bezpłat/i;
+const SAYS_NODL = /download|descarga|baixar|indir|téléchar|pobier|scaric|nedladd/i;
+const SAYS_BROWSER = /browser|navegador|navigateur|tarayıc|przeglądark|webbläsar/i;
+export function padDescription(full: string, locale: Locale): string {
+  // trim first: a long description cut back to its first sentence can end up short
+  const text = fitDescription(full);
+  if (locale === "ja" || locale === "ko" || text.length >= 110) return text;
+  const w = PAD[locale];
+  const free = SAYS_FREE.test(text);
+  const nodl = SAYS_NODL.test(text);
+  const tags = !free && !nodl ? [w.both] : !free ? [w.free] : !nodl ? [w.nodl] : [];
+  const parts = [...(SAYS_BROWSER.test(text) ? [] : [w.browser]), ...tags];
+  let out = text.trim();
+  if (!/[.!?。]$/.test(out)) out += ".";
+  for (const p of parts) if (`${out} ${p}`.length <= 160) out = `${out} ${p}`;
+  return out;
 }

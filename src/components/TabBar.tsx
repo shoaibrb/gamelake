@@ -54,15 +54,12 @@ export function TabBar({ locale }: { locale: Locale }) {
       href: localePath(locale, "leaderboard/"),
       label: t.tabs.leaderboard,
       active: path.replace(/\/$/, "").endsWith("/leaderboard"),
-      nofollow: true,
       icon: <path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5v3h-5z" />,
     },
     {
       href: localePath(locale, "me/"),
       label: t.tabs.me,
       active: path.replace(/\/$/, "").endsWith("/me"),
-      // the profile page is private (robots.txt keeps crawlers out): don't send them there
-      nofollow: true,
       icon: (
         <>
           <circle cx="12" cy="12" r="9" />
@@ -80,7 +77,6 @@ export function TabBar({ locale }: { locale: Locale }) {
           key={it.label}
           href={it.href}
           className={s.tab}
-          rel={"nofollow" in it && it.nofollow ? "nofollow" : undefined}
           aria-current={it.active ? "page" : undefined}
         >
           <svg

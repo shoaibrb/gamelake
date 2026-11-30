@@ -777,12 +777,12 @@ export function FootballGrid({ locale }: { locale: Locale }) {
   if (phase === "daily") {
     head = daily.done ? (
       <div className={s.head}>
-        <h1>{fill(t.doneHead, { n: named(daily), r: rarity(daily) })}</h1>
+        <h2>{fill(t.doneHead, { n: named(daily), r: rarity(daily) })}</h2>
         <p>{t.doneSub}</p>
       </div>
     ) : (
       <div className={s.head}>
-        <h1>{t.head}</h1>
+        <h2>{t.head}</h2>
         <p>{t.sub}</p>
       </div>
     );
@@ -864,7 +864,7 @@ export function FootballGrid({ locale }: { locale: Locale }) {
   } else {
     head = (
       <div className={s.head}>
-        <h1>{phase === "finding" ? t.finding : fill(t.kickoff, { n: count })}</h1>
+        <h2>{phase === "finding" ? t.finding : fill(t.kickoff, { n: count })}</h2>
       </div>
     );
     panel = <div className={s.panel} />;

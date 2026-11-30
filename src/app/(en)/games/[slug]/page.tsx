@@ -2,7 +2,7 @@ import { variantImage } from "@/lib/variantImage";
 import { notFound } from "next/navigation";
 import { GameView, gameAlternates } from "@/components/GameView";
 import { findGameBySlug, games, type Game, coverImage } from "@/lib/games";
-import { gameSeoFor } from "@/lib/gameTitles";
+import { gameSeoFor, padDescription } from "@/lib/gameTitles";
 import { indexOnly, pageMetadata } from "@/lib/seo";
 import { variantIndexIn } from "@/lib/variantIndex";
 import { findVariantBySlug, parentOf, validateVariants, variantAlternates, variants } from "@/lib/variants";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       pageMetadata({
         locale: "en",
         title: `${variant.seo.en.title} | GameLake`,
-        description: variant.seo.en.description,
+        description: padDescription(variant.seo.en.description, "en"),
         alternates: variantAlternates(variant),
         image: variantImage(variant, coverImage(parent, "en"), "en"),
       }),
@@ -53,9 +53,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     pageMetadata({
       locale: "en",
       title: `${seo?.title ?? gameTitle(game)} | GameLake`,
-      description:
-        seo?.description ??
-        `${game.blurb.en} Play ${game.name.en} free in your browser on phone or desktop, no download.`,
+      description: padDescription(
+        seo?.description ?? `${game.blurb.en} Play ${game.name.en} free in your browser on phone or desktop, no download.`,
+        "en",
+      ),
       alternates: gameAlternates(game),
       image: coverImage(game, "en"),
     }),

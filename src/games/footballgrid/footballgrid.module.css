@@ -216,14 +216,14 @@
   border-radius: 999px;
   padding: 8px 14px;
 }
-.head h1 {
+.head h2 {
   margin: 0;
   font: 800 clamp(24px, 7.4cqw, 34px) / 1 "Saira Condensed", system-ui, sans-serif;
   letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 @container fg (min-aspect-ratio: 6/5) {
-  .head h1 {
+  .head h2 {
     font-size: clamp(24px, 3.2cqw, 40px);
   }
 }

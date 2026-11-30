@@ -910,10 +910,10 @@ export function Ruckus({ locale }: { locale: Locale }) {
 
           {menu && status === "pick" && !online && (
             <div className={s.appTitle}>
-              <h1 className={s.logo}>
+              <h2 className={s.logo}>
                 <span>RAGDOLL</span>
                 <span>RUCKUS</span>
-              </h1>
+              </h2>
               <div className={s.titleBtns}>
                 <button
                   type="button"

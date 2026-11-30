@@ -643,7 +643,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
             </div>
             <div className={s.logo}>
               <p className={s.kicker}>{t.kicker}</p>
-              <h1 className={s.big}>{t.title}</h1>
+              <h2 className={s.big}>{t.title}</h2>
               <p className={s.sub}>{t.sub}</p>
               {best > 0 && (
                 <span className={s.best}>

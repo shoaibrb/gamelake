@@ -562,7 +562,7 @@ export function Goose({ locale }: { locale: Locale }) {
                   ×
                 </button>
               )}
-              <h1 className={s.title}>{gameName("goose", locale)}</h1>
+              <h2 className={s.title}>{gameName("goose", locale)}</h2>
               <p className={s.tag}>{t.tagline}</p>
               <div className={s.modes}>
                 <button type="button" className={`${s.mode} ${mode === "hops" ? s.modeOn : ""}`} aria-pressed={mode === "hops"} onClick={() => setMode("hops")}>

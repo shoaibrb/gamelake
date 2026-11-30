@@ -38,13 +38,8 @@ export function fitTitle(title: string): string {
   return title.length > 60 && title.endsWith(tail) ? title.slice(0, -tail.length) : title;
 }
 
-/** Descriptions past 160 characters end after their last whole sentence that fits (left alone when there is none). */
-export function fitDescription(text: string): string {
-  if (text.length <= 160) return text;
-  const head = text.slice(0, 160);
-  const cut = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
-  return cut >= 70 ? text.slice(0, cut + 1) : text;
-}
+export { fitDescription } from "./fitText";
+import { fitDescription } from "./fitText";
 
 type Pic = { url: string; width: number; height: number; alt: string };
 
@@ -231,12 +226,29 @@ export function applyPlan(md: Metadata): Metadata {
   const langs = md.alternates?.languages as Record<string, string> | undefined;
   let alternates = md.alternates;
   if (langs) {
-    const kept = Object.entries(langs).filter(([, u]) => typeof u === "string" && indexable(pathOf(u)));
-    const real = kept.filter(([k]) => k !== "x-default");
-    alternates = { ...md.alternates, languages: real.length > 1 ? Object.fromEntries(kept) : undefined };
+    const kept = withDefault(Object.entries(langs).filter(([, u]) => typeof u === "string" && indexable(pathOf(u))));
+    alternates = { ...md.alternates, languages: kept.length > 2 ? Object.fromEntries(kept) : undefined };
     if (!alternates.languages) delete alternates.languages;
   }
   const out: Metadata = { ...md, ...(alternates ? { alternates } : {}) };
   if (own && !indexable(own)) out.robots = { index: false, follow: true };
+  // A page that asks not to be indexed lists no other languages: the indexed versions leave it out of theirs, so a
+  // one-way list is a broken hreflang group (Ahrefs: "Missing reciprocal hreflang").
+  const robots = out.robots as { index?: boolean } | undefined;
+  if (robots && robots.index === false && out.alternates?.languages) {
+    out.alternates = { ...out.alternates };
+    delete out.alternates.languages;
+  }
   return out;
+}
+
+/**
+ * An hreflang list with its x-default: English when it's in the list, else the first language there (a group with no
+ * English page still needs one, or Ahrefs and Google read it as incomplete). Lists of one language get none.
+ */
+export function withDefault(entries: [string, string][]): [string, string][] {
+  const real = entries.filter(([k]) => k !== "x-default");
+  if (real.length < 2) return real;
+  const en = real.find(([k]) => k === hreflang.en);
+  return [...real, ["x-default", (en ?? real[0])[1]]];
 }

@@ -11,7 +11,7 @@ import { developersAlternates } from "@/components/DevelopersView";
 import { games } from "@/lib/games";
 import { couplesAlternates } from "@/lib/couples";
 import { christmasAlternates } from "@/lib/christmas";
-import { newYearAlternates } from "@/lib/newyear";
+import { newYearOwn } from "@/lib/newyear";
 import { valentineAlternates } from "@/lib/valentine";
 import { parkourAlternates } from "@/lib/parkour";
 import { friendsAlternates } from "@/lib/friendsGames";
@@ -24,7 +24,7 @@ import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
 import { variantIndexIn } from "@/lib/variantIndex";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
-import { siteUrl } from "@/lib/seo";
+import { siteUrl, withDefault } from "@/lib/seo";
 import { indexable, pathOf } from "@/lib/indexPlan";
 import { creditedAuthors } from "@/components/AuthorView";
 import { authorPath } from "@/lib/authorsData";
@@ -79,10 +79,10 @@ function planned(list: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
     .map((e) => {
       const langs = e.alternates?.languages as Record<string, string> | undefined;
       if (!langs) return e;
-      const kept = Object.entries(langs).filter(([, u]) => indexable(pathOf(u)));
+      const kept = withDefault(Object.entries(langs).filter(([, u]) => indexable(pathOf(u))));
       const { alternates: _drop, ...rest } = e;
       void _drop;
-      return kept.filter(([k]) => k !== "x-default").length > 1 ? { ...rest, alternates: { languages: Object.fromEntries(kept) } } : rest;
+      return kept.length > 2 ? { ...rest, alternates: { languages: Object.fromEntries(kept) } } : rest;
     });
 }
 
@@ -115,7 +115,7 @@ function allEntries(): MetadataRoute.Sitemap {
     ...entries(dailyAlternates, 0.9),
     ...entries(couplesAlternates, 0.8),
     ...entries(christmasAlternates, 0.8),
-    ...entries(newYearAlternates, 0.8),
+    ...partialEntries(newYearOwn, 0.8),
     ...entries(valentineAlternates, 0.8),
     ...entries(parkourAlternates, 0.8),
     ...entries(friendsAlternates, 0.8),

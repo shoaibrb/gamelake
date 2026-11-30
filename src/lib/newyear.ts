@@ -2,7 +2,7 @@ import { games } from "@/lib/games";
 import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { variantById, variantHref } from "./variants";
-import type { XEntry } from "./christmas";
+import { christmasSegment, type XEntry } from "./christmas";
 
 /**
  * The New Year's Eve games page (/new-years-eve-games/, /de/silvester-spiele/ …): a small countdown to the
@@ -26,6 +26,13 @@ export const newYearSegment: Record<Locale, string> = {
 };
 export const newYearPath = (l: Locale) => localePath(l, `${newYearSegment[l]}/`);
 export const newYearAlternates = Object.fromEntries(locales.map((l) => [l, newYearPath(l)])) as Record<Locale, string>;
+/**
+ * The versions that are the New Year page's own, for hreflang and the sitemap. Turkish has none: Turkey's page
+ * (/tr/yilbasi-oyunlari/) is the Christmas page, so listing it here put one address in both groups.
+ */
+export const newYearOwn = Object.fromEntries(
+  locales.filter((l) => newYearSegment[l] !== christmasSegment[l]).map((l) => [l, newYearPath(l)]),
+) as Partial<Record<Locale, string>>;
 
 /** The party games under the countdown (games or variation pages), in order. */
 export const NEW_YEAR_IDS = ["bingo-newyear", "wordsearch-newyear", "hopsketch", "thisorthat", "drawtogether", "minigolf", "airhockey", "memory"];

@@ -5,7 +5,7 @@ const article: Article = {
   slug: "how-to-play-rift-patrol",
   game: "riftpatrol",
   title: "How to Play Rift Patrol: Read the Sights, Shoot First",
-  seoTitle: "How to Play Rift Patrol: Rail Shooter Guide, Lock-On Sights and the Two Kings | GameLake",
+  seoTitle: "How to Play Rift Patrol: Lock-On Sights and the Two Kings | GameLake",
   description:
     "How to play Rift Patrol, the light-gun rail shooter: read the lock-on sights, land headshots, clear each stop so its rift closes, watch the sky, beat both kings and survive Endless.",
   published: "2026-11-30",
