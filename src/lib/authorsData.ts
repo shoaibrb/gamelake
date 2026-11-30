@@ -16,24 +16,45 @@ export type Author = {
   links: AuthorLinks;
   /** What they know well (schema.org knowsAbout), a few words each. */
   knows: string[];
-  /** Plays the games through when reviewing: their reviews read "Reviewed and playtested by" (Shoaib, 30 Nov 2026). */
-  playtests: boolean;
 };
 /**
- * The roles on a guide, in byline order: Written by > Reviewed by > Translated by. `translated` is per page language (the English
- * guide has none). There is no Editor role (Shoaib, 30 Nov 2026: it adds the least trust and nobody holds it).
+ * The roles on a guide (Shoaib, 30 Nov 2026), in byline order: Written by > Reviewed by > Playtested by > Translated by.
+ * Writing and playtesting count for every language (the guide is written once and the game is the same in every language);
+ * reviewing and translating check the text, so they are per page language (`reviewed.en` is the English page; translations
+ * have no English). Each person is credited only for what they did on that page, and someone in several roles gets one
+ * combined credit ("Reviewed and translated by"): see `bylineParts`. There is no Editor role (Shoaib, 30 Nov 2026).
  */
-export type Role = "written" | "reviewed";
-export const ROLES: Role[] = ["written", "reviewed"];
-/** The languages a guide can be translated into (all but English; kept in step with src/lib/i18n.ts). */
+export type Role = "written" | "reviewed" | "playtested" | "translated";
+export const ROLE_ORDER: Role[] = ["written", "reviewed", "playtested", "translated"];
+/** Roles that count on every language of a guide. */
+export const SHARED_ROLES = ["written", "playtested"] as const;
+export type SharedRole = (typeof SHARED_ROLES)[number];
+/** Roles named per page language. */
+export type PageRole = "reviewed" | "translated";
+/** The page languages (kept in step with src/lib/i18n.ts). */
+export const PAGE_LOCALES = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja", "ko"] as const;
+export type PageLocale = (typeof PAGE_LOCALES)[number];
+/** The languages a guide can be translated into (all but English). */
 export const TRANSLATION_LOCALES = ["es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja", "ko"] as const;
 export type TranslationLocale = (typeof TRANSLATION_LOCALES)[number];
-export type Credit = { written: string[]; reviewed: string[]; translated: Partial<Record<TranslationLocale, string[]>> };
-export const emptyCredit = (): Credit => ({ written: [], reviewed: [], translated: {} });
+export type Credit = {
+  written: string[];
+  playtested: string[];
+  reviewed: Partial<Record<PageLocale, string[]>>;
+  translated: Partial<Record<TranslationLocale, string[]>>;
+};
+export const emptyCredit = (): Credit => ({ written: [], playtested: [], reviewed: {}, translated: {} });
+const perPage = (c: Credit) => [...Object.values(c.reviewed), ...Object.values(c.translated)].flatMap((v) => v ?? []);
 /** Nobody named in any role. */
-export const isEmptyCredit = (c: Credit) => !c.written.length && !c.reviewed.length && !Object.values(c.translated).some((v) => v?.length);
+export const isEmptyCredit = (c: Credit) => !c.written.length && !c.playtested.length && !perPage(c).length;
 /** Every person named anywhere in a credit. */
-export const peopleIn = (c: Credit) => [...new Set([...c.written, ...c.reviewed, ...Object.values(c.translated).flatMap((v) => v ?? [])])];
+export const peopleIn = (c: Credit) => [...new Set([...c.written, ...c.playtested, ...perPage(c)])];
+/** The people in one role on one page language. */
+export function onPage(c: Credit, role: Role, locale: string): string[] {
+  if (role === "written" || role === "playtested") return c[role];
+  if (role === "translated") return locale === "en" ? [] : (c.translated[locale as TranslationLocale] ?? []);
+  return c.reviewed[locale as PageLocale] ?? [];
+}
 export type AuthorsData = {
   v: 1;
   people: Record<string, Author>;
@@ -107,22 +128,31 @@ export function cleanAuthor(raw: unknown): Author | null {
       other: [...new Set(other)],
     },
     knows: Array.isArray(a.knows) ? [...new Set(a.knows.map((k) => text(k, AUTHOR_LIMITS.know)).filter(Boolean))].slice(0, AUTHOR_LIMITS.knows) : [],
-    playtests: a.playtests === true,
   };
 }
 
-function cleanCredit(raw: unknown, people: Record<string, Author>): Credit {
+function cleanCredit(raw: unknown, people: Record<string, Author>, legacyPlaytesters: Set<string>): Credit {
   const c = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const ids = (x: unknown) => (Array.isArray(x) ? [...new Set(x.filter((i): i is string => isAuthorId(i) && !!people[i]))].slice(0, AUTHOR_LIMITS.perGuide) : []);
-  const tr = (c.translated && typeof c.translated === "object" ? c.translated : {}) as Record<string, unknown>;
-  const translated: Credit["translated"] = {};
-  for (const l of TRANSLATION_LOCALES) {
-    const v = ids(tr[l]);
-    if (v.length) translated[l] = v;
-  }
-  // Data saved before the Editor role went (30 Nov 2026) may still name editors: they count as writers.
+  const byLocale = <L extends string>(x: unknown, locales: readonly L[]) => {
+    const r = (x && typeof x === "object" && !Array.isArray(x) ? x : {}) as Record<string, unknown>;
+    const out: Partial<Record<L, string[]>> = {};
+    for (const l of locales) {
+      const v = ids(r[l]);
+      if (v.length) out[l] = v;
+    }
+    return out;
+  };
   const list = (x: unknown) => (Array.isArray(x) ? x : []);
-  return { written: ids([...list(c.written), ...list(c.edited)]), reviewed: ids(c.reviewed), translated };
+  // Data saved before 30 Nov 2026: `edited` counts as written; `reviewed` was one list for every language: it becomes the
+  // English page's reviewers, and those whose profile said "Playtests the games" become the guide's playtesters.
+  const legacy = Array.isArray(c.reviewed) ? ids(c.reviewed) : null;
+  return {
+    written: ids([...list(c.written), ...list(c.edited)]),
+    playtested: legacy ? legacy.filter((i) => legacyPlaytesters.has(i)) : ids(c.playtested),
+    reviewed: legacy ? (legacy.length ? { en: legacy } : {}) : byLocale(c.reviewed, PAGE_LOCALES),
+    translated: byLocale(c.translated, TRANSLATION_LOCALES),
+  };
 }
 
 /** Anything (the API's PUT body, the pulled JSON) → valid data; unknown people and guides are dropped. */
@@ -135,17 +165,19 @@ export function cleanAuthors(raw: unknown): AuthorsData {
     const a = cleanAuthor(p);
     if (a) people[id] = a;
   }
+  // the old per-person "Playtests the games" switch, read only to move old credits over (cleanCredit)
+  const legacyPlaytesters = new Set(Object.entries(rp).filter(([, p]) => !!p && typeof p === "object" && (p as { playtests?: unknown }).playtests === true).map(([id]) => id));
   const credits: Record<string, Credit> = {};
   const rc = (r.credits && typeof r.credits === "object" ? r.credits : {}) as Record<string, unknown>;
   for (const [slug, c] of Object.entries(rc).slice(0, AUTHOR_LIMITS.credits)) {
     if (!isGuideSlug(slug)) continue;
-    const v = cleanCredit(c, people);
+    const v = cleanCredit(c, people, legacyPlaytesters);
     if (!isEmptyCredit(v)) credits[slug] = v;
   }
-  return { v: 1, people, credits, defaults: cleanCredit(r.defaults, people) };
+  return { v: 1, people, credits, defaults: cleanCredit(r.defaults, people, legacyPlaytesters) };
 }
 
-/** Who wrote, reviewed and translated a guide (its English slug): its own entry, else the defaults. */
+/** Who wrote, reviewed, playtested and translated a guide (its English slug): its own entry, else the defaults. */
 export function creditOf(data: AuthorsData, englishSlug: string): Credit {
   return data.credits[englishSlug] ?? data.defaults;
 }
@@ -157,17 +189,37 @@ export function sameAsOf(a: Author): string[] {
 
 export const authorPath = (id: string) => `/authors/${id}/`;
 
-/** One part of a byline; `playtested` = reviewers who also play the game through. */
-export type BylineKey = "written" | "playtested" | "reviewed" | "translated";
-export const BYLINE_LABEL = { written: "writtenBy", playtested: "reviewedPlaytestedBy", reviewed: "reviewedBy", translated: "translatedBy" } as const;
+/** The people in each role on one page, in any form (ids, people). */
+export type PageCredit<T> = Record<Role, T[]>;
 
-/** A page's byline in order (Written by > Reviewed by > Translated by), empty parts left out. Shared by the guide page and the admin preview. */
-export function bylineParts<T>(c: { written: T[]; reviewed: T[]; translated: T[] }, playtests: (who: T) => boolean): { key: BylineKey; people: T[] }[] {
-  const parts: { key: BylineKey; people: T[] }[] = [
-    { key: "written", people: c.written },
-    { key: "playtested", people: c.reviewed.filter(playtests) },
-    { key: "reviewed", people: c.reviewed.filter((p) => !playtests(p)) },
-    { key: "translated", people: c.translated },
-  ];
-  return parts.filter((p) => p.people.length > 0);
+/** One page's credit from the stored one (ids). */
+export const pageCredit = (c: Credit, locale: string): PageCredit<string> =>
+  Object.fromEntries(ROLE_ORDER.map((r) => [r, onPage(c, r, locale)])) as PageCredit<string>;
+
+/**
+ * A page's byline: one part per set of roles, each person once ("Reviewed and translated by Niyaz"), parts in role order
+ * (by each part's first role), empty roles left out. Shared by the guide page and the admin preview.
+ */
+export function bylineParts<T>(c: PageCredit<T>, idOf: (who: T) => string): { roles: Role[]; people: T[] }[] {
+  const rolesOf = new Map<string, { who: T; roles: Role[] }>();
+  for (const role of ROLE_ORDER)
+    for (const who of c[role]) {
+      const id = idOf(who);
+      const e = rolesOf.get(id) ?? { who, roles: [] };
+      if (!e.roles.includes(role)) e.roles.push(role);
+      rolesOf.set(id, e);
+    }
+  const parts = new Map<string, { roles: Role[]; people: T[] }>();
+  for (const { who, roles } of rolesOf.values()) {
+    const key = roles.join("+");
+    const p = parts.get(key) ?? { roles, people: [] };
+    p.people.push(who);
+    parts.set(key, p);
+  }
+  const rank = (roles: Role[]) => roles.map((r) => ROLE_ORDER.indexOf(r));
+  return [...parts.values()].sort((a, b) => {
+    const x = rank(a.roles), y = rank(b.roles);
+    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i];
+    return x.length - y.length;
+  });
 }

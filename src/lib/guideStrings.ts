@@ -25,9 +25,16 @@ export type GuideStrings = {
   /** Labels before the names in the byline. */
   writtenBy: string;
   reviewedBy: string;
-  /** A reviewer who also plays the game through (Admin › Authors › "Playtests the games"). */
-  reviewedPlaytestedBy: string;
+  playtestedBy: string;
   translatedBy: string;
+  /**
+   * For one person in several roles (src/lib/authorsData.ts `bylineParts`): the roles as words in byline order (written,
+   * reviewed, playtested, translated), how the last two join, how the rest join, and the label around them ("{} by").
+   */
+  roleWords: [string, string, string, string];
+  roleAnd: string;
+  roleSep: string;
+  roleForm: string;
   /** Text before the published / updated dates. */
   published: string;
   updated: string;
@@ -66,8 +73,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "By the GameLake team",
     writtenBy: "Written by",
     reviewedBy: "Reviewed by",
-    reviewedPlaytestedBy: "Reviewed and playtested by",
+    playtestedBy: "Playtested by",
     translatedBy: "Translated by",
+    roleWords: ["written", "reviewed", "playtested", "translated"],
+    roleAnd: " and ",
+    roleSep: ", ",
+    roleForm: "{} by",
     published: "Published",
     updated: "Updated",
     inThisGuide: "In this guide",
@@ -95,8 +106,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Por el equipo de GameLake",
     writtenBy: "Escrito por",
     reviewedBy: "Revisado por",
-    reviewedPlaytestedBy: "Revisado y probado por",
+    playtestedBy: "Probado por",
     translatedBy: "Traducido por",
+    roleWords: ["escrito", "revisado", "probado", "traducido"],
+    roleAnd: " y ",
+    roleSep: ", ",
+    roleForm: "{} por",
     published: "Publicado el",
     updated: "Actualizado el",
     inThisGuide: "En esta guía",
@@ -124,8 +139,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Pela equipe do GameLake",
     writtenBy: "Escrito por",
     reviewedBy: "Revisado por",
-    reviewedPlaytestedBy: "Revisado e testado por",
+    playtestedBy: "Testado por",
     translatedBy: "Traduzido por",
+    roleWords: ["escrito", "revisado", "testado", "traduzido"],
+    roleAnd: " e ",
+    roleSep: ", ",
+    roleForm: "{} por",
     published: "Publicado em",
     updated: "Atualizado em",
     inThisGuide: "Neste guia",
@@ -153,8 +172,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "GameLake ekibi",
     writtenBy: "Yazar:",
     reviewedBy: "İnceleyen:",
-    reviewedPlaytestedBy: "İnceleyen ve test eden:",
+    playtestedBy: "Test eden:",
     translatedBy: "Çeviren:",
+    roleWords: ["yazan", "inceleyen", "test eden", "çeviren"],
+    roleAnd: " ve ",
+    roleSep: ", ",
+    roleForm: "{}:",
     published: "Yayın tarihi:",
     updated: "Güncelleme:",
     inThisGuide: "Bu rehberde",
@@ -182,8 +205,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Par l'équipe GameLake",
     writtenBy: "Écrit par",
     reviewedBy: "Relu par",
-    reviewedPlaytestedBy: "Relu et testé par",
+    playtestedBy: "Testé par",
     translatedBy: "Traduit par",
+    roleWords: ["écrit", "relu", "testé", "traduit"],
+    roleAnd: " et ",
+    roleSep: ", ",
+    roleForm: "{} par",
     published: "Publié le",
     updated: "Mis à jour le",
     inThisGuide: "Dans ce guide",
@@ -211,8 +238,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Vom GameLake-Team",
     writtenBy: "Geschrieben von",
     reviewedBy: "Geprüft von",
-    reviewedPlaytestedBy: "Geprüft und getestet von",
+    playtestedBy: "Getestet von",
     translatedBy: "Übersetzt von",
+    roleWords: ["geschrieben", "geprüft", "getestet", "übersetzt"],
+    roleAnd: " und ",
+    roleSep: ", ",
+    roleForm: "{} von",
     published: "Veröffentlicht am",
     updated: "Aktualisiert am",
     inThisGuide: "In diesem Ratgeber",
@@ -239,9 +270,13 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     freeInBrowser: "Gratis nel browser, senza scaricare nulla.",
     byTeam: "Dal team di GameLake",
     writtenBy: "Scritto da",
-    reviewedBy: "Revisione di",
-    reviewedPlaytestedBy: "Revisione e test di",
+    reviewedBy: "Revisionato da",
+    playtestedBy: "Testato da",
     translatedBy: "Tradotto da",
+    roleWords: ["scritto", "revisionato", "testato", "tradotto"],
+    roleAnd: " e ",
+    roleSep: ", ",
+    roleForm: "{} da",
     published: "Pubblicata",
     updated: "Aggiornata",
     inThisGuide: "In questa guida",
@@ -269,8 +304,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Zespół GameLake",
     writtenBy: "Autor:",
     reviewedBy: "Recenzja:",
-    reviewedPlaytestedBy: "Recenzja i testy:",
+    playtestedBy: "Testy:",
     translatedBy: "Tłumaczenie:",
+    roleWords: ["tekst", "recenzja", "testy", "tłumaczenie"],
+    roleAnd: " i ",
+    roleSep: ", ",
+    roleForm: "{}:",
     published: "Opublikowano",
     updated: "Zaktualizowano",
     inThisGuide: "W tym poradniku",
@@ -298,8 +337,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Door het GameLake-team",
     writtenBy: "Geschreven door",
     reviewedBy: "Gecontroleerd door",
-    reviewedPlaytestedBy: "Gecontroleerd en getest door",
+    playtestedBy: "Getest door",
     translatedBy: "Vertaald door",
+    roleWords: ["geschreven", "gecontroleerd", "getest", "vertaald"],
+    roleAnd: " en ",
+    roleSep: ", ",
+    roleForm: "{} door",
     published: "Gepubliceerd",
     updated: "Bijgewerkt",
     inThisGuide: "In deze uitleg",
@@ -327,8 +370,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "Av GameLake-teamet",
     writtenBy: "Skriven av",
     reviewedBy: "Granskad av",
-    reviewedPlaytestedBy: "Granskad och testspelad av",
+    playtestedBy: "Testspelad av",
     translatedBy: "Översatt av",
+    roleWords: ["skriven", "granskad", "testspelad", "översatt"],
+    roleAnd: " och ",
+    roleSep: ", ",
+    roleForm: "{} av",
     published: "Publicerad",
     updated: "Uppdaterad",
     inThisGuide: "I den här guiden",
@@ -356,8 +403,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "GameLakeチーム",
     writtenBy: "執筆",
     reviewedBy: "監修",
-    reviewedPlaytestedBy: "監修・テストプレイ",
+    playtestedBy: "テストプレイ",
     translatedBy: "翻訳",
+    roleWords: ["執筆", "監修", "テストプレイ", "翻訳"],
+    roleAnd: "・",
+    roleSep: "・",
+    roleForm: "{}",
     published: "公開日",
     updated: "更新日",
     inThisGuide: "このガイドの内容",
@@ -385,8 +436,12 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     byTeam: "GameLake 팀 작성",
     writtenBy: "작성",
     reviewedBy: "검토",
-    reviewedPlaytestedBy: "검토 및 테스트 플레이",
+    playtestedBy: "테스트 플레이",
     translatedBy: "번역",
+    roleWords: ["작성", "검토", "테스트 플레이", "번역"],
+    roleAnd: " 및 ",
+    roleSep: ", ",
+    roleForm: "{}",
     published: "게시일",
     updated: "업데이트",
     inThisGuide: "이 가이드의 내용",
@@ -399,3 +454,14 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     advertisement: "광고",
   },
 };
+
+const SINGLE = { written: "writtenBy", reviewed: "reviewedBy", playtested: "playtestedBy", translated: "translatedBy" } as const;
+const ORDER = ["written", "reviewed", "playtested", "translated"] as const;
+
+/** The label before one byline part: "Written by", or for one person in several roles "Reviewed and translated by". */
+export function roleLabel(t: GuideStrings, roles: readonly (typeof ORDER)[number][]): string {
+  if (roles.length === 1) return t[SINGLE[roles[0]]];
+  const w = [...roles].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map((r) => t.roleWords[ORDER.indexOf(r)]);
+  const list = w.slice(0, -1).join(t.roleSep) + t.roleAnd + w[w.length - 1];
+  return t.roleForm.replace("{}", list.charAt(0).toLocaleUpperCase(t.dateLocale) + list.slice(1));
+}

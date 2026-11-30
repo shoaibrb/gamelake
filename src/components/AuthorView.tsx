@@ -12,7 +12,7 @@ import a from "./author.module.css";
 
 /**
  * An author's page (/authors/<id>/, English): who they are, where else to find them (their site and profiles, rel="me" and
- * schema.org sameAs) and the guides they wrote, reviewed or translated. Bylines on every guide link here (src/content/authors.ts).
+ * schema.org sameAs) and the guides they wrote, reviewed, playtested or translated. Bylines on every guide link here (src/content/authors.ts).
  */
 
 /** One entry per guide (English, or the first language it exists in for guides written only for another market). */
@@ -29,30 +29,32 @@ function allGuides(): LocalizedArticle[] {
   return out;
 }
 
-type Done = { written: LocalizedArticle[]; reviewed: LocalizedArticle[]; translated: LocalizedArticle[] };
+type Done = { written: LocalizedArticle[]; playtested: LocalizedArticle[]; reviewed: LocalizedArticle[]; translated: LocalizedArticle[] };
 
 /**
- * What a person did: each guide once under their biggest role on it (wrote > reviewed), and every translated page
- * they're named as translator on (in its own language).
+ * What a person did: each guide once under their biggest role across its languages (wrote > playtested), and every page
+ * they reviewed or translated (in its own language: those roles are per page language).
  */
 export function guidesOf(id: string): Done {
-  const out: Done = { written: [], reviewed: [], translated: [] };
+  const out: Done = { written: [], playtested: [], reviewed: [], translated: [] };
   const has = (ps: Person[]) => ps.some((p) => p.id === id);
   for (const g of allGuides()) {
     const c = creditsFor(g.source);
     if (has(c.written)) out.written.push(g);
-    else if (has(c.reviewed)) out.reviewed.push(g);
+    else if (has(c.playtested)) out.playtested.push(g);
   }
   for (const l of locales) {
-    if (l === "en") continue;
     for (const g of localizedArticles(l)) {
-      if (!mergedInto(localizedArticlePath(g)) && has(creditsFor(g.source, l).translated)) out.translated.push(g);
+      if (mergedInto(localizedArticlePath(g))) continue;
+      const c = creditsFor(g.source, l);
+      if (has(c.reviewed)) out.reviewed.push(g);
+      if (has(c.translated)) out.translated.push(g);
     }
   }
   return out;
 }
 
-const doneCount = (d: Done) => d.written.length + d.reviewed.length + d.translated.length;
+const doneCount = (d: Done) => d.written.length + d.playtested.length + d.reviewed.length + d.translated.length;
 
 function initials(name: string) {
   return name
@@ -117,9 +119,12 @@ export function AuthorView({ person }: { person: Person }) {
   const links = profileLinks(p.links);
   const sections: [keyof Done, string][] = [
     ["written", `Guides written by ${p.name}`],
-    ["reviewed", p.playtests ? `Guides reviewed and playtested by ${p.name}` : `Guides reviewed by ${p.name}`],
+    ["reviewed", `Guides reviewed by ${p.name}`],
+    ["playtested", `Guides playtested by ${p.name}`],
     ["translated", `Guides translated by ${p.name}`],
   ];
+  // reviews and translations are per page; writing and playtesting count for the guide in every language
+  const perPage = (k: keyof Done) => k === "reviewed" || k === "translated";
 
   return (
     <SiteShell locale="en" alternates={authorAlternates(person.id)}>
@@ -174,12 +179,12 @@ export function AuthorView({ person }: { person: Person }) {
         {sections.map(([k, title]) => {
           const list = done[k];
           if (!list.length) return null;
-          const more = k === "translated" ? 0 : translations(list);
+          const more = perPage(k) ? 0 : translations(list);
           return (
             <section key={k} className={a.list}>
               <h2>{title}</h2>
               <p className={a.count}>
-                {list.length} {k === "translated" ? (list.length === 1 ? "page" : "pages") : list.length === 1 ? "guide" : "guides"}
+                {list.length} {perPage(k) ? (list.length === 1 ? "page" : "pages") : list.length === 1 ? "guide" : "guides"}
                 {more > 0 && `, plus ${more} translations`}
               </p>
               <ByGame list={list} />

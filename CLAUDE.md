@@ -1172,14 +1172,17 @@ a row opens to "On every language of this guide" (wrote/reviewed/edited) and "Tr
 person in one role at once from the sticky bar; phones open a guide in a bottom sheet). Save sits in the admin header slot.
 /admin/guides.json rows are {s, g, t: {locale: title}} (only languages with a live, unmerged page).
 
-Roles (27 Nov 2026, Shoaib; Editor dropped 30 Nov 2026: order Written by > Reviewed by > Translated by, old `edited` data
-reads as `written` in `cleanCredit`): each guide names people as Written by, Reviewed by and Translated by (per language:
-`Credit.translated[locale]`, shown only on that language's page). Admin › Authors › Guides: open a guide, add people, pick
-each one's role (and the language for a translator); several picked guides take the same people at once; a guide with
-nobody named uses the default. Byline labels `writtenBy`/`reviewedBy`/`reviewedPlaytestedBy`/`translatedBy` in guideStrings (12 locales), built by
-`bylineParts` (authorsData.ts) for the page and the admin preview alike. A person with "Playtests the games" ticked (`Author.playtests`)
-is credited "Reviewed and playtested by" (Shoaib, 30 Nov 2026); only tick it for people who play each game they review. JSON-LD: `author`,
-`translator` on the Article, `reviewedBy` on its WebPage (`mainEntityOfPage`). Links show as icons
+Roles (Shoaib, 30 Nov 2026: credit each person only for what they did on that page; Editor dropped the same day): Written by
+and Playtested by count on EVERY language (the guide is written once, the game is the same everywhere); Reviewed by and Translated
+by are per page language (reviewing checks the text): `Credit = { written, playtested, reviewed: {en, de …}, translated: {de …} }`.
+Old data (`reviewed` as one list, the per-person "Playtests the games" tick, `edited`) is read by `cleanCredit` as English
+reviewers + playtesters + writers; the tick is gone from profiles. One person in several roles on a page gets ONE combined credit
+("Reviewed and translated by", "Geprüft, getestet und übersetzt von"): `bylineParts` (authorsData.ts) groups people by their set of
+roles, `roleLabel` (guideStrings.ts) builds the label from `roleWords`/`roleAnd`/`roleSep`/`roleForm`, or the single-role labels
+`writtenBy`/`reviewedBy`/`playtestedBy`/`translatedBy`, in 12 languages; page and admin preview share them. Admin › Authors › Guides:
+a guide opens to "On every language of this guide" (Wrote / Playtested) and "On the <language> page" (Reviewed / Translated).
+JSON-LD: `author`, `translator` and `contributor` (= playtesters: schema.org has no playtester) on the Article, `reviewedBy` (that
+page's reviewers) on its WebPage (`mainEntityOfPage`). Links show as icons
 (`src/components/ProfileIcons.tsx`: globe, LinkedIn, X, link) on author pages and in the admin; each icon link has an
 aria-label. /admin/guides.json lists each guide's translated languages (`l`).
 ## About page, and no Contribute page (27 Nov 2026)
