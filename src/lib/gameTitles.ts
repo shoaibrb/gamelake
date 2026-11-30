@@ -3591,7 +3591,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     // the question-list searches go to the guide general-knowledge-questions (en es tr it de fr nl pt ja).
     en: {
       title: "General Knowledge Quiz: 10 Daily Trivia Questions",
-      description: "A free general knowledge quiz in your browser: ten new questions every day on science, history, geography, art, sport, nature, food and space, with a fact after each answer. Practice rounds and 1v1 matches.",
+      description: "A free daily general knowledge quiz: ten new questions a day on science, history, geography, art, sport, nature, food and space, with a fact after each.",
     },
     fr: {
       title: "Quiz de Culture Générale : 10 questions par jour",

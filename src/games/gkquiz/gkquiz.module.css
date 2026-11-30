@@ -107,7 +107,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.slotTools:empty {
+.slotTools {
+  /* PlayerFrame drops its exit button here in full screen; the game has its own. */
   display: none;
 }
 .stripe {
