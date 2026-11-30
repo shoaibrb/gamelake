@@ -188,7 +188,9 @@
 .line > span {
   padding: 8px 12px;
   border-radius: 16px 16px 16px 6px;
-  background: var(--surface);
+  /* a game may give the lines their own paper (Sea Battle's parchment): --chat-line-bg / --chat-line-ink */
+  background: var(--chat-line-bg, var(--surface));
+  color: var(--chat-line-ink, inherit);
   font-size: 14px;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -202,8 +204,8 @@
 }
 .mine > span {
   border-radius: 16px 16px 6px 16px;
-  background: var(--splash);
-  color: var(--on-splash, #0f1826);
+  background: var(--chat-mine-bg, var(--splash));
+  color: var(--chat-mine-ink, var(--on-splash, #0f1826));
 }
 .line > b,
 .name {
@@ -279,8 +281,8 @@
   padding: 0 12px;
   border: 1px solid var(--line, rgba(255, 255, 255, 0.16));
   border-radius: var(--radius-full);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--chat-input-bg, var(--surface));
+  color: var(--chat-input-ink, var(--ink));
   /* 16 px stops iPhones zooming in on focus */
   font: 500 16px var(--font-sans);
 }

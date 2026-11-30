@@ -288,7 +288,7 @@ export function TableChat({
       const cs = getComputedStyle(slot ?? e.currentTarget);
       const btn = slot ? getComputedStyle(e.currentTarget) : cs;
       const look: Record<string, string> = {};
-      for (const k of ["--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans"]) {
+      for (const k of ["--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans", "--chat-line-bg", "--chat-line-ink", "--chat-mine-bg", "--chat-mine-ink", "--chat-input-bg", "--chat-input-ink"]) {
         const val = cs.getPropertyValue(k).trim() || btn.getPropertyValue(k).trim();
         if (val) look[k] = val;
       }

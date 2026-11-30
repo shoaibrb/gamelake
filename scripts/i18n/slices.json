@@ -23,6 +23,9 @@
   "src/games/battleship/strings.ts": [
    "bsStrings"
   ],
+  "src/games/battleship/ui.ts": [
+   "bsUi"
+  ],
   "src/games/belote/strings.ts": [
    "beloteStrings"
   ],

@@ -1,205 +1,1210 @@
-.wrap {
+/* Sea Battle "Chart Room" (Shoaib approved the canvas "Sea Battle: start, battle, online and chat", 30 Nov 2026). A navy chart
+   table at night under a brass lamp: the other side's waters are the big parchment chart, your waters a smaller one beside it, the
+   Fleet log under that. Computers: the big chart left, a column right, the frame as tall as the cover column (like Chess). Phones
+   (the game's own box under 700 px): their chart, the turn line, then a card with your chart small and your fleet. */
+.sea {
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  --cream: #eef2f4;
+  --muted: #a9b8c2;
+  --brass: #c9a45a;
+  --brass-l: #ecd49a;
+  --brass-d: #8a6a2c;
+  --parch: #f1e6c8;
+  --ink: #3b2a14;
+  --ink-s: #6e5838;
+  --hit: #d8452b;
+  --them: #8fc3dc;
+  container: sea / inline-size;
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 10px 4px 6px;
+  height: var(--gh);
+  color: var(--cream);
+  font-family: Figtree, system-ui, sans-serif;
+  background:
+    repeating-linear-gradient(91deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 23px),
+    radial-gradient(ellipse 60% 55% at 42% 30%, #24506a 0%, #163b52 38%, #0d2638 70%, #08182a 100%);
+  overflow: hidden;
 }
-.stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+/* the lamp over the table */
+.sea::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: -140px;
+  width: 54%;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 226, 160, 0.14), transparent);
+  pointer-events: none;
 }
-.side {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 24px;
+@media (min-width: 1100px) {
+  .sea {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
+  }
 }
-.col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+:global(html.gl-full) [data-room-table] .sea {
+  --gh: var(--room-h, 100dvh);
 }
-.label {
-  padding: 4px 12px;
-  border-radius: 99px;
-  background: rgba(18, 28, 38, 0.7);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
+/* phones: the page grows with the game (no fixed height) */
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .sea {
+    height: auto;
+    min-height: 560px;
+  }
 }
-.turnOn {
-  background: var(--splash);
-  color: var(--on-splash);
+.sea [data-long] {
+  display: contents;
 }
-/* "Night Watch" (approved board-games canvas, 21 Nov 2026): a parchment sea chart with a faint compass rose */
-.grid {
+.sea [data-short] {
+  display: none;
+}
+@container sea (max-width: 699px) {
+  .sea [data-long] {
+    display: none;
+  }
+  .sea [data-short] {
+    display: contents;
+  }
+}
+
+/* ---------------- pieces ---------------- */
+.chartWrap {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.chartWrap[data-small] {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+.chartWrap[data-live] {
+  filter: drop-shadow(0 0 16px rgba(236, 212, 154, 0.3)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+}
+.chartWrap[data-edit] {
+  touch-action: none;
+  cursor: grab;
+}
+.cells {
+  position: absolute;
+  inset: var(--inset);
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
-  border-radius: 12px;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(0deg, rgba(74, 96, 100, 0.38) 0 1px, transparent 1px var(--cell)),
-    repeating-linear-gradient(90deg, rgba(74, 96, 100, 0.38) 0 1px, transparent 1px var(--cell)),
-    radial-gradient(circle at 76% 74%, transparent 0 14%, rgba(138, 90, 42, 0.22) 14.3% 14.8%, transparent 15.1%),
-    conic-gradient(from 0deg at 76% 74%, transparent 0 0.5%, rgba(138, 90, 42, 0.18) 0.5% 1.6%, transparent 1.6% 24.5%, rgba(138, 90, 42, 0.18) 24.5% 25.6%, transparent 25.6% 49.5%, rgba(138, 90, 42, 0.18) 49.5% 50.6%, transparent 50.6% 74.5%, rgba(138, 90, 42, 0.18) 74.5% 75.6%, transparent 75.6%),
-    radial-gradient(120% 90% at 30% 20%, rgba(216, 234, 216, 0.55), transparent 70%),
-    linear-gradient(160deg, #f2e8cf 0%, #e6d6b2 100%);
-  box-shadow:
-    0 0 0 3px #c9a45a,
-    0 0 0 6px #22313f,
-    0 12px 24px rgba(2, 10, 18, 0.5);
+  outline: none;
+}
+.cells:focus-visible {
+  box-shadow: 0 0 0 3px var(--brass-l);
+  border-radius: 4px;
 }
 .cell {
-  position: relative;
-  z-index: 2;
   padding: 0;
   border: 0;
   background: transparent;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.live .cell:not(:disabled) {
   cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
 }
-.live .cell:not(:disabled):hover {
-  background: rgba(201, 164, 90, 0.28);
+.cell:disabled {
+  cursor: default;
 }
-/* a miss: a little white ring */
-.miss::after {
-  content: "";
-  position: absolute;
-  inset: 30%;
-  border-radius: 50%;
-  border: 2px solid #fffdf6;
-  box-shadow: 0 0 0 1.5px rgba(60, 80, 90, 0.75), inset 0 0 0 1px rgba(60, 80, 90, 0.5);
-}
-/* a hit: an orange marker */
-.hit::after {
-  content: "";
-  position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffd2b0 0 18%, #ff6b2c 19% 100%);
-  box-shadow: 0 0 10px rgba(255, 107, 44, 0.8);
-}
-.last::before {
-  z-index: 3;
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px #c9a45a;
-  animation: last 0.6s ease-out;
-}
-@keyframes last {
-  from {
-    box-shadow: inset 0 0 0 calc(var(--cell) / 2) rgba(201, 164, 90, 0.6);
-  }
-}
-/* toy boats (drawn by BoatArt) */
-.boat {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-/* your waters while Hops is firing */
-.glow {
-  box-shadow:
-    0 0 0 3px #c9a45a,
-    0 0 22px rgba(201, 164, 90, 0.45),
-    0 10px 22px rgba(2, 18, 26, 0.5);
-}
-.mineRow {
+
+.cart {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px 0 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1d3d55, #132b3f);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 164, 90, 0.45);
+  min-width: 0;
 }
-.mineInfo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--ink);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-.go {
-  background: var(--splash) !important;
-  color: var(--on-splash) !important;
-}
-/* "Teach me": the square to fire at glows lime, the hits that explain it get a yellow ring and the squares
-   that go with the lesson (checkerboard, room for a boat, water around a sunk boat) a dashed outline */
-.teachGo {
-  z-index: 4;
-  background: rgba(201, 164, 90, 0.3) !important;
+.cart[data-active] {
   box-shadow:
-    inset 0 0 0 3px #c9a45a,
-    0 0 12px rgba(201, 164, 90, 0.9);
-  animation: teachPulse 0.9s ease-in-out infinite alternate;
+    inset 0 0 0 1.5px var(--brass),
+    0 0 18px rgba(236, 212, 154, 0.35);
 }
-.teachGo::after {
-  content: "🎯";
-  position: absolute;
-  inset: 0;
+.cartFace {
+  flex: none;
   display: grid;
   place-items: center;
-  font-size: calc(var(--cell) * 0.55);
-  line-height: 1;
 }
-.teachSrc {
-  z-index: 3;
-  box-shadow: inset 0 0 0 3px #ffd23f;
+.cartWho {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
 }
-.teachSpot::after {
-  content: "";
-  position: absolute;
-  inset: 18%;
-  border-radius: 4px;
-  border: 2px dashed rgba(255, 210, 63, 0.85);
-  pointer-events: none;
+.cartName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
-.teachBtn {
+.cartName b {
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cartWho small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flag {
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.left {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.left small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pips {
+  display: flex;
+  gap: 3px;
+}
+.pips i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.pips i[data-on] {
+  background: var(--brass-l);
+}
+.letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #c0563a, #0d2235 140%);
+  box-shadow:
+    0 0 0 2px var(--brass),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.letter[data-tone="me"] {
+  background: radial-gradient(circle at 35% 30%, #2f9c9a, #0d2235 140%);
+}
+.letter[data-tone="wait"] {
+  background: radial-gradient(circle at 35% 30%, #3a5770, #0d2235 140%);
+}
+
+.brass,
+.ghost {
+  height: 44px;
+  padding: 0 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 8px;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
-@keyframes teachPulse {
+.brass {
+  background: linear-gradient(180deg, var(--brass-l), var(--brass) 55%, #b08a40);
+  color: #1b1408;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 3px 0 var(--brass-d),
+    0 8px 16px rgba(0, 0, 0, 0.35);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.brass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 var(--brass-d);
+}
+.brass:disabled {
+  cursor: default;
+}
+.brass[data-done] {
+  background: linear-gradient(180deg, #6f8a5a, #4f6a3c);
+  color: #f3f7ea;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+}
+.big {
+  height: 56px;
+  font-size: 32px;
+}
+.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1.5px rgba(238, 242, 244, 0.35);
+  font-size: 15px;
+  font-weight: 800;
+}
+.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+.ghost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.brass:focus-visible,
+.ghost:focus-visible,
+.link:focus-visible {
+  outline: 3px solid var(--brass-l);
+  outline-offset: 2px;
+}
+.link {
+  align-self: flex-start;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--brass-l);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------------- laying out the fleet ---------------- */
+.place {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 26px 36px;
+  display: grid;
+  grid-template-columns: var(--pc) minmax(0, 390px);
+  grid-template-rows: auto 1fr;
+  column-gap: 34px;
+  row-gap: 18px;
+  --pc: min(calc(var(--gh) - 160px), calc(100cqw - 72px - 34px - 300px), 470px);
+}
+.placeHead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 560px;
+}
+.h2 {
+  margin: 0;
+  font: 400 44px/1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+.hint {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.placeChart {
+  width: var(--pc);
+}
+.placeSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.placeCart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.placeCart > .cart {
+  flex: 1;
+}
+.timer {
+  flex: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brass-l);
+  font-variant-numeric: tabular-nums;
+}
+.sonar {
+  position: relative;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 49px, rgba(79, 163, 199, 0.3) 50px, transparent 51px, transparent 99px, rgba(79, 163, 199, 0.3) 100px, transparent 101px, transparent 149px, rgba(79, 163, 199, 0.3) 150px, transparent 151px),
+    rgba(8, 24, 42, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.3);
+}
+.sonar span {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--them);
+}
+.sweep {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 320px;
+  height: 320px;
+  margin: 0 0 -160px -160px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(79, 163, 199, 0.38), transparent 60deg);
+  animation: sweep 3.2s linear infinite;
+}
+.blip {
+  position: absolute;
+  left: 30%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass-l);
+  animation: blip 3.2s ease-out infinite;
+}
+@keyframes sweep {
   to {
-    background: rgba(201, 164, 90, 0.12);
+    transform: rotate(360deg);
+  }
+}
+@keyframes blip {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .teachGo {
+  .sweep,
+  .blip {
     animation: none;
   }
 }
-/* online: the players' plates on the edges of the seas (PlateStack) */
-.olStack {
-  margin: 0 auto;
+.placeBtns {
+  display: flex;
+  gap: 10px;
 }
-.plates {
-  --plate-r: 14px;
+.placeBtns .brass {
+  flex: 1;
+  max-width: 200px;
 }
-.mini {
-  min-height: 36px;
-  padding: 0 10px;
+.note {
+  margin: 0;
   font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
-/* online: the waters' tag floats on the chart's corner, so the plates attach straight to the chart */
-.olStack .col {
+
+/* ---------------- the battle ---------------- */
+.battle {
+  --sw: clamp(300px, calc(100cqw - 72px - 24px - var(--cs)), 390px);
+  --cs: min(calc(var(--gh) - 36px - 58px), calc(100cqw - 72px - 24px - 300px));
+  --ms: clamp(130px, calc(var(--gh) - 36px - 386px), 250px);
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px 36px;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+.main {
+  flex: none;
+  width: var(--cs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.theirCart {
   position: relative;
 }
-.olStack .label {
+.bubble {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
+  left: 110px;
+  top: 34px;
+  z-index: 3;
+  max-width: 260px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--parch);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: translateY(4px) scale(0.96);
+    opacity: 0;
+  }
+}
+.bigChart {
+  width: var(--cs);
+}
+.side {
+  flex: none;
+  width: var(--sw);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.turnRow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.turn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(8, 24, 42, 0.72);
+  --tone: var(--them);
+  box-shadow: inset 3px 0 0 var(--tone);
+}
+.turn[data-tone="you"] {
+  --tone: var(--brass-l);
+}
+.turn > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+}
+.turn > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.turn b {
+  font: 400 23px/1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+}
+.turn small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.resign {
+  flex: none;
+  height: auto;
+  min-height: 52px;
+  padding: 0 14px;
+}
+.resign[data-armed] {
+  box-shadow: inset 0 0 0 1.5px #ff8a73;
+  color: #ffb39f;
+}
+.mineCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mineBody {
+  display: flex;
+  justify-content: center;
+}
+.smallChart {
+  width: var(--ms);
+}
+.log {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(29, 61, 85, 0.92), rgba(15, 34, 50, 0.92));
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.4);
+}
+.log h3 {
+  margin: 0 0 10px;
+  font: 400 20px/1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+.logCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.logCols > div + div {
+  padding-left: 14px;
+  border-left: 1px solid rgba(201, 164, 90, 0.3);
+}
+.logCols ul,
+.phoneFleet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.logHead {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brass-l);
+}
+.side .phoneFleet {
+  display: none;
+}
+.shipRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 22px;
+}
+.shipName {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shipRow[data-sunk] .shipName {
+  color: rgba(238, 242, 244, 0.6);
+  text-decoration: line-through;
+  text-decoration-color: #ff8a73;
+  text-decoration-thickness: 2px;
+}
+.shipPips {
+  flex: none;
+  display: flex;
+  gap: 3px;
+}
+.shipPips i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(238, 242, 244, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.shipPips i[data-tone="ok"] {
+  background: #c98a4b;
+}
+.shipPips i[data-tone="hit"] {
+  background: var(--hit);
+}
+.sunkOf {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* the end: shown in the column, the chart stamped */
+.endPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kick {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brass-l);
+}
+.endTitle {
+  margin: 0;
+  font: 400 60px/0.92 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+.endSub {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.endSub:empty {
+  display: none;
+}
+.stats {
+  margin: 4px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stats > div {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(8, 24, 42, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.3);
+}
+.stats dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.stats dd {
+  margin: 0;
+  font: 400 32px/1.1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+.endBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.endBtns > div {
+  display: flex;
+  gap: 10px;
+}
+.endBtns > div > * {
+  flex: 1;
+}
+
+/* ---------------- phones: one column ---------------- */
+@container sea (max-width: 699px) {
+  .place {
+    height: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .placeHead {
+    order: 2;
+  }
+  .placeSide {
+    display: contents;
+  }
+  .placeCart {
+    order: 1;
+  }
+  .placeChart {
+    order: 3;
+    width: 100%;
+  }
+  .sonar {
+    display: none;
+  }
+  .placeBtns {
+    order: 4;
+  }
+  .placeBtns .ghost {
+    flex: none;
+    width: 36%;
+    height: 54px;
+  }
+  .placeBtns .brass {
+    max-width: none;
+    height: 54px;
+    font-size: 26px;
+  }
+  .note {
+    order: 5;
+  }
+  .link {
+    order: 6;
+  }
+  .h2 {
+    font-size: 30px;
+  }
+  .hint {
+    font-size: 14px;
+  }
+
+  .battle {
+    height: auto;
+    padding: 10px 12px 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .main,
+  .bigChart,
+  .side {
+    width: 100%;
+  }
+  .side {
+    overflow: visible;
+  }
+  .bubble {
+    left: 96px;
+  }
+  .log {
+    display: none;
+  }
+  .mineCard {
+    padding: 10px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(29, 61, 85, 0.92), rgba(15, 34, 50, 0.92));
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.4);
+  }
+  .mineCard[data-active] {
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 164, 90, 0.9),
+      0 0 16px rgba(143, 195, 220, 0.35);
+  }
+  .mineCard > .cart {
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .mineCard > .cart .left {
+    display: none;
+  }
+  .mineBody {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .smallChart {
+    flex: none;
+    width: min(150px, 40cqw);
+  }
+  .side .phoneFleet {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+  }
+  .phoneFleet .shipRow {
+    min-height: 20px;
+  }
+  .phoneFleet .shipPips i {
+    width: 10px;
+    height: 10px;
+  }
+  .endTitle {
+    font-size: 44px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stats > div:nth-child(4) {
+    display: none;
+  }
+  .stats > div {
+    padding: 7px 8px;
+  }
+  .stats dt {
+    font-size: 10px;
+  }
+  .stats dd {
+    font-size: 24px;
+  }
+  .resign {
+    min-height: 48px;
+  }
+}
+
+/* ---------------- the start screen ---------------- */
+.start {
+  container: seastart / size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  color: var(--cream, #eef2f4);
+  font-family: Figtree, system-ui, sans-serif;
+  --cream: #eef2f4;
+  --muted: #a9b8c2;
+  --brass: #c9a45a;
+  --brass-l: #ecd49a;
+  --brass-d: #8a6a2c;
+  --ink: #3b2a14;
+  --ink-s: #6e5838;
+  background:
+    repeating-linear-gradient(91deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 23px),
+    radial-gradient(ellipse 60% 55% at 42% 30%, #24506a 0%, #163b52 38%, #0d2638 70%, #08182a 100%);
+}
+.startIn {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: 32px;
+  padding: 72px 56px 28px;
+  box-sizing: border-box;
+  align-content: start;
+}
+.lamp {
+  position: absolute;
+  left: 27%;
+  top: -140px;
+  width: 54%;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 226, 160, 0.14), transparent);
+  pointer-events: none;
+}
+.startTools {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.round {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--brass-l);
+  background: radial-gradient(circle at 35% 30%, #2a4b63, #142a3c);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(201, 164, 90, 0.7),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.round:focus-visible {
+  outline: 3px solid var(--brass-l);
+  outline-offset: 2px;
+}
+.round svg {
+  width: 19px;
+  height: 19px;
+}
+.startHero {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  position: relative;
+  align-self: start;
+  justify-self: center;
+  width: min(360px, 100%);
+}
+.heroChart {
+  transform: rotate(3deg);
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+  aspect-ratio: 1;
+}
+.compass {
+  position: absolute;
+  right: -10px;
+  bottom: -70px;
+  width: 120px;
+  height: 120px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+}
+.startCopy {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--brass-l);
+}
+.startTitle {
+  margin: 0;
+  max-width: 6em;
+  font: 400 96px/0.86 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-shadow: 0 4px 0 #061420;
+  text-transform: uppercase;
+}
+.lead {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.startPlay {
+  grid-column: 1;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.startPlay small {
+  max-width: 190px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.play {
+  width: 230px;
+  height: 70px;
+  font-size: 34px;
+}
+.play svg {
+  flex: none;
+}
+.ticket {
+  grid-column: 1;
+  margin-top: 30px;
+  position: relative;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: 18px 16px 14px;
+  border-radius: 14px;
+  background: #f1e6c8;
+  color: var(--ink);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.ticket::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #d8452b 0 18px, #f1e6c8 18px 26px);
+}
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ticketLabel {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-s);
+}
+.code {
+  font: 400 40px/1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.codeJoined {
+  font-size: 17px;
+  font-weight: 800;
+}
+.codeNote {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-s);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.inkBtn,
+.inkGhost {
+  height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.inkBtn {
+  background: var(--ink);
+  color: #f1e6c8;
+}
+.inkGhost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.inkBtn:disabled,
+.inkGhost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.inkBtn:focus-visible,
+.inkGhost:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.ticketSub {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-s);
+}
+.tips {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tips svg {
+  color: var(--brass-l);
+}
+/* the start screen's own words follow ITS width */
+.start [data-short] {
+  display: none;
+}
+.start [data-long] {
+  display: contents;
+}
+@container seastart (max-width: 699px) {
+  .start [data-short] {
+    display: contents;
+  }
+  .start [data-long] {
+    display: none;
+  }
+}
+@container seastart (max-width: 760px) {
+  .startTitle {
+    font-size: 84px;
+  }
+}
+@container seastart (max-width: 699px) {
+  .startCopy,
+  .startPlay,
+  .ticket,
+  .startHero,
+  .tips {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phones: name, line, the chart, Play, the ticket */
+@container seastart (max-width: 699px) {
+  .startIn {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 64px 24px 24px;
+    justify-items: stretch;
+  }
+  .startTitle {
+    font-size: 72px;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .lead {
+    font-size: 15.5px;
+    margin: 0;
+  }
+  .startCopy {
+    order: 1;
+  }
+  .startPlay {
+    order: 3;
+  }
+  .ticket {
+    order: 4;
+  }
+  .startHero {
+    order: 2;
+    grid-row: auto;
+    justify-self: center;
+    width: min(270px, 72%);
+    margin: 22px 0 10px;
+  }
+  .heroChart {
+    transform: rotate(-3deg);
+  }
+  .compass {
+    display: none;
+  }
+  .startPlay {
+    margin-top: 18px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .play {
+    width: 100%;
+    height: 66px;
+  }
+  .ticket {
+    margin-top: 22px;
+    max-width: none;
+    padding: 16px 14px 12px;
+  }
+  .code {
+    font-size: 34px;
+  }
+  .inkGhost {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .inkBtn {
+    height: 44px;
+  }
+  .tips {
+    display: none;
+  }
 }

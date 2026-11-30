@@ -193,8 +193,9 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     // no music (Shoaib, 30 Nov 2026): a calm thinking game with its own soft sounds
   },
   battleship: {
-    felt: ["#1e4b63", "#0b2333"],
-    theme: { bar: ["#22313f", "#121c26"], line: "#c9a45a", ink: "#eef2f4", muted: "#a9b8c2", card: ["#22313f", "#121c26"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
+    // "Chart Room" (approved canvas, 30 Nov 2026): a navy chart table at night under a brass lamp
+    felt: ["#24506a", "#08182a"],
+    theme: { bar: ["#1a3449", "#0f2232"], line: "#c9a45a", ink: "#eef2f4", muted: "#a9b8c2", card: ["#1d3d55", "#132b3f"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
     tune: { key: 48, prog: [[0, "min"], [8, "maj"], [3, "maj"], [10, "maj"]], bpm: 96, meter: 4, comp: "piano", pat: "sparse", bass: "sub", groove: "brush", lead: "trumpet", scale: DORIAN, pad: true, seed: 337, busy: 0.4, gain: 0.72 },
   },
   dominoes: {

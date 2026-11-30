@@ -53,9 +53,16 @@ export const battleship: TurnPlugin<S, M> = {
       over: allSunk(r.board) ? (seat as 0 | 1) : null,
     };
   },
+  /** At any time once both fleets are down: `{ resign: true }` ends it, the other seat wins. */
+  act(s, seat, d) {
+    if (s.over !== null || s.phase !== "fire" || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    return { ...s, over: (1 - seat) as 0 | 1 };
+  },
   result: (s) => (s.over === null ? null : { winner: s.over }),
   view(s, seat) {
     const mine = s.boards[seat];
+    // `k` tells the two boats of three apart (the first is the rowboat, the second the sailboat), so pages draw the right one
+    const tag = (b: Board) => b.boats.map((x, i) => ({ ...x, k: b.boats.slice(0, i).filter((o) => o.len === x.len).length, i }));
     const other = s.boards[1 - seat];
     const shots = other?.shots ?? [];
     return {
@@ -67,8 +74,10 @@ export const battleship: TurnPlugin<S, M> = {
         ? {
             shots,
             hits: shots.filter((x) => boatAt(other, x) >= 0),
-            sunk: other.boats.filter((_, i) => isSunk(other, i)),
+            sunk: tag(other).filter((x) => isSunk(other, x.i)),
             afloat: other.boats.filter((_, i) => !isSunk(other, i)).length,
+            // once the match is over, the boats that were never found are shown where they hid
+            ...(s.over !== null ? { left: tag(other).filter((x) => !isSunk(other, x.i)) } : {}),
           }
         : { shots: [], hits: [], sunk: [], afloat: 5 },
       last: s.phase === "fire" ? s.last : null,

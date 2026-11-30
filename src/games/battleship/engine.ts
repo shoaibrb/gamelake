@@ -70,6 +70,9 @@ export function validFleet(x: unknown): Boat[] | null {
   return boats.map((b) => b.len).sort((a, b) => a - b).join() === want ? boats : null;
 }
 
+/** Boat `i` moved to `b`: still inside the waters and clear of every other boat (the placement screen's drag and turn). */
+export const fitsAt = (boats: Boat[], i: number, b: Boat) => fits(boats.filter((_, k) => k !== i), b);
+
 export const boatAt = (board: Board, cell: number) => board.boats.findIndex((b) => cellsOf(b).includes(cell));
 export const isSunk = (board: Board, i: number) => cellsOf(board.boats[i]).every((x) => board.shots.includes(x));
 export const allSunk = (board: Board) => board.boats.every((_, i) => isSunk(board, i));

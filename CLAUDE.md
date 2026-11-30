@@ -528,6 +528,18 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   it, `log` in the plugin), the pass card ("Hops has no move and passes", `passBy`; phones a line) and Undo / Resign / New game
   (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). Undo vs Hops goes back to before your last move,
   never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
+- Sea Battle "Chart Room" (30 Nov 2026, Shoaib approved the canvas "Sea Battle: start, battle, online and chat",
+  https://claude.ai/artifact/UZ8jHhKQYWi14Rux5ak8hP; one of the most played games): room `flat` + `hopInGame`, own start screen
+  `SeaStart.tsx` (navy chart table under a lamp, brass Play, parchment friend-code ticket). No difficulty: Play = quick match
+  (a filler if nobody comes) or a local persona without a table server; you lay out the fleet while it looks (drag to move, tap
+  to turn, `fitsAt`), Ready is sent once the table is placing. Battle: their big chart left (cartouche with name, flag, Lv,
+  boats left), a column right (turn tag + Resign, your waters, the Fleet log); phones stack (their chart, turn tag, your chart
+  small beside your fleet). A mouse fires on click with hover aim; a finger taps once to aim (crosshair + "Tap H6 again") and
+  again to fire. The end shows on the charts (stamp, their hidden boats revealed: plugin view `left`, boats tagged `k` = which
+  three), no card. Top-down ship art in `art.tsx` (Ferry, Tug, Rowboat, Sailboat, Canoe; `BoatArt.tsx` stays for the guide
+  diagrams), words `ui.ts`, sounds `audio.ts` (`bsSfx`, a loss is two quiet notes). Plugin takes `act {resign: true}`. Chat is
+  the Radio (room.module.css `[data-room="battleship"] .chatSlot`; parchment lines through the new `--chat-line-bg`/`-ink`,
+  `--chat-mine-bg`/`-ink`, `--chat-input-bg`/`-ink` hooks in tableChat.module.css, copied to the phone sheet by TableChat).
 - Ludo (30 Nov 2026, Shoaib approved the Ludo mockups on the board-games canvas: corner seats, the die in the active seat, the board
   as the start screen, the Finding screens): room `flat` + `hopInGame` (no Hops in the bar), own start screen `LudoStart.tsx` (the
   board IS the setup: your yard coloured, open seats with "?", a red PLAY die in the middle; "More ways to play": Play a friend,
