@@ -657,7 +657,7 @@ export function openPoints(s: State, dead: number[]): number[] {
  * Hops' move (a point or PASS). He passes when the other side has just passed and he is ahead on the count, or when the
  * borders are settled (no empty point touches both colours once the dead stones are off) and nothing can be taken.
  */
-export function bestMove(s: State, level: Level, rand: () => number = Math.random, ms = TIME[level]): number {
+export function bestMove(s: State, level: Level, rand: () => number = Math.random, ms = TIME[level], maxRuns = 1e9): number {
   if (s.over) return PASS;
   const me = s.turn;
   const dead = s.ply > s.n * 2 ? deadStones(s, rand) : [];
@@ -672,7 +672,7 @@ export function bestMove(s: State, level: Level, rand: () => number = Math.rando
     if (!takes.length) return PASS;
   }
   const scale = s.n === 9 ? 1 : s.n === 13 ? 1.25 : 1.5;
-  const kids = search(s, ms * (level === "easy" ? 1 : scale), rand);
+  const kids = search(s, ms * (level === "easy" ? 1 : scale), rand, maxRuns);
   const real = kids.filter((k) => k.m !== PASS && k.n > 0);
   if (!real.length) return PASS;
   real.sort((a, b) => b.n - a.n);
