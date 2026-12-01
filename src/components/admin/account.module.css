@@ -787,3 +787,41 @@
     grid-column: 3;
   }
 }
+
+/* Account tools › Age (AgeSet) */
+.ageSet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--a-line);
+}
+.ageSet h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.ageSet p {
+  margin: 0;
+  font-size: 13px;
+}
+.ageSeg,
+.ageSave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ageSeg button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ageSave input {
+  flex: 1 1 220px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--a-line);
+  background: var(--a-raised);
+  color: var(--a-ink);
+  padding: 0 12px;
+  font: inherit;
+}

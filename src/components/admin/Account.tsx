@@ -68,7 +68,7 @@ const ago = (t: number) => {
 };
 const AGE_LABEL: Record<number, string> = { 0: "Not asked", 1: "13+", 2: "Under 13", 3: "Asked again" };
 const AGE_CLASS: Record<number, string> = { 0: a.ageNone, 1: a.ageOk, 2: a.ageYoung, 3: a.ageNone };
-const REVIEW: Record<string, string> = { young: "Treated as under 13", ask: "Asked their age again", clear: "Not a concern", flag: "Flagged for review", unflag: "Flag removed" };
+const REVIEW: Record<string, string> = { young: "Treated as under 13", adult: "Age set to 13+", ask: "Asked their age again", clear: "Not a concern", flag: "Flagged for review", unflag: "Flag removed" };
 const HOW: Record<string, string> = { friend: "Friend", "their invite": "Their invite", "my invite": "This player's invite", "quick match": "Quick match", "same table": "Same table", chat: "Chatted at a table" };
 const EV: Record<string, [string, string]> = {
   round: ["", "blue"],
@@ -243,7 +243,12 @@ export function AccountPage({ id, onClose, onOpen, tools, scores }: { id: string
           {tab === "people" && <PeopleTab id={id} tz={o.tz} onOpen={onOpen} />}
           {tab === "chat" && canMod && <ChatTab id={id} tz={o.tz} openCase={() => setCaseOpen(true)} />}
           {tab === "steps" && canMod && <StepsTab o={o} openCase={() => setCaseOpen(true)} />}
-          {tab === "tools" && <div className={a.card}>{tools}</div>}
+          {tab === "tools" && (
+            <div className={a.card}>
+              {canMod && <AgeSet age={u.age} review={review} />}
+              {tools}
+            </div>
+          )}
 
           {canMod && (
             <div className={a.phoneBar}>
@@ -277,6 +282,48 @@ export function AccountPage({ id, onClose, onOpen, tools, scores }: { id: string
 }
 
 /** "Could be under 13": the signals since the team last decided, or the last decision when nothing new came in. */
+/** Account tools › Age: the team corrects the age answer (a player can't change it once given, server/social.ts). */
+const AGE_SET: [kind: string, age: number, label: string][] = [
+  ["adult", 1, "13 or older"],
+  ["young", 2, "Under 13"],
+  ["ask", 3, "Ask them again"],
+];
+function AgeSet({ age, review }: { age: number; review: (k: string, note?: string) => Promise<void> }) {
+  const [pick, setPick] = useState("");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    setBusy(true);
+    await review(pick, note.trim());
+    setPick("");
+    setNote("");
+    setBusy(false);
+  };
+  return (
+    <section className={a.ageSet} aria-labelledby="age-set-h">
+      <h3 id="age-set-h">Age</h3>
+      <p className={a.muted}>
+        They said: <b className={a.ink2}>{AGE_LABEL[age] ?? "?"}</b>. Under 13 means no chat and no new friends; 13 or older opens them. Ask them again shows the age check on their next visit.
+      </p>
+      <div className={a.ageSeg} role="radiogroup" aria-label="Set their age">
+        {AGE_SET.map(([k, v, label]) => (
+          <button key={k} type="button" role="radio" aria-checked={pick === k} className={pick === k ? a.btnAmber : a.btn} disabled={busy || v === age} onClick={() => setPick(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {pick && (
+        <div className={a.ageSave}>
+          <input value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} placeholder="Why (optional, kept in their record)" aria-label="Note for the record" />
+          <button type="button" className={a.btnSolidAmber} disabled={busy} onClick={() => void save()}>
+            {busy ? "Saving…" : "Save age"}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Watch({ s, age, tz, review, openChat, openPeople }: { s: Signals; age: number; tz: number | null; review: (k: string, note?: string) => Promise<void>; openChat: () => void; openPeople: () => void }) {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);

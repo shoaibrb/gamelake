@@ -25,7 +25,8 @@ export const ACCOUNT_SCHEMA = [
 
 const now = () => Math.floor(Date.now() / 1000);
 const json = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
-const REVIEW_KINDS = new Set(["young", "ask", "clear", "flag", "unflag"]);
+/** adult = the team sets the account to 13+ (fixes a wrong answer to the age check, which players can't change themselves). */
+const REVIEW_KINDS = new Set(["young", "adult", "ask", "clear", "flag", "unflag"]);
 /** A "contact" line the filter stopped (asking for or giving a way to reach someone off GameLake). */
 const CONTACT_FLAGS = new Set(["contact", "personal", "number", "link"]);
 const ACT_SHOWN = new Set(["invite", "join", "jfail", "friend", "gaveup", "rematch", "quick", "open", "share"]);
@@ -184,7 +185,7 @@ async function signalsOf(db: D1Database, uid: string, people: Person[]) {
   const young = answered.filter((p) => p.age === 2).length;
   const partners = young >= 2 && young * 2 >= answered.length ? { young, of: regular.length } : null;
   const rv = reviews.results ?? [];
-  const decision = rv.find((r) => r.kind === "young" || r.kind === "ask" || r.kind === "clear") ?? null;
+  const decision = rv.find((r) => r.kind === "young" || r.kind === "adult" || r.kind === "ask" || r.kind === "clear") ?? null;
   const flagged = rv.find((r) => r.kind === "flag" || r.kind === "unflag");
   const newest = Math.max(said[0]?.at ?? 0, (reports.results?.[0] as { at?: number } | undefined)?.at ?? 0);
   return {
@@ -219,7 +220,8 @@ export async function accountRoutes(db: D1Database, path: string, method: string
       db.prepare("INSERT INTO account_reviews (uid, at, by, kind, note) VALUES (?, ?, ?, ?, ?)").bind(uid, t, by, kind, note),
       db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, ?, ?)").bind(t, by, uid, `age:${kind}`, note.slice(0, 300)),
     ];
-    // under 13: no chat, no new friends (the tables read users.age); ask: the age check shows again on every device
+    // under 13: no chat, no new friends (the tables read users.age); 13+: chat and friends open again; ask: the age check shows again on every device
+    if (kind === "adult") stmts.push(db.prepare("UPDATE users SET age = 1 WHERE id = ?").bind(uid));
     if (kind === "young") stmts.push(db.prepare("UPDATE users SET age = 2 WHERE id = ?").bind(uid));
     if (kind === "ask") stmts.push(db.prepare("UPDATE users SET age = 3 WHERE id = ?").bind(uid));
     await db.batch(stmts);
