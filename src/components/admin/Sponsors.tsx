@@ -14,6 +14,8 @@ import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseB
 import { Drop, Switch, SwitchRow } from "./Controls";
 import { useCanExport } from "./exportAccess";
 import s from "../admin.module.css";
+import ins from "./insights.module.css";
+import { Kpi } from "./Insights";
 import { DrawerBack } from "./DrawerBack";
 
 type Pic = { key: string; v: number };
@@ -26,6 +28,7 @@ type State = { sponsors: Record<string, Sponsor>; games: Record<string, Deal>; b
 
 const art = (p?: Pic) => (p ? `/api/sponsor-art/${p.key}?v=${p.v}` : undefined);
 const today = () => new Date().toISOString().slice(0, 10);
+const dayAhead = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const running = (d: Deal) => (!d.from || d.from <= today()) && (!d.to || today() <= d.to);
 const fmtDay = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" }) : "");
 const span = (d: Deal) => (d.from || d.to ? `${d.from ? fmtDay(d.from) : "now"} – ${d.to ? fmtDay(d.to) : "open"}` : "no end date");
@@ -100,11 +103,11 @@ const loadImg = (url: string) =>
     i.src = url;
   });
 
-type Tab = "games" | "bundles" | "jigsaw" | "report" | "advertise";
+type Tab = "deals" | "games" | "bundles" | "sponsors" | "jigsaw" | "report" | "advertise";
 
 export function SponsorsPanel() {
   const [v, setV] = useState<State | null>(null);
-  const [tab, setTab] = useState<Tab>("games");
+  const [tab, setTab] = useState<Tab>("deals");
   const [edit, setEdit] = useState<Sponsor | "new" | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -117,8 +120,10 @@ export function SponsorsPanel() {
   const nGames = Object.values(v.games).filter(running).length;
   const nBundles = Object.values(v.bundles).filter((d) => d && running(d)).length;
   const tabs: [Tab, string, number | null][] = [
+    ["deals", "All deals", nGames + nBundles],
     ["games", "Per game", nGames],
     ["bundles", "Bundles", nBundles],
+    ["sponsors", "Sponsors", Object.keys(v.sponsors).length],
     ["jigsaw", "Jigsaw puzzles", v.jigsaw.length],
     ["report", "Report", null],
     ["advertise", "Advertise page", null],
@@ -133,12 +138,189 @@ export function SponsorsPanel() {
           </button>
         ))}
       </div>
+      {tab === "deals" && <AllDeals v={v} onOpen={setTab} />}
+      {tab === "sponsors" && <SponsorList v={v} onEdit={setEdit} />}
       {tab === "games" && <PerGame v={v} onSaved={setV} onEditSponsor={setEdit} />}
       {tab === "bundles" && <Bundles v={v} onSaved={setV} onEditSponsor={setEdit} />}
       {tab === "jigsaw" && <Puzzles v={v} onSaved={setV} />}
       {tab === "report" && <Report v={v} />}
       {tab === "advertise" && <AdvertiseAdmin />}
       {edit && <SponsorSheet v={v} sponsor={edit === "new" ? null : edit} onClose={() => setEdit(null)} onSaved={setV} />}
+    </div>
+  );
+}
+
+/* ---------------- All deals: every running and planned placement in one table, with the last 30 days' numbers ---------------- */
+
+type DealRow = { key: string; sponsor: string; places: string[]; where: string; whereId: string; from?: string; to?: string; tab: Tab };
+
+function dealRows(v: State): DealRow[] {
+  const out: DealRow[] = [];
+  for (const [id, d] of Object.entries(v.games)) {
+    const places = [d.end && "end", d.button && "button", d.chip && "chip", d.spot && "spot", d.reward?.on && "reward"].filter(Boolean) as string[];
+    out.push({ key: `g:${id}`, sponsor: d.sponsor, places, where: whereName(id), whereId: id, from: d.from, to: d.to, tab: "games" });
+  }
+  for (const [id, d] of Object.entries(v.bundles)) {
+    if (!d) continue;
+    out.push({ key: `b:${id}`, sponsor: d.sponsor, places: ["bundle", ...(d.reward?.on ? ["reward"] : [])], where: whereName(id), whereId: id, from: d.from, to: d.to, tab: "bundles" });
+  }
+  for (const j of v.jigsaw) if (j.sponsor) out.push({ key: `j:${j.id}`, sponsor: j.sponsor, places: ["puzzle"], where: j.title || "Jigsaw puzzle", whereId: j.id, tab: "jigsaw" });
+  return out;
+}
+const dealState = (r: DealRow) => (r.from && r.from > today() ? "upcoming" : r.to && r.to < today() ? "ended" : "running");
+const PLACE_SHORT: Record<string, string> = { bundle: "Bundle (every placement)" };
+
+function AllDeals({ v, onOpen }: { v: State; onOpen: (t: Tab) => void }) {
+  const [d, setD] = useState<ReportData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const from = dayAgo(29);
+  const to = today();
+  useEffect(() => {
+    api<ReportData>(`admin/sponsors/overview?from=${from}&to=${to}`)
+      .then(setD)
+      .catch(() => setFailed(true));
+  }, [from, to]);
+  const rows = dealRows(v).sort((a, b) => ["running", "upcoming", "ended"].indexOf(dealState(a)) - ["running", "upcoming", "ended"].indexOf(dealState(b)));
+  // numbers per sponsor and where (game or bundle id); puzzles add up all of that sponsor's puzzle views
+  const num = (sid: string, whereId: string, puzzle: boolean) => {
+    const out = { seen: 0, people: 0, clicks: 0 };
+    for (const r of d?.rows ?? []) {
+      const [s0, place, where] = r.game.split(":");
+      if (s0 !== sid || (puzzle ? place !== "puzzle" : where !== whereId || place === "puzzle")) continue;
+      if (r.kind === "sv") {
+        out.seen += r.n;
+        out.people += r.people;
+      } else if (r.kind === "sc") out.clicks += r.n;
+    }
+    return out;
+  };
+  const seen = (d?.rows ?? []).filter((r) => r.kind === "sv").reduce((a, r) => a + r.n, 0);
+  const clicks = (d?.rows ?? []).filter((r) => r.kind === "sc").reduce((a, r) => a + r.n, 0);
+  const runningN = rows.filter((r) => dealState(r) === "running").length;
+  const endingSoon = rows.filter((r) => dealState(r) === "running" && r.to && r.to <= dayAhead(7)).length;
+  const f = (n: number) => (d ? n.toLocaleString("en") : "–");
+  return (
+    <div className={s.contrib}>
+      <section className={ins.kpis} aria-label="Last 30 days">
+        <Kpi cap="Seen" value={f(seen)} sub="last 30 days" />
+        <Kpi cap="People" value={f(d?.people ?? 0)} sub="who saw one" />
+        <Kpi cap="Clicks" value={f(clicks)} sub={seen ? `${((clicks / seen) * 100).toFixed(1)}% of seen` : "to sponsors' links"} />
+        <Kpi cap="Running deals" value={String(runningN)} sub={endingSoon ? `${endingSoon} end${endingSoon === 1 ? "s" : ""} this week` : "none ending this week"} />
+      </section>
+      {failed && <p className={s.hint}>Couldn&apos;t load the numbers.</p>}
+      <section className={`${ins.card} ${ins.tableBox}`} aria-label="Placements">
+        <table className={ins.table}>
+          <thead>
+            <tr>
+              <th>SPONSOR</th>
+              <th style={{ textAlign: "left" }}>PLACEMENT</th>
+              <th style={{ textAlign: "left" }}>WHERE</th>
+              <th style={{ textAlign: "left" }}>DATES</th>
+              <th style={{ textAlign: "left" }}>STATUS</th>
+              <th>SEEN</th>
+              <th>PEOPLE</th>
+              <th>CLICKS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const n = num(r.sponsor, r.whereId, r.tab === "jigsaw");
+              const st = dealState(r);
+              return (
+                <tr key={r.key} onClick={() => onOpen(r.tab)} title="Open to edit">
+                  <td>
+                    <b>{v.sponsors[r.sponsor]?.name ?? "(removed sponsor)"}</b>
+                  </td>
+                  <td style={{ textAlign: "left", whiteSpace: "normal", maxWidth: 260 }}>
+                    {r.places.length ? r.places.map((p) => PLACE_SHORT[p] ?? PLACE[p] ?? p).join(", ") : <span className={s.hint}>nothing switched on</span>}
+                  </td>
+                  <td style={{ textAlign: "left" }}>{r.where}</td>
+                  <td style={{ textAlign: "left" }} className={ins.mono}>
+                    {r.from || r.to ? `${r.from ? fmtDay(r.from) : "now"} – ${r.to ? fmtDay(r.to) : "no end"}` : "always"}
+                  </td>
+                  <td style={{ textAlign: "left" }}>
+                    <span className={s.stTag} data-st={st === "running" ? "fine" : st === "upcoming" ? "flagged" : "empty"}>
+                      {st === "running" ? "Running" : st === "upcoming" ? "Upcoming" : "Ended"}
+                    </span>
+                  </td>
+                  <td className={ins.mono}>{f(n.seen)}</td>
+                  <td className={ins.mono}>{f(n.people)}</td>
+                  <td className={ins.mono}>{f(n.clicks)}</td>
+                </tr>
+              );
+            })}
+            {!rows.length && (
+              <tr>
+                <td colSpan={8} className={ins.empty}>
+                  No deals yet. Start one in Per game or Bundles.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </section>
+      <p className={s.hint}>Real people only, last 30 days. Click a deal to edit it; each sponsor&apos;s full numbers are under Report.</p>
+    </div>
+  );
+}
+
+/* ---------------- Sponsors: each sponsor once, with how many deals use them ---------------- */
+
+function SponsorList({ v, onEdit }: { v: State; onEdit: (s: Sponsor | "new") => void }) {
+  const rows = dealRows(v);
+  const list = Object.values(v.sponsors).sort((a, b) => a.name.localeCompare(b.name));
+  return (
+    <div className={s.contrib}>
+      <div className={s.toolbar}>
+        <p className={s.hint} style={{ margin: 0, flex: 1 }}>
+          Each sponsor once: name, link, button label, tag, end-card line, contact and logo. Deals pick from these.
+        </p>
+        <button type="button" className={s.btn} onClick={() => onEdit("new")}>
+          + New sponsor
+        </button>
+      </div>
+      <section className={`${ins.card} ${ins.tableBox}`} aria-label="Sponsors">
+        <table className={ins.table}>
+          <thead>
+            <tr>
+              <th>SPONSOR</th>
+              <th style={{ textAlign: "left" }}>LINK</th>
+              <th style={{ textAlign: "left" }}>CONTACT</th>
+              <th>DEALS</th>
+              <th>RUNNING</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((x) => {
+              const mine = rows.filter((r) => r.sponsor === x.id);
+              return (
+                <tr key={x.id} onClick={() => onEdit(x)} title="Edit sponsor">
+                  <td>
+                    <span className={s.who}>
+                      {x.logo && <img src={art(x.logo)} alt="" width={20} height={20} style={{ borderRadius: 4, verticalAlign: "middle", marginRight: 6 }} />}
+                      <b>{x.name}</b>
+                      {x.tag && <em>{x.tag}</em>}
+                    </span>
+                  </td>
+                  <td style={{ textAlign: "left" }} className={ins.mono}>
+                    {x.link ? x.link.replace(/^https?:\/\//, "").slice(0, 40) : "—"}
+                  </td>
+                  <td style={{ textAlign: "left" }}>{x.contact || "—"}</td>
+                  <td className={ins.mono}>{mine.length}</td>
+                  <td className={ins.mono}>{mine.filter((r) => dealState(r) === "running").length}</td>
+                </tr>
+              );
+            })}
+            {!list.length && (
+              <tr>
+                <td colSpan={5} className={ins.empty}>
+                  No sponsors yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }

@@ -2595,6 +2595,14 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
   }
 
   // what a sponsor got: views, people and clicks per placement between two days
+  // every sponsor's numbers at once, for All deals (the same counting as one sponsor's report)
+  if (path === "sponsors/overview" && method === "GET") {
+    const u = new URL(req.url);
+    const from = u.searchParams.get("from") ?? "";
+    const to = u.searchParams.get("to") ?? "";
+    if (!isDay(from) || !isDay(to) || to < from) return fail(400, "bad_report");
+    return json(await sponsorReport(db, "", from, to));
+  }
   if (path === "sponsors/report" && method === "GET") {
     const u = new URL(req.url);
     const sid = u.searchParams.get("s") ?? "";

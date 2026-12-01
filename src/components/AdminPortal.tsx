@@ -17,7 +17,7 @@ import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from ".
 import { PagesInsights } from "./admin/Pages";
 import { CustomPeriod, periodName } from "./admin/CustomPeriod";
 import { HealthPanel } from "./admin/Health";
-import { SwitchRow } from "./admin/Controls";
+import { Switch, SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { NoticesPanel } from "./admin/Notices";
@@ -59,7 +59,7 @@ const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Day to day", tabs: ["health", "inbox", "notices"] },
   { group: "Players and safety", tabs: ["moderation", "contributions", "players", "scores"] },
   { group: "Site and search", tabs: ["home", "indexing", "authors", "dates"] },
-  { group: "Money and partners", tabs: ["sponsors", "ads", "support", "developers"] },
+  { group: "Monetization", tabs: ["sponsors", "ads", "support", "developers"] },
   { group: "Team", tabs: ["team"] },
 ];
 type Theme = "light" | "dark";
@@ -992,17 +992,19 @@ function AdsPanel() {
   };
 
   return (
-    <form className={s.card} onSubmit={save}>
+    <form className={s.adGrid} onSubmit={save}>
+      <section className={s.card} aria-label="Switches">
+      <h2>Switches</h2>
       <div className={s.adSwitches}>
         <SwitchRow
           title="Ads on guide pages"
-          hint="Master switch for the four guide placements below."
+          hint="Master switch for the four guide placements."
           on={ads.enabled}
           onChange={(on) => setAds({ ...ads, enabled: on })}
         />
         <SwitchRow
           title="Ads on game pages"
-          hint="Master switch for the three spots around the game. Never inside a game, on the home page, in embeds or in the app."
+          hint="Master switch for the spots around the game. Never inside a game, on the home page, in embeds or in the app."
           on={ads.games}
           onChange={(on) => setAds({ ...ads, games: on })}
         />
@@ -1023,25 +1025,6 @@ function AdsPanel() {
         AdSense publisher ID
         <input value={ads.client} placeholder="ca-pub-1234567890123456" onChange={(e) => setAds({ ...ads, client: e.target.value })} />
       </label>
-
-      {(
-        [
-          ["Guide pages", AD_SLOT_INFO],
-          ["Game pages", GAME_SLOT_INFO],
-        ] as const
-      ).map(([head, info]) => (
-        <div key={head}>
-      <h3>{head}</h3>
-      <div className={s.slots}>
-        {info.map(([k, title, hint]) => (
-          <div key={k} className={s.slot}>
-            <SwitchRow title={title} hint={hint} on={ads.slots[k].on} onChange={(on) => setSlot(k, { on })} />
-            <input className={s.slotId} value={ads.slots[k].id} placeholder="Ad unit ID" inputMode="numeric" aria-label={`${title} ad unit ID`} onChange={(e) => setSlot(k, { id: e.target.value })} />
-          </div>
-        ))}
-      </div>
-        </div>
-      ))}
 
       <h3>Languages</h3>
       <p className={s.muted}>Guides and game pages in a language that&apos;s switched off show no ads.</p>
@@ -1089,13 +1072,62 @@ function AdsPanel() {
           ))}
         </ul>
       )}
+      </section>
 
-      <div className={s.actions}>
+      <section className={`${s.card} ${s.adUnits}`} aria-label="Ad units">
+        <h2>Ad units</h2>
+        <p className={s.muted}>One AdSense unit a spot. A spot shows only while its page&apos;s master switch is on, it is ticked and it has a unit ID.</p>
+        {(
+          [
+            ["Guide pages", AD_SLOT_INFO, ads.enabled],
+            ["Game pages", GAME_SLOT_INFO, ads.games],
+          ] as const
+        ).map(([head, info, master]) => (
+          <div key={head} className={ins.tableBox}>
+            <table className={`${ins.table} ${s.unitTable}`}>
+              <thead>
+                <tr>
+                  <th>
+                    {head.toUpperCase()}
+                    {!master && <span className={s.unitOff}> · master switch off</span>}
+                  </th>
+                  <th style={{ textAlign: "left" }}>UNIT ID</th>
+                  <th>ON</th>
+                </tr>
+              </thead>
+              <tbody>
+                {info.map(([k, title, hint]) => {
+                  const [name, size] = title.includes(" · ") && /\d+×\d+/.test(title) ? title.split(" · ") : [title, ""];
+                  return (
+                    <tr key={k}>
+                      <td className={s.unitWhere}>
+                        <b>
+                          <span className={ins.mono}>{k}</span> {name}
+                          {size && <span className={s.unitSize}> {size}</span>}
+                        </b>
+                        <div>{hint}</div>
+                      </td>
+                      <td style={{ textAlign: "left" }}>
+                        <input className={s.slotId} value={ads.slots[k].id} placeholder="Ad unit ID" inputMode="numeric" aria-label={`${title} ad unit ID`} onChange={(e) => setSlot(k, { id: e.target.value })} />
+                      </td>
+                      <td>
+                        <Switch on={ads.slots[k].on} onChange={(on) => setSlot(k, { on })} label={`${title} on`} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </section>
+
+      <div className={`${s.actions} ${s.adSave}`}>
         <button type="submit" className={s.btn}>
           Save ad settings
         </button>
+        {msg && <p className={s.msg}>{msg}</p>}
       </div>
-      {msg && <p className={s.msg}>{msg}</p>}
     </form>
   );
 }
@@ -1378,6 +1410,7 @@ function DevelopersPanel() {
   const [page, setPage] = useState(0);
   const [data, setData] = useState<{ rows: Submission[]; more: boolean; counts: Record<string, number> } | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+  const [area, setArea] = useState<"subs" | "embeds">("subs");
   const load = useCallback(() => {
     api<{ rows: Submission[]; more: boolean; counts: Record<string, number> }>(`admin/submissions?${new URLSearchParams({ status, q, page: String(page) })}`)
       .then(setData)
@@ -1392,7 +1425,17 @@ function DevelopersPanel() {
   const pick = (st: string) => (setStatus(st), setPage(0), setOpen(null));
 
   return (
-    <>
+    <div className={s.contrib}>
+      <div className={s.tabLine} role="tablist" aria-label="Developers">
+        <button type="button" role="tab" aria-selected={area === "subs"} onClick={() => setArea("subs")}>
+          Game submissions
+          {!!data?.counts.new && <span className={s.count}>{data.counts.new}</span>}
+        </button>
+        <button type="button" role="tab" aria-selected={area === "embeds"} onClick={() => setArea("embeds")}>
+          Embeds
+        </button>
+      </div>
+      {area === "subs" && (
       <section className={s.card}>
         <h2>Game submissions</h2>
         <p className={s.muted}>Sent from the For developers page. Play the build, then reply by email if it&apos;s a fit. Never run a submitted build on gamelake.com without reviewing and rebuilding it.</p>
@@ -1488,8 +1531,9 @@ function DevelopersPanel() {
           </div>
         )}
       </section>
-      <EmbedSites />
-    </>
+      )}
+      {area === "embeds" && <EmbedSites />}
+    </div>
   );
 }
 
@@ -1989,6 +2033,8 @@ function TeamPanel() {
   const [perms, setPerms] = useState<string[]>(ROLE_PRESET.moderator);
   const [msg, setMsg] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
+  // the add form folds away once the team has members (approved board): "+ Add to the team" opens it
+  const [adding, setAdding] = useState<boolean | null>(null);
 
   const load = useCallback(() => {
     api<TeamInfo>("admin/staff").then(setInfo).catch(() => setMsg("Couldn't load the team."));
@@ -1996,6 +2042,7 @@ function TeamPanel() {
   useEffect(load, [load]);
   if (!info) return <p className={s.muted}>{msg || "Loading…"}</p>;
   const mine = info.you.role === "owner" ? info.perms : info.you.perms;
+  const showAdd = adding ?? info.rows.length === 0;
   const pickRole = (r: "admin" | "moderator") => {
     setRole(r);
     setPerms(ROLE_PRESET[r].filter((p) => mine.includes(p)));
@@ -2018,7 +2065,14 @@ function TeamPanel() {
   return (
     <div className={s.teamWrap}>
       <section className={s.card}>
-        <h3>Members</h3>
+        <div className={s.cardHead}>
+          <h3>Members</h3>
+          {!showAdd && (
+            <button type="button" className={s.btn} onClick={() => setAdding(true)}>
+              + Add to the team
+            </button>
+          )}
+        </div>
         <p className={s.muted}>
           Owners: <b>{info.owners.join(", ") || "none"}</b> (full access, set in the ADMIN_USERNAMES setting).
         </p>
@@ -2033,8 +2087,16 @@ function TeamPanel() {
         )}
       </section>
 
+      {showAdd && (
       <form className={s.card} onSubmit={add}>
-        <h3>Add to the team</h3>
+        <div className={s.cardHead}>
+          <h3>Add to the team</h3>
+          {info.rows.length > 0 && (
+            <button type="button" className={s.btnGhost} onClick={() => setAdding(false)}>
+              Close
+            </button>
+          )}
+        </div>
         <div className={s.pills} role="group" aria-label="Who">
           <button type="button" aria-pressed={mode === "existing"} onClick={() => setMode("existing")}>
             Existing player
@@ -2069,6 +2131,8 @@ function TeamPanel() {
         </div>
         {msg && <p className={s.msg}>{msg}</p>}
       </form>
+      )}
+      {!showAdd && msg && <p className={s.msg}>{msg}</p>}
     </div>
   );
 }

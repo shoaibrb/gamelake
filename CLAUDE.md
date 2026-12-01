@@ -4123,7 +4123,7 @@ rule: only enrich/improve/organize, ask before removing anything): light "Ledger
 (`gl-admin-theme`). Every colour is a `--a-*` token in `.tokens` (admin.module.css; the site's own tokens --ink/--line/--splash … point
 at them inside the admin), and the class + `data-theme` also go on <body> so drawers portalled there match. Never hard-code a colour in
 admin CSS or TSX: add a token. IBM Plex Sans/Mono self-hosted in /fonts/admin/ (OFL). Sidebar groups Analytics / Day to day / Players
-and safety / Site and search / Money and partners / Team; ⌘K (Ctrl+K) = Jump to. The prototype's page-by-page improvements are being
+and safety / Site and search / Monetization / Team; ⌘K (Ctrl+K) = Jump to. The prototype's page-by-page improvements are being
 built one menu group per release, each checked against today's numbers and buttons before it ships.
 Analytics group (1 Dec 2026): Online tables (`admin/OnlineTables.tsx` + `tables.module.css`, API `insights/tables` =
 `tablesInsights` in server/insights.ts, perm `overview`): every table set up in the period (invite / quick match / open challenge),
@@ -4152,6 +4152,12 @@ Site and search (2 Dec 2026, board P-Site): Search indexing puts the visits char
 (`.duo` in seo.module.css, stacked under 1100 px; each rule's detail under it), the held steps are table rows with a status tag
 (Released / Next to come back / Held), Permanent changes and Reminders sit side by side, and a period with no Google visits says so
 instead of an empty chart. Home spotlight, Authors and Publish dates already matched their own approved boards (unchanged).
+Monetization (2 Dec 2026, board P-Money; the sidebar group was "Money and partners", Shoaib renamed it): Sponsors opens on All deals
+(last 30 days' seen / people / clicks / running deals, and one row per game deal, bundle and sponsored puzzle with its own numbers from
+`sponsors/overview` = `sponsorReport(db, "")`, a row opens its tab) and has a Sponsors tab (each sponsor with link, contact, deals,
+running; a row opens the sponsor sheet, "+ New sponsor"). Ads is two cards (Switches + publisher ID + languages + pages without ads |
+Ad units as two tables with unit ID and switch, "master switch off" in the header), Save under both. Developers puts Game submissions
+and Embeds on two tabs. Team folds "Add to the team" behind a button once there are members. Supporter program already matched.
 Trace fixes (1 Dec 2026, after comparing the live admin with the boards): panels are white (`--a-card`) with 10 px corners everywhere
 (they were the grey raised colour, 16 px); the Overview's KPIs are one strip with dividers; Overview has "Needs you" (new errors,
 moderation, unread mail, index step due: the sidebar's badge counts, passed in from AdminPortal) and a "Top games" table (rounds,

@@ -275,10 +275,12 @@ export async function serveArt(db: D1Database, key: string): Promise<Response> {
  * (visit_acts kinds "sv" seen, "sc" clicked, "sr" reward unlocked, "sw" reward worn; `game` = "<sponsor>:<place>:<where>").
  * Real people only, like the rest of Insights.
  */
+/** Views, clicks, unlocks and wears of one sponsor's placements between two days (sid "" = all sponsors). */
 export async function sponsorReport(db: D1Database, sid: string, from: string, to: string) {
   const who = "COALESCE('u:' || v.uid, 'v:' || v.vid, 's:' || v.sid)";
   const real = "v.human = 1 AND v.dc = 0 AND v.staff = 0";
-  const like = `${sid}:%`;
+  // "" = every sponsor (Admin › Sponsors › All deals)
+  const like = sid ? `${sid}:%` : "%:%";
   const rows = await db
     .prepare(
       `SELECT a.kind, a.game, COUNT(*) AS n, COUNT(DISTINCT ${who}) AS people FROM visit_acts a JOIN visits v ON v.sid = a.sid
