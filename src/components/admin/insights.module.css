@@ -51,14 +51,28 @@
 .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 16px;
+  /* one white strip with thin dividers, as on the approved admin board (1 Dec 2026): each number's right and bottom
+     line is a shadow, and the ones on the strip's own edge fall outside it and are cut off */
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--a-card, var(--surface));
+}
+.kpis > .card {
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    1px 0 0 var(--line),
+    0 1px 0 var(--line);
 }
 .card {
   min-width: 0;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface-raised);
+  /* white panels with 10 px corners on the grey page (the approved board); the grey raised colour stays for things inside them */
+  border-radius: 10px;
+  background: var(--a-card, var(--surface-raised));
 }
 .card h2 {
   margin: 0 0 4px;
@@ -985,7 +999,7 @@
   flex: none;
   width: 64px;
   height: 64px;
-  border-radius: 16px;
+  border-radius: 10px;
   object-fit: cover;
   background: var(--a-line);
 }
@@ -1593,4 +1607,100 @@
 }
 .jobBad {
   color: var(--a-dn);
+}
+
+/* Overview › Needs you (1 Dec 2026, the approved board): one line per thing waiting elsewhere */
+.needRow {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.needRow:first-of-type {
+  border-top: 0;
+}
+.needRow:hover {
+  background: var(--surface-raised);
+}
+.needRow > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.needRow b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.needRow > span:nth-child(2) > span {
+  font-size: 12.5px;
+}
+.needRow > span:last-child {
+  color: var(--ink-muted);
+}
+.needRow > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.need_bad {
+  background: var(--a-dn, #b42318);
+}
+.need_warn {
+  background: var(--a-warn, #8a5a00);
+}
+.need_info {
+  background: var(--a-info, #2f66a8);
+}
+.need_good {
+  background: var(--a-up, #0b6b58);
+}
+
+/* Games list (1 Dec 2026): counts on the chips, pages of 25, the trend line */
+.chipN {
+  margin-left: 4px;
+  color: var(--ink-muted);
+  font-family: var(--a-mono, monospace);
+  font-size: 12px;
+}
+[aria-pressed="true"] > .chipN {
+  color: inherit;
+  opacity: 0.8;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 4px 2px;
+  font-size: 13px;
+}
+.pager > span {
+  margin-right: auto;
+}
+.pager button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--a-card, var(--surface));
+  color: var(--ink);
+  font: 500 13px var(--font-sans);
+  cursor: pointer;
+}
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.spark {
+  display: block;
 }

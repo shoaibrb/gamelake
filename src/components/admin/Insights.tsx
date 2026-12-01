@@ -4,7 +4,7 @@
  * Admin Insights: Overview, Games, Players and returns, and one person's activity (server/insights.ts).
  * Only real people count: someone touched the page, not a data-centre network, not staff or test browsers.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, games } from "@/lib/games";
 import { coverUrl, type Category } from "@/lib/gameCovers";
@@ -29,6 +29,7 @@ export type InsightsData = {
   /** The period before, day by day and per game (for "Compare with the period before"). */
   prevDays?: { d: string; visitors: number; players: number }[];
   prevGames?: { game: string; started: number }[];
+  gameDays?: { game: string; d: string; n: number }[];
   perDay: { d: string; visitors: number; players: number }[];
   funnel: { opened: N; started: N; finished: N; again: N; quit: N; left: N };
   games: GameRow[];
@@ -220,9 +221,33 @@ function Change({ now, before }: { now: N | undefined; before: N | undefined }) 
 
 /* ---------------- Overview ---------------- */
 
-export function InsightsOverview({ range, onGo, openSources }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void; openSources: () => void }) {
+/** "Wed 25 Nov" from a day key (UTC, as the days are counted). */
+function dayName(day: string): string {
+  const t = new Date(`${day}T12:00:00Z`);
+  return Number.isNaN(t.getTime()) ? day : t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+}
+function dayChange(now: number, before: number): string {
+  const c = change(now, before);
+  return c == null ? "" : `${c >= 0 ? "+" : ""}${c}%`;
+}
+
+/** One line of "Needs you" on the Overview: something waiting in another section (counts come from the sidebar's badges). */
+export type NeedsItem = { key: string; title: string; sub: string; tone: "bad" | "warn" | "info" | "good"; go: () => void };
+
+export function InsightsOverview({
+  range,
+  onGo,
+  openSources,
+  needs = [],
+}: {
+  range: number;
+  onGo: (tab: "games" | "people" | "health", game?: string) => void;
+  openSources: () => void;
+  needs?: NeedsItem[];
+}) {
   const { d, err } = useInsights(range);
   const [compare, setCompare] = useState(true);
+  const prevTop = useMemo(() => new Map((d?.prevGames ?? []).map((x) => [x.game, x.started])), [d]);
   const [h, setH] = useState<Health | null>(null);
   // the health cards need the health permission (asking without it was a 403 in the console)
   const seesHealth = useCan("health");
@@ -357,8 +382,8 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
                       <span style={{ height: `${(x.visitors / max) * 100}%`, background: "var(--a-vis)" }} />
                       <span style={{ height: `${(x.players / max) * 100}%`, background: "var(--splash)" }} />
                       <span className={s.tip}>
-                        {x.d.slice(5)}: {x.visitors} visitors · {x.players} played
-                        {showBefore && before[i] ? ` · ${before[i].players} played on ${before[i].d.slice(5)}` : ""}
+                        {dayName(x.d)}: {fmt(x.visitors)} visitors · {fmt(x.players)} played
+                        {showBefore && before[i] ? ` · ${dayChange(x.players, before[i].players)} vs ${fmt(before[i].players)} on ${dayName(before[i].d)}` : ""}
                       </span>
                     </div>
                   ))}
@@ -388,14 +413,17 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
                 <b>{fmt(f?.opened)}</b>
               </div>
               <div className={s.step}>
+                {/* opens that led to a round (a rematch or a second game is a round too, but no second open) */}
                 <span className={s.cap}>Started playing</span>
-                <b>{fmt(f?.started)}</b>
-                <span className={s.sub}>{pct(f?.started, f?.opened)}% of opens</span>
+                <b>{fmt(n0(f?.opened) - n0(f?.left))}</b>
+                <span className={s.sub}>
+                  {pct(n0(f?.opened) - n0(f?.left), f?.opened)}% of opens · {fmt(f?.started)} games in all
+                </span>
               </div>
               <div className={s.step}>
                 <span className={s.cap}>Finished</span>
                 <b>{fmt(f?.finished)}</b>
-                <span className={s.sub}>{pct(f?.finished, f?.started)}% of starts</span>
+                <span className={s.sub}>{pct(f?.finished, f?.started)}% of games started</span>
               </div>
               <div className={s.step}>
                 <span className={s.cap}>Played again</span>
@@ -415,9 +443,68 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
               </div>
             )}
           </section>
+
+          <section className={`${s.card} ${s.o3} ${rep.sec("top")}`} aria-label="Top games">
+            <div className={s.top}>
+              <h2>Top games</h2>
+              <button type="button" className={s.link} onClick={() => onGo("games")}>
+                All {d ? fmt(d.games.length) : ""} games
+              </button>
+            </div>
+            {d && d.games.length ? (
+              <div className={s.tableBox}>
+                <table className={s.table}>
+                  <thead>
+                    <tr>
+                      <th scope="col">GAME</th>
+                      <th scope="col">ROUNDS ↓</th>
+                      <th scope="col">FINISHED</th>
+                      <th scope="col">AVG TIME</th>
+                      <th scope="col">QUIT EARLY</th>
+                      <th scope="col">CHANGE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.games.slice(0, 8).map((g) => {
+                      const quit = pct(g.quit, g.started);
+                      return (
+                        <tr key={g.game} className={s.clickRow} tabIndex={0} onClick={() => onGo("games", g.game)} onKeyDown={(e) => e.key === "Enter" && onGo("games", g.game)}>
+                          <td>{gameName(g.game)}</td>
+                          <td>{fmt(g.started)}</td>
+                          <td className={s.muted}>{g.started ? `${pct(g.finished, g.started)}%` : "–"}</td>
+                          <td className={s.muted}>{g.started ? dur(g.active) : "–"}</td>
+                          <td className={quit >= 50 ? s.hot : quit >= 35 ? s.mid : s.muted}>{g.started ? `${quit}%` : "–"}</td>
+                          <td>{range > 1 ? <Change now={g.started} before={prevTop.get(g.game)} /> : null}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className={s.muted}>{d ? "Nothing yet." : "Loading…"}</p>
+            )}
+          </section>
         </div>
 
         <div className={s.aside}>
+          <section className={`${s.card} ${s.o1} ${s.skip}`} aria-label="Needs you">
+            <h2 style={{ marginBottom: 8 }}>Needs you</h2>
+            {needs.length ? (
+              needs.map((x) => (
+                <button key={x.key} type="button" className={s.needRow} onClick={x.go}>
+                  <i className={s[`need_${x.tone}`]} aria-hidden="true" />
+                  <span>
+                    <b>{x.title}</b>
+                    <span className={s.muted}>{x.sub}</span>
+                  </span>
+                  <span aria-hidden="true">›</span>
+                </button>
+              ))
+            ) : (
+              <p className={s.muted}>Nothing waiting: no new errors, reports or unread mail.</p>
+            )}
+          </section>
           {seesHealth && (
           <button type="button" className={`${s.card} ${s.o1} ${s.phoneOnly} ${s.siteUp} ${s.skip}`} onClick={() => onGo("health")}>
             <span>
@@ -454,25 +541,6 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
           </section>
           )}
 
-          <section className={`${s.card} ${s.o2} ${rep.sec("top")}`} aria-label="Most played">
-            <div className={s.top}>
-              <h2>Most played</h2>
-              <button type="button" className={`${s.link} ${s.phoneOnly}`} onClick={() => onGo("games")}>
-                All games
-              </button>
-            </div>
-            {(d?.games ?? []).slice(0, 5).map((g) => (
-              <div key={g.game} className={s.row}>
-                <button type="button" className={s.textLink} onClick={() => onGo("games", g.game)}>
-                  {gameName(g.game)}
-                </button>
-                <span>
-                  {fmt(g.started)} <span className={s.muted}>· {pct(g.finished, g.started)}% finish</span>
-                </span>
-              </div>
-            ))}
-            {d && !d.games.length && <p className={s.muted}>Nothing yet.</p>}
-          </section>
 
           <section className={`${s.card} ${s.o5} ${rep.sec("sources")}`} aria-label="How people found us">
             <div className={s.top} style={{ marginBottom: 14 }}>
@@ -503,7 +571,20 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
 
 /* ---------------- Games ---------------- */
 
-type SortKey = "started" | "opened" | "finished" | "quitPct" | "active" | "again" | "shares" | "name";
+/** A small line of rounds a day (Games list, "TREND"). */
+function Spark({ days, values }: { days: string[]; values?: Map<string, number> }) {
+  if (days.length < 2) return null;
+  const v = days.map((d) => values?.get(d) ?? 0);
+  const max = Math.max(1, ...v);
+  const pts = v.map((n, i) => `${((i / (v.length - 1)) * 80).toFixed(1)},${(22 - (n / max) * 20).toFixed(1)}`).join(" ");
+  return (
+    <svg className={s.spark} viewBox="0 0 80 24" width="64" height="22" preserveAspectRatio="none" role="img" aria-label={`Rounds a day, most ${max}`}>
+      <polyline points={pts} fill="none" stroke="var(--splash)" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+type SortKey = "started" | "opened" | "finPct" | "quitPct" | "active" | "again" | "shares" | "name";
 
 export function GamesInsights({ range, initial, health, open }: { range: number; initial?: string | null; health: () => void; open: (id: string) => void }) {
   const { d, err } = useInsights(range);
@@ -516,6 +597,8 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   // phones: the side panel would sit far below the list, so a tap opens the game's own page (with Back) instead
   const pickRow = (id: string) => (window.matchMedia("(max-width: 760px)").matches ? open(id) : setPick(id));
   const [sort, setSort] = useState<SortKey>("started");
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [q, cat, sort, range]);
   const seesHealth = useCan("health");
   const load = useCallback(() => {
     if (!seesHealth) return;
@@ -546,13 +629,40 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
       .filter((g) => cat === "all" || (cat === "online" ? isTableGame(g.id) : g.category === cat))
       .map((g) => {
         const r = byId.get(g.id);
-        return { id: g.id, name: g.name.en, art: g.art, r, quitPct: pct(r?.quit, r?.started) };
+        return { id: g.id, name: g.name.en, art: g.art, r, quitPct: pct(r?.quit, r?.started), finPct: pct(r?.finished, r?.started) };
       })
       .filter((x) => x.r || q || cat !== "all");
     const v = (x: (typeof list)[number]): number | string =>
-      sort === "name" ? x.name : sort === "quitPct" ? x.quitPct : sort === "shares" ? (shares[x.id] ?? 0) : n0(x.r?.[sort as keyof GameRow] as N);
+      sort === "name" ? x.name : sort === "quitPct" ? x.quitPct : sort === "finPct" ? x.finPct : sort === "shares" ? (shares[x.id] ?? 0) : n0(x.r?.[sort as keyof GameRow] as N);
     return list.sort((a, b) => (sort === "name" ? String(v(a)).localeCompare(String(v(b))) : Number(v(b)) - Number(v(a))));
   }, [d, q, cat, sort, shares]);
+  // how many games each chip holds (played in this period, like the list it opens)
+  const chipCount = useMemo(() => {
+    const played = new Set((d?.games ?? []).map((g) => g.game));
+    const m: Record<string, number> = { all: 0, online: 0 };
+    for (const g of games) {
+      if (!played.has(g.id)) continue;
+      m.all++;
+      if (isTableGame(g.id)) m.online++;
+      m[g.category] = (m[g.category] ?? 0) + 1;
+    }
+    return m;
+  }, [d]);
+  // rounds a day per game, for the trend line (every day of the period, 0 when nobody played)
+  const trend = useMemo(() => {
+    const m = new Map<string, Map<string, number>>();
+    for (const x of d?.gameDays ?? []) {
+      const g = m.get(x.game) ?? new Map<string, number>();
+      g.set(x.d, x.n);
+      m.set(x.game, g);
+    }
+    const days: string[] = [];
+    if (d?.since && d?.today) for (let t = Date.parse(`${d.since}T00:00:00Z`); t <= Date.parse(`${d.today}T00:00:00Z`); t += 86400000) days.push(new Date(t).toISOString().slice(0, 10));
+    return { m, days };
+  }, [d]);
+  const PER_PAGE = 25;
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  const shown = rows.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
   // the details panel always shows a game: the one clicked, else the top row
   const pick = picked ?? rows[0]?.id ?? null;
   const pickArt = pick ? gameOf(pick)?.art : undefined;
@@ -564,7 +674,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   const head: [SortKey, string][] = [
     ["opened", "OPENED"],
     ["started", "PLAYED"],
-    ["finished", "FINISHED"],
+    ["finPct", "FINISHED"],
     ["quitPct", "QUIT"],
     ["active", "AVG TIME"],
     ["again", "AGAIN"],
@@ -572,7 +682,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   ];
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const cats: (Category | "all" | "online")[] = ["all", "online", "cards", "board", "puzzle", "word", "arcade", "io", "couples"];
-  const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "PLAYED" ? "games played" : l === "QUIT" ? "quit rate" : l.toLowerCase()])]);
+  const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "PLAYED" ? "games played" : l === "QUIT" ? "quit rate" : l === "FINISHED" ? "finish rate" : l.toLowerCase()])]);
 
   return (
     <div className={s.page}>
@@ -581,7 +691,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
         <div className={s.chips}>
           {cats.map((c) => (
             <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
-              {c === "all" ? `All ${games.length}` : c === "online" ? "Online" : categoryNames[c].en}
+              {c === "all" ? "All" : c === "online" ? "Online" : categoryNames[c].en} <span className={s.chipN}>{d ? (chipCount[c] ?? 0) : ""}</span>
             </button>
           ))}
         </div>
@@ -596,18 +706,21 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                   <button type="button" onClick={() => setSort("name")}>GAME</button>
                 </th>
                 {head.map(([k, label]) => (
-                  <th key={k} scope="col" aria-sort={sort === k ? "descending" : undefined}>
-                    <button type="button" onClick={() => setSort(k)}>
-                      {label}
-                      {sort === k ? " ↓" : ""}
-                    </button>
-                  </th>
+                  <Fragment key={k}>
+                    <th scope="col" aria-sort={sort === k ? "descending" : undefined}>
+                      <button type="button" onClick={() => setSort(k)}>
+                        {label}
+                        {sort === k ? " ↓" : ""}
+                      </button>
+                    </th>
+                    {k === "started" && range > 1 && <th scope="col">TREND</th>}
+                  </Fragment>
                 ))}
                 <th scope="col">ERRORS</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((x) => {
+              {shown.map((x) => {
                 const cover = coverUrl(x.art);
                 return (
                   <tr key={x.id} aria-selected={pick === x.id} onClick={() => pickRow(x.id)} onKeyDown={(e) => e.key === "Enter" && pickRow(x.id)} tabIndex={0}>
@@ -623,7 +736,12 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                       {fmt(x.r?.started)}
                       <Change now={x.r?.started} before={prevStarted.get(x.id)} />
                     </td>
-                    <td className={s.muted}>{fmt(x.r?.finished)}</td>
+                    {range > 1 && (
+                      <td>
+                        <Spark days={trend.days} values={trend.m.get(x.id)} />
+                      </td>
+                    )}
+                    <td className={s.muted} title={`${fmt(x.r?.finished)} rounds finished`}>{x.r?.started ? `${x.finPct}%` : "–"}</td>
                     <td className={x.quitPct >= 50 ? s.hot : x.quitPct >= 35 ? s.mid : s.muted}>{x.r?.started ? `${x.quitPct}%` : "–"}</td>
                     <td className={s.muted}>{x.r?.started ? dur(x.r.active) : "–"}</td>
                     <td className={s.muted}>{fmt(x.r?.again)}</td>
@@ -634,13 +752,26 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
               })}
               {!rows.length && (
                 <tr>
-                  <td colSpan={9} className={s.empty}>
+                  <td colSpan={range > 1 ? 10 : 9} className={s.empty}>
                     {d ? "No games played in this period yet." : "Loading…"}
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
+          {rows.length > PER_PAGE && (
+            <div className={s.pager}>
+              <span className={s.muted}>
+                {page * PER_PAGE + 1}–{Math.min(rows.length, (page + 1) * PER_PAGE)} of {rows.length}
+              </span>
+              <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>
+                ‹ Prev
+              </button>
+              <button type="button" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>
+                Next ›
+              </button>
+            </div>
+          )}
         </section>
 
         {pick && (
@@ -660,6 +791,44 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
               <p className={s.muted}>No plays in this period.</p>
             ) : (
               <>
+                <div className={s.mini} style={{ marginTop: 0, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+                  <div>
+                    <span className={s.cap}>Rounds</span>
+                    <b>{fmt(g.started)}</b>
+                  </div>
+                  <div>
+                    <span className={s.cap}>Finished</span>
+                    <b>{g.started ? `${pct(g.finished, g.started)}%` : "–"}</b>
+                  </div>
+                  <div>
+                    <span className={s.cap}>Avg time</span>
+                    <b>{g.started ? dur(g.active) : "–"}</b>
+                  </div>
+                </div>
+                <div>
+                  <div className={s.cap} style={{ marginBottom: 10 }}>
+                    From opening to finishing
+                  </div>
+                  {(
+                    [
+                      ["Opened the game", n0(g.opened), n0(g.opened)],
+                      ["Started a round from it", n0(g.opened) - n0(g.left), n0(g.opened)],
+                      ["Rounds finished", n0(g.finished), n0(g.started)],
+                    ] as [string, number, number][]
+                  ).map(([label, a, b]) => (
+                    <div key={label} className={s.barRow}>
+                      <div>
+                        <span>{label}</span>
+                        <span className={s.muted}>
+                          {fmt(a)} · {pct(a, b)}%
+                        </span>
+                      </div>
+                      <div className={s.bar}>
+                        <span style={{ width: `${pct(a, b)}%`, background: "var(--splash)" }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
                 <div>
                   <div className={s.cap} style={{ marginBottom: 10 }}>
                     Where people quit
@@ -696,7 +865,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                     <div key={x.device} className={s.row}>
                       <span style={{ textTransform: "capitalize" }}>{x.device || "unknown"}</span>
                       <span className={s.muted}>
-                        {pct(x.started, devAll)}% · quit {pct(x.quit, x.started)}%
+                        {fmt(x.started)} {n0(x.started) === 1 ? "round" : "rounds"} ({pct(x.started, devAll)}%) · quit {pct(x.quit, x.started)}%
                       </span>
                     </div>
                   ))}
@@ -1023,17 +1192,17 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
             <strong>{fmt(act.invite)}</strong>
           </div>
           <div className={s.row}>
-            <span>Friends who joined</span>
-            <strong>
-              {fmt(act.join)} {act.invite ? <span className={s.muted}>· {pct(act.join, act.invite)}%</span> : null}
-            </strong>
+            {/* every time someone took a seat at a table they didn't make (coming back after a reload counts again); how many
+                invites a friend really sat down at is in "Invites: where friends get lost" */}
+            <span>Seats taken at others&apos; tables</span>
+            <strong>{fmt(act.join)}</strong>
           </div>
           <div className={s.row}>
             <span>Rematches</span>
             <strong>{fmt(act.rematch)}</strong>
           </div>
           <div className={s.row}>
-            <span>Quick matches with people</span>
+            <span>Play / quick match presses</span>
             <strong>{fmt(act.quick)}</strong>
           </div>
         </section>

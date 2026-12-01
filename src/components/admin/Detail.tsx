@@ -516,7 +516,7 @@ export function GameDetail({
         <Kpi cap="Players" value={d ? fmt(players) : "–"} delta={d ? change(players, d.prev) : null} range1={period.range} sub="played at least one round" />
         <Kpi cap="Rounds played" value={d ? fmt(k?.rounds) : "–"} sub={players ? `${(n0(k?.rounds) / players).toFixed(1)} a player` : undefined} />
         <Kpi cap="Finished" value={d ? `${pct(k?.finished, k?.rounds)}%` : "–"} sub="of rounds started" />
-        <Kpi cap="Time a round" value={d ? dur(d.median) : "–"} sub="middle round, active time only" />
+        <Kpi cap="Typical round" value={d ? dur(d.median) : "–"} sub="the middle round (the Games list shows the average)" />
         <Kpi cap="Came back" value={d ? `${pct(k?.back, players)}%` : "–"} sub="played it on 2+ days" />
       </section>
 
@@ -555,9 +555,10 @@ export function GameDetail({
         <section className={`${s.card} ${rep.sec("funnel")}`} style={{ flex: "2 1 340px" }} aria-label="From opening to finishing">
           <h2 style={{ marginBottom: 14 }}>From opening to finishing</h2>
           <Share label="Opened the game" value="100%" share={100} color="var(--a-faint)" />
-          <Share label="Started a round" value={`${pct(k?.rounds, k?.opened)}%`} share={pct(k?.rounds, k?.opened)} />
-          <Share label="Finished a round" value={`${pct(k?.finished, k?.opened)}%`} share={pct(k?.finished, k?.opened)} />
-          <Share label="Played again straight away" value={`${pct(k?.again, k?.opened)}%`} share={pct(k?.again, k?.opened)} color="var(--splash)" />
+          {/* started = opens that led to a round; finished and again are out of every round started (replays included), as in the numbers above */}
+          <Share label="Started a round" value={`${pct(n0(k?.opened) - n0(k?.left), k?.opened)}%`} share={pct(n0(k?.opened) - n0(k?.left), k?.opened)} />
+          <Share label="Rounds finished" value={`${pct(k?.finished, k?.rounds)}%`} share={pct(k?.finished, k?.rounds)} />
+          <Share label="Rounds followed by another straight away" value={`${pct(k?.again, k?.rounds)}%`} share={pct(k?.again, k?.rounds)} color="var(--splash)" />
           {!!n0(k?.left) && <p className={s.muted13}>{pct(k?.left, k?.opened)}% open the page and leave before playing.</p>}
         </section>
       </div>
@@ -680,7 +681,7 @@ export function GameDetail({
             ))}
           <h2 style={{ marginTop: 18 }}>Together</h2>
           <Row l="Invites sent" r={fmt(acts.invite)} />
-          <Row l="Friends who joined" r={acts.invite ? `${fmt(acts.join)} · ${pct(acts.join, acts.invite)}%` : fmt(acts.join)} />
+          <Row l="Seats taken at others' tables" r={fmt(acts.join)} />
           <Row l="Rematches" r={fmt(acts.rematch)} />
           <Row l="Shared results" r={fmt(acts.share)} />
         </section>
@@ -1303,7 +1304,7 @@ export function CountryDetail({
       for (const [n, v] of srcTotals) r.push(["How they found GameLake and playing together", n, `${pct(v, srcAll)}%`]);
       r.push(
         ["How they found GameLake and playing together", "Invites sent", n0(acts.invite)],
-        ["How they found GameLake and playing together", "Friends who joined", n0(acts.join)],
+        ["How they found GameLake and playing together", "Seats taken at others' tables", n0(acts.join)],
         ["How they found GameLake and playing together", "Online rounds", d.online],
       );
       for (const x of d.hours) r.push(["When they play", `${String(x.h).padStart(2, "0")}:00 UTC`, x.n]);
@@ -1419,7 +1420,7 @@ export function CountryDetail({
             ))}
           <h2 style={{ marginTop: 18 }}>Together</h2>
           <Row l="Invites sent" r={fmt(acts.invite)} />
-          <Row l="Friends who joined" r={acts.invite ? `${fmt(acts.join)} · ${pct(acts.join, acts.invite)}%` : fmt(acts.join)} />
+          <Row l="Seats taken at others' tables" r={fmt(acts.join)} />
           <Row l="Online rounds" r={fmt(d?.online)} />
         </section>
         <section className={`${s.card} ${rep.sec("hours")}`} style={{ flex: "1 1 300px" }} aria-label="When they play">

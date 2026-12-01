@@ -391,7 +391,19 @@ export function AdminPortal() {
             </>
           )}
         </header>}
-        {tab === "overview" && !sub && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} openSources={() => go("overview", "sources")} />}
+        {tab === "overview" && !sub && (
+          <InsightsOverview
+            range={range}
+            onGo={(t, g) => (setGamePick(g ?? null), go(t))}
+            openSources={() => go("overview", "sources")}
+            needs={[
+              ...(newErrors > 0 ? [{ key: "err", title: `${newErrors} new error${newErrors === 1 ? "" : "s"} today`, sub: "Health: see what broke and the advice", tone: "bad" as const, go: () => go("health") }] : []),
+              ...(toModerate > 0 ? [{ key: "mod", title: `${toModerate} to look at in Moderation`, sub: "Chat reports, held players and appeals", tone: "warn" as const, go: () => go("moderation") }] : []),
+              ...(unreadMail > 0 ? [{ key: "mail", title: `${unreadMail} unread email${unreadMail === 1 ? "" : "s"}`, sub: "hello@gamelake.com", tone: "info" as const, go: () => go("inbox") }] : []),
+              ...(indexDue ? [{ key: "idx", title: "The next index step is due", sub: "Search indexing: release it when you're ready", tone: "good" as const, go: () => go("indexing") }] : []),
+            ]}
+          />
+        )}
         {tab === "pages" && <PagesInsights range={range} />}
         {tab === "tables" && <OnlineTables range={range} openPlayer={setOpenPlayer} />}
         {tab === "overview" && sub === "sources" && <SourcesPage period={{ range, setRange, options: periods }} back={() => go("overview")} />}

@@ -96,7 +96,7 @@
 .card {
   background: var(--a-card);
   border: 1px solid var(--a-line);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 20px;
   min-width: 0;
 }
@@ -129,8 +129,9 @@
   flex-direction: column;
   gap: 2px;
   padding: 16px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
+  border: 1px solid var(--a-line, var(--line));
+  border-radius: 10px;
+  background: var(--a-card, var(--surface-raised));
 }
 .tile span {
   font-size: 13px;
@@ -610,7 +611,7 @@ button.tr:hover {
   gap: 8px;
 }
 .teamRow {
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--surface-sunken);
   padding: 10px 12px;
 }
@@ -1356,7 +1357,7 @@ button.tr:hover {
   gap: 14px;
   padding: 14px;
   border: 1px dashed var(--a-faint);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--a-side);
   cursor: pointer;
 }

@@ -25,6 +25,8 @@ type LogRow = {
   people: number;
   outcome: Outcome;
   joinedIn: number | null;
+  /** played with filler players (nobody else's step is at the table) */
+  fillers?: boolean;
   gave: number | null;
   fails: string[];
   opened: boolean;
@@ -67,6 +69,7 @@ const when = (s: number) => {
 /** One line of the log's "how it ended" column. */
 function outcomeText(r: LogRow): string {
   if (r.outcome === "good") {
+    if (r.fillers) return "Played with fillers";
     if (r.kind === "quick") return r.people > 1 ? "Met another player" : "Someone sat down";
     const guest = r.steps.find((x) => (x.kind === "join" || x.kind === "open") && x.who !== r.host?.who);
     const who = guest ? personName(guest) : null;
@@ -87,7 +90,7 @@ function stepText(x: Step): { text: string; bad: boolean } {
     case "invite":
       return { text: x.info === "post" ? `${n} posted an open challenge` : `${n} made the table`, bad: false };
     case "quick":
-      return { text: `${n} pressed Quick match`, bad: false };
+      return { text: `${n} pressed Play (looking for a player)`, bad: false };
     case "share":
       return { text: `${n} ${x.info === "copy" ? "copied the link" : "shared the link (share sheet)"}`, bad: false };
     case "open":
@@ -293,6 +296,7 @@ export function OnlineTables({ range, openPlayer }: { range: number; openPlayer:
               const isOpen = open === r.code;
               const steps = [
                 ...r.steps.map((x) => ({ at: x.at, ...stepText(x) })),
+                ...(r.fillers && r.rounds[0] ? [{ at: r.rounds[0].at - 1, text: "Filler players took the empty seats", bad: false }] : []),
                 ...r.rounds.map((x, i) => ({ at: x.at, text: `Round ${i + 1} started${x.finished ? " · finished" : ""}`, bad: false })),
               ].sort((a, b) => a.at - b.at);
               return (
@@ -422,7 +426,7 @@ export function OnlineTables({ range, openPlayer }: { range: number; openPlayer:
 
       <div className={t.note}>
         <b>Not counted yet:</b> “Left mid-round” isn&apos;t recorded today. The table already tells the other players when someone
-        leaves; saving that same moment would fill this column. Fillers taking empty seats aren&apos;t recorded either. Counted since
+        leaves; saving that same moment would fill this column. A quick match or challenge nobody else joined, where the player still played a round, counts as played with fillers. Counted since
         25 Nov 2026 (older tables carry no code); open challenges since 1 Dec 2026.
       </div>
     </div>

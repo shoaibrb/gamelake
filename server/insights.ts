@@ -451,7 +451,7 @@ export async function insights(db: D1Database, range: number) {
   const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
 
   // the period before, day by day and per game, for "Compare with the period before" (1 Dec 2026, approved admin prototype)
-  const [prevDays, prevGames] = await Promise.all([
+  const [prevDays, prevGames, gameDays] = await Promise.all([
     all<{ d: string; visitors: number; players: number }>(
       `SELECT v.day AS d, COUNT(DISTINCT ${WHO}) AS visitors,
               COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN ${WHO} END) AS players
@@ -465,8 +465,14 @@ export async function insights(db: D1Database, range: number) {
       prevSince,
       since,
     ),
+    // rounds a day per game, for the Games list's trend line
+    all<{ game: string; d: string; n: number }>(
+      `SELECT r.game, r.day AS d, COUNT(*) AS n FROM rounds r JOIN visits v ON v.sid = r.sid
+       WHERE ${REAL} AND r.day >= ? AND r.started = 1 GROUP BY r.game, r.day`,
+      since,
+    ),
   ]);
-  return { range, since, prevSince, today, prevDays, prevGames, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
+  return { range, since, prevSince, today, prevDays, prevGames, gameDays, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
 }
 
 /** The return windows on "Do they come back?": came back on a later day within this many days of their first visit. */
@@ -1202,6 +1208,7 @@ export async function tablesInsights(db: D1Database, range: number) {
     again: boolean;
     gave: number | null;
     joinedIn: number | null;
+    fillers: boolean;
     fails: string[];
     outcome: TableOutcome;
     rounds: { at: number; finished: boolean }[];
@@ -1217,9 +1224,16 @@ export async function tablesInsights(db: D1Database, range: number) {
     const host = first.who;
     const people = new Set(acts.filter((a) => a.kind !== "share").map((a) => a.who));
     const guests = acts.filter((a) => a.who !== host);
-    const opened = kind === "quick" || guests.some((a) => a.kind === "open" || a.kind === "join");
     const friend = acts.find((a) => a.kind === "friend");
-    const sat = guests.some((a) => a.kind === "join" || a.kind === "quick") || !!friend;
+    const sidsHere = new Set(acts.map((a) => a.sid));
+    const played = [...sidsHere].flatMap((sid) => (rounds.get(sid) ?? []).filter((r) => r.game === game && r.at >= first.at - 60));
+    const person = guests.some((a) => a.kind === "join" || a.kind === "quick") || !!friend;
+    // A quick match or an open challenge nobody took is filled by filler players (since 29 Nov 2026): the host then plays a
+    // round with no guest act at the table. That is a table that worked, not "nobody came".
+    const fillers = !person && kind !== "invite" && played.length > 0;
+    const sat = person || fillers;
+    // whoever sat down reached the table, even when their "opened" step wasn't recorded
+    const opened = kind === "quick" || sat || guests.some((a) => a.kind === "open" || a.kind === "join");
     // the person's own failures count once per person (a retry is the same story)
     const failSeen = new Set<string>();
     const fails: string[] = [];
@@ -1229,8 +1243,6 @@ export async function tablesInsights(db: D1Database, range: number) {
         fails.push(a.info || "error");
       }
     const gaveAct = acts.find((a) => a.kind === "gaveup" && a.who === host);
-    const sidsHere = new Set(acts.map((a) => a.sid));
-    const played = [...sidsHere].flatMap((sid) => (rounds.get(sid) ?? []).filter((r) => r.game === game && r.at >= first.at - 60));
     const roundAts = [...new Set(played.map((r) => r.at))].sort((a, b) => a - b);
     const outcome: TableOutcome = sat
       ? "good"
@@ -1253,6 +1265,7 @@ export async function tablesInsights(db: D1Database, range: number) {
       again: sat && played.some((r) => r.again === 1),
       gave: gaveAct ? Number(gaveAct.info) || 0 : null,
       joinedIn: friend ? Number(friend.info) || 0 : null,
+      fillers,
       fails,
       outcome,
       rounds: roundAts.slice(0, 6).map((at) => ({ at, finished: played.some((r) => r.at === at && r.result === "finish") })),
@@ -1308,6 +1321,7 @@ export async function tablesInsights(db: D1Database, range: number) {
       people: t.people,
       outcome: t.outcome,
       joinedIn: t.joinedIn,
+      fillers: t.fillers,
       gave: t.gave,
       fails: t.fails,
       opened: t.opened,

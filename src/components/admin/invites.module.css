@@ -12,7 +12,7 @@
   padding: 4px 12px 4px 4px;
   border: 1px solid var(--line);
   border-radius: 9999px;
-  background: var(--surface-raised);
+  background: var(--a-card, var(--surface-raised));
   color: var(--ink);
   font: 600 13px var(--font-sans);
   cursor: pointer;
@@ -86,7 +86,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--surface-raised);
+  background: var(--a-card, var(--surface-raised));
 }
 .table.ours {
   border-color: var(--a-badline);
@@ -202,7 +202,7 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--surface-raised);
+  background: var(--a-card, var(--surface-raised));
 }
 .links {
   display: flex;

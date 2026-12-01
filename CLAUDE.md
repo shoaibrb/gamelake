@@ -4132,6 +4132,15 @@ there, by game with the last two-browser test. A posted challenge's invite act c
 "Left mid-round" and fillers aren't recorded: shown as "—" / named in the note. Overview's KPIs show ▲/▼ against the period before
 with the old number (`Kpi was`), the per-day chart has "Compare with the period before" (dashed line = played, `prevDays`), and the
 Games list shows a change under PLAYED (`prevGames`, only with 10+ rounds before). Invites by game stays on Players and returns too.
+Trace fixes (1 Dec 2026, after comparing the live admin with the boards): panels are white (`--a-card`) with 10 px corners everywhere
+(they were the grey raised colour, 16 px); the Overview's KPIs are one strip with dividers; Overview has "Needs you" (new errors,
+moderation, unread mail, index step due: the sidebar's badge counts, passed in from AdminPortal) and a "Top games" table (rounds,
+finished %, avg time, quit early, change) instead of the 5-line Most played; chart hover days read "Sat 28 Nov … +183% vs 6 on Sat 21 Nov".
+Games: chip counts, a TREND line beside PLAYED (`gameDays` = rounds a day per game), pages of 25, FINISHED as a % (count on hover), the
+side panel opens with Rounds / Finished / Avg time and "From opening to finishing". Numbers that read wrong were fixed: "Started playing"
+= opens that led to a round (opened − left), never over 100%; "Friends who joined" (all join acts) is now "Seats taken at others' tables"
+(the real friend count is in Invites: where friends get lost); Online tables counts a quick match or open challenge nobody else joined
+but where the player played a round as "Played with fillers" (sat), and a table whose friend sat down always counts as opened.
 Day to day group (1 Dec 2026): Inbox and Notifications already had everything the prototype shows (checked). Health gained an
 Advice column (the first sentence of `assess`; the whole advice stays in the row's details), a 1 hour / 24 hours choice for
 detailed logging, and Scheduled jobs as one row a job with ✓/✗: reminders (`push_last`), IndexNow, the index watcher (only

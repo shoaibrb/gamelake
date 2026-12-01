@@ -76,7 +76,7 @@
   min-height: 720px;
   display: flex;
   border: 1px solid var(--a-line);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--a-card);
   overflow: hidden;
 }
@@ -343,7 +343,7 @@
 .msg {
   padding: 18px 20px;
   border: 1px solid var(--a-line);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--a-bg);
   display: flex;
   flex-direction: column;
@@ -468,7 +468,7 @@
 .reply {
   margin-top: auto;
   border: 1px solid var(--a-line);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--a-side);
   display: flex;
   flex-direction: column;
@@ -628,7 +628,7 @@
   flex: 1 1 520px;
   min-width: 0;
   border: 1px solid var(--a-line);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--a-card);
   display: flex;
   flex-direction: column;
@@ -784,7 +784,7 @@
   flex: 1 1 420px;
   min-width: 0;
   border: 1px solid var(--a-line);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--a-side);
   display: flex;
   flex-direction: column;
@@ -925,7 +925,7 @@
   max-height: calc(100dvh - 32px);
   overflow: auto;
   border: 1px solid var(--a-line);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--a-side);
   color: var(--a-ink);
 }
@@ -1014,7 +1014,7 @@
     height: 52px;
     padding: 0 20px;
     border: 0;
-    border-radius: 16px;
+    border-radius: 10px;
     background: var(--a-acc);
     color: var(--a-accink);
     font: 700 15px var(--font-sans);
