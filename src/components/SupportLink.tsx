@@ -23,10 +23,13 @@ export function SupportLink({ locale }: { locale: Locale }) {
   const { pieces } = useSupport(near);
   const on = !!pieces?.page && !!pieces.footer;
   return (
+    // No <a> at all while off (crawlers follow hidden links: /support/ showed as a 404 linked from every page).
     <span ref={ref} style={{ display: on ? undefined : "none" }}>
-      <Link href={localePath(locale, "support/")} prefetch={false} data-app-hide="" style={{ color: "var(--splash-text)", fontWeight: 700 }}>
-        {supportMini[locale].link}
-      </Link>
+      {on && (
+        <Link href={localePath(locale, "support/")} prefetch={false} data-app-hide="" style={{ color: "var(--splash-text)", fontWeight: 700 }}>
+          {supportMini[locale].link}
+        </Link>
+      )}
     </span>
   );
 }

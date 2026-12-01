@@ -21,10 +21,13 @@ export function AdvertiseLink() {
   }, []);
   const on = useAdvertiseOn(near);
   return (
+    // No <a> at all while off: a hidden link is still a link to crawlers, and they reported /advertise/ as a 404.
     <span ref={ref} style={{ display: on ? undefined : "none" }}>
-      <Link href="/advertise/" prefetch={false} data-app-hide="">
-        Advertise
-      </Link>
+      {on && (
+        <Link href="/advertise/" prefetch={false} data-app-hide="">
+          Advertise
+        </Link>
+      )}
     </span>
   );
 }
