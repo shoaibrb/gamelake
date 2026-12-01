@@ -4132,6 +4132,13 @@ there, by game with the last two-browser test. A posted challenge's invite act c
 "Left mid-round" and fillers aren't recorded: shown as "—" / named in the note. Overview's KPIs show ▲/▼ against the period before
 with the old number (`Kpi was`), the per-day chart has "Compare with the period before" (dashed line = played, `prevDays`), and the
 Games list shows a change under PLAYED (`prevGames`, only with 10+ rounds before). Invites by game stays on Players and returns too.
+Analytics gaps closed (1 Dec 2026): Players and returns is five tabs (Do they come back? / Visits and shares / Friends and invites,
+where "Who played with who" now lives / Countries and languages, with a Site languages card from `byLang` visits / Players, with an
+Everyone | Accounts switch (`people(..., accountsOnly)`, `?accounts=1`) and FAVOURITE GAMES (top 2 by rounds) and FOUND US VIA (first
+visit's source, `classify`)); its four KPIs show changes (`prevNewBack`, `prevAccounts`). Every analytics period switch has Custom
+(`admin/CustomPeriod.tsx`: a first day, to today; the API's `rangeOf` takes 1–365 days on `insights` and `insights/*`; detail pages show
+the custom period pressed). Overview chart days are buttons: a click opens `DayPanel` (that day's numbers, the same day of the period
+before, games played from `gameDays`).
 Trace fixes (1 Dec 2026, after comparing the live admin with the boards): panels are white (`--a-card`) with 10 px corners everywhere
 (they were the grey raised colour, 16 px); the Overview's KPIs are one strip with dividers; Overview has "Needs you" (new errors,
 moderation, unread mail, index step due: the sidebar's badge counts, passed in from AdminPortal) and a "Top games" table (rounds,

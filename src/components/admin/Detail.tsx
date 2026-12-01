@@ -5,6 +5,7 @@
  * one game (Games › a game), every country (Players and returns › Countries) and one country.
  * Data from server/insights.ts (`insights/game`, `insights/countries`, `insights/country`), real people only.
  */
+import { periodName } from "./CustomPeriod";
 import { locales } from "@/lib/i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
@@ -74,6 +75,12 @@ function DetailHead({
                 {o === 1 ? "Today" : `${o} days`}
               </button>
             ))}
+            {/* a custom period picked on the list page carries over (it's set and changed there) */}
+            {!(period.options ?? PERIODS).includes(period.range) && (
+              <button type="button" aria-pressed>
+                {periodName(period.range)}
+              </button>
+            )}
           </div>
           {actions}
         </div>

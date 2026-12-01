@@ -14,6 +14,7 @@ import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
 import { PagesInsights } from "./admin/Pages";
+import { CustomPeriod, periodName } from "./admin/CustomPeriod";
 import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
@@ -89,7 +90,6 @@ const TAB_INFO: Record<Tab, [string, string]> = {
 };
 /** The period choices on the insight pages (days; 1 = today). */
 const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], pages: [1, 7, 30, 90], people: [7, 30, 90], tables: [1, 7, 30, 90] };
-const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
 const cleanSub = (t: Tab, x: string) =>
@@ -184,6 +184,8 @@ export function AdminPortal() {
   const [more, setMore] = useState(false);
   const [theme, setTheme] = useState<Theme>("light");
   const [palette, setPalette] = useState(false);
+  const [customOpen, setCustomOpen] = useState(false);
+  const closeCustom = useCallback(() => setCustomOpen(false), []);
   // back from connecting Patreon (server/support.ts): /admin/?patreon=connected|… opens Supporters with the outcome
   const [patreonBack, setPatreonBack] = useState<string | null>(null);
 
@@ -380,14 +382,25 @@ export function AdminPortal() {
                     {periodName(o)}
                   </button>
                 ))}
+                <button type="button" aria-pressed={!periods.includes(range)} aria-expanded={customOpen} onClick={() => setCustomOpen((x) => !x)}>
+                  {periods.includes(range) ? "Custom" : periodName(range, periods)}
+                </button>
               </div>
-              <select className={s.periodPick} aria-label="Period" value={range} onChange={(e) => setRange(Number(e.target.value))}>
+              <select
+                className={s.periodPick}
+                aria-label="Period"
+                value={periods.includes(range) ? range : "custom"}
+                onChange={(e) => (e.target.value === "pick" ? setCustomOpen(true) : setRange(Number(e.target.value)))}
+              >
                 {periods.map((o) => (
                   <option key={o} value={o}>
                     {periodName(o)}
                   </option>
                 ))}
+                {!periods.includes(range) && <option value="custom">{periodName(range, periods)}</option>}
+                <option value="pick">Custom…</option>
               </select>
+              {customOpen && <CustomPeriod range={range} setRange={setRange} onClose={closeCustom} />}
             </>
           )}
         </header>}

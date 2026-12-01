@@ -364,6 +364,11 @@ function json(
   });
 }
 const fail = (status: number, error: string) => json({ error }, status);
+/** The admin's period in days: the four presets, or a custom start (the admin's "Custom", 1 Dec 2026) up to a year back. */
+const rangeOf = (v: string | null, fallback: number) => {
+  const n = Number(v ?? fallback);
+  return Number.isInteger(n) && n >= 1 && n <= 365 ? n : fallback;
+};
 
 function b64url(bytes: ArrayBuffer | Uint8Array) {
   const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
@@ -1727,12 +1732,10 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   if (path.startsWith("staff")) return await staffRoutes(db, path, method, req, me, staff, env);
 
   if (path === "insights" && method === "GET") {
-    const n = Number(url.searchParams.get("range") ?? 7);
-    return json(await insights(db, [1, 7, 30, 90].includes(n) ? n : 7));
+    return json(await insights(db, rangeOf(url.searchParams.get("range"), 7)));
   }
   if (path.startsWith("insights/") && method === "GET") {
-    const n = Number(url.searchParams.get("range") ?? 30);
-    const range = [1, 7, 30, 90].includes(n) ? n : 30;
+    const range = rangeOf(url.searchParams.get("range"), 30);
     if (path === "insights/game") {
       const id = url.searchParams.get("id") ?? "";
       if (!/^[a-z0-9-]{2,40}$/.test(id)) return fail(400, "bad_game");
@@ -1760,7 +1763,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
   if (path === "people" && method === "GET") {
     const cc = (url.searchParams.get("country") ?? "").toUpperCase();
-    return json({ rows: await people(db, (url.searchParams.get("q") ?? "").trim().slice(0, 40), Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0), /^[A-Z]{2}$/.test(cc) ? cc : "") });
+    return json({ rows: await people(db, (url.searchParams.get("q") ?? "").trim().slice(0, 40), Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0), /^[A-Z]{2}$/.test(cc) ? cc : "", url.searchParams.get("accounts") === "1") });
   }
   if (path === "person" && method === "GET") {
     const p = await person(db, url.searchParams.get("who") ?? "");

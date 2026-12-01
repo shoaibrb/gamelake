@@ -14,6 +14,7 @@ import { useReport, type CsvRow } from "./Report";
 import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, sourceName, type Channel } from "./sources";
 import s from "./insights.module.css";
+import adm from "../admin.module.css";
 import { DrawerBack } from "./DrawerBack";
 import { GroupsView, InviteHealth, PlayerLog, type Act, type Other } from "./Invites";
 
@@ -46,6 +47,8 @@ export type InsightsData = {
   returns: { byDay: ReturnRow[]; byGame: ReturnRow[]; total: ReturnRow | null };
   newBack: { fresh: N; ret: N; median: N };
   accounts: number;
+  prevNewBack?: { fresh: N; ret: N; median: N };
+  prevAccounts?: number;
   /** Who leaves fast, per page language and per country (visits, not people). */
   byLang?: LeaveRow[];
   byCountry?: LeaveRow[];
@@ -234,6 +237,55 @@ function dayChange(now: number, before: number): string {
 /** One line of "Needs you" on the Overview: something waiting in another section (counts come from the sidebar's badges). */
 export type NeedsItem = { key: string; title: string; sub: string; tone: "bad" | "warn" | "info" | "good"; go: () => void };
 
+/** One day of the Overview chart, opened by clicking it: its numbers, the same day of the period before, and what was played. */
+function DayPanel({ d, day, days, before, close }: { d: InsightsData; day: string; days: { d: string; visitors: number; players: number }[]; before: { d: string; visitors: number; players: number }[]; close: () => void }) {
+  const i = days.findIndex((x) => x.d === day);
+  if (i < 0) return null;
+  const x = days[i];
+  const b = before.length === days.length ? before[i] : null;
+  const played = (d.gameDays ?? []).filter((g) => g.d === day).sort((a, c) => c.n - a.n);
+  const rounds = played.reduce((t, g) => t + g.n, 0);
+  return (
+    <section className={s.dayPanel} aria-label={`${dayName(day)} in detail`}>
+      <header>
+        <h3>{dayName(day)}</h3>
+        <button type="button" className={s.link} onClick={close}>
+          Close
+        </button>
+      </header>
+      <div className={s.dayNums}>
+        <span>
+          <b>{fmt(x.visitors)}</b>visitors
+        </span>
+        <span>
+          <b>{fmt(x.players)}</b>played ({pct(x.players, x.visitors)}%)
+        </span>
+        <span>
+          <b>{fmt(rounds)}</b>games played
+        </span>
+        {b && (
+          <span>
+            <b>{b.players ? dayChange(x.players, b.players) : "–"}</b>players vs {fmt(b.players)} on {dayName(b.d)}
+          </span>
+        )}
+      </div>
+      {played.length ? (
+        <ul className={s.dayGames}>
+          {played.slice(0, 12).map((g) => (
+            <li key={g.game}>
+              <span>{gameName(g.game)}</span>
+              <span className={s.ink2}>{fmt(g.n)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={s.muted13}>No games played that day.</p>
+      )}
+      {played.length > 12 && <p className={s.muted13}>+ {played.length - 12} more games</p>}
+    </section>
+  );
+}
+
 export function InsightsOverview({
   range,
   onGo,
@@ -247,6 +299,7 @@ export function InsightsOverview({
 }) {
   const { d, err } = useInsights(range);
   const [compare, setCompare] = useState(true);
+  const [openDay, setOpenDay] = useState<string | null>(null);
   const prevTop = useMemo(() => new Map((d?.prevGames ?? []).map((x) => [x.game, x.started])), [d]);
   const [h, setH] = useState<Health | null>(null);
   // the health cards need the health permission (asking without it was a 403 in the console)
@@ -284,9 +337,9 @@ export function InsightsOverview({
 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const k = d?.kpi;
-  const days = d ? fillDays(d.perDay, d.today, Math.min(range, 90)) : [];
+  const days = d ? fillDays(d.perDay, d.today, range) : [];
   // the period before, same number of days, lined up day for day (its last day sits under this period's last day)
-  const before = d?.prevDays && d.prevSince && range > 1 ? fillDays(d.prevDays, dayBefore(d.since), Math.min(range, 90)) : [];
+  const before = d?.prevDays && d.prevSince && range > 1 ? fillDays(d.prevDays, dayBefore(d.since), range) : [];
   const showBefore = compare && before.length === days.length && before.some((x) => x.players > 0);
   const max = Math.max(1, ...days.map((x) => x.visitors), ...(showBefore ? before.map((x) => x.players) : []));
   // the change arrows compare whole periods, so "today" (a part day) has none
@@ -378,14 +431,22 @@ export function InsightsOverview({
               <>
                 <div className={s.chart} style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
                   {days.map((x, i) => (
-                    <div key={x.d} className={s.day} tabIndex={0}>
+                    <button
+                      key={x.d}
+                      type="button"
+                      className={s.day}
+                      aria-pressed={openDay === x.d}
+                      aria-label={`${dayName(x.d)}: ${fmt(x.visitors)} visitors, ${fmt(x.players)} played. Open the day`}
+                      onClick={() => setOpenDay(openDay === x.d ? null : x.d)}
+                    >
                       <span style={{ height: `${(x.visitors / max) * 100}%`, background: "var(--a-vis)" }} />
                       <span style={{ height: `${(x.players / max) * 100}%`, background: "var(--splash)" }} />
                       <span className={s.tip}>
                         {dayName(x.d)}: {fmt(x.visitors)} visitors · {fmt(x.players)} played
                         {showBefore && before[i] ? ` · ${dayChange(x.players, before[i].players)} vs ${fmt(before[i].players)} on ${dayName(before[i].d)}` : ""}
+                        <em>Click a day to open it</em>
                       </span>
-                    </div>
+                    </button>
                   ))}
                   {showBefore && (
                     <svg className={s.beforeLine} viewBox={`0 0 ${days.length} 100`} preserveAspectRatio="none" aria-hidden="true">
@@ -398,6 +459,7 @@ export function InsightsOverview({
                     <span key={x.d}>{days.length <= 14 || i % 7 === days.length % 7 ? new Date(`${x.d}T12:00:00Z`).toLocaleDateString("en", days.length <= 7 ? { weekday: "short" } : { day: "numeric", month: "short" }) : ""}</span>
                   ))}
                 </div>
+                {openDay && <DayPanel d={d!} day={openDay} days={days} before={before} close={() => setOpenDay(null)} />}
               </>
             ) : (
               <p className={s.empty}>{d ? "No visits counted yet. Numbers start from the day this went live." : "Loading…"}</p>
@@ -914,7 +976,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
 
 /* ---------------- Players and returns ---------------- */
 
-type PersonRow = { who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number; name: string | null; account: boolean };
+type PersonRow = { who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number; name: string | null; account: boolean; fav?: string[]; source?: string };
 
 const LANG_NAME: Record<string, string> = {
   en: "English", es: "Spanish", pt: "Portuguese", tr: "Turkish", fr: "French", de: "German",
@@ -1123,17 +1185,32 @@ function LeaveSummary({ byLang, byCountry, langName }: { byLang?: LeaveRow[]; by
   );
 }
 
+const PEOPLE_TABS = [
+  ["returns", "Do they come back?"],
+  ["visits", "Visits and shares"],
+  ["friends", "Friends and invites"],
+  ["where", "Countries and languages"],
+  ["players", "Players"],
+] as const;
+type PeopleTab = (typeof PEOPLE_TABS)[number][0];
+
 export function PeopleInsights({ range, openWho, country, setCountry, openCountries, openCountry }: { range: number; openWho?: string | null; country: string; setCountry: (cc: string) => void; openCountries: () => void; openCountry: (cc: string) => void }) {
   const { d, err } = useInsights(range);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(25);
   const [list, setList] = useState<PersonRow[] | null>(null);
   const [who, setWho] = useState<string | null>(openWho ?? null);
-  const [tab, setTab] = useState<"all" | "groups">("all");
+  const [onlyAccounts, setOnlyAccounts] = useState(false);
+  // the page in tabs (1 Dec 2026, approved admin prototype); a country filter or a person to open lands on Players
+  const [ptab, setPtab] = useState<PeopleTab>(openWho || country ? "players" : "returns");
   useEffect(() => {
+    if (country) setPtab("players");
+  }, [country]);
+  useEffect(() => {
+    if (ptab !== "players") return;
     let live = true;
     const t = setTimeout(() => {
-      api<{ rows: PersonRow[] }>(`admin/people?${new URLSearchParams({ q, country })}`)
+      api<{ rows: PersonRow[] }>(`admin/people?${new URLSearchParams({ q, country, ...(onlyAccounts ? { accounts: "1" } : {}) })}`)
         .then((r) => live && setList(r.rows))
         .catch(() => live && setList([]));
     }, 250);
@@ -1141,212 +1218,282 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
       live = false;
       clearTimeout(t);
     };
-  }, [q, country]);
+  }, [q, country, onlyAccounts, ptab]);
 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const L = d?.lengths;
   const lenAll = n0(L?.a) + n0(L?.b) + n0(L?.c) + n0(L?.d) + n0(L?.e);
   const act = Object.fromEntries((d?.acts ?? []).map((x) => [x.kind, x.n]));
+  const pn = d?.prevNewBack;
+  const cmp = range > 1 && d && pn;
+  const langs = (d?.byLang ?? []).filter((x) => n0(x.visits) > 0);
+  const langAll = langs.reduce((t, x) => t + n0(x.visits), 0);
+  const langTop = langs.reduce((m, x) => Math.max(m, n0(x.visits)), 0);
+  const ctTop = (d?.countries ?? []).reduce((m, x) => Math.max(m, x.n), 0);
   return (
     <div className={s.page}>
       <section className={s.kpis} aria-label="Key numbers">
-        <Kpi cap="New players" value={d ? fmt(d.newBack.fresh) : "–"} sub="first came in this period" />
-        <Kpi cap="Returning players" value={d ? fmt(d.newBack.ret) : "–"} sub="played on 2 or more days" />
-        <Kpi cap="Typical visit" value={d ? dur(d.newBack.median) : "–"} sub="middle visitor, not the average" />
-        <Kpi cap="Accounts made" value={d ? fmt(d.accounts) : "–"} sub={d && n0(d.newBack.fresh) ? `${((d.accounts / n0(d.newBack.fresh)) * 100).toFixed(1)}% of new players` : undefined} />
+        <Kpi cap="New players" value={d ? fmt(d.newBack.fresh) : "–"} sub="first came in this period" delta={cmp ? change(d.newBack.fresh, pn.fresh) : null} was={cmp ? fmt(pn.fresh) : undefined} range1={range} />
+        <Kpi cap="Returning players" value={d ? fmt(d.newBack.ret) : "–"} sub="played on 2 or more days" delta={cmp ? change(d.newBack.ret, pn.ret) : null} was={cmp ? fmt(pn.ret) : undefined} range1={range} />
+        <Kpi cap="Typical visit" value={d ? dur(d.newBack.median) : "–"} sub="middle visitor, not the average" delta={cmp ? change(d.newBack.median, pn.median) : null} was={cmp ? dur(pn.median) : undefined} range1={range} />
+        <Kpi
+          cap="Accounts made"
+          value={d ? fmt(d.accounts) : "–"}
+          sub={d && n0(d.newBack.fresh) ? `${((d.accounts / n0(d.newBack.fresh)) * 100).toFixed(1)}% of new players` : undefined}
+          delta={cmp ? change(d.accounts, d.prevAccounts) : null}
+          was={cmp ? fmt(d.prevAccounts) : undefined}
+          range1={range}
+        />
       </section>
 
-      <div className={`${s.cols} ${s.even}`}>
-        <ComeBack d={d} />
-
-        <section className={s.card} style={{ flex: "2 1 340px" }} aria-label="How long a visit lasts">
-          <h2 style={{ marginBottom: 16 }}>How long a visit lasts</h2>
-          {(
-            [
-              ["Under 1 min", L?.a],
-              ["1–5 min", L?.b],
-              ["5–15 min", L?.c],
-              ["15–30 min", L?.d],
-              ["Over 30 min", L?.e],
-            ] as [string, N][]
-          ).map(([label, v]) => (
-            <div key={label} className={s.lenRow}>
-              <span className={s.muted}>{label}</span>
-              <div className={s.bar}>
-                <span style={{ width: `${pct(v, lenAll)}%` }} />
-              </div>
-              <span style={{ textAlign: "right" }}>{pct(v, lenAll)}%</span>
-            </div>
-          ))}
-          <p className={s.muted} style={{ fontSize: 13 }}>
-            Only time with the tab open and someone playing counts. A tab left open overnight is not a 9-hour visit.
-          </p>
-        </section>
+      <div role="tablist" aria-label="Players and returns" className={adm.tabLine}>
+        {PEOPLE_TABS.map(([id, l]) => (
+          <button key={id} type="button" role="tab" aria-selected={ptab === id} onClick={() => setPtab(id)}>
+            {l}
+          </button>
+        ))}
       </div>
 
-      <div className={`${s.cols} ${s.even}`}>
-        <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Playing with friends">
-          <h2>Playing with friends</h2>
-          <div className={s.row}>
-            <span>Invites sent</span>
-            <strong>{fmt(act.invite)}</strong>
-          </div>
-          <div className={s.row}>
-            {/* every time someone took a seat at a table they didn't make (coming back after a reload counts again); how many
-                invites a friend really sat down at is in "Invites: where friends get lost" */}
-            <span>Seats taken at others&apos; tables</span>
-            <strong>{fmt(act.join)}</strong>
-          </div>
-          <div className={s.row}>
-            <span>Rematches</span>
-            <strong>{fmt(act.rematch)}</strong>
-          </div>
-          <div className={s.row}>
-            <span>Play / quick match presses</span>
-            <strong>{fmt(act.quick)}</strong>
-          </div>
-        </section>
-        <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Shares">
-          <h2>Shares</h2>
-          <div className={s.row}>
-            <span>Scores, results and game links shared</span>
-            <strong>{fmt(act.share)}</strong>
-          </div>
-          <div className={s.row}>
-            <span>Visits from shared links</span>
-            <strong>{fmt(d?.sharedVisits)}</strong>
-          </div>
-          <div className={s.row}>
-            <span>Most shared</span>
-            <strong>{d?.shareTop[0] ? gameName(d.shareTop[0].game) : "–"}</strong>
-          </div>
-        </section>
-        <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Countries">
-          <div className={s.top}>
-            <h2>Countries</h2>
-            <button type="button" className={s.link} onClick={openCountries}>
-              All countries
-            </button>
-          </div>
-          {(d?.countries ?? []).slice(0, 8).map((c) => (
-            <div key={c.country} className={s.row}>
-              <span className={s.country}>
-                <Flag cc={c.country} />
-                {knownCountry(c.country) ? (
-                  <button type="button" className={s.textLink} onClick={() => openCountry(c.country)}>
-                    {countryName(c.country)}
-                  </button>
-                ) : (
-                  countryName(c.country)
-                )}
-              </span>
-              <span className={s.ink2}>
-                {fmt(c.n)} {c.n === 1 ? "player" : "players"}
-              </span>
-            </div>
-          ))}
-          {(d?.countries.length ?? 0) > 8 && (
-            <button type="button" className={s.link} style={{ marginTop: 10 }} onClick={openCountries}>
-              + {d!.countries.length - 8} more countries
-            </button>
-          )}
-          {d && !d.countries.length && <p className={s.muted13}>No players yet in this period.</p>}
-        </section>
-      </div>
-
-      <InviteHealth range={range} />
-
-      <section className={`${s.card} ${s.tableBox}`} style={{ padding: 20 }} aria-label="Who leaves fast">
-        <h2>Who leaves fast</h2>
-        <LeaveSummary byLang={d?.byLang} byCountry={d?.byCountry} langName={(k) => LANG_NAME[k] ?? k} />
-        <p className={s.muted} style={{ fontSize: 13 }}>
-          Red = clearly worse than the site average, green = clearly better. Worst first. One language far worse than the others points at its
-          translation; one country with a fine language points at where those visitors land or come from. Rows under 30 visits are greyed.
-          Counted per visit; ▲▼ is the change in quick exits from the period before.
-        </p>
+      {ptab === "returns" && (
         <div className={`${s.cols} ${s.even}`}>
-          <LeaveTable title="PAGE LANGUAGE" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
-          <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} open={openCountry} />
+          <ComeBack d={d} />
         </div>
-      </section>
+      )}
 
-      <section className={s.card} aria-label="Players">
-        <div className={s.top} style={{ marginBottom: 12 }}>
-          <h2>
-            Players
-            {country && (
-              <button type="button" className={s.chip} onClick={() => setCountry("")} aria-label={`Showing ${countryName(country)} only. Show everyone`}>
-                <Flag cc={country} />
-                {countryName(country)} ✕
-              </button>
-            )}
-          </h2>
-          <div className={s.top} style={{ gap: 8 }}>
-            <div className={s.segPair} role="group" aria-label="Show">
-              <button type="button" aria-pressed={tab === "all"} onClick={() => setTab("all")}>
-                Everyone
-              </button>
-              <button type="button" aria-pressed={tab === "groups"} onClick={() => setTab("groups")}>
-                Groups
-              </button>
-            </div>
-            {tab === "all" && (
-              <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
-            )}
-          </div>
-        </div>
-        {tab === "groups" && <GroupsView range={range} open={setWho} />}
-        <p className={s.muted} style={{ marginBottom: 12 }} hidden={tab !== "all"}>
-          Most recent first. Accounts show their name; everyone else is an anonymous browser with a short code.
-        </p>
-        <div style={{ overflowX: "auto" }} hidden={tab !== "all"}>
-          <table className={s.people}>
-            <thead>
-              <tr>
-                <th scope="col">PLAYER</th>
-                <th scope="col">LAST SEEN</th>
-                <th scope="col">DAYS</th>
-                <th scope="col">VISITS</th>
-                <th scope="col">GAMES</th>
-                <th scope="col">TIME</th>
-                <th scope="col">WHERE</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(list ?? []).slice(0, shown).map((p) => (
-                <tr key={p.who} onClick={() => setWho(p.who)}>
-                  <td>
-                    <button type="button" className={s.link} style={{ color: "var(--ink)" }} onClick={() => setWho(p.who)}>
-                      {p.name ?? `Guest ${p.who.slice(2, 8)}`}
-                    </button>{" "}
-                    {p.account ? <span className={s.tag}>ACCOUNT</span> : p.uid ? <span className={s.tag}>GUEST</span> : null}
-                  </td>
-                  <td className={s.muted}>{ago(p.last_at)}</td>
-                  <td>{p.days}</td>
-                  <td>{p.visits}</td>
-                  <td>{p.rounds}</td>
-                  <td className={s.muted}>{dur(p.active)}</td>
-                  <td className={s.muted}>
-                    <span className={s.country}>
-                      <Flag cc={p.country} />
-                      {[countryName(p.country), p.device].filter(Boolean).join(" · ")}
-                    </span>
-                  </td>
-                </tr>
+      {ptab === "visits" && (
+        <>
+          <div className={`${s.cols} ${s.even}`}>
+            <section className={s.card} style={{ flex: "2 1 400px" }} aria-label="How long a visit lasts">
+              <h2 style={{ marginBottom: 16 }}>How long a visit lasts</h2>
+              {(
+                [
+                  ["Under 1 min", L?.a],
+                  ["1–5 min", L?.b],
+                  ["5–15 min", L?.c],
+                  ["15–30 min", L?.d],
+                  ["Over 30 min", L?.e],
+                ] as [string, N][]
+              ).map(([label, v]) => (
+                <div key={label} className={s.lenRow}>
+                  <span className={s.muted}>{label}</span>
+                  <div className={s.bar}>
+                    <span style={{ width: `${pct(v, lenAll)}%` }} />
+                  </div>
+                  <span style={{ textAlign: "right" }}>{pct(v, lenAll)}%</span>
+                </div>
               ))}
-            </tbody>
-          </table>
-          {list && list.length > shown && (
-            <div className={s.tableFoot}>
-              <button type="button" className={s.link} onClick={() => setShown(shown + 25)}>
-                Show more ({list.length - shown} left)
+              <p className={s.muted} style={{ fontSize: 13 }}>
+                Only time with the tab open and someone playing counts. A tab left open overnight is not a 9-hour visit.
+              </p>
+            </section>
+            <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Shares">
+              <h2>Shares</h2>
+              <div className={s.row}>
+                <span>Scores, results and game links shared</span>
+                <strong>{fmt(act.share)}</strong>
+              </div>
+              <div className={s.row}>
+                <span>Visits from shared links</span>
+                <strong>{fmt(d?.sharedVisits)}</strong>
+              </div>
+              <div className={s.row}>
+                <span>Most shared</span>
+                <strong>{d?.shareTop[0] ? gameName(d.shareTop[0].game) : "–"}</strong>
+              </div>
+            </section>
+          </div>
+          <section className={`${s.card} ${s.tableBox}`} style={{ padding: 20 }} aria-label="Who leaves fast">
+            <h2>Who leaves fast</h2>
+            <LeaveSummary byLang={d?.byLang} byCountry={d?.byCountry} langName={(k) => LANG_NAME[k] ?? k} />
+            <p className={s.muted} style={{ fontSize: 13 }}>
+              Red = clearly worse than the site average, green = clearly better. Worst first. One language far worse than the others points at its
+              translation; one country with a fine language points at where those visitors land or come from. Rows under 30 visits are greyed.
+              Counted per visit; ▲▼ is the change in quick exits from the period before.
+            </p>
+            <div className={`${s.cols} ${s.even}`}>
+              <LeaveTable title="PAGE LANGUAGE" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
+              <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} open={openCountry} />
+            </div>
+          </section>
+        </>
+      )}
+
+      {ptab === "friends" && (
+        <>
+          <div className={`${s.cols} ${s.even}`}>
+            <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Playing with friends">
+              <h2>Playing with friends</h2>
+              <div className={s.row}>
+                <span>Invites sent</span>
+                <strong>{fmt(act.invite)}</strong>
+              </div>
+              <div className={s.row}>
+                {/* every time someone took a seat at a table they didn't make (coming back after a reload counts again); how many
+                    invites a friend really sat down at is in "Invites: where friends get lost" */}
+                <span>Seats taken at others&apos; tables</span>
+                <strong>{fmt(act.join)}</strong>
+              </div>
+              <div className={s.row}>
+                <span>Rematches</span>
+                <strong>{fmt(act.rematch)}</strong>
+              </div>
+              <div className={s.row}>
+                <span>Play / quick match presses</span>
+                <strong>{fmt(act.quick)}</strong>
+              </div>
+            </section>
+          </div>
+          <InviteHealth range={range} />
+          <section className={s.card} aria-label="Who played with who">
+            <h2>Who played with who</h2>
+            <GroupsView range={range} open={setWho} />
+          </section>
+        </>
+      )}
+
+      {ptab === "where" && (
+        <div className={`${s.cols} ${s.even}`}>
+          <section className={s.card} style={{ flex: "1 1 360px" }} aria-label="Countries">
+            <div className={s.top}>
+              <h2>Countries</h2>
+              <button type="button" className={s.link} onClick={openCountries}>
+                All countries
               </button>
             </div>
-          )}
-          {list && !list.length && <p className={s.empty}>No players found.</p>}
-          {!list && <p className={s.empty}>Loading…</p>}
+            {(d?.countries ?? []).slice(0, 12).map((c) => (
+              <div key={c.country} className={s.shareRow}>
+                <span className={s.country}>
+                  <Flag cc={c.country} />
+                  {knownCountry(c.country) ? (
+                    <button type="button" className={s.textLink} onClick={() => openCountry(c.country)}>
+                      {countryName(c.country)}
+                    </button>
+                  ) : (
+                    countryName(c.country)
+                  )}
+                </span>
+                <div className={s.bar}>
+                  <span style={{ width: `${ctTop ? (c.n / ctTop) * 100 : 0}%` }} />
+                </div>
+                <span className={s.ink2} style={{ textAlign: "right" }}>
+                  {fmt(c.n)}
+                </span>
+              </div>
+            ))}
+            {(d?.countries.length ?? 0) >= 12 && (
+              <button type="button" className={s.link} style={{ marginTop: 10 }} onClick={openCountries}>
+                Every country →
+              </button>
+            )}
+            {d && !d.countries.length && <p className={s.muted13}>No players yet in this period.</p>}
+            <p className={s.muted} style={{ fontSize: 13 }}>
+              People, by where their visits came from.
+            </p>
+          </section>
+          <section className={s.card} style={{ flex: "1 1 360px" }} aria-label="Site languages">
+            <h2>Site languages</h2>
+            {langs.map((x) => (
+              <div key={x.k} className={s.shareRow}>
+                <span>{LANG_NAME[x.k] ?? x.k}</span>
+                <div className={s.bar}>
+                  <span style={{ width: `${langTop ? (n0(x.visits) / langTop) * 100 : 0}%` }} />
+                </div>
+                <span className={s.ink2} style={{ textAlign: "right" }} title={`${fmt(x.visits)} visits`}>
+                  {pct(x.visits, langAll)}%
+                </span>
+              </div>
+            ))}
+            {d && !langs.length && <p className={s.muted13}>No visits yet in this period.</p>}
+            <p className={s.muted} style={{ fontSize: 13 }}>
+              Share of visits by the language of the page they opened. How fast each language&apos;s visitors leave is under Visits and shares.
+            </p>
+          </section>
         </div>
-      </section>
+      )}
+
+      {ptab === "players" && (
+        <section className={s.card} aria-label="Players">
+          <div className={s.top} style={{ marginBottom: 12 }}>
+            <h2>
+              Players
+              {country && (
+                <button type="button" className={s.chip} onClick={() => setCountry("")} aria-label={`Showing ${countryName(country)} only. Show everyone`}>
+                  <Flag cc={country} />
+                  {countryName(country)} ✕
+                </button>
+              )}
+            </h2>
+            <div className={s.top} style={{ gap: 8 }}>
+              <input className={s.search} style={{ width: 240, maxWidth: "100%" }} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
+              <div className={s.segPair} role="group" aria-label="Show">
+                <button type="button" aria-pressed={!onlyAccounts} onClick={() => (setOnlyAccounts(false), setShown(25))}>
+                  Everyone
+                </button>
+                <button type="button" aria-pressed={onlyAccounts} onClick={() => (setOnlyAccounts(true), setShown(25))}>
+                  Accounts
+                </button>
+              </div>
+            </div>
+          </div>
+          <p className={s.muted} style={{ marginBottom: 12 }}>
+            Most recent first. Accounts show their name; everyone else is an anonymous browser with a short code. Groups of people who play
+            together are under Friends and invites.
+          </p>
+          <div style={{ overflowX: "auto" }}>
+            <table className={s.people}>
+              <thead>
+                <tr>
+                  <th scope="col">PLAYER</th>
+                  <th scope="col">LAST SEEN</th>
+                  <th scope="col">DAYS</th>
+                  <th scope="col">VISITS</th>
+                  <th scope="col">GAMES</th>
+                  <th scope="col">TIME</th>
+                  <th scope="col">WHERE</th>
+                  <th scope="col">FAVOURITE GAMES</th>
+                  <th scope="col">FOUND US VIA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(list ?? []).slice(0, shown).map((p) => (
+                  <tr key={p.who} onClick={() => setWho(p.who)}>
+                    <td>
+                      <button type="button" className={s.link} style={{ color: "var(--ink)" }} onClick={() => setWho(p.who)}>
+                        {p.name ?? `Guest ${p.who.slice(2, 8)}`}
+                      </button>{" "}
+                      {p.account ? <span className={s.tag}>ACCOUNT</span> : p.uid ? <span className={s.tag}>GUEST</span> : null}
+                    </td>
+                    <td className={s.muted}>{ago(p.last_at)}</td>
+                    <td>{p.days}</td>
+                    <td>{p.visits}</td>
+                    <td>{p.rounds}</td>
+                    <td className={s.muted}>{dur(p.active)}</td>
+                    <td className={s.muted}>
+                      <span className={s.country}>
+                        <Flag cc={p.country} />
+                        {[countryName(p.country), p.device].filter(Boolean).join(" · ")}
+                      </span>
+                    </td>
+                    <td className={s.ink2}>{p.fav?.length ? p.fav.map(gameName).join(", ") : "–"}</td>
+                    <td className={s.ink2} title={p.source ? classify(p.source).detail || undefined : undefined}>
+                      {p.source !== undefined ? classify(p.source).name : "–"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {list && list.length > shown && (
+              <div className={s.tableFoot}>
+                <button type="button" className={s.link} onClick={() => setShown(shown + 25)}>
+                  Show more ({list.length - shown} left)
+                </button>
+              </div>
+            )}
+            {list && !list.length && <p className={s.empty}>No players found.</p>}
+            {!list && <p className={s.empty}>Loading…</p>}
+          </div>
+        </section>
+      )}
       {who && <PersonDrawer who={who} onClose={() => setWho(null)} />}
     </div>
   );

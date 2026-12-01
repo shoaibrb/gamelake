@@ -448,7 +448,22 @@ export async function insights(db: D1Database, range: number) {
   );
 
   // accounts with a username whose player first came in the period (admin only, so a plain count is fine)
-  const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
+  const at = (d: string) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 1000);
+  const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", at(since));
+  // the same four numbers for the period before (KPI changes on Players and returns, 1 Dec 2026 prototype). "Returning" counts
+  // people seen then who have played on 2+ days by now, so it reads a little high against the period it compares with.
+  const prevRv = `FROM visits v WHERE ${REAL} AND v.day >= ?1 AND v.day < ?2`;
+  const [prevNewBack, prevAccounts] = await Promise.all([
+    first<{ fresh: number; ret: number; median: number }>(
+      `WITH w AS (SELECT ${WHO} AS who, COUNT(DISTINCT v.day) AS days, MIN(v.day) AS d0 FROM visits v WHERE ${REAL} GROUP BY who)
+       SELECT (SELECT COUNT(*) FROM w WHERE d0 >= ?1 AND d0 < ?2) AS fresh,
+              (SELECT COUNT(DISTINCT ${WHO}) ${prevRv} AND ${WHO} IN (SELECT who FROM w WHERE days >= 2)) AS ret,
+              (SELECT v.active_s ${prevRv} ORDER BY v.active_s LIMIT 1 OFFSET (SELECT COUNT(*) / 2 ${prevRv})) AS median`,
+      prevSince,
+      since,
+    ),
+    first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ? AND created_at < ?", at(prevSince), at(since)),
+  ]);
 
   // the period before, day by day and per game, for "Compare with the period before" (1 Dec 2026, approved admin prototype)
   const [prevDays, prevGames, gameDays] = await Promise.all([
@@ -472,7 +487,7 @@ export async function insights(db: D1Database, range: number) {
       since,
     ),
   ]);
-  return { range, since, prevSince, today, prevDays, prevGames, gameDays, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
+  return { range, since, prevSince, today, prevDays, prevGames, gameDays, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, prevNewBack, prevAccounts: prevAccounts.n ?? 0, byLang, byCountry };
 }
 
 /** The return windows on "Do they come back?": came back on a later day within this many days of their first visit. */
@@ -706,9 +721,10 @@ export async function countryInsights(db: D1Database, cc: string, range: number)
 }
 
 /** Recent people (accounts and anonymous browsers), newest first; `q` finds accounts by name. */
-export async function people(db: D1Database, q: string, page: number, country = "") {
+export async function people(db: D1Database, q: string, page: number, country = "", accountsOnly = false) {
   const args: (string | number)[] = [];
   let where = REAL;
+  if (accountsOnly) where += " AND v.uid IN (SELECT id FROM users WHERE username IS NOT NULL)";
   if (/^[A-Z]{2}$/.test(country)) {
     where += " AND v.country = ?";
     args.push(country);
@@ -743,16 +759,37 @@ export async function people(db: D1Database, q: string, page: number, country = 
   inList("uid", ids.u, "");
   inList("vid", ids.v, "v.uid IS NULL AND ");
   inList("sid", ids.s, "v.uid IS NULL AND v.vid IS NULL AND ");
-  const counts = ors.length
-    ? ((
-        await db
-          .prepare(`SELECT ${WHO} AS who, COUNT(*) AS n FROM visits v JOIN rounds r ON r.sid = v.sid AND r.started = 1 WHERE ${ors.join(" OR ")} GROUP BY who`)
+  // rounds per person and game (for the count and their two favourite games), and the source of each person's first visit
+  const [counts, firsts] = ors.length
+    ? await Promise.all([
+        db
+          .prepare(`SELECT ${WHO} AS who, r.game, COUNT(*) AS n FROM visits v JOIN rounds r ON r.sid = v.sid AND r.started = 1 WHERE ${ors.join(" OR ")} GROUP BY who, r.game`)
           .bind(...orArgs)
-          .all<{ who: string; n: number }>()
-      ).results ?? [])
-    : [];
-  const roundsOf = new Map(counts.map((c) => [c.who, c.n]));
-  const list = page50.map((r) => ({ ...r, rounds: roundsOf.get(r.who) ?? 0 }));
+          .all<{ who: string; game: string; n: number }>()
+          .then((x) => x.results ?? []),
+        db
+          .prepare(
+            `SELECT who, source FROM (SELECT ${WHO} AS who, v.source, ROW_NUMBER() OVER (PARTITION BY ${WHO} ORDER BY v.started_at) AS k
+             FROM visits v WHERE ${ors.join(" OR ")}) WHERE k = 1`,
+          )
+          .bind(...orArgs)
+          .all<{ who: string; source: string }>()
+          .then((x) => x.results ?? []),
+      ])
+    : [[], []];
+  const roundsOf = new Map<string, number>();
+  const favs = new Map<string, { game: string; n: number }[]>();
+  for (const c of counts) {
+    roundsOf.set(c.who, (roundsOf.get(c.who) ?? 0) + c.n);
+    favs.set(c.who, [...(favs.get(c.who) ?? []), { game: c.game, n: c.n }]);
+  }
+  const sourceOf = new Map(firsts.map((f) => [f.who, f.source]));
+  const list = page50.map((r) => ({
+    ...r,
+    rounds: roundsOf.get(r.who) ?? 0,
+    fav: (favs.get(r.who) ?? []).sort((a, b) => b.n - a.n).slice(0, 2).map((x) => x.game),
+    source: sourceOf.get(r.who) ?? "",
+  }));
   const uids = list.map((r) => r.uid).filter((x): x is string => !!x);
   const names = uids.length
     ? ((await db.prepare(`SELECT id, name, username FROM users WHERE id IN (${uids.map(() => "?").join(",")})`).bind(...uids).all<{ id: string; name: string; username: string | null }>()).results ?? [])

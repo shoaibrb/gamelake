@@ -925,11 +925,72 @@ button.tr:hover {
   gap: 24px;
 }
 .sectionHead {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+}
+/* "Custom" period: a small card under the period switch (CustomPeriod.tsx) */
+.customPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(320px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--a-line);
+  border-radius: 10px;
+  background: var(--a-card);
+  color: var(--a-ink);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
+}
+.customPop label {
+  display: grid;
+  gap: 6px;
+  font: 600 13px var(--font-sans);
+}
+.customPop input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: var(--a-bg, var(--a-card));
+  color: var(--a-ink);
+  font: 14px var(--font-sans);
+  color-scheme: inherit;
+}
+.customPop .customNote {
+  margin: 10px 0 14px;
+  color: var(--a-ink2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.customActs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.customActs button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--a-ink);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+}
+.customActs .customGo {
+  border-color: var(--a-acc);
+  background: var(--a-acc);
+  color: var(--a-accink);
+}
+.customActs .customGo:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 .sectionHead h1 {
   margin: 0;
