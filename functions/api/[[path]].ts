@@ -95,6 +95,85 @@ const GDPR_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT
 
 /** Guests with no games and not seen for this long can be cleaned up from the admin Players tab. */
 const EMPTY_GUEST_DAYS = 30;
+/** The WHERE of Admin › Accounts' list for one filter chip (and an optional search). Fixed fragments only; values are bound. */
+async function playersWhere(db: D1Database, filter: string, q: string): Promise<{ where: string; args: (string | number)[] }> {
+  let where = "1 = 1";
+  const args: (string | number)[] = [];
+  if (q) {
+    where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
+    args.push(`%${q}%`, `%${q}%`, q);
+  }
+  // Guests who never finished a game (a new device, cleared storage, a bot) are clutter, not players:
+  // they are kept out of "All" and "Guests" and listed under "Empty guests" instead.
+  const noPlays = "NOT EXISTS (SELECT 1 FROM scores s WHERE s.user_id = u.id)";
+  if (filter === "all") where += ` AND NOT (u.username IS NULL AND ${noPlays})`;
+  if (filter === "accounts") where += " AND u.username IS NOT NULL";
+  if (filter === "guests") where += ` AND u.username IS NULL AND NOT ${noPlays}`;
+  if (filter === "empty") where += ` AND u.username IS NULL AND ${noPlays}`;
+  if (filter === "banned") where += " AND u.banned = 1";
+  // the team flagged them for a look (latest flag/unflag is a flag) / an age sign since the team last decided (server/account.ts)
+  if (filter === "flagged")
+    where += ` AND (SELECT kind FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('flag', 'unflag') ORDER BY r.at DESC, r.id DESC LIMIT 1) = 'flag'`;
+  if (filter === "agesigns") {
+    await ensureChat(db);
+    where += ` AND u.id IN (SELECT uid FROM chat_log WHERE flag = 'age' AND at >= ? UNION SELECT uid FROM chat_reports WHERE reason = 'young' AND at >= ?)
+      AND NOT EXISTS (SELECT 1 FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('young', 'ask', 'clear')
+        AND r.at >= COALESCE((SELECT MAX(at) FROM chat_log c WHERE c.uid = u.id AND c.flag = 'age'), 0)
+        AND r.at >= COALESCE((SELECT MAX(at) FROM chat_reports c WHERE c.uid = u.id AND c.reason = 'young'), 0))`;
+    args.push(now() - 365 * 86400, now() - 365 * 86400);
+  }
+  return { where, args };
+}
+
+/** One word for each listed player's state (Admin › Accounts' Status column): banned, held, muted, flagged, age signs,
+ *  empty guest or fine. A few queries for the ≤ 50 ids on the page, matched in code (no per-row subqueries). */
+async function playerStatus(db: D1Database, rows: { id: string; username: string | null; banned: number; plays: number }[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const ids = rows.map((r) => r.id);
+  const muted = new Map<string, string>();
+  const flagged = new Set<string>();
+  const signAt = new Map<string, number>();
+  const decidedAt = new Map<string, number>();
+  if (ids.length) {
+    const marks = ids.map(() => "?").join(",");
+    const year = now() - 365 * 86400;
+    const safe = async <T,>(sql: string, ...a: (string | number)[]) => {
+      try {
+        return (await db.prepare(sql).bind(...a).all<T>()).results ?? [];
+      } catch {
+        return [] as T[];
+      }
+    };
+    const [mutes, reviews, ageLines, ageReports] = await Promise.all([
+      safe<{ uid: string; kind: string }>(`SELECT uid, kind FROM chat_mutes WHERE uid IN (${marks}) AND until > ?`, ...ids, now()),
+      safe<{ uid: string; kind: string; at: number }>(
+        `SELECT uid, kind, at FROM account_reviews WHERE uid IN (${marks}) AND kind IN ('flag', 'unflag', 'young', 'ask', 'clear') ORDER BY at, id`,
+        ...ids,
+      ),
+      safe<{ uid: string; at: number }>(`SELECT uid, MAX(at) AS at FROM chat_log WHERE uid IN (${marks}) AND flag = 'age' AND at >= ? GROUP BY uid`, ...ids, year),
+      safe<{ uid: string; at: number }>(`SELECT uid, MAX(at) AS at FROM chat_reports WHERE uid IN (${marks}) AND reason = 'young' AND at >= ? GROUP BY uid`, ...ids, year),
+    ]);
+    for (const x of mutes) muted.set(x.uid, x.kind === "held" ? "held" : "muted");
+    for (const x of reviews) {
+      if (x.kind === "flag") flagged.add(x.uid);
+      else if (x.kind === "unflag") flagged.delete(x.uid);
+      else decidedAt.set(x.uid, Math.max(decidedAt.get(x.uid) ?? 0, x.at));
+    }
+    for (const x of [...ageLines, ...ageReports]) signAt.set(x.uid, Math.max(signAt.get(x.uid) ?? 0, x.at));
+  }
+  for (const r of rows) {
+    const sign = signAt.get(r.id);
+    out.set(
+      r.id,
+      r.banned
+        ? "banned"
+        : muted.get(r.id) ??
+            (flagged.has(r.id) ? "flagged" : sign && (decidedAt.get(r.id) ?? -1) < sign ? "agesigns" : !r.username && !r.plays ? "empty" : "fine"),
+    );
+  }
+  return out;
+}
+
 const EMPTY_GUESTS_SQL = (() => {
   const from = "FROM users u WHERE u.username IS NULL AND u.banned = 0 AND u.seen_at < ? AND NOT EXISTS (SELECT 1 FROM scores s WHERE s.user_id = u.id)";
   return { count: `SELECT COUNT(*) AS n ${from}`, ids: `SELECT u.id ${from}` };
@@ -1778,43 +1857,36 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   if (path === "players" && method === "GET") {
     const q = (url.searchParams.get("q") ?? "").trim().slice(0, 40);
     const filter = url.searchParams.get("filter") ?? "all";
-    const page = Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0);
-    let where = "1 = 1";
-    const args: (string | number)[] = [];
-    if (q) {
-      where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
-      args.push(`%${q}%`, `%${q}%`, q);
-    }
-    // Guests who never finished a game (a new device, cleared storage, a bot) are clutter, not players:
-    // they are kept out of "All" and "Guests" and listed under "Empty guests" instead.
-    const noPlays = "NOT EXISTS (SELECT 1 FROM scores s WHERE s.user_id = u.id)";
-    if (filter === "all") where += ` AND NOT (u.username IS NULL AND ${noPlays})`;
-    if (filter === "accounts") where += " AND u.username IS NOT NULL";
-    if (filter === "guests") where += ` AND u.username IS NULL AND NOT ${noPlays}`;
-    if (filter === "empty") where += ` AND u.username IS NULL AND ${noPlays}`;
-    if (filter === "banned") where += " AND u.banned = 1";
-    // the team flagged them for a look (latest flag/unflag is a flag) / an age sign since the team last decided (server/account.ts)
-    if (filter === "flagged")
-      where += ` AND (SELECT kind FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('flag', 'unflag') ORDER BY r.at DESC, r.id DESC LIMIT 1) = 'flag'`;
-    if (filter === "agesigns") {
-      await ensureChat(db);
-      where += ` AND u.id IN (SELECT uid FROM chat_log WHERE flag = 'age' AND at >= ? UNION SELECT uid FROM chat_reports WHERE reason = 'young' AND at >= ?)
-        AND NOT EXISTS (SELECT 1 FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('young', 'ask', 'clear')
-          AND r.at >= COALESCE((SELECT MAX(at) FROM chat_log c WHERE c.uid = u.id AND c.flag = 'age'), 0)
-          AND r.at >= COALESCE((SELECT MAX(at) FROM chat_reports c WHERE c.uid = u.id AND c.reason = 'young'), 0))`;
-      args.push(now() - 365 * 86400, now() - 365 * 86400);
-    }
+    const page = Math.max(0, Math.min(2000, Number(url.searchParams.get("page") ?? 0) | 0));
+    const { where, args } = await playersWhere(db, filter, q);
     const rows = await db
       .prepare(
-        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at,
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at, u.age,
           (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
          FROM users u WHERE ${where} ORDER BY u.seen_at DESC LIMIT 50 OFFSET ?`,
       )
       .bind(...args, page * 50)
-      .all();
+      .all<{ id: string; username: string | null; banned: number; plays: number }>();
+    const list = rows.results ?? [];
     const total = (await db.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${where}`).bind(...args).first<{ n: number }>())?.n ?? 0;
     const emptyIdle = (await db.prepare(EMPTY_GUESTS_SQL.count).bind(now() - EMPTY_GUEST_DAYS * 86400).first<{ n: number }>())?.n ?? 0;
-    return json({ rows: rows.results ?? [], total, emptyIdle });
+    const status = await playerStatus(db, list);
+    return json({ rows: list.map((r) => ({ ...r, status: status.get(r.id) ?? "fine" })), total, emptyIdle });
+  }
+
+  // how many players each filter holds (Admin › Accounts' chips); asked once when the page opens, not per keystroke
+  if (path === "players/counts" && method === "GET") {
+    const filters = ["all", "accounts", "guests", "empty", "banned", "flagged", "agesigns"];
+    const out: Record<string, number> = {};
+    for (const f of filters) {
+      const { where, args } = await playersWhere(db, f, "");
+      try {
+        out[f] = (await db.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${where}`).bind(...args).first<{ n: number }>())?.n ?? 0;
+      } catch {
+        out[f] = 0;
+      }
+    }
+    return json({ counts: out });
   }
 
   // Removes guests who never finished a game and haven't been seen for a while (the privacy policy says idle guests may be removed).
@@ -1968,8 +2040,37 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
          FROM scores s JOIN users u ON u.id = s.user_id WHERE ${where} ORDER BY ${sort} LIMIT 100`,
       )
       .bind(...args)
-      .all();
-    return json({ rows: rows.results ?? [] });
+      .all<{ id: number; game: string; mode: string; score: number; user_id: string }>();
+    const list = rows.results ?? [];
+    // "Looks wrong": the board's best that is at least twice as good as the next player's best (half the time on a
+    // time board). A hint for a person to look at, never acted on by itself. One query per board on the page (≤ 30).
+    const boards = [...new Set(list.filter((r) => !VS_GAMES.has(r.game)).map((r) => `${r.game}\t${r.mode}`))].slice(0, 30);
+    const timeBoard = (game: string, mode: string) => mode === "time" || mode === "ms" || !!serverBoards[game]?.includes(mode) || TIME_GAMES.has(game) || (mode === "daily" && DAILY_TIME_GAMES.has(game));
+    const best = new Map<string, { uid: string; v: number; next: number }>();
+    if (boards.length) {
+      const res = await db.batch(
+        boards.map((b) => {
+          const [game, mode] = b.split("\t");
+          const time = timeBoard(game, mode);
+          return db
+            .prepare(
+              `SELECT user_id, ${time ? "MIN" : "MAX"}(score) AS v FROM scores WHERE game = ? AND mode = ? AND score > 0
+               GROUP BY user_id ORDER BY v ${time ? "ASC" : "DESC"} LIMIT 2`,
+            )
+            .bind(game, mode);
+        }),
+      );
+      res.forEach((r, i) => {
+        const top = (r.results ?? []) as { user_id: string; v: number }[];
+        if (top.length === 2) best.set(boards[i], { uid: top[0].user_id, v: top[0].v, next: top[1].v });
+      });
+    }
+    const odd = (r: (typeof list)[number]) => {
+      const b = best.get(`${r.game}\t${r.mode}`);
+      if (!b || b.uid !== r.user_id || r.score !== b.v || b.next <= 0) return false;
+      return timeBoard(r.game, r.mode) ? r.score * 2 <= b.next : r.score >= b.next * 2;
+    };
+    return json({ rows: list.map((r) => ({ ...r, odd: odd(r) })) });
   }
 
   const sm = /^scores\/(\d+)$/.exec(path);

@@ -55,6 +55,103 @@
   background: var(--a-raised);
   color: var(--a-ink);
 }
+/* a filter's count inside its pill (Accounts) */
+.pillCount {
+  margin-left: 6px;
+  color: var(--a-muted);
+  font: 500 12px var(--font-mono, monospace);
+}
+/* a player's state in Accounts (and anywhere a short status word sits in a table) */
+.stTag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--a-accsoft);
+  color: var(--a-acctext);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.stTag[data-st="banned"],
+.stTag[data-st="held"],
+.stTag[data-st="odd"] {
+  background: var(--a-badbg);
+  color: var(--a-bad);
+}
+.stTag[data-st="muted"],
+.stTag[data-st="agesigns"],
+.stTag[data-st="flagged"] {
+  background: var(--a-warnbg);
+  color: var(--a-warnfg);
+}
+.stTag[data-st="empty"],
+.stTag[data-st="ok"] {
+  background: var(--a-raised);
+  color: var(--a-ink2);
+}
+/* Scores: rows are read, not opened; a score that looks wrong is tinted */
+.scoreTable {
+  min-width: 640px;
+}
+.scoreTable tbody tr {
+  cursor: default;
+}
+.oddRow {
+  background: color-mix(in srgb, var(--a-badbg) 55%, transparent);
+}
+/* Accounts on a phone: who, last seen and status; joined, level, games and the age answer are on their account page */
+@media (max-width: 640px) {
+  .accTable {
+    min-width: 0;
+  }
+  .accTable th:nth-child(2),
+  .accTable td:nth-child(2),
+  .accTable th:nth-child(4),
+  .accTable td:nth-child(4),
+  .accTable th:nth-child(5),
+  .accTable td:nth-child(5),
+  .accTable th:nth-child(6),
+  .accTable td:nth-child(6) {
+    display: none;
+  }
+  .accTable td:first-child {
+    max-width: 170px;
+  }
+  .accTable td:first-child .who {
+    display: block;
+  }
+}
+/* the line under a table: what a row opens, and the pages */
+.tableFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--a-line);
+  color: var(--a-muted);
+  font-size: 13px;
+}
+.tablePager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.tablePager button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: var(--a-card);
+  color: var(--a-ink);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+}
+.tablePager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 /* section tabs with a count, underlined (Contributions kinds, Sponsors areas) */
 .tabLine {
   display: flex;
@@ -318,10 +415,6 @@ button.tr:hover {
   font-weight: 700;
   cursor: default;
 }
-.scoreRow {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 90px 90px 40px;
-  cursor: default;
-}
 .who {
   overflow: hidden;
   white-space: nowrap;
@@ -405,9 +498,6 @@ button.tr:hover {
   color: var(--ink);
   font-size: 16px;
   cursor: pointer;
-}
-.drawer .scoreRow {
-  grid-template-columns: minmax(0, 1fr) 0 80px 80px 40px;
 }
 .rename {
   display: flex;
@@ -513,14 +603,6 @@ button.tr:hover {
     grid-template-columns: minmax(0, 1fr) 54px 70px 70px;
     padding: 0 10px;
     font-size: 13px;
-  }
-  .scoreRow,
-  .drawer .scoreRow {
-    grid-template-columns: minmax(0, 1fr) 70px 36px;
-  }
-  .scoreRow > :nth-child(2),
-  .scoreRow > :nth-child(4) {
-    display: none;
   }
   .card {
     padding: var(--space-4);
@@ -1528,16 +1610,6 @@ button.tr:hover {
   flex-direction: column;
   gap: 10px;
 }
-.itemHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.itemHead strong {
-  font-size: 15px;
-}
-.langTag,
 .okTag {
   padding: 3px 8px;
   border-radius: 9999px;
@@ -1585,11 +1657,6 @@ button.tr:hover {
   font-weight: 600;
   white-space: pre-wrap;
 }
-.itemText {
-  margin: 0;
-  white-space: pre-wrap;
-  font-size: 15px;
-}
 .note {
   margin: 0;
   padding: 8px 12px;
@@ -1598,17 +1665,53 @@ button.tr:hover {
   color: var(--a-ink2);
   font-size: 13px;
 }
-.itemFoot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
 .itemActions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
+}
+/* Player reports as a table (approved board, 2 Dec 2026): the text wraps, actions and the note stay in their cells */
+.reportTable {
+  min-width: 960px;
+}
+.reportTable tbody tr {
+  cursor: default;
+  vertical-align: top;
+}
+.reportText {
+  min-width: 220px;
+  max-width: 360px;
+  white-space: normal !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+.reportText > div + div {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+.reportActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.reportActs input {
+  min-width: 140px;
+  flex: 1;
+}
+.noteBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--a-ink2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.noteBtn:hover {
+  text-decoration: underline;
 }
 .iconBtn {
   display: inline-flex;

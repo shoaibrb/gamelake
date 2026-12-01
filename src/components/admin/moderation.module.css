@@ -214,3 +214,12 @@
     background: #eef1f5 !important;
   }
 }
+/* "How chat is moderated": folded away under the queue, open when you need the rules */
+.howTo {
+  padding: 14px 18px;
+}
+.howTo summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}

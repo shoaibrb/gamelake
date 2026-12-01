@@ -14,6 +14,7 @@ import { Kpi } from "./Insights";
 import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
 import m from "./moderation.module.css";
+import adm from "../admin.module.css";
 import { DrawerBack } from "./DrawerBack";
 
 type Report = { id: number; at: number; tbl: string; game: string; by_uid: string; by_name: string; uid: string; name: string; reason: string; reporters?: number; status?: string; action_id?: number | null };
@@ -49,6 +50,12 @@ const short = (t: number) => {
   if (d < 86400) return `${Math.round(d / 3600)} h ago`;
   return new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 };
+/** "oldest 5 h" for a queue's waiting items (unix seconds). */
+const oldest = (ts: number[]) => {
+  if (!ts.length) return "";
+  const d = Date.now() / 1000 - Math.min(...ts);
+  return `oldest ${d < 3600 ? `${Math.max(1, Math.round(d / 60))} min` : d < 86400 ? `${Math.round(d / 3600)} h` : `${Math.round(d / 86400)} d`}`;
+};
 const untilText = (u: number | null) => (!u ? "" : u - Date.now() / 1000 > FOREVER ? "until lifted" : `until ${stamp(u)}`);
 const REASON: Record<string, string> = { rude: "Rude or hateful", sexual: "Sexual", personal: "Personal info", young: "Seems under 13", spam: "Spam or ads", other: "Something else" };
 const FLAG: Record<string, string> = { words: "Swearing", insult: "Insult", rule: "Content rule", link: "Link", contact: "Contact app", number: "Phone number", personal: "Personal info" };
@@ -80,15 +87,39 @@ export function ModerationPanel() {
   return (
     <div className={s.page}>
       <section className={s.kpis} aria-label="Key numbers">
-        <Kpi cap="Open reports" value={q ? String(q.reports.length) : "–"} sub={q?.counts ? `${q.counts.reports7} in the last 7 days` : undefined} />
-        <Kpi cap="Held for review" value={q ? String(q.held.length) : "–"} sub="muted until you look" />
-        <Kpi cap="Appeals waiting" value={q ? String(q.appeals.length) : "–"} />
-        <Kpi cap="Lines in 24 h" value={q?.counts ? String(q.counts.lines24) : "–"} sub={q?.counts ? `${q.counts.stopped24} stopped by the filter` : undefined} />
+        <Kpi
+          cap="Open reports"
+          value={q ? String(q.reports.length) : "–"}
+          sub={q ? [oldest(q.reports.map((r) => r.at)), q.counts ? `${q.counts.reports7} in 7 days` : ""].filter(Boolean).join(" · ") : undefined}
+          onClick={() => setView("reports")}
+          on={view === "reports"}
+        />
+        <Kpi
+          cap="Appeals waiting"
+          value={q ? String(q.appeals.length) : "–"}
+          sub={q ? oldest(q.appeals.map((a) => a.appeal_at ?? a.at)) || "none waiting" : undefined}
+          onClick={() => setView("appeals")}
+          on={view === "appeals"}
+        />
+        <Kpi
+          cap="Lines in 24 h"
+          value={q?.counts ? String(q.counts.lines24) : "–"}
+          sub={q?.counts ? `${q.counts.stopped24} stopped by the filter` : undefined}
+          onClick={() => setView("stopped")}
+          on={view === "stopped"}
+        />
+        <Kpi
+          cap="Muted now"
+          value={q ? String(q.mutes.length) : "–"}
+          sub={q ? (q.held.length ? `${q.held.length} held until you look` : "none held for you") : undefined}
+          onClick={() => setView("muted")}
+          on={view === "muted"}
+        />
       </section>
 
-      <div className={s.chips} role="group" aria-label="Queue">
+      <div className={adm.tabLine} role="tablist" aria-label="Queue">
         {tabs.map(([k, label, n]) => (
-          <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}>
+          <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)}>
             {label}
             {n ? ` · ${n}` : ""}
           </button>
@@ -189,8 +220,8 @@ export function ModerationPanel() {
 
       {view === "search" && <Search onWho={setOpen} />}
 
-      <section className={s.card} aria-label="How chat is moderated">
-        <h2>How chat works</h2>
+      <details className={`${s.card} ${m.howTo}`} aria-label="How chat is moderated">
+        <summary>How chat is moderated</summary>
         <ul className={m.rules}>
           <li>Typing only at private tables, for accounts with 3 finished online games. Quick match is emotes only.</li>
           <li>The filter stops swearing, insults, the content rules, links, contact apps, phone numbers and requests for personal details in all 11 languages.</li>
@@ -199,7 +230,7 @@ export function ModerationPanel() {
           <li>Lines are kept 30 days, or a year for a player with a report or a step against them; reports, their chat copies and every step 1 year. Open a player and use Download case file for legal requests.</li>
           <li>A ban also covers the player&apos;s network (kept as a keyed hash, for the ban&apos;s length, at most 30 days): a NEW account typing from it is held until you look. Accounts made before the ban are never touched.</li>
         </ul>
-      </section>
+      </details>
 
       {open && <CaseFile uid={open} onClose={() => (setOpen(null), load())} />}
     </div>

@@ -4139,6 +4139,15 @@ visit's source, `classify`)); its four KPIs show changes (`prevNewBack`, `prevAc
 (`admin/CustomPeriod.tsx`: a first day, to today; the API's `rangeOf` takes 1–365 days on `insights` and `insights/*`; detail pages show
 the custom period pressed). Overview chart days are buttons: a click opens `DayPanel` (that day's numbers, the same day of the period
 before, games played from `gameDays`).
+Players and safety (2 Dec 2026, boards P-Safety / P-Account): Moderation's four numbers are buttons that open their queue
+(Open reports and Appeals say how old the oldest is; Held for review is now the Muted now tile's line), the queues are a tab line, and
+"How chat is moderated" folds away (`<details>`). Accounts is a table (joined, last seen, level, games, age answer, Status: banned / held /
+muted / flagged / age signs / empty guest / fine from `playerStatus` in functions/api, a few IN queries for the page's ≤ 50 ids), the
+filter chips show counts (`admin/players/counts`, asked once a page load; `playersWhere` builds every filter), and the list pages 50 at
+a time (Newer / Older); phones show who, last seen and status. Scores is a table with Board and a "Looks wrong" tag (the board's best when
+it is at least twice the next player's best, half on a time board; one query per board on the page, ≤ 30; a hint, never acted on).
+Player reports is a table (kind, game + page, language, text + who/email/device/assignee, status select with Start / Mark done / Assign to
+me, the internal note edited in its cell, delete); search also matches the game's name. The account page already matched its board.
 Trace fixes (1 Dec 2026, after comparing the live admin with the boards): panels are white (`--a-card`) with 10 px corners everywhere
 (they were the grey raised colour, 16 px); the Overview's KPIs are one strip with dividers; Overview has "Needs you" (new errors,
 moderation, unread mail, index step due: the sidebar's badge counts, passed in from AdminPortal) and a "Top games" table (rounds,

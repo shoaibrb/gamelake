@@ -174,6 +174,8 @@ export function Kpi({
   was,
   phone = true,
   range1 = 0,
+  onClick,
+  on,
 }: {
   cap: string;
   value: string;
@@ -183,10 +185,17 @@ export function Kpi({
   was?: string;
   phone?: boolean;
   range1?: number;
+  /** The number opens what it counts (Moderation: a tile opens its queue). */
+  onClick?: () => void;
+  on?: boolean;
 }) {
   const shown = delta != null && Number.isFinite(delta);
+  const Box = onClick ? "button" : "div";
   return (
-    <div className={`${s.card} ${phone ? "" : s.notPhone}`}>
+    <Box
+      className={`${s.card} ${phone ? "" : s.notPhone} ${onClick ? s.kpiBtn : ""}`}
+      {...(onClick ? { type: "button" as const, onClick, "aria-pressed": !!on } : {})}
+    >
       <div className={s.cap}>{cap}</div>
       <div className={s.big}>{value}</div>
       {sub && <div className={s.sub}>{sub}</div>}
@@ -205,7 +214,7 @@ export function Kpi({
           </span>
         </div>
       )}
-    </div>
+    </Box>
   );
 }
 

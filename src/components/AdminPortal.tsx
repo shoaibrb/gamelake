@@ -10,6 +10,7 @@ import { OnlineTables } from "./admin/OnlineTables";
 import { addFontCss } from "@/games/shared/fontLink";
 import { adPath, type AdSettings, type AdSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
+import ins from "./admin/insights.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
@@ -36,8 +37,8 @@ import { AdminPerms, useCan } from "./admin/exportAccess";
 
 
 
-type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[] };
-type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
+type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[]; age?: number; status?: string };
+type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number; odd?: boolean };
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
 const ago = (t: number) => {
@@ -565,42 +566,66 @@ function Flag({ code }: { code?: string | null }) {
 
 /* ---------------- Players ---------------- */
 
+const PLAYER_FILTERS: [string, string][] = [
+  ["all", "All"],
+  ["accounts", "Accounts"],
+  ["guests", "Guests"],
+  ["empty", "Empty guests"],
+  ["banned", "Banned"],
+  ["flagged", "Flagged"],
+  ["agesigns", "Age signs"],
+];
+/** users.age: 0 never asked, 1 said 13 or older, 2 under 13, 3 the team asked again (server/social.ts). */
+const AGE_ANSWER = ["Not asked", "13 or older", "Under 13", "Asked again"];
+const STATUS_WORD: Record<string, string> = { fine: "Fine", banned: "Banned", held: "Held", muted: "Muted", flagged: "Flagged", agesigns: "Age signs", empty: "Empty guest" };
+const shortDate = (t: number) => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: Date.now() / 1000 - t > 300 * 86400 ? "numeric" : undefined });
+
 function Players({ onOpen }: { onOpen: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
+  const [page, setPage] = useState(0);
   const [data, setData] = useState<{ rows: Player[]; total: number; emptyIdle?: number } | null>(null);
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
   const [note, setNote] = useState("");
 
   const load = useCallback(() => {
-    api<{ rows: Player[]; total: number; emptyIdle?: number }>(`admin/players?${new URLSearchParams({ q, filter })}`)
+    api<{ rows: Player[]; total: number; emptyIdle?: number }>(`admin/players?${new URLSearchParams({ q, filter, page: String(page) })}`)
       .then(setData)
       .catch(() => {});
-  }, [q, filter]);
+  }, [q, filter, page]);
+  const loadCounts = useCallback(() => {
+    api<{ counts: Record<string, number> }>("admin/players/counts")
+      .then((r) => setCounts(r.counts))
+      .catch(() => {});
+  }, []);
   useEffect(() => {
     const id = setTimeout(load, 250);
     return () => clearTimeout(id);
   }, [load]);
+  useEffect(loadCounts, [loadCounts]);
+  const pages = data ? Math.max(1, Math.ceil(data.total / 50)) : 1;
 
   return (
-    <section className={s.card}>
+    <div className={ins.page}>
       <div className={s.toolbar}>
-        <input type="search" placeholder="Search name, username or ID" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search players" />
-        <div className={s.pills}>
-          {["all", "accounts", "guests", "empty", "banned", "flagged", "agesigns"].map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f === "empty" ? "Empty guests" : f === "agesigns" ? "Age signs" : f[0].toUpperCase() + f.slice(1)}
+        <input type="search" placeholder="Search name, username or ID" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="Search players" />
+        <div className={s.pills} role="group" aria-label="Show">
+          {PLAYER_FILTERS.map(([f, label]) => (
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => (setFilter(f), setPage(0))}>
+              {label}
+              {counts && counts[f] != null && <span className={s.pillCount}>{counts[f].toLocaleString()}</span>}
             </button>
           ))}
         </div>
       </div>
-      <p className={s.muted}>
+      <p className={s.muted} style={{ margin: 0 }}>
         {data ? `${data.total.toLocaleString()} ${filter === "empty" ? "guests with no games" : "players"}` : "Loading…"}
         {filter === "all" && " · guests who never finished a game are under Empty guests"}
         {filter === "flagged" && " · flagged for a look on their account page"}
         {filter === "agesigns" && " · said an age under 13 in chat, or reported as under 13, since the team last decided"}
       </p>
       {filter === "empty" && !!data?.emptyIdle && (
-        <p>
+        <p style={{ margin: 0 }}>
           <button
             type="button"
             className={s.linkBtn}
@@ -610,6 +635,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
                 .then((r) => {
                   setNote(`Removed ${r.removed.toLocaleString()} empty guests.`);
                   load();
+                  loadCounts();
                 })
                 .catch(() => setNote("Couldn't remove them."));
             }}
@@ -619,28 +645,72 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
         </p>
       )}
       {note && <p className={s.muted}>{note}</p>}
-      <div className={s.table}>
-        <div className={`${s.tr} ${s.th}`}>
-          <span>Player</span>
-          <span>Level</span>
-          <span>Games</span>
-          <span>Last seen</span>
-        </div>
-        {data?.rows.map((p) => (
-          <button key={p.id} type="button" className={s.tr} onClick={() => onOpen(p.id)}>
-            <span className={s.who}>
-              {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b>
-              {p.username ? <em>@{p.username}</em> : <em className={s.dim}>guest</em>}
-              <Flag code={p.country} />
-              {!!p.banned && <i className={s.ban}>banned</i>}
+      <section className={`${ins.card} ${ins.tableBox}`} aria-label="Players">
+        <table className={`${ins.table} ${s.accTable}`}>
+          <thead>
+            <tr>
+              <th>PLAYER</th>
+              <th style={{ textAlign: "left" }}>JOINED</th>
+              <th style={{ textAlign: "left" }}>LAST SEEN</th>
+              <th>LEVEL</th>
+              <th>GAMES</th>
+              <th style={{ textAlign: "left" }}>AGE ANSWER</th>
+              <th style={{ textAlign: "left" }}>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data?.rows.map((p) => (
+              <tr key={p.id} onClick={() => onOpen(p.id)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(p.id)}>
+                <td>
+                  <span className={s.who}>
+                    {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b>
+                    {p.username ? <em>@{p.username}</em> : <em className={s.dim}>guest</em>}
+                    <Flag code={p.country} />
+                  </span>
+                </td>
+                <td style={{ textAlign: "left" }} className={ins.mono}>
+                  {shortDate(p.created_at)}
+                </td>
+                <td style={{ textAlign: "left" }} className={ins.mono}>
+                  {ago(p.seen_at)}
+                </td>
+                <td className={ins.mono}>{p.level}</td>
+                <td className={ins.mono}>{(p.plays ?? 0).toLocaleString()}</td>
+                <td style={{ textAlign: "left" }}>{p.username ? AGE_ANSWER[p.age ?? 0] ?? "Not asked" : <span className={s.dim}>—</span>}</td>
+                <td style={{ textAlign: "left" }}>
+                  <span className={s.stTag} data-st={p.status ?? "fine"}>
+                    {STATUS_WORD[p.status ?? "fine"] ?? p.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+            {data && !data.rows.length && (
+              <tr>
+                <td colSpan={7} className={ins.empty}>
+                  Nobody here.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        <div className={s.tableFoot}>
+          <span>Click a player for their account page: overview, games, people, chat, reports and steps, account tools.</span>
+          {pages > 1 && (
+            <span className={s.tablePager}>
+              <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>
+                ‹ Newer
+              </button>
+              <span className={ins.mono}>
+                {page + 1} / {pages.toLocaleString()}
+              </span>
+              <button type="button" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>
+                Older ›
+              </button>
             </span>
-            <span>{p.level}</span>
-            <span>{p.plays ?? 0}</span>
-            <span>{ago(p.seen_at)}</span>
-          </button>
-        ))}
-      </div>
-    </section>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -737,45 +807,80 @@ function PlayerScores({ id }: { id: string }) {
 
 /* ---------------- Scores ---------------- */
 
+const boardName = (mode: string) => (mode ? mode[0].toUpperCase() + mode.slice(1) : "");
+
 function ScoreList({ rows, onDeleted, onOpen, onEdit }: { rows: Score[]; onDeleted: () => void; onOpen?: (id: string) => void; onEdit?: (r: Score) => void }) {
   if (!rows.length) return <p className={s.muted}>No games yet.</p>;
+  const looks = rows.some((r) => r.odd != null);
   return (
-    <div className={s.table}>
-      {rows.map((r) => (
-        <div key={r.id} className={`${s.tr} ${s.scoreRow}`}>
-          <span className={s.who}>
-            {r.won ? "✅" : "💧"} <b>{gameName(r.game)}</b> <em>{r.mode}</em>
-          </span>
-          {onOpen && r.user_id ? (
-            <button type="button" className={s.linkBtn} onClick={() => onOpen(r.user_id!)}>
-              {r.name}
-              {!!r.banned && " (banned)"}
-            </button>
-          ) : (
-            <span />
-          )}
-          <b>
-            {r.score.toLocaleString()}
-            {onEdit && (
-              <button type="button" className={s.pencil} aria-label={`Edit score ${r.score}`} title="Edit score" onClick={() => onEdit(r)}>
-                ✎
-              </button>
-            )}
-          </b>
-          <span className={s.dim}>{ago(r.created_at)}</span>
-          <button
-            type="button"
-            className={s.del}
-            aria-label="Delete score"
-            title="Delete score"
-            onClick={() => {
-              if (window.confirm("Delete this score?")) void api(`admin/scores/${r.id}`, { method: "DELETE" }).then(onDeleted);
-            }}
-          >
-            🗑
-          </button>
-        </div>
-      ))}
+    <div className={ins.tableBox}>
+      <table className={`${ins.table} ${s.scoreTable}`}>
+        <thead>
+          <tr>
+            {onOpen && <th>PLAYER</th>}
+            <th style={{ textAlign: "left" }}>GAME</th>
+            <th style={{ textAlign: "left" }}>BOARD</th>
+            <th>SCORE</th>
+            <th style={{ textAlign: "left" }}>WHEN</th>
+            {looks && <th style={{ textAlign: "left" }}>LOOKS</th>}
+            <th aria-label="Actions" />
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.id} className={r.odd ? s.oddRow : undefined}>
+              {onOpen && (
+                <td>
+                  {r.user_id ? (
+                    <button type="button" className={s.linkBtn} onClick={() => onOpen(r.user_id!)}>
+                      {r.name}
+                      {!!r.banned && " (banned)"}
+                    </button>
+                  ) : (
+                    r.name
+                  )}
+                </td>
+              )}
+              <td style={{ textAlign: "left" }}>
+                <b>{gameName(r.game)}</b>
+              </td>
+              <td style={{ textAlign: "left" }}>{boardName(r.mode)}</td>
+              <td className={ins.mono}>
+                {r.won ? "" : <span className={s.dim} title="Not won">✕ </span>}
+                {r.score.toLocaleString()}
+                {onEdit && (
+                  <button type="button" className={s.pencil} aria-label={`Edit score ${r.score}`} title="Edit score" onClick={() => onEdit(r)}>
+                    ✎
+                  </button>
+                )}
+              </td>
+              <td style={{ textAlign: "left" }} className={ins.mono}>
+                {ago(r.created_at)}
+              </td>
+              {looks && (
+                <td style={{ textAlign: "left" }}>
+                  <span className={s.stTag} data-st={r.odd ? "odd" : "ok"}>
+                    {r.odd ? "Looks wrong" : "OK"}
+                  </span>
+                </td>
+              )}
+              <td>
+                <button
+                  type="button"
+                  className={s.del}
+                  aria-label="Delete score"
+                  title="Delete score"
+                  onClick={() => {
+                    if (window.confirm("Delete this score?")) void api(`admin/scores/${r.id}`, { method: "DELETE" }).then(onDeleted);
+                  }}
+                >
+                  🗑
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -792,7 +897,7 @@ function Scores({ onOpen }: { onOpen: (id: string) => void }) {
   useEffect(load, [load]);
 
   return (
-    <section className={s.card}>
+    <div className={ins.page}>
       <div className={s.toolbar}>
         <select value={game} onChange={(e) => setGame(e.target.value)} aria-label="Game">
           <option value="">All games</option>
@@ -811,9 +916,14 @@ function Scores({ onOpen }: { onOpen: (id: string) => void }) {
           </button>
         </div>
       </div>
-      <p className={s.muted}>“Highest” is the quickest way to spot faked scores. Deleting a score removes it from every leaderboard.</p>
-      {rows ? <ScoreList rows={rows} onDeleted={load} onOpen={onOpen} /> : <p className={s.muted}>Loading…</p>}
-    </section>
+      <section className={`${ins.card} ${ins.tableBox}`} aria-label="Scores">
+        {rows ? <ScoreList rows={rows} onDeleted={load} onOpen={onOpen} /> : <p className={s.muted} style={{ padding: 18 }}>Loading…</p>}
+        <div className={s.tableFoot}>
+          “Looks wrong” marks a board&apos;s best when it is at least twice the next player&apos;s best (half the time on a time board). You decide. “Highest”
+          shows the biggest numbers first; deleting a score removes it from every leaderboard.
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -1059,7 +1169,7 @@ function ReportsPanel() {
   useEffect(load, [load]);
   const patch = (id: number, body: Record<string, unknown>) => void api(`admin/contributions/${id}`, { method: "PATCH", body }).then(load);
   const needle = q.trim().toLowerCase();
-  const shown = (rows ?? []).filter((r) => !needle || [r.text, r.ref, r.page].some((x) => x && x.toLowerCase().includes(needle)));
+  const shown = (rows ?? []).filter((r) => !needle || [r.text, r.ref, r.ref && gameName(r.ref), r.page].some((x) => x && x.toLowerCase().includes(needle)));
   const statusName = (k: string) => C_STATUS.find((x) => x[0] === k)?.[1] ?? k;
   const newAll = Object.values(newBy).reduce((n, x) => n + x, 0);
 
@@ -1111,105 +1221,126 @@ function ReportsPanel() {
       ) : shown.length === 0 ? (
         <p className={s.muted}>Nothing here.</p>
       ) : (
-        shown.map((r) => (
-          <article key={r.id} className={`${s.card} ${s.item}`}>
-            <div className={s.itemHead}>
-              {r.locale && <span className={s.langTag}>{r.locale.toUpperCase()}</span>}
-              <strong>{r.ref ? gameName(r.ref) : R_KINDS.find((k) => k[0] === r.kind)?.[1]}</strong>
-              {r.page && <span className={s.mono}>{r.page}</span>}
-              <span className={s.dim} style={{ marginLeft: "auto", fontSize: 13 }}>
-                {ago(r.created_at)}
-              </span>
-            </div>
-            <p className={s.itemText}>{r.text}</p>
-            {r.note && openNote !== r.id && <p className={s.note}>Note: {r.note}</p>}
-            <div className={s.itemFoot}>
-              <span className={s.dim} style={{ fontSize: 13 }}>
-                {r.username ? `${r.user_name} (@${r.username})` : "Guest"}
-                {r.email && (
-                  <>
-                    {" · "}
-                    <a href={`mailto:${r.email}`}>{r.email}</a>
-                  </>
-                )}
-                {r.device && ` · ${r.device}`}
-                {r.assignee && ` · ${r.assignee} on it`}
-              </span>
-              <span className={s.itemActions}>
-                <button type="button" className={s.iconBtn} aria-label="Internal note" title="Internal note" onClick={() => setOpenNote(openNote === r.id ? null : r.id)}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  className={s.iconBtn}
-                  aria-label="Delete report"
-                  title="Delete report"
-                  onClick={() => {
-                    if (window.confirm("Delete this report?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
-                  }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-                  </svg>
-                </button>
-                {r.status === "new" ? (
-                  <>
-                    <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { status: "declined" })}>
-                      Won&apos;t do
-                    </button>
-                    <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "progress" })}>
-                      Start
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <select value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })} aria-label="Status">
-                      {C_STATUS.map(([k, label]) => (
-                        <option key={k} value={k}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                    {!r.assignee && (
-                      <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { assign: true })}>
-                        Assign to me
+        <section className={`${ins.card} ${ins.tableBox}`} aria-label="Player reports">
+          <table className={`${ins.table} ${s.reportTable}`}>
+            <thead>
+              <tr>
+                <th>KIND</th>
+                <th style={{ textAlign: "left" }}>GAME</th>
+                <th style={{ textAlign: "left" }}>LANG</th>
+                <th style={{ textAlign: "left" }}>WHAT THEY WROTE</th>
+                <th style={{ textAlign: "left" }}>WHEN</th>
+                <th style={{ textAlign: "left" }}>STATUS</th>
+                <th style={{ textAlign: "left" }}>INTERNAL NOTE</th>
+                <th aria-label="Delete" />
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((r) => (
+                <tr key={r.id}>
+                  <td>
+                    <span className={s.stTag} data-st={r.kind === "bug" ? "odd" : r.kind === "correction" ? "flagged" : "ok"}>
+                      {r.kind === "bug" ? "Bug" : (R_KINDS.find((k) => k[0] === r.kind)?.[1] ?? r.kind)}
+                    </span>
+                  </td>
+                  <td style={{ textAlign: "left" }}>
+                    <b>{r.ref ? gameName(r.ref) : "—"}</b>
+                    {r.page && <div className={`${ins.mono} ${s.dim}`}>{r.page}</div>}
+                  </td>
+                  <td style={{ textAlign: "left" }} className={ins.mono}>
+                    {r.locale || "—"}
+                  </td>
+                  <td className={s.reportText}>
+                    <div>{r.text}</div>
+                    <div className={s.dim}>
+                      {r.username ? `${r.user_name} (@${r.username})` : "Guest"}
+                      {r.email && (
+                        <>
+                          {" · "}
+                          <a href={`mailto:${r.email}`}>{r.email}</a>
+                        </>
+                      )}
+                      {r.device && ` · ${r.device}`}
+                      {r.assignee && ` · ${r.assignee} on it`}
+                    </div>
+                  </td>
+                  <td style={{ textAlign: "left" }} className={ins.mono}>
+                    {ago(r.created_at)}
+                  </td>
+                  <td style={{ textAlign: "left" }}>
+                    <div className={s.reportActs}>
+                      <select value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })} aria-label="Status">
+                        {C_STATUS.map(([k, label]) => (
+                          <option key={k} value={k}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                      {r.status === "new" && (
+                        <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "progress" })}>
+                          Start
+                        </button>
+                      )}
+                      {r.status === "progress" && (
+                        <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "done" })}>
+                          Mark done
+                        </button>
+                      )}
+                      {r.status !== "new" && !r.assignee && (
+                        <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { assign: true })}>
+                          Assign to me
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                  <td className={s.reportText}>
+                    {openNote === r.id ? (
+                      <div className={s.reportActs}>
+                        <input
+                          value={notes[r.id] ?? r.note ?? ""}
+                          onChange={(e) => setNotes((n) => ({ ...n, [r.id]: e.target.value }))}
+                          placeholder="Only staff see it"
+                          aria-label="Internal note"
+                          maxLength={600}
+                          autoFocus
+                        />
+                        <button
+                          type="button"
+                          className={s.btn}
+                          onClick={() => {
+                            patch(r.id, { note: notes[r.id] ?? r.note ?? "" });
+                            setOpenNote(null);
+                          }}
+                        >
+                          Save
+                        </button>
+                      </div>
+                    ) : (
+                      <button type="button" className={s.noteBtn} onClick={() => setOpenNote(r.id)} aria-label={r.note ? `Edit note: ${r.note}` : "Add an internal note"}>
+                        {r.note || <span className={s.dim}>Add note</span>}
                       </button>
                     )}
-                    {r.status === "progress" && (
-                      <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "done" })}>
-                        Mark done
-                      </button>
-                    )}
-                  </>
-                )}
-              </span>
-            </div>
-            {openNote === r.id && (
-              <div className={s.toolbar}>
-                <input
-                  value={notes[r.id] ?? r.note ?? ""}
-                  onChange={(e) => setNotes((n) => ({ ...n, [r.id]: e.target.value }))}
-                  placeholder="Internal note (only staff see it)"
-                  aria-label="Internal note"
-                  maxLength={600}
-                  style={{ flex: 1, minWidth: 180 }}
-                />
-                <button
-                  type="button"
-                  className={s.btn}
-                  onClick={() => {
-                    patch(r.id, { note: notes[r.id] ?? r.note ?? "" });
-                    setOpenNote(null);
-                  }}
-                >
-                  Save note
-                </button>
-              </div>
-            )}
-          </article>
-        ))
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className={s.iconBtn}
+                      aria-label="Delete report"
+                      title="Delete report"
+                      onClick={() => {
+                        if (window.confirm("Delete this report?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
+                      }}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       )}
     </div>
   );
@@ -1346,7 +1477,7 @@ function DevelopersPanel() {
           </div>
         )}
         {data && (page > 0 || data.more) && (
-          <div className={s.pager}>
+          <div className={s.tablePager}>
             <button type="button" className={s.btnGhost} disabled={page === 0} onClick={() => setPage(page - 1)}>
               Newer
             </button>
@@ -1748,7 +1879,7 @@ function EmbedSites() {
           <p className={s.muted}>No game was embedded in the last 30 days.</p>
         ))}
       {tab === "games" && gameRows.length > gamesShown && (
-        <div className={s.pager}>
+        <div className={s.tablePager}>
           <button type="button" className={s.btnGhost} onClick={() => setGamesShown(gamesShown + 10)}>
             Show more ({gameRows.length - gamesShown} left)
           </button>
