@@ -73,9 +73,14 @@ export type AuthorsData = {
   credits: Record<string, Credit>;
   /** Guides with no entry of their own. */
   defaults: Credit;
+  /**
+   * Old page addresses → the person's id now (Shoaib, 1 Dec 2026: a name's spelling was fixed and the address kept the typo).
+   * An id follows its name on every save (`followNames`); the old address 301s to the new one (scripts/indexing/redirects.mjs).
+   */
+  moved: Record<string, string>;
 };
 
-export const AUTHOR_LIMITS = { people: 40, name: 60, role: 80, bio: 900, link: 200, other: 4, knows: 8, know: 40, credits: 2000, perGuide: 4 } as const;
+export const AUTHOR_LIMITS = { people: 40, name: 60, role: 80, bio: 900, link: 200, other: 4, knows: 8, know: 40, credits: 2000, perGuide: 4, moved: 200 } as const;
 
 export const isAuthorId = (x: unknown): x is string => typeof x === "string" && x.length <= 40 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
 export const isGuideSlug = (x: unknown): x is string => typeof x === "string" && x.length <= 120 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
@@ -186,7 +191,70 @@ export function cleanAuthors(raw: unknown): AuthorsData {
     const v = cleanCredit(c, people, legacyPlaytesters);
     if (!isEmptyCredit(v)) credits[slug] = v;
   }
-  return { v: 1, people, credits, defaults: cleanCredit(r.defaults, people, legacyPlaytesters) };
+  // old addresses: only to someone still here, never one that is a live page itself
+  const moved: Record<string, string> = {};
+  const rm = (r.moved && typeof r.moved === "object" && !Array.isArray(r.moved) ? r.moved : {}) as Record<string, unknown>;
+  for (const [from, to] of Object.entries(rm).slice(0, AUTHOR_LIMITS.moved))
+    if (isAuthorId(from) && isAuthorId(to) && people[to] && !people[from]) moved[from] = to;
+  return { v: 1, people, credits, defaults: cleanCredit(r.defaults, people, legacyPlaytesters), moved };
+}
+
+/** A credit with every id run through `to`. */
+function renameCredit(c: Credit, to: (id: string) => string): Credit {
+  const each = <T extends Partial<Record<string, string[]>>>(o: T): T => Object.fromEntries(Object.entries(o).map(([l, v]) => [l, [...new Set((v ?? []).map(to))]])) as T;
+  return {
+    written: [...new Set(c.written.map(to))],
+    writtenOn: each(c.writtenOn),
+    playtested: [...new Set(c.playtested.map(to))],
+    reviewed: each(c.reviewed),
+    translated: each(c.translated),
+  };
+}
+
+/**
+ * Every id follows its person's name ("Nizar Zafron" renamed "Nizar Zefrane" → /authors/nizar-zefrane/), so a spelling fix
+ * reaches the address too. `published` = ids that have had a live page (the saved data's people and old addresses): only those
+ * leave a redirect behind; a person added and renamed before the first save just takes the new id. Two people with one name
+ * get -2, -3 … Pure; the server moves the photos (`renames`).
+ */
+export function followNames(data: AuthorsData, published: Set<string>): { data: AuthorsData; renames: [string, string][] } {
+  const ids = Object.keys(data.people);
+  const taken = new Set<string>();
+  const map = new Map<string, string>();
+  // people whose id already matches their name keep it first, so a rename never takes someone else's address
+  const wants = (id: string) => authorIdFor(data.people[id]!.name) || id;
+  for (const id of ids) if (wants(id) === id) taken.add(id), map.set(id, id);
+  for (const id of ids) {
+    if (map.has(id)) continue;
+    const base = wants(id);
+    let nid = base;
+    for (let i = 2; taken.has(nid); i++) nid = `${base.slice(0, 37)}-${i}`;
+    taken.add(nid);
+    map.set(id, nid);
+  }
+  const renames = [...map].filter(([a, b]) => a !== b);
+  if (!renames.length) return { data, renames };
+  const to = (id: string) => map.get(id) ?? id;
+  const people: Record<string, Author> = {};
+  for (const id of ids) {
+    const p = data.people[id]!;
+    const nid = to(id);
+    people[nid] = nid !== id && p.photo ? { ...p, photo: p.photo.replace(`/api/author-photo/${id}?`, `/api/author-photo/${nid}?`) } : p;
+  }
+  const moved: Record<string, string> = {};
+  for (const [from, was] of Object.entries(data.moved)) moved[from] = to(was);
+  for (const [a, b] of renames) if (published.has(a)) moved[a] = b;
+  for (const k of Object.keys(moved)) if (people[k] || moved[k] === k) delete moved[k];
+  return {
+    data: {
+      ...data,
+      people,
+      credits: Object.fromEntries(Object.entries(data.credits).map(([k, c]) => [k, renameCredit(c, to)])),
+      defaults: renameCredit(data.defaults, to),
+      moved,
+    },
+    renames,
+  };
 }
 
 /** Who wrote, reviewed, playtested and translated a guide (its English slug): its own entry, else the defaults. */

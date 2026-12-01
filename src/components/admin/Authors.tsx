@@ -495,6 +495,15 @@ export function AuthorsPanel() {
   const inDefault = (pid: string): Role[] =>
     ROLE_ORDER.filter((k) => (k === "written" ? [...data.defaults.written, ...Object.values(data.defaults.writtenOn).flat()] : k === "playtested" ? data.defaults[k] : Object.values(data.defaults[k]).flat()).includes(pid));
 
+  /** The address this person will have after a save (ids follow names; another person's address gets -2). */
+  const nextId = (() => {
+    if (!a) return "";
+    const base = authorIdFor(a.name) || sel;
+    let nid = base;
+    for (let i = 2; nid !== sel && people[nid]; i++) nid = `${base.slice(0, 37)}-${i}`;
+    return nid;
+  })();
+
   const save = () => {
     setBusy(true);
     setMsg("");
@@ -503,6 +512,8 @@ export function AuthorsPanel() {
       .then((r) => {
         setData(r.data);
         setSaved(JSON.stringify(r.data));
+        // a fixed name moves the page: keep the same person open under the new id
+        setSel((s) => (r.data.people[s] ? s : (r.data.moved[s] ?? Object.keys(r.data.people)[0] ?? "")));
         setMsg("Saved. The site rebuilds by itself; pages and bylines show it in about 20 minutes.");
       })
       .catch((e) => setErr(errText(e)))
@@ -628,7 +639,7 @@ export function AuthorsPanel() {
           <label className={x.lab}>
             Full name
             <input className={x.in} name="name" autoFocus maxLength={AUTHOR_LIMITS.name} required />
-            <span className={x.hint}>Their page address comes from the name and stays the same afterwards.</span>
+            <span className={x.hint}>Their page address comes from the name and follows it if you fix the spelling later.</span>
           </label>
           <div className={x.btns}>
             <button type="submit" className={x.primary}>
@@ -728,6 +739,15 @@ export function AuthorsPanel() {
           <label className={x.lab}>
             Name
             <input className={x.in} value={a.name} maxLength={AUTHOR_LIMITS.name} onChange={(e) => setA({ name: e.target.value })} />
+            <span className={x.hint}>
+              {nextId && nextId !== sel ? (
+                <>
+                  Page moves to <b>/authors/{nextId}/</b> when you save. The old address /authors/{sel}/ sends people there.
+                </>
+              ) : (
+                <>Page address: /authors/{sel}/</>
+              )}
+            </span>
           </label>
           <label className={x.lab}>
             Title

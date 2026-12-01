@@ -1182,6 +1182,11 @@ in `sponsor_art` key `author:<id>`, served at /api/author-photo/<id>?v=…), "kn
 `src/lib/authorsData.ts` on both sides) and baked in at build (src/data/authors.json via pull.mjs; a save asks for a rebuild).
 Article JSON-LD `author` points at the author page's `#person`. `/admin/guides.json` (static, team only) feeds the picker.
 An author with no guides gets a noindex page and stays out of the sitemap.
+Page addresses follow names (Shoaib, 1 Dec 2026: "Nizar Zefrane" still sat at /authors/nizar-zafron/): every save runs
+`followNames` (authorsData.ts), which gives each person the id `authorIdFor(name)` (-2, -3 … if taken), renames them in every
+credit and the defaults, moves the photo (`movePhotos` in server/authors.ts) and records the old id in `moved` (only ids that had
+a live page). `moved` is never dropped by a save; scripts/indexing/redirects.mjs turns it into 301s in out/_redirects. The admin
+shows the new address under Name before saving. Never key anything else by an author id without renaming it there too.
 Admin › Authors page (27 Nov 2026, built to Shoaib's approved mockup https://claude.ai/artifact/R9euQkVesopFX1GRmRcAdG):
 tabs People (list + Profile / Links / Knows about / On guides cards; phones: list, then the person with a back button) and
 Guides (one language at a time: language tiles with "pages · named", search, game, All / Nobody named / With people, 25 a page;

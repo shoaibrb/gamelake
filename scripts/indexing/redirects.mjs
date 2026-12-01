@@ -19,8 +19,19 @@ for (const [from, to] of Object.entries(plan.merged ?? {})) {
     removed++;
   }
 }
+// Authors whose page address changed with their name (src/lib/authorsData.ts `moved`, pulled into src/data/authors.json):
+// the old address 301s to the new one.
+const authors = JSON.parse(readFileSync(new URL("../../src/data/authors.json", import.meta.url), "utf8"));
+const people = authors.people ?? {};
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+let movedAuthors = 0;
+for (const [from, to] of Object.entries(authors.moved ?? {})) {
+  if (!ID.test(from) || !ID.test(to) || !people[to] || people[from]) continue;
+  lines.push(`/authors/${from}/ /authors/${to}/ 301`, `/authors/${from} /authors/${to}/ 301`);
+  movedAuthors++;
+}
 const all = [before, MARK, ...lines].join("\n") + "\n";
 const count = all.split("\n").filter((l) => l.trim() && !l.startsWith("#")).length;
 if (count > 2000) throw new Error(`_redirects: ${count} rules, Cloudflare Pages allows 2,000`);
 writeFileSync(file, all);
-console.log(`index plan: ${lines.length / 2} merged guides redirected (${removed} old pages removed), ${count} redirect rules in all`);
+console.log(`index plan: ${lines.length / 2 - movedAuthors} merged guides and ${movedAuthors} renamed authors redirected (${removed} old pages removed), ${count} redirect rules in all`);
