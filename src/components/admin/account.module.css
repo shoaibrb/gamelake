@@ -56,16 +56,16 @@
   color: var(--a-ink2);
 }
 .err {
-  color: #ff9b9b;
+  color: var(--a-dn);
   margin: 0;
 }
 .warnText {
-  color: #f5b544;
+  color: var(--a-warn);
   font-size: 12px;
   font-weight: 700;
 }
 .redText {
-  color: #ff8a8a;
+  color: var(--a-dn);
   font-size: 12px;
   font-weight: 700;
 }
@@ -86,7 +86,7 @@
   height: 68px;
   flex: none;
   border-radius: 50%;
-  background: #2a4a6e;
+  background: var(--a-info);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -126,18 +126,18 @@
 }
 .chipRed {
   background: transparent;
-  border: 1px solid #ff8a8a;
-  color: #ff8a8a;
+  border: 1px solid var(--a-dn);
+  color: var(--a-dn);
 }
 .ageOk {
   background: transparent;
-  border: 1px solid #9fd1a8;
-  color: #9fd1a8;
+  border: 1px solid var(--a-up);
+  color: var(--a-up);
 }
 .ageYoung {
   background: transparent;
-  border: 1px solid #f5b544;
-  color: #f5b544;
+  border: 1px solid var(--a-warn);
+  color: var(--a-warn);
 }
 .ageNone {
   background: transparent;
@@ -174,14 +174,14 @@
   color: var(--a-ink);
 }
 .btnAmber {
-  border: 1px solid #f5b544;
+  border: 1px solid var(--a-warn);
   background: transparent;
-  color: #f5b544;
+  color: var(--a-warn);
 }
 .btnRed {
-  border: 1px solid #ff8a8a;
+  border: 1px solid var(--a-dn);
   background: transparent;
-  color: #ff8a8a;
+  color: var(--a-dn);
 }
 .btn:hover,
 .btnAmber:hover,
@@ -191,28 +191,28 @@
 
 /* the age box */
 .watch {
-  background: #2a2410;
-  border: 1px solid #6b5520;
+  background: var(--a-warnbg);
+  border: 1px solid var(--a-warnline);
   border-radius: 16px;
   padding: 18px 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: #f3e3bf;
+  color: var(--a-warnfg);
 }
 .watchHead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
-  color: #f5b544;
+  color: var(--a-warn);
 }
 .watchHead h2 {
   font-size: 18px;
-  color: #ffe2a3;
+  color: var(--a-warnfg);
 }
 .watchHead > span {
-  color: #e7cf98;
+  color: var(--a-warnfg);
 }
 .watchNote {
   margin-left: auto;
@@ -224,7 +224,7 @@
   gap: 10px;
 }
 .signal {
-  background: #1f1b0c;
+  background: var(--a-warnbg);
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
@@ -240,16 +240,16 @@
   font-weight: 800;
 }
 .strong {
-  color: #ffb4a8;
+  color: var(--a-dn);
 }
 .medium {
-  color: #ffd27a;
+  color: var(--a-warnfg);
 }
 .weak {
-  color: #c4d0df;
+  color: var(--a-ink2);
 }
 .sigWhen {
-  color: #d9c493;
+  color: var(--a-warnfg);
   font-size: 12px;
 }
 .sigLink,
@@ -276,19 +276,19 @@
   max-width: 560px;
   font-size: 13px;
   font-weight: 600;
-  color: #e7cf98;
+  color: var(--a-warnfg);
 }
 .noteBox input {
   height: 40px;
   border-radius: 10px;
-  border: 1px solid #6b5520;
-  background: #1f1b0c;
-  color: #fff3d6;
+  border: 1px solid var(--a-warnline);
+  background: var(--a-warnbg);
+  color: var(--a-warnfg);
   padding: 0 12px;
   font: inherit;
 }
 .noteBox input::placeholder {
-  color: #b9a679;
+  color: var(--a-warnfg);
 }
 .decide {
   display: flex;
@@ -297,17 +297,17 @@
 }
 .btnSolidAmber {
   border: 0;
-  background: #f5b544;
-  color: #1a1406;
+  background: var(--a-warn);
+  color: var(--a-accink);
   font-weight: 800;
 }
 .btnWatch {
-  border: 1px solid #6b5520;
+  border: 1px solid var(--a-warnline);
   background: transparent;
-  color: #ffe2a3;
+  color: var(--a-warnfg);
 }
 .btnWatch:hover {
-  background: #1f1b0c;
+  background: var(--a-warnbg);
 }
 .btnSolidAmber:disabled,
 .btnWatch:disabled {
@@ -354,7 +354,7 @@
   color: var(--a-muted);
 }
 .tabWarn {
-  color: #f5b544;
+  color: var(--a-warn);
 }
 
 /* overview */
@@ -474,13 +474,13 @@
   background: var(--a-raised);
 }
 .h1 {
-  background: #26507a;
+  background: var(--a-info);
 }
 .h2 {
-  background: #3d7fbf;
+  background: var(--a-info);
 }
 .h3 {
-  background: #7cc4ff;
+  background: var(--a-info);
 }
 .bar {
   display: flex;
@@ -500,7 +500,7 @@
 .track > div {
   height: 8px;
   border-radius: 4px;
-  background: #7cc4ff;
+  background: var(--a-info);
 }
 .day {
   padding: 10px 0 4px;
@@ -540,19 +540,19 @@
   border-radius: 50%;
 }
 .blue {
-  background: #7cc4ff;
+  background: var(--a-info);
 }
 .amber {
-  background: #f5b544;
+  background: var(--a-warn);
 }
 .lime {
   background: var(--a-lime);
 }
 .red {
-  background: #ff8a8a;
+  background: var(--a-dn);
 }
 .grey {
-  background: #5d7089;
+  background: var(--a-faint);
 }
 .mate,
 .personBtn {
@@ -578,7 +578,7 @@
   height: 32px;
   flex: none;
   border-radius: 50%;
-  background: #33496a;
+  background: var(--a-raised);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -695,7 +695,7 @@
   gap: 10px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--a-line);
-  background: #1a273a;
+  background: var(--a-raised);
 }
 .code {
   margin-left: auto;
@@ -719,16 +719,16 @@
   overflow-wrap: anywhere;
 }
 .lineAge {
-  background: #2a2410;
+  background: var(--a-warnbg);
 }
 .lineAgeOther {
-  background: #22261a;
+  background: var(--a-warnbg);
 }
 .lineStop {
-  background: #2a1618;
+  background: var(--a-badbg);
 }
 .me {
-  color: #7cc4ff;
+  color: var(--a-info);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -738,7 +738,7 @@
   text-overflow: ellipsis;
 }
 .tinyAge {
-  color: #f5b544;
+  color: var(--a-warn);
   font-size: 11px;
 }
 

@@ -183,7 +183,7 @@ function Hours({ hours, shift, where }: { hours: { h: number; n: number }[]; shi
             key={h}
             title={`${h12(h)}: ${v} rounds`}
             style={{
-              background: `rgba(43, 212, 192, ${0.08 + (0.92 * v) / max})`,
+              background: `color-mix(in srgb, var(--a-acc) ${Math.round((0.08 + (0.92 * v) / max) * 100)}%, transparent)`,
             }}
           />
         ))}
@@ -526,7 +526,7 @@ export function GameDetail({
             <h2>Rounds per day</h2>
             <div className={s.legend}>
               <span>
-                <i style={{ background: "#3b5878" }} />
+                <i style={{ background: "var(--a-vis)" }} />
                 Opened
               </span>
               <span>
@@ -544,7 +544,7 @@ export function GameDetail({
               }))}
               today={new Date().toISOString().slice(0, 10)}
               range={period.range}
-              a="#3b5878"
+              a="var(--a-vis)"
               b="var(--ripple)"
               tip={(x) => `${x.d.slice(5)}: ${x.a} opened · ${x.b ?? 0} played`}
             />
@@ -554,7 +554,7 @@ export function GameDetail({
         </section>
         <section className={`${s.card} ${rep.sec("funnel")}`} style={{ flex: "2 1 340px" }} aria-label="From opening to finishing">
           <h2 style={{ marginBottom: 14 }}>From opening to finishing</h2>
-          <Share label="Opened the game" value="100%" share={100} color="#3a4d68" />
+          <Share label="Opened the game" value="100%" share={100} color="var(--a-faint)" />
           <Share label="Started a round" value={`${pct(k?.rounds, k?.opened)}%`} share={pct(k?.rounds, k?.opened)} />
           <Share label="Finished a round" value={`${pct(k?.finished, k?.opened)}%`} share={pct(k?.finished, k?.opened)} />
           <Share label="Played again straight away" value={`${pct(k?.again, k?.opened)}%`} share={pct(k?.again, k?.opened)} color="var(--splash)" />
@@ -565,17 +565,17 @@ export function GameDetail({
       <div className={`${s.cols} ${s.even}`}>
         <section className={`${s.card} ${rep.sec("quit")}`} style={{ flex: "1 1 300px" }} aria-label="Where people quit">
           <h2 style={{ marginBottom: 14 }}>Where people quit</h2>
-          <Share label="Left before playing" value={`${pct(k?.left, k?.opened)}%`} share={pct(k?.left, k?.opened)} color="#ff9a6e" />
-          <Share label="In the first minute" value={`${pct(k?.q1, k?.rounds)}%`} share={pct(k?.q1, k?.rounds)} color="#ff9a6e" />
-          <Share label="After 1–5 minutes" value={`${pct(k?.q5, k?.rounds)}%`} share={pct(k?.q5, k?.rounds)} color="#ff9a6e" />
-          <Share label="After 5+ minutes" value={`${pct(k?.qlong, k?.rounds)}%`} share={pct(k?.qlong, k?.rounds)} color="#ff9a6e" />
+          <Share label="Left before playing" value={`${pct(k?.left, k?.opened)}%`} share={pct(k?.left, k?.opened)} color="var(--a-dn)" />
+          <Share label="In the first minute" value={`${pct(k?.q1, k?.rounds)}%`} share={pct(k?.q1, k?.rounds)} color="var(--a-dn)" />
+          <Share label="After 1–5 minutes" value={`${pct(k?.q5, k?.rounds)}%`} share={pct(k?.q5, k?.rounds)} color="var(--a-dn)" />
+          <Share label="After 5+ minutes" value={`${pct(k?.qlong, k?.rounds)}%`} share={pct(k?.qlong, k?.rounds)} color="var(--a-dn)" />
           {k?.qtap ? (
             <>
               <h3 style={{ margin: "18px 0 10px", fontSize: 14 }}>How far quitters got ({n0(k.qtap)} rounds)</h3>
-              <Share label="Still on the start card" value={`${pct(k.qmenu, k.qtap)}%`} share={pct(k.qmenu, k.qtap)} color="#ffc46e" />
-              <Share label="After 1–2 taps" value={`${pct(k.qt2, k.qtap)}%`} share={pct(k.qt2, k.qtap)} color="#ffc46e" />
-              <Share label="After 3–10 taps" value={`${pct(k.qt10, k.qtap)}%`} share={pct(k.qt10, k.qtap)} color="#ffc46e" />
-              <Share label="After 11+ taps" value={`${pct(k.qt11, k.qtap)}%`} share={pct(k.qt11, k.qtap)} color="#ffc46e" />
+              <Share label="Still on the start card" value={`${pct(k.qmenu, k.qtap)}%`} share={pct(k.qmenu, k.qtap)} color="var(--a-warn)" />
+              <Share label="After 1–2 taps" value={`${pct(k.qt2, k.qtap)}%`} share={pct(k.qt2, k.qtap)} color="var(--a-warn)" />
+              <Share label="After 3–10 taps" value={`${pct(k.qt10, k.qtap)}%`} share={pct(k.qt10, k.qtap)} color="var(--a-warn)" />
+              <Share label="After 11+ taps" value={`${pct(k.qt11, k.qtap)}%`} share={pct(k.qt11, k.qtap)} color="var(--a-warn)" />
             </>
           ) : null}
         </section>

@@ -426,7 +426,7 @@ function MailBox({ phone, picked, go, onUnread }: { phone: boolean; picked: numb
                   <span className={m.dot} />
                   <span className={m.from}>{folder === "sent" && !t.has_in ? `To ${t.peer}` : t.peer_name || t.peer}</span>
                   {!!t.has_att && (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA1B8" strokeWidth="2" strokeLinecap="round" role="img" aria-label="Has an attachment">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--a-muted)" strokeWidth="2" strokeLinecap="round" role="img" aria-label="Has an attachment">
                       <path d="m21 12-8.5 8.5a5 5 0 0 1-7-7L14 5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L15.5 8" />
                     </svg>
                   )}

@@ -31,13 +31,14 @@ type Guide = { s: string; g: string; i?: string; t: Record<string, string> };
 
 type Filter = "all" | "g" | "p" | "hub" | "o";
 const TAG: Record<string, [string, string]> = {
-  g: ["GUIDE", "#1FD1C1"],
-  p: ["GAME", "#C8F53B"],
-  c: ["CATEGORY", "#F5C46B"],
-  u: ["HUB", "#F5C46B"],
-  h: ["HOME", "#C4D0DF"],
-  o: ["PAGE", "#8FA1B8"],
+  g: ["GUIDE", "var(--a-teal)"],
+  p: ["GAME", "var(--a-acc)"],
+  c: ["CATEGORY", "var(--a-warn)"],
+  u: ["HUB", "var(--a-warn)"],
+  h: ["HOME", "var(--a-ink2)"],
+  o: ["PAGE", "var(--a-muted)"],
 };
+const tagLook = (c: string) => ({ background: `color-mix(in srgb, ${c} 16%, transparent)`, color: c });
 const inFilter = (k: string, f: Filter) => f === "all" || (f === "hub" ? k === "c" || k === "u" || k === "h" : k === f);
 /** Hubs and other site pages by the tracker's page name (src/components/PageTracker.tsx). */
 const PAGE_NAMES: Record<string, string> = {
@@ -216,7 +217,7 @@ export function PagesInsights({ range }: { range: number }) {
 
   if (err) return <p className={p.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const tag = (k: string) => (
-    <span className={p.tag} style={{ background: (TAG[k] ?? TAG.o)[1] }}>
+    <span className={p.tag} style={tagLook((TAG[k] ?? TAG.o)[1])}>
       {(TAG[k] ?? TAG.o)[0]}
     </span>
   );
@@ -242,7 +243,7 @@ export function PagesInsights({ range }: { range: number }) {
             <div className={p.tileValue}>
               <b>{t.value}</b>
               {t.change !== null && range > 0 && (
-                <span style={{ color: t.change >= 0 ? "#7EE2A8" : "#FF9A6E" }}>
+                <span style={{ color: t.change >= 0 ? "var(--a-up)" : "var(--a-dn)" }}>
                   {t.change >= 0 ? "+" : "−"}
                   {Math.abs(t.change)}
                   {t.pts ? " pts" : "%"}
@@ -478,7 +479,7 @@ function PagePanel({ row, range, guides }: { row: Row; range: number; guides: Ma
   return (
     <aside aria-label="This page" className={p.panel}>
       <div>
-        <span className={p.tag} style={{ background: (TAG[row.kind] ?? TAG.o)[1] }}>
+        <span className={p.tag} style={tagLook((TAG[row.kind] ?? TAG.o)[1])}>
           {(TAG[row.kind] ?? TAG.o)[0]}
         </span>
         <h2 className={p.panelTitle}>{title(row, guides)}</h2>
@@ -549,7 +550,7 @@ function PageSheet({ row, range, guides, onClose }: { row: Row; range: number; g
       <div ref={ref} className={p.sheet} role="dialog" aria-modal="true" aria-label={title(row, guides)} onClick={(e) => e.stopPropagation()}>
         <span className={p.handle} aria-hidden="true" />
         <div>
-          <span className={p.tag} style={{ background: (TAG[row.kind] ?? TAG.o)[1] }}>
+          <span className={p.tag} style={tagLook((TAG[row.kind] ?? TAG.o)[1])}>
             {(TAG[row.kind] ?? TAG.o)[0]}
           </span>
           <h2 className={p.sheetTitle}>{title(row, guides)}</h2>

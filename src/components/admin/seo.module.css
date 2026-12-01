@@ -1,7 +1,7 @@
 /* Admin › Search indexing. Same palette as the rest of the admin (navy cards, lime for the one action). */
 .page { display: flex; flex-direction: column; gap: 16px; }
-.msg { margin: 0; color: #7ee2a8; font-weight: 600; }
-.err { margin: 0; color: #ff9a6e; font-weight: 600; }
+.msg { margin: 0; color: var(--a-up); font-weight: 600; }
+.err { margin: 0; color: var(--a-dn); font-weight: 600; }
 
 /* ---- the status card ---- */
 .status { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; }
@@ -16,10 +16,10 @@
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #8fa1b8; }
-.state[data-due]::before { background: #c8f53b; box-shadow: 0 0 0 4px rgb(200 245 59 / 0.18); }
-.state[data-due] { color: #c8f53b; }
-.state[data-done]::before { background: #7ee2a8; }
+.state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--a-muted); }
+.state[data-due]::before { background: var(--a-acc); box-shadow: 0 0 0 4px rgb(200 245 59 / 0.18); }
+.state[data-due] { color: var(--a-acc); }
+.state[data-done]::before { background: var(--a-up); }
 .headline { margin: 0; font: 800 24px/1.2 var(--font-display); }
 .sub { margin: 6px 0 0; color: var(--ink-muted); font-size: 15px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -27,40 +27,40 @@
 /* ---- numbers ---- */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.kpi { padding: 14px 16px; border-radius: 12px; background: #0a0f19; }
-.kpi b { display: block; font: 800 26px var(--font-display); color: #eef3fa; }
+.kpi { padding: 14px 16px; border-radius: 12px; background: var(--a-side); }
+.kpi b { display: block; font: 800 26px var(--font-display); color: var(--a-ink); }
 .kpi span { color: var(--ink-muted); font-size: 13px; font-weight: 600; }
 
 /* ---- the chart: Google visits a day, the baseline as a dashed line ---- */
 .chart { width: 100%; height: 160px; display: block; margin-top: 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; color: var(--ink-muted); font-size: 13px; }
-.legend i { display: inline-block; width: 18px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px solid #1fd1c1; }
-.legend i[data-k="base"] { border-top: 2px dashed #c8f53b; }
+.legend i { display: inline-block; width: 18px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--a-teal); }
+.legend i[data-k="base"] { border-top: 2px dashed var(--a-acc); }
 
 /* ---- checks ---- */
 .checks { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-.checks li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; background: #0a0f19; font-size: 14px; }
+.checks li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--a-side); font-size: 14px; }
 .checks li > span:last-child { color: var(--ink-muted); font-size: 13px; text-align: right; }
 @media (max-width: 640px) { .checks li { grid-template-columns: 24px minmax(0, 1fr); padding: 8px 12px; } .checks li > span:last-child { grid-column: 2; text-align: left; } }
-.ok { color: #7ee2a8; font-weight: 800; }
-.no { color: #ff9a6e; font-weight: 800; }
+.ok { color: var(--a-up); font-weight: 800; }
+.no { color: var(--a-dn); font-weight: 800; }
 
 /* ---- steps ---- */
 .steps { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.step { border: 1px solid #26364d; border-radius: 12px; background: #0a0f19; }
-.step[data-next] { border-color: #c8f53b; }
+.step { border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-side); }
+.step[data-next] { border-color: var(--a-acc); }
 .stepHead { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; }
 @media (max-width: 640px) { .stepHead { grid-template-columns: 34px minmax(0, 1fr); } .stepHead > :last-child { grid-column: 1 / -1; } }
-.num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #152031; color: #eef3fa; font: 800 14px var(--font-sans); }
-.step[data-done] .num { background: #7ee2a8; color: #0f1826; }
-.step[data-next] .num { background: #c8f53b; color: #0f1826; }
+.num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--a-card); color: var(--a-ink); font: 800 14px var(--font-sans); }
+.step[data-done] .num { background: var(--a-up); color: var(--a-accink); }
+.step[data-next] .num { background: var(--a-acc); color: var(--a-accink); }
 .stepName { margin: 0; font-weight: 800; font-size: 15px; }
 .stepInfo { margin: 2px 0 0; color: var(--ink-muted); font-size: 13px; }
 .stepBtns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .paths { margin: 0; padding: 0 14px 14px 60px; max-height: 320px; overflow: auto; font-size: 13px; line-height: 1.7; list-style: none; }
 @media (max-width: 640px) { .paths { padding-left: 14px; } }
-.paths a { color: #b9c7d8; text-decoration: none; word-break: break-all; }
-.paths a:hover { color: #eef3fa; text-decoration: underline; }
+.paths a { color: var(--a-ink2); text-decoration: none; word-break: break-all; }
+.paths a:hover { color: var(--a-ink); text-decoration: underline; }
 .more { padding: 0 14px 14px 60px; }
 
 /* ---- small forms ---- */
@@ -70,14 +70,14 @@
   min-height: 42px;
   box-sizing: border-box;
   padding: 10px 12px;
-  border: 1px solid #26364d;
+  border: 1px solid var(--a-line);
   border-radius: 12px;
-  background: #0a0f19;
-  color: #eef3fa;
+  background: var(--a-side);
+  color: var(--a-ink);
   font: 400 15px var(--font-sans);
 }
 .field textarea { resize: vertical; line-height: 1.45; }
 .field small { color: var(--ink-muted); font-weight: 400; font-size: 12px; }
 .inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
 .inline .field { flex: 1 1 260px; }
-.note { margin: 0; padding: 12px 14px; border-left: 3px solid #1fd1c1; border-radius: 0 10px 10px 0; background: #0a0f19; color: #cdd7e3; font-size: 14px; line-height: 1.5; }
+.note { margin: 0; padding: 12px 14px; border-left: 3px solid var(--a-teal); border-radius: 0 10px 10px 0; background: var(--a-side); color: var(--a-ink2); font-size: 14px; line-height: 1.5; }

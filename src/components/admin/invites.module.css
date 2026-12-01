@@ -18,7 +18,7 @@
   cursor: pointer;
 }
 .person:hover {
-  border-color: #3a4d68;
+  border-color: var(--a-faint);
 }
 .ava {
   display: inline-flex;
@@ -27,8 +27,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #1fd1c1;
-  color: #0f1826;
+  background: var(--a-teal);
+  color: var(--a-accink);
   font-weight: 800;
 }
 .visitHead {
@@ -57,9 +57,9 @@
   cursor: pointer;
 }
 .seg button[aria-pressed="true"] {
-  border-color: var(--splash, #c8f53b);
-  background: var(--splash, #c8f53b);
-  color: #0f1826;
+  border-color: var(--splash, var(--a-acc));
+  background: var(--splash, var(--a-acc));
+  color: var(--a-accink);
 }
 .timeline {
   display: flex;
@@ -89,7 +89,7 @@
   background: var(--surface-raised);
 }
 .table.ours {
-  border-color: #6b2a2a;
+  border-color: var(--a-badline);
 }
 .tableHead {
   display: flex;
@@ -117,19 +117,19 @@
   text-align: center;
 }
 .good {
-  background: #1fd1c1;
-  color: #0f1826;
+  background: var(--a-teal);
+  color: var(--a-accink);
 }
 .pill.ours {
-  background: #ff6b2c;
-  color: #0f1826;
+  background: var(--a-bad);
+  color: var(--a-accink);
 }
 .theirs {
-  background: #3a4d68;
+  background: var(--a-faint);
   color: var(--ink);
 }
 .none {
-  background: #26364d;
+  background: var(--a-line);
   color: var(--ink);
 }
 .steps {
@@ -140,10 +140,10 @@
 }
 .bad,
 .badText {
-  color: #ffb199;
+  color: var(--a-dn);
 }
 .goodText {
-  color: #1fd1c1;
+  color: var(--a-teal);
 }
 .split {
   display: grid;
@@ -179,7 +179,7 @@
 }
 .groupRow:hover,
 .groupRow[aria-pressed="true"] {
-  background: #1b2a40;
+  background: var(--a-raised);
 }
 @media (max-width: 600px) {
   .groupRow {
@@ -238,11 +238,11 @@
   font-weight: 600;
 }
 .oursBox {
-  border: 1px solid #6b2a2a;
-  background: #2a1a16 !important;
+  border: 1px solid var(--a-badline);
+  background: var(--a-badbg) !important;
 }
 .oursRow td {
-  background: #2a1a16;
+  background: var(--a-badbg);
 }
 .r {
   text-align: right !important;
@@ -265,7 +265,7 @@
   color: var(--ink);
 }
 .legend b.badText {
-  color: #ffb199;
+  color: var(--a-dn);
 }
 .h {
   margin: 0 0 10px;

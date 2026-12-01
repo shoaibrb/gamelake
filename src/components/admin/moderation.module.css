@@ -38,7 +38,7 @@
 .quote {
   margin: 0;
   padding: 10px 14px;
-  border-left: 3px solid var(--splash, #c8f53b);
+  border-left: 3px solid var(--splash, var(--a-acc));
   border-radius: 0 10px 10px 0;
   background: var(--surface-sunken, #0a101a);
   white-space: pre-wrap;
@@ -57,7 +57,7 @@
   padding: 10px 14px;
   border-radius: 12px;
   background: rgba(255, 138, 87, 0.14);
-  color: #ffb08c;
+  color: var(--a-dn);
 }
 .statusOk {
   margin: 12px 0 0;
@@ -91,7 +91,7 @@
 }
 .err {
   margin: 0;
-  color: #ff8a57;
+  color: var(--a-dn);
   font-weight: 700;
 }
 .report {
@@ -206,8 +206,8 @@
   }
 }
 .danger {
-  border-color: #ff8a57;
-  color: #ffb08c;
+  border-color: var(--a-dn);
+  color: var(--a-dn);
 }
 @media print {
   .case [class*="tag"] {

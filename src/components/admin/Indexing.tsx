@@ -35,15 +35,15 @@ function Chart({ series, baseline }: { series: { day: string; n: number }[]; bas
     <>
       <svg className={x.chart} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Google search visits a day, ${series[0].day} to ${series.at(-1)!.day}`}>
         {series.map((p, i) => (
-          <rect key={p.day} x={i * bw + bw * 0.15} y={y(p.n)} width={bw * 0.7} height={H - 18 - y(p.n)} rx={Math.min(3, bw * 0.2)} fill="#1fd1c1">
+          <rect key={p.day} x={i * bw + bw * 0.15} y={y(p.n)} width={bw * 0.7} height={H - 18 - y(p.n)} rx={Math.min(3, bw * 0.2)} fill="var(--a-teal)">
             <title>{`${p.day}: ${p.n}`}</title>
           </rect>
         ))}
-        <line x1="0" x2={W} y1={y(baseline)} y2={y(baseline)} stroke="#c8f53b" strokeWidth="2" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
-        <text x="4" y={H - 4} fill="#8fa1b8" fontSize="12">
+        <line x1="0" x2={W} y1={y(baseline)} y2={y(baseline)} stroke="var(--a-acc)" strokeWidth="2" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
+        <text x="4" y={H - 4} fill="var(--a-muted)" fontSize="12">
           {series[0].day}
         </text>
-        <text x={W - 4} y={H - 4} fill="#8fa1b8" fontSize="12" textAnchor="end">
+        <text x={W - 4} y={H - 4} fill="var(--a-muted)" fontSize="12" textAnchor="end">
           {series.at(-1)!.day}
         </text>
       </svg>

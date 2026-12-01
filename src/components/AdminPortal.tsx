@@ -6,6 +6,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
+import { addFontCss } from "@/games/shared/fontLink";
 import { adPath, type AdSettings, type AdSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
@@ -48,16 +49,18 @@ const ago = (t: number) => {
 type Tab = "overview" | "games" | "pages" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors" | "dates";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
 const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo", dates: "seo" };
-const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "dates", "home", "team"];
+const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "contributions", "players", "scores", "home", "indexing", "authors", "dates", "sponsors", "ads", "support", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
-  { group: "Insights", tabs: ["overview", "games", "pages", "people"] },
-  { group: "Live", tabs: ["health", "inbox"] },
-  { group: "Community", tabs: ["notices", "moderation", "players", "scores", "contributions"] },
-  { group: "Partners", tabs: ["sponsors", "support", "ads", "developers"] },
-  { group: "Search", tabs: ["indexing", "authors", "dates"] },
-  { group: "Settings", tabs: ["home", "team"] },
+  { group: "Analytics", tabs: ["overview", "games", "pages", "people"] },
+  { group: "Day to day", tabs: ["health", "inbox", "notices"] },
+  { group: "Players and safety", tabs: ["moderation", "contributions", "players", "scores"] },
+  { group: "Site and search", tabs: ["home", "indexing", "authors", "dates"] },
+  { group: "Money and partners", tabs: ["sponsors", "ads", "support", "developers"] },
+  { group: "Team", tabs: ["team"] },
 ];
+type Theme = "light" | "dark";
+const THEME_KEY = "gl-admin-theme";
 /** Phones: these sit in the tab bar; everything else is under More. */
 const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
 const TAB_INFO: Record<Tab, [string, string]> = {
@@ -168,6 +171,8 @@ export function AdminPortal() {
   const [unreadMail, setUnreadMail] = useState(0);
   const [indexDue, setIndexDue] = useState(false);
   const [more, setMore] = useState(false);
+  const [theme, setTheme] = useState<Theme>("light");
+  const [palette, setPalette] = useState(false);
   // back from connecting Patreon (server/support.ts): /admin/?patreon=connected|… opens Supporters with the outcome
   const [patreonBack, setPatreonBack] = useState<string | null>(null);
 
@@ -209,6 +214,42 @@ export function AdminPortal() {
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
   }, []);
 
+  // Theme (light "Ledger" / dark "Graphite"), kept per browser. The colour class also goes on <body>, so drawers
+  // and sheets portalled there (case files, mail sheets, the authors sheet) take the same colours.
+  useEffect(() => {
+    try {
+      const t = localStorage.getItem(THEME_KEY);
+      if (t === "dark" || t === "light") setTheme(t);
+    } catch {}
+    addFontCss("/fonts/admin/admin.css");
+  }, []);
+  useEffect(() => {
+    const b = document.body;
+    b.classList.add(s.tokens);
+    b.dataset.theme = theme;
+    return () => {
+      b.classList.remove(s.tokens);
+      delete b.dataset.theme;
+    };
+  }, [theme]);
+  const pickTheme = (t: Theme) => {
+    setTheme(t);
+    try {
+      localStorage.setItem(THEME_KEY, t);
+    } catch {}
+  };
+  // ⌘K / Ctrl+K opens the jump-to box
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette((p) => !p);
+      }
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+
   // Back and forward move between a section and its detail pages.
   useEffect(() => {
     const pop = () => {
@@ -232,7 +273,7 @@ export function AdminPortal() {
   }, [canExport]);
 
   // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
-  if (access === "loading") return <div className={s.shell} />;
+  if (access === "loading") return <div className={`${s.tokens} ${s.shell}`} data-theme={theme} />;
   if (access !== "ok")
     return (
       <main className={s.gate}>
@@ -272,12 +313,16 @@ export function AdminPortal() {
 
   return (
     <AdminPerms.Provider value={me?.perms ?? NO_PERMS}>
-    <div className={s.shell}>
+    <div className={`${s.tokens} ${s.shell}`} data-theme={theme}>
       <nav aria-label="Admin sections" className={s.side}>
         <Link href="/" className={s.brand}>
           <b>gamelake</b>
           <span>Admin</span>
         </Link>
+        <button type="button" className={s.jump} onClick={() => setPalette(true)}>
+          <span>Jump to…</span>
+          <kbd>⌘K</kbd>
+        </button>
         {groups.map((g) => (
           <div key={g.group} className={s.navGroup}>
             <div className={s.navLabel}>{g.group}</div>
@@ -288,8 +333,16 @@ export function AdminPortal() {
             ))}
           </div>
         ))}
+        <div className={s.themeSwitch} role="group" aria-label="Theme">
+          {(["light", "dark"] as Theme[]).map((t) => (
+            <button key={t} type="button" aria-pressed={theme === t} onClick={() => pickTheme(t)}>
+              {t === "light" ? "Light" : "Dark"}
+            </button>
+          ))}
+        </div>
         <NoCount />
       </nav>
+      {palette && <JumpTo groups={groups} onGo={(t) => (setPalette(false), go(t))} onClose={() => setPalette(false)} />}
       <main className={s.adminMain}>
         {openPlayer && (
           <AccountPage
@@ -419,6 +472,46 @@ export function AdminPortal() {
 }
 
 /** Small flag image (public/flags, drawn the same on every device) with the country name for hover and screen readers. */
+/** ⌘K: type a section's name (or what it's for) and press Enter. */
+function JumpTo({ groups, onGo, onClose }: { groups: { group: string; tabs: Tab[] }[]; onGo: (t: Tab) => void; onClose: () => void }) {
+  const [q, setQ] = useState("");
+  const [i, setI] = useState(0);
+  const all = groups.flatMap((g) => g.tabs.map((t) => ({ t, g: g.group, name: TAB_INFO[t][0], about: TAB_INFO[t][1] })));
+  const n = q.trim().toLowerCase();
+  const list = n ? all.filter((x) => `${x.name} ${x.g} ${x.about}`.toLowerCase().includes(n)) : all;
+  const pick = list[Math.min(i, list.length - 1)];
+  return (
+    <div className={s.jumpScrim} onClick={onClose}>
+      <div className={s.jumpBox} role="dialog" aria-label="Jump to a section" onClick={(e) => e.stopPropagation()}>
+        <input
+          autoFocus
+          value={q}
+          placeholder="Jump to a section…"
+          aria-label="Jump to a section"
+          onChange={(e) => (setQ(e.target.value), setI(0))}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") onClose();
+            else if (e.key === "ArrowDown") (e.preventDefault(), setI((x) => Math.min(x + 1, list.length - 1)));
+            else if (e.key === "ArrowUp") (e.preventDefault(), setI((x) => Math.max(x - 1, 0)));
+            else if (e.key === "Enter" && pick) onGo(pick.t);
+          }}
+        />
+        <ul>
+          {list.map((x, k) => (
+            <li key={x.t}>
+              <button type="button" aria-current={x === pick ? "true" : undefined} onMouseEnter={() => setI(k)} onClick={() => onGo(x.t)}>
+                <b>{x.name}</b>
+                <span>{x.g}</span>
+              </button>
+            </li>
+          ))}
+          {!list.length && <li className={s.jumpNone}>Nothing matches.</li>}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function Flag({ code }: { code?: string | null }) {
   if (!code || !/^[A-Za-z]{2}$/.test(code)) return null;
   let name = code.toUpperCase();
@@ -1467,7 +1560,7 @@ function EmbedSites() {
         </div>
         <div className={s.tile}>
           <span>Hidden sites found</span>
-          <b style={{ color: hiddenSites.length - copies.length ? "#ff9a6b" : undefined }}>{hiddenSites.length - copies.length}</b>
+          <b style={{ color: hiddenSites.length - copies.length ? "var(--a-dn)" : undefined }}>{hiddenSites.length - copies.length}</b>
           <small>hid their address, found anyway</small>
         </div>
         <div className={s.tile}>

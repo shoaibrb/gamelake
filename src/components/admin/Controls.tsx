@@ -34,7 +34,7 @@ export function SwitchRow({ title, hint, on, onChange, disabled, thumb }: { titl
 }
 
 const UP = (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4d0df" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--a-ink2)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
   </svg>
 );

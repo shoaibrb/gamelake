@@ -170,7 +170,7 @@ export function HealthPanel() {
   const sorted = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
   const offSet = new Set(data?.off ?? []);
   const until = data?.debug ? new Date(data.debug.until * 1000).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }).toLowerCase() : "";
-  const dot = (ok: boolean | null) => <span className={s.bigDot} style={{ background: ok === false ? "#ff6b2c" : ok ? "#7ee2a8" : "#3a4d68" }} />;
+  const dot = (ok: boolean | null) => <span className={s.bigDot} style={{ background: ok === false ? "var(--a-bad)" : ok ? "var(--a-up)" : "var(--a-faint)" }} />;
 
   return (
     <div className={s.page}>

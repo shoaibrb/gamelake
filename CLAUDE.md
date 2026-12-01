@@ -4118,6 +4118,13 @@ Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS`
 has no row or flag (`HIDDEN_COUNTRIES`, `shownCountry`). Flags are `/flags/<cc>.svg`.
 
 ## Admin portal
+Look (1 Dec 2026, Shoaib approved the "GameLake admin" prototype on the canvas https://claude.ai/artifact/9KbYREfg6GsNrEw1WeSsqL;
+rule: only enrich/improve/organize, ask before removing anything): light "Ledger" (default) and dark "Graphite", switch in the sidebar
+(`gl-admin-theme`). Every colour is a `--a-*` token in `.tokens` (admin.module.css; the site's own tokens --ink/--line/--splash … point
+at them inside the admin), and the class + `data-theme` also go on <body> so drawers portalled there match. Never hard-code a colour in
+admin CSS or TSX: add a token. IBM Plex Sans/Mono self-hosted in /fonts/admin/ (OFL). Sidebar groups Analytics / Day to day / Players
+and safety / Site and search / Money and partners / Team; ⌘K (Ctrl+K) = Jump to. The prototype's page-by-page improvements are being
+built one menu group per release, each checked against today's numbers and buttons before it ships.
 `/admin` is served only to owners and staff. It is its own full-screen app (no SiteShell), built to Shoaib's approved design
 canvas "GameLake admin redesign" (17 Nov 2026): sidebar groups Insights / Live / Community / Partners / Settings, the period switch in the
 section header, a phone tab bar (Overview, Games, Health, More). Shoaib approves mockups as they are: build exactly what was approved,

@@ -257,7 +257,7 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
               <h2>Visitors and players per day</h2>
               <div className={s.legend}>
                 <span>
-                  <i style={{ background: "#3b5878" }} />
+                  <i style={{ background: "var(--a-vis)" }} />
                   Visitors
                 </span>
                 <span>
@@ -271,7 +271,7 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
                 <div className={s.chart} style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
                   {days.map((x) => (
                     <div key={x.d} className={s.day} tabIndex={0}>
-                      <span style={{ height: `${(x.visitors / max) * 100}%`, background: "#3b5878" }} />
+                      <span style={{ height: `${(x.visitors / max) * 100}%`, background: "var(--a-vis)" }} />
                       <span style={{ height: `${(x.players / max) * 100}%`, background: "var(--splash)" }} />
                       <span className={s.tip}>
                         {x.d.slice(5)}: {x.visitors} visitors · {x.players} played
@@ -342,14 +342,14 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
           <section className={`${s.card} ${s.o1} ${s.notPhone} ${s.skip}`} aria-label="Health">
             <div className={s.top}>
               <h2>Health</h2>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#7ee2a8" }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--a-up)" }}>
                 <span className={s.dot} />
                 Site up
               </span>
             </div>
             <div className={s.row}>
               <span>New errors today</span>
-              <strong style={{ color: h?.newToday ? "#ff9a6e" : undefined }}>{h ? h.newToday : "–"}</strong>
+              <strong style={{ color: h?.newToday ? "var(--a-dn)" : undefined }}>{h ? h.newToday : "–"}</strong>
             </div>
             <div className={s.row}>
               <span>Games switched off</span>
@@ -586,7 +586,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                         </span>
                       </div>
                       <div className={s.bar}>
-                        <span style={{ width: `${pct(a, b)}%`, background: "#ff9a6e" }} />
+                        <span style={{ width: `${pct(a, b)}%`, background: "var(--a-dn)" }} />
                       </div>
                     </div>
                   ))}
@@ -672,10 +672,10 @@ function ComeBack({ d }: { d: InsightsData | null }) {
   const cellOf = (x: ReturnRow, n: (typeof WINDOWS)[number]) => {
     const e = n0(x[`e${n}`]);
     const b = n0(x[`b${n}`]);
-    if (!e) return { t: "running", title: `The ${n}-day window hasn't ended yet for anyone here`, bg: "var(--surface-sunken)", fg: "#7f91a8", small: true };
+    if (!e) return { t: "running", title: `The ${n}-day window hasn't ended yet for anyone here`, bg: "var(--surface-sunken)", fg: "var(--a-muted)", small: true };
     const p = pct(b, e);
     const a = Math.min(1, p / 40);
-    return { t: `${p}%`, title: `${fmt(b)} of ${fmt(e)} came back within ${n} ${n === 1 ? "day" : "days"}${e < x.n ? ` (${fmt(x.n - e)} still running)` : ""}`, bg: `rgba(31,209,193,${(0.12 + a * 0.6).toFixed(2)})`, fg: p >= 25 ? "#0f1826" : "var(--ink)", small: false };
+    return { t: `${p}%`, title: `${fmt(b)} of ${fmt(e)} came back within ${n} ${n === 1 ? "day" : "days"}${e < x.n ? ` (${fmt(x.n - e)} still running)` : ""}`, bg: `color-mix(in srgb, var(--a-acc) ${Math.round((0.12 + a * 0.6) * 100)}%, transparent)`, fg: p >= 34 ? "var(--a-accink)" : "var(--ink)", small: false };
   };
   const label = (k: string) =>
     by === "day" ? (k === d?.today ? "Today" : new Date(`${k}T12:00:00Z`).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short" })) : gameName(k);
