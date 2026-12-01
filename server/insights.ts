@@ -314,10 +314,14 @@ export async function insights(db: D1Database, range: number) {
       since,
       since,
     ),
-    first<{ visitors: number; players: number }>(
+    first<{ visitors: number; players: number; rounds: number; active: number }>(
       `SELECT COUNT(DISTINCT ${WHO}) AS visitors,
-              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN ${WHO} END) AS players
+              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN ${WHO} END) AS players,
+              (SELECT COUNT(*) FROM rounds r JOIN visits v2 ON v2.sid = r.sid WHERE r.started = 1 AND r.day >= ? AND r.day < ? AND v2.human = 1 AND v2.dc = 0 AND v2.staff = 0) AS rounds,
+              AVG(CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN v.active_s END) AS active
        FROM visits v WHERE ${REAL} AND v.day >= ? AND v.day < ?`,
+      prevSince,
+      since,
       prevSince,
       since,
     ),
@@ -446,7 +450,23 @@ export async function insights(db: D1Database, range: number) {
   // accounts with a username whose player first came in the period (admin only, so a plain count is fine)
   const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
 
-  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
+  // the period before, day by day and per game, for "Compare with the period before" (1 Dec 2026, approved admin prototype)
+  const [prevDays, prevGames] = await Promise.all([
+    all<{ d: string; visitors: number; players: number }>(
+      `SELECT v.day AS d, COUNT(DISTINCT ${WHO}) AS visitors,
+              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN ${WHO} END) AS players
+       FROM visits v WHERE ${REAL} AND v.day >= ? AND v.day < ? GROUP BY v.day ORDER BY v.day`,
+      prevSince,
+      since,
+    ),
+    all<{ game: string; started: number }>(
+      `SELECT r.game, SUM(r.started) AS started FROM rounds r JOIN visits v ON v.sid = r.sid
+       WHERE ${REAL} AND r.day >= ? AND r.day < ? GROUP BY r.game`,
+      prevSince,
+      since,
+    ),
+  ]);
+  return { range, since, prevSince, today, prevDays, prevGames, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
 }
 
 /** The return windows on "Do they come back?": came back on a later day within this many days of their first visit. */
@@ -1097,3 +1117,215 @@ export async function pageDetail(db: D1Database, path: string, range: number, ga
     : [];
   return { range, path, days, from, next: next[0] ?? null, langs };
 }
+
+/** Kinds of table in Admin › Online tables: a friend's invite, a quick match (or a public io room), a posted open challenge. */
+type TableKind = "invite" | "quick" | "challenge";
+type TableStep = { at: number; who: string; name: string | null; account: boolean; kind: string; info: string };
+type TableOutcome = "good" | "ours" | "theirs" | "none";
+
+/**
+ * Every online table set up in the period (Admin › Online tables, 1 Dec 2026, from the approved admin prototype): what kind it
+ * was, who made it, everyone's steps at it, the rounds played there and how it ended. From the acts the pages send with a table
+ * code (since 25 Nov 2026) and the rounds of the visits at it. A posted challenge is an invite whose act says "post" (from
+ * 1 Dec 2026; older ones read as invites). Fillers and leaving mid-round aren't recorded, so they aren't counted.
+ */
+export async function tablesInsights(db: D1Database, range: number) {
+  const { since } = sinceOf(range);
+  const problems: string[] = [];
+  const step = async <T,>(name: string, fallback: T, fn: () => Promise<T>): Promise<T> => {
+    try {
+      return await fn();
+    } catch (e) {
+      problems.push(`${name}: ${String((e as Error)?.message ?? e).slice(0, 240)}`);
+      return fallback;
+    }
+  };
+  type Row = { who: string; uid: string | null; sid: string; at: number; kind: string; game: string; code: string; info: string };
+  // tables set up in the period, then every act at them (a friend may open a link after the period's first day)
+  const made = await step("tables", [] as { code: string }[], async () =>
+    (
+      await db
+        .prepare(
+          `SELECT a.code FROM visit_acts a JOIN visits v ON v.sid = a.sid
+           WHERE ${REAL} AND a.day >= ? AND a.kind IN ('invite', 'quick') AND a.code <> '' GROUP BY a.code ORDER BY MIN(a.at) DESC LIMIT 4000`,
+        )
+        .bind(since)
+        .all<{ code: string }>()
+    ).results ?? []);
+  const codes = made.map((m) => m.code);
+  const rows: Row[] = [];
+  for (let i = 0; i < codes.length; i += 90) {
+    const part = codes.slice(i, i + 90);
+    await step("steps", 0, async () =>
+      rows.push(
+        ...((
+          await db
+            .prepare(
+              `SELECT ${WHO} AS who, v.uid, a.sid, a.at, a.kind, a.game, a.code, a.info FROM visit_acts a JOIN visits v ON v.sid = a.sid
+               WHERE a.code IN (${part.map(() => "?").join(",")}) AND a.code <> '' AND ${REAL}`,
+            )
+            .bind(...part)
+            .all<Row>()
+        ).results ?? []),
+      ),
+    );
+  }
+  rows.sort((a, b) => a.at - b.at);
+  // the rounds of every visit at those tables, in one round trip
+  const sids = [...new Set(rows.map((r) => r.sid))];
+  const rounds = new Map<string, { game: string; at: number; result: string; again: number }[]>();
+  const stmts = [] as D1PreparedStatement[];
+  for (let i = 0; i < sids.length; i += 90) {
+    const part = sids.slice(i, i + 90);
+    stmts.push(db.prepare(`SELECT sid, game, at, result, again FROM rounds WHERE sid IN (${part.map(() => "?").join(",")}) AND started = 1`).bind(...part));
+  }
+  if (stmts.length)
+    await step("rounds", 0, async () => {
+      for (const res of await db.batch<{ sid: string; game: string; at: number; result: string; again: number }>(stmts))
+        for (const r of res.results ?? []) rounds.set(r.sid, [...(rounds.get(r.sid) ?? []), r]);
+      return 0;
+    });
+  const byCode = new Map<string, Row[]>();
+  for (const r of rows) byCode.set(r.code, [...(byCode.get(r.code) ?? []), r]);
+
+  type Table = {
+    code: string;
+    game: string;
+    kind: TableKind;
+    at: number;
+    host: string;
+    people: number;
+    opened: boolean;
+    sat: boolean;
+    started: boolean;
+    finished: boolean;
+    again: boolean;
+    gave: number | null;
+    joinedIn: number | null;
+    fails: string[];
+    outcome: TableOutcome;
+    rounds: { at: number; finished: boolean }[];
+    acts: Row[];
+  };
+  const tables: Table[] = [];
+  for (const code of codes) {
+    const acts = byCode.get(code) ?? [];
+    const first = acts.find((a) => a.kind === "invite") ?? acts.find((a) => a.kind === "quick");
+    if (!first) continue;
+    const game = first.game || acts.find((a) => a.game)?.game || "";
+    const kind: TableKind = first.kind === "quick" ? "quick" : first.info === "post" ? "challenge" : "invite";
+    const host = first.who;
+    const people = new Set(acts.filter((a) => a.kind !== "share").map((a) => a.who));
+    const guests = acts.filter((a) => a.who !== host);
+    const opened = kind === "quick" || guests.some((a) => a.kind === "open" || a.kind === "join");
+    const friend = acts.find((a) => a.kind === "friend");
+    const sat = guests.some((a) => a.kind === "join" || a.kind === "quick") || !!friend;
+    // the person's own failures count once per person (a retry is the same story)
+    const failSeen = new Set<string>();
+    const fails: string[] = [];
+    for (const a of guests)
+      if (a.kind === "jfail" && !failSeen.has(a.who)) {
+        failSeen.add(a.who);
+        fails.push(a.info || "error");
+      }
+    const gaveAct = acts.find((a) => a.kind === "gaveup" && a.who === host);
+    const sidsHere = new Set(acts.map((a) => a.sid));
+    const played = [...sidsHere].flatMap((sid) => (rounds.get(sid) ?? []).filter((r) => r.game === game && r.at >= first.at - 60));
+    const roundAts = [...new Set(played.map((r) => r.at))].sort((a, b) => a - b);
+    const outcome: TableOutcome = sat
+      ? "good"
+      : fails.some((f) => OUR_FAIL.has(f) || !(f in THEIR_FAIL))
+        ? "ours"
+        : fails.length
+          ? "theirs"
+          : "none";
+    tables.push({
+      code,
+      game,
+      kind,
+      at: first.at,
+      host,
+      people: people.size,
+      opened,
+      sat,
+      started: sat && played.length > 0,
+      finished: sat && played.some((r) => r.result === "finish"),
+      again: sat && played.some((r) => r.again === 1),
+      gave: gaveAct ? Number(gaveAct.info) || 0 : null,
+      joinedIn: friend ? Number(friend.info) || 0 : null,
+      fails,
+      outcome,
+      rounds: roundAts.slice(0, 6).map((at) => ({ at, finished: played.some((r) => r.at === at && r.result === "finish") })),
+      acts,
+    });
+  }
+
+  const kpis = {
+    made: tables.length,
+    sat: tables.filter((t) => t.sat).length,
+    ours: tables.filter((t) => t.outcome === "ours").length,
+    theirs: tables.filter((t) => t.outcome === "theirs").length,
+    gave: tables.filter((t) => t.outcome === "none" && t.gave !== null).length,
+  };
+  const funnel = (["invite", "quick", "challenge"] as TableKind[]).map((k) => {
+    const ts = tables.filter((t) => t.kind === k);
+    return {
+      kind: k,
+      steps: [ts.length, ts.filter((t) => t.opened).length, ts.filter((t) => t.sat).length, ts.filter((t) => t.started).length, ts.filter((t) => t.finished).length, ts.filter((t) => t.again).length],
+    };
+  });
+  const why = new Map<string, number>();
+  for (const t of tables) if (!t.sat) for (const f of t.fails) why.set(f, (why.get(f) ?? 0) + 1);
+  const games = new Map<string, { game: string; tables: number; sat: number; ours: number; theirs: number; gave: number }>();
+  for (const t of tables) {
+    const g = games.get(t.game) ?? { game: t.game, tables: 0, sat: 0, ours: 0, theirs: 0, gave: 0 };
+    g.tables++;
+    if (t.sat) g.sat++;
+    if (t.outcome === "ours") g.ours++;
+    if (t.outcome === "theirs") g.theirs++;
+    if (t.outcome === "none" && t.gave !== null) g.gave++;
+    games.set(t.game, g);
+  }
+  // the log: the newest 300 tables with every step and the names of the people at them
+  const logged = tables.slice(0, 300);
+  const names = await step("names", new Map<string, { name: string; account: boolean }>(), () => namesOf(db, logged.flatMap((t) => t.acts.map((a) => a.uid))));
+  const named = (a: Row): TableStep => ({
+    at: a.at,
+    who: a.who,
+    name: a.uid ? (names.get(a.uid)?.name ?? null) : null,
+    account: !!(a.uid && names.get(a.uid)?.account),
+    kind: a.kind,
+    info: a.info,
+  });
+  const log = logged.map((t) => {
+    const host = t.acts.find((a) => a.who === t.host);
+    return {
+      code: t.code,
+      game: t.game,
+      kind: t.kind,
+      at: t.at,
+      host: host ? named(host) : null,
+      people: t.people,
+      outcome: t.outcome,
+      joinedIn: t.joinedIn,
+      gave: t.gave,
+      fails: t.fails,
+      opened: t.opened,
+      rounds: t.rounds,
+      steps: t.acts.slice(0, 40).map(named),
+    };
+  });
+  return {
+    range,
+    kpis,
+    funnel,
+    why: [...why.entries()].sort((a, b) => b[1] - a[1]).map(([reason, n]) => ({ reason, n, ours: OUR_FAIL.has(reason) || !(reason in THEIR_FAIL) })),
+    games: [...games.values()].sort((a, b) => b.tables - a.tables),
+    log,
+    capped: codes.length >= 4000,
+    problems,
+  };
+}
+
+/** Reasons a join failed that are about how the table was (full, started, closed, gone, the host's own account). */
+const THEIR_FAIL: Record<string, true> = { full: true, started: true, closed: true, gone: true, self: true };

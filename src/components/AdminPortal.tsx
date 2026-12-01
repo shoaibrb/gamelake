@@ -6,6 +6,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
+import { OnlineTables } from "./admin/OnlineTables";
 import { addFontCss } from "@/games/shared/fontLink";
 import { adPath, type AdSettings, type AdSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
@@ -46,13 +47,13 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "pages" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors" | "dates";
+type Tab = "overview" | "games" | "pages" | "people" | "tables" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors" | "dates";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo", dates: "seo" };
-const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "contributions", "players", "scores", "home", "indexing", "authors", "dates", "sponsors", "ads", "support", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", tables: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo", dates: "seo" };
+const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "tables", "health", "inbox", "notices", "moderation", "contributions", "players", "scores", "home", "indexing", "authors", "dates", "sponsors", "ads", "support", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
-  { group: "Analytics", tabs: ["overview", "games", "pages", "people"] },
+  { group: "Analytics", tabs: ["overview", "games", "pages", "people", "tables"] },
   { group: "Day to day", tabs: ["health", "inbox", "notices"] },
   { group: "Players and safety", tabs: ["moderation", "contributions", "players", "scores"] },
   { group: "Site and search", tabs: ["home", "indexing", "authors", "dates"] },
@@ -66,6 +67,7 @@ const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
 const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Overview", "Real people only. Bots, data-centre traffic, your own visits and test runs are left out."],
   games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
+  tables: ["Online tables", "Every table people set up: invites, quick matches and challenges, who got in, who couldn't and why."],
   pages: ["Pages", "Every page people opened: how many times, how long they stayed and whether they went on to play."],
   people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
   health: ["Health", "Is anything broken, and what to do about it."],
@@ -86,7 +88,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   dates: ["Publish dates", "When each guide says it was published and last updated. Changes go live about 20 minutes after you save."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
-const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], pages: [1, 7, 30, 90], people: [7, 30, 90] };
+const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], pages: [1, 7, 30, 90], people: [7, 30, 90], tables: [1, 7, 30, 90] };
 const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
@@ -127,6 +129,15 @@ const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
       <path d="M14 3v6h6M8 13h8M8 17h5" />
     </>
   ),
+  tables: (
+    <>
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="3.5" r="1.5" />
+      <circle cx="12" cy="20.5" r="1.5" />
+      <circle cx="3.5" cy="12" r="1.5" />
+      <circle cx="20.5" cy="12" r="1.5" />
+    </>
+  ),
   games: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="2" />
@@ -165,7 +176,7 @@ export function AdminPortal() {
   const [peopleCountry, setPeopleCountry] = useState("");
   const [personWho, setPersonWho] = useState<string | null>(null);
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
-  const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, pages: 7, people: 30 });
+  const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, pages: 7, people: 30, tables: 7 });
   const [newErrors, setNewErrors] = useState(0);
   const [toModerate, setToModerate] = useState(0);
   const [unreadMail, setUnreadMail] = useState(0);
@@ -355,7 +366,7 @@ export function AdminPortal() {
         )}
         {/* the section stays mounted under an open account, so its search and filters are still there on the way back */}
         <div style={{ display: openPlayer ? "none" : "contents" }}>
-        {!sub && <header className={`${s.sectionHead} ${tab === "pages" ? s.headWide : ""}`}>
+        {!sub && <header className={`${s.sectionHead} ${tab === "pages" || tab === "tables" ? s.headWide : ""}`}>
           <div>
             <h1>{TAB_INFO[tab][0]}</h1>
             <p>{TAB_INFO[tab][1]}</p>
@@ -382,6 +393,7 @@ export function AdminPortal() {
         </header>}
         {tab === "overview" && !sub && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} openSources={() => go("overview", "sources")} />}
         {tab === "pages" && <PagesInsights range={range} />}
+        {tab === "tables" && <OnlineTables range={range} openPlayer={setOpenPlayer} />}
         {tab === "overview" && sub === "sources" && <SourcesPage period={{ range, setRange, options: periods }} back={() => go("overview")} />}
         {tab === "games" && !sub && <GamesInsights range={range} initial={gamePick} health={() => go("health")} open={(id) => (setGamePick(id), go("games", id))} />}
         {tab === "games" && sub && (

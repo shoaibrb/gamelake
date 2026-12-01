@@ -4125,6 +4125,13 @@ at them inside the admin), and the class + `data-theme` also go on <body> so dra
 admin CSS or TSX: add a token. IBM Plex Sans/Mono self-hosted in /fonts/admin/ (OFL). Sidebar groups Analytics / Day to day / Players
 and safety / Site and search / Money and partners / Team; ⌘K (Ctrl+K) = Jump to. The prototype's page-by-page improvements are being
 built one menu group per release, each checked against today's numbers and buttons before it ships.
+Analytics group (1 Dec 2026): Online tables (`admin/OnlineTables.tsx` + `tables.module.css`, API `insights/tables` =
+`tablesInsights` in server/insights.ts, perm `overview`): every table set up in the period (invite / quick match / open challenge),
+KPIs, funnel by kind, why people couldn't get in (OUR_FAIL red), a log of the newest 300 tables with every step and the rounds played
+there, by game with the last two-browser test. A posted challenge's invite act carries info "post" (useTable, from 1 Dec 2026).
+"Left mid-round" and fillers aren't recorded: shown as "—" / named in the note. Overview's KPIs show ▲/▼ against the period before
+with the old number (`Kpi was`), the per-day chart has "Compare with the period before" (dashed line = played, `prevDays`), and the
+Games list shows a change under PLAYED (`prevGames`, only with 10+ rounds before). Invites by game stays on Players and returns too.
 `/admin` is served only to owners and staff. It is its own full-screen app (no SiteShell), built to Shoaib's approved design
 canvas "GameLake admin redesign" (17 Nov 2026): sidebar groups Insights / Live / Community / Partners / Settings, the period switch in the
 section header, a phone tab bar (Overview, Games, Health, More). Shoaib approves mockups as they are: build exactly what was approved,

@@ -19,7 +19,7 @@ import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLa
 import { repoOf } from "../../src/lib/repoUrl";
 import { REPORT_KINDS, REPORT_SCHEMA, REPORT_STATUSES, deviceSummary } from "../../server/contributions";
 import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRoutes } from "../../server/social";
-import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, pageDetail, pagesList, people, person, recordVisit, sourceList } from "../../server/insights";
+import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, pageDetail, pagesList, people, person, recordVisit, sourceList, tablesInsights } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { ACCOUNT_SCHEMA, accountRoutes } from "../../server/account";
@@ -1749,6 +1749,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     if (path === "insights/sources") return json(await sourceList(db, range));
     if (path === "insights/invites") return json(await invitesByGame(db, range));
     if (path === "insights/groups") return json(await groups(db, range));
+    if (path === "insights/tables") return json(await tablesInsights(db, range));
     if (path === "insights/country") {
       const cc = (url.searchParams.get("cc") ?? "").toUpperCase();
       // the hidden country (content rule) has no page

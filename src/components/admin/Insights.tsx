@@ -23,8 +23,12 @@ export type InsightsData = {
   range: number;
   since: string;
   today: string;
+  prevSince?: string;
   kpi: { visitors: N; players: N; rounds: N; active: N; visits: N };
-  prev: { visitors: N; players: N };
+  prev: { visitors: N; players: N; rounds?: N; active?: N };
+  /** The period before, day by day and per game (for "Compare with the period before"). */
+  prevDays?: { d: string; visitors: number; players: number }[];
+  prevGames?: { game: string; started: number }[];
   perDay: { d: string; visitors: number; players: number }[];
   funnel: { opened: N; started: N; finished: N; again: N; quit: N; left: N };
   games: GameRow[];
@@ -138,6 +142,8 @@ function Filtered({ f, range }: { f: InsightsData["filtered"]; range: number }) 
   );
 }
 
+/** The day before a YYYY-MM-DD day. */
+const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
 /** Every day of the period, oldest first, with 0 for days nobody came. */
 function fillDays(days: InsightsData["perDay"], today: string, range: number) {
   const by = new Map(days.map((x) => [x.d, x]));
@@ -156,29 +162,67 @@ export const when = (iso: string) => {
   return `${day}, ${time}`;
 };
 
-export function Kpi({ cap, value, sub, delta, phone = true, range1 = 0 }: { cap: string; value: string; sub?: string; delta?: number | null; phone?: boolean; range1?: number }) {
+export function Kpi({
+  cap,
+  value,
+  sub,
+  delta,
+  was,
+  phone = true,
+  range1 = 0,
+}: {
+  cap: string;
+  value: string;
+  sub?: string;
+  delta?: number | null;
+  /** The same number in the period before, shown after the change ("was 1,204"). */
+  was?: string;
+  phone?: boolean;
+  range1?: number;
+}) {
+  const shown = delta != null && Number.isFinite(delta);
   return (
     <div className={`${s.card} ${phone ? "" : s.notPhone}`}>
       <div className={s.cap}>{cap}</div>
       <div className={s.big}>{value}</div>
-      {delta != null && Number.isFinite(delta) ? (
-        <div className={delta >= 0 ? s.up : s.down}>
-          {delta >= 0 ? "+" : "−"}
-          {Math.abs(delta)}% {range1 === 7 ? "vs last week" : range1 === 1 ? "vs yesterday" : `vs the ${range1} days before`}
+      {sub && <div className={s.sub}>{sub}</div>}
+      {shown && (
+        <div className={delta! >= 0 ? s.up : s.down}>
+          {delta! >= 0 ? "▲ " : "▼ "}
+          {Math.abs(delta!)}%{" "}
+          <span className={s.vsWas}>
+            {was
+              ? `vs ${was} ${range1 === 7 ? "last week" : range1 === 1 ? "yesterday" : `the ${range1} days before`}`
+              : range1 === 7
+                ? "vs last week"
+                : range1 === 1
+                  ? "vs yesterday"
+                  : `vs the ${range1} days before`}
+          </span>
         </div>
-      ) : sub ? (
-        <div className={s.sub}>{sub}</div>
-      ) : null}
+      )}
     </div>
   );
 }
 
 export const change = (now: N | undefined, before: N | undefined) => (n0(before) ? Math.round(((n0(now) - n0(before)) / n0(before)) * 100) : null);
+/** A small ▲/▼ change against the period before, under a number in a table (nothing under 10 rounds before: too noisy). */
+function Change({ now, before }: { now: N | undefined; before: N | undefined }) {
+  const c = n0(before) >= 10 ? change(now, before) : null;
+  if (c == null || c === 0) return null;
+  return (
+    <span className={c > 0 ? s.chgUp : s.chgDown} title={`${fmt(before ?? 0)} in the period before`}>
+      {c > 0 ? "▲" : "▼"}
+      {Math.abs(c)}%
+    </span>
+  );
+}
 
 /* ---------------- Overview ---------------- */
 
 export function InsightsOverview({ range, onGo, openSources }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void; openSources: () => void }) {
   const { d, err } = useInsights(range);
+  const [compare, setCompare] = useState(true);
   const [h, setH] = useState<Health | null>(null);
   // the health cards need the health permission (asking without it was a 403 in the console)
   const seesHealth = useCan("health");
@@ -203,7 +247,7 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
       const r: CsvRow[] = [];
       if (!d) return r;
       const kk = d.kpi;
-      r.push(["Key numbers", "Real visitors", n0(kk.visitors)], ["Key numbers", "Real visitors, previous period", n0(d.prev.visitors)], ["Key numbers", "Played a game", n0(kk.players)], ["Key numbers", "Games played", n0(kk.rounds)], ["Key numbers", "Time playing per visit (s)", n0(kk.active)], ["Key numbers", "Came back in 7 days %", pct(d.came.back, d.came.cohort)]);
+      r.push(["Key numbers", "Real visitors", n0(kk.visitors)], ["Key numbers", "Real visitors, previous period", n0(d.prev.visitors)], ["Key numbers", "Played a game, previous period", n0(d.prev.players)], ["Key numbers", "Games played, previous period", n0(d.prev.rounds ?? null)], ["Key numbers", "Played a game", n0(kk.players)], ["Key numbers", "Games played", n0(kk.rounds)], ["Key numbers", "Time playing per visit (s)", n0(kk.active)], ["Key numbers", "Came back in 7 days %", pct(d.came.back, d.came.cohort)]);
       for (const x of d.perDay) r.push(["Visitors and players per day", `${x.d} visitors`, n0(x.visitors)], ["Visitors and players per day", `${x.d} played`, n0(x.players)]);
       const ff = d.funnel;
       r.push(["From opening a game to finishing it", "Opened a game", n0(ff.opened)], ["From opening a game to finishing it", "Started playing", n0(ff.started)], ["From opening a game to finishing it", "Finished", n0(ff.finished)], ["From opening a game to finishing it", "Played again", n0(ff.again)]);
@@ -216,7 +260,12 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const k = d?.kpi;
   const days = d ? fillDays(d.perDay, d.today, Math.min(range, 90)) : [];
-  const max = Math.max(1, ...days.map((x) => x.visitors));
+  // the period before, same number of days, lined up day for day (its last day sits under this period's last day)
+  const before = d?.prevDays && d.prevSince && range > 1 ? fillDays(d.prevDays, dayBefore(d.since), Math.min(range, 90)) : [];
+  const showBefore = compare && before.length === days.length && before.some((x) => x.players > 0);
+  const max = Math.max(1, ...days.map((x) => x.visitors), ...(showBefore ? before.map((x) => x.players) : []));
+  // the change arrows compare whole periods, so "today" (a part day) has none
+  const cmp = range > 1 && d ? d : null;
   const f = d?.funnel;
   const quitTop = (d?.games ?? [])
     .filter((g) => n0(g.started) >= 10)
@@ -239,10 +288,32 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
       {rep.sheet}
       {d && <Filtered f={d.filtered} range={range} />}
       <section className={`${s.kpis} ${rep.sec("kpi")}`} aria-label="Key numbers">
-        <Kpi cap="Real visitors" value={d ? fmt(k?.visitors) : "–"} range1={range} delta={range > 1 && d ? change(k?.visitors, d.prev.visitors) : null} />
-        <Kpi cap="Played a game" value={d ? fmt(k?.players) : "–"} sub={d ? `${pct(k?.players, k?.visitors)}% of visitors` : undefined} />
-        <Kpi phone={false} cap="Games played" value={d ? fmt(k?.rounds) : "–"} sub={d && n0(k?.players) ? `${(n0(k?.rounds) / n0(k?.players)).toFixed(1)} per player` : undefined} />
-        <Kpi cap="Time playing" value={d ? dur(k?.active) : "–"} sub="per player, per visit" />
+        <Kpi cap="Real visitors" value={d ? fmt(k?.visitors) : "–"} range1={range} delta={cmp ? change(k?.visitors, cmp.prev.visitors) : null} was={cmp ? fmt(cmp.prev.visitors) : undefined} />
+        <Kpi
+          cap="Played a game"
+          value={d ? fmt(k?.players) : "–"}
+          sub={d ? `${pct(k?.players, k?.visitors)}% of visitors` : undefined}
+          range1={range}
+          delta={cmp ? change(k?.players, cmp.prev.players) : null}
+          was={cmp ? fmt(cmp.prev.players) : undefined}
+        />
+        <Kpi
+          phone={false}
+          cap="Games played"
+          value={d ? fmt(k?.rounds) : "–"}
+          sub={d && n0(k?.players) ? `${(n0(k?.rounds) / n0(k?.players)).toFixed(1)} per player` : undefined}
+          range1={range}
+          delta={cmp && cmp.prev.rounds != null ? change(k?.rounds, cmp.prev.rounds) : null}
+          was={cmp && cmp.prev.rounds != null ? fmt(cmp.prev.rounds) : undefined}
+        />
+        <Kpi
+          cap="Time playing"
+          value={d ? dur(k?.active) : "–"}
+          sub="per player, per visit"
+          range1={range}
+          delta={cmp && cmp.prev.active != null ? change(k?.active, cmp.prev.active) : null}
+          was={cmp && cmp.prev.active != null ? dur(cmp.prev.active) : undefined}
+        />
         <Kpi
           cap="Came back in 7 days"
           value={d && n0(d.came.cohort) ? `${pct(d.came.back, d.came.cohort)}%` : "–"}
@@ -264,20 +335,38 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
                   <i style={{ background: "var(--splash)" }} />
                   Played
                 </span>
+                {showBefore && (
+                  <span>
+                    <i className={s.dashKey} />
+                    Played, period before
+                  </span>
+                )}
+                {range > 1 && (
+                  <label className={s.compareBox}>
+                    <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
+                    Compare with the period before
+                  </label>
+                )}
               </div>
             </div>
             {days.length ? (
               <>
                 <div className={s.chart} style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
-                  {days.map((x) => (
+                  {days.map((x, i) => (
                     <div key={x.d} className={s.day} tabIndex={0}>
                       <span style={{ height: `${(x.visitors / max) * 100}%`, background: "var(--a-vis)" }} />
                       <span style={{ height: `${(x.players / max) * 100}%`, background: "var(--splash)" }} />
                       <span className={s.tip}>
                         {x.d.slice(5)}: {x.visitors} visitors · {x.players} played
+                        {showBefore && before[i] ? ` · ${before[i].players} played on ${before[i].d.slice(5)}` : ""}
                       </span>
                     </div>
                   ))}
+                  {showBefore && (
+                    <svg className={s.beforeLine} viewBox={`0 0 ${days.length} 100`} preserveAspectRatio="none" aria-hidden="true">
+                      <polyline points={before.map((x, i) => `${i + 0.5},${100 - (x.players / max) * 100}`).join(" ")} />
+                    </svg>
+                  )}
                 </div>
                 <div className={s.days} style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
                   {days.map((x, i) => (
@@ -448,6 +537,8 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   useEffect(load, [load]);
 
   const shares = useMemo(() => Object.fromEntries((d?.shareTop ?? []).map((x) => [x.game, x.n])), [d]);
+  // rounds played in the period before, for the small change under PLAYED (not for "Today": a part day)
+  const prevStarted = useMemo(() => new Map(range > 1 ? (d?.prevGames ?? []).map((x) => [x.game, x.started]) : []), [d, range]);
   const rows = useMemo(() => {
     const byId = new Map((d?.games ?? []).map((g) => [g.game, g]));
     const list = games
@@ -528,7 +619,10 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                       </span>
                     </td>
                     <td className={s.muted}>{fmt(x.r?.opened)}</td>
-                    <td>{fmt(x.r?.started)}</td>
+                    <td>
+                      {fmt(x.r?.started)}
+                      <Change now={x.r?.started} before={prevStarted.get(x.id)} />
+                    </td>
                     <td className={s.muted}>{fmt(x.r?.finished)}</td>
                     <td className={x.quitPct >= 50 ? s.hot : x.quitPct >= 35 ? s.mid : s.muted}>{x.r?.started ? `${x.quitPct}%` : "–"}</td>
                     <td className={s.muted}>{x.r?.started ? dur(x.r.active) : "–"}</td>

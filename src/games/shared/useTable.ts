@@ -338,13 +338,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         // a table for one (Escape Room solo) invites nobody
         const alone = path === "new" && soloTable(game, true, options);
         // a table a start card made ready on its own (PairStart) counts as an invite only once it's sent (`noteInvite`)
-        if (!alone && !ready) visitAct(path === "match" ? "quick" : "invite", game, r.code);
+        // a posted open challenge says so ("post"), so Admin › Online tables can tell it from a friend's invite
+        const post = path === "new" && !alone ? takePostWish(game) : null;
+        if (!alone && !ready) visitAct(path === "match" ? "quick" : "invite", game, r.code, post ? "post" : "");
         noteGaveUp();
         trail.current = { code: r.code, made: path === "new" && !alone && !ready ? Date.now() : 0, joining: false, sat: true, seen: 0, opened: false };
         connect(r.code);
         if (path === "new" && !alone) {
           // Friends › Post a challenge: this table goes on the open challenges list; a friend row's Challenge: they get a pop-up
-          const post = takePostWish(game);
           if (post)
             void postChallenge(r.code, post.scope)
               .then((x) => x.until && setPosted({ until: x.until, scope: post.scope }))
