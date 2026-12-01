@@ -147,14 +147,16 @@ export async function healthOverview(db: D1Database, status: string) {
     readSwitches(db),
     db.prepare("SELECT COUNT(*) AS n FROM site_errors WHERE status = 'open' AND first_at >= ?").bind(t - 86400).first<{ n: number }>(),
     db
-      .prepare("SELECT key, value FROM settings WHERE key IN ('push_last', 'indexnow_last', 'pages_clean', 'cron_errors')")
+      .prepare("SELECT key, value FROM settings WHERE key IN ('push_last', 'indexnow_last', 'pages_clean', 'cron_errors', 'agents_marked', 'indexing')")
       .all<{ key: string; value: string }>()
       .catch(() => ({ results: [] as { key: string; value: string }[] })),
   ]);
   const crons: Record<string, unknown> = {};
   for (const r of cron.results ?? []) {
     try {
-      crons[r.key] = JSON.parse(r.value);
+      const v = JSON.parse(r.value);
+      // the index plan's state is big and holds the notify address: Health only needs today's check
+      crons[r.key] = r.key === "indexing" ? { checked: v?.checked ?? null } : v;
     } catch {
       /* a value that isn't JSON is left out */
     }

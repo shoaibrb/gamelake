@@ -4132,6 +4132,10 @@ there, by game with the last two-browser test. A posted challenge's invite act c
 "Left mid-round" and fillers aren't recorded: shown as "—" / named in the note. Overview's KPIs show ▲/▼ against the period before
 with the old number (`Kpi was`), the per-day chart has "Compare with the period before" (dashed line = played, `prevDays`), and the
 Games list shows a change under PLAYED (`prevGames`, only with 10+ rounds before). Invites by game stays on Players and returns too.
+Day to day group (1 Dec 2026): Inbox and Notifications already had everything the prototype shows (checked). Health gained an
+Advice column (the first sentence of `assess`; the whole advice stays in the row's details), a 1 hour / 24 hours choice for
+detailed logging, and Scheduled jobs as one row a job with ✓/✗: reminders (`push_last`), IndexNow, the index watcher (only
+`indexing.checked` is sent), old deployments cleanup (`pages_clean`), AI agent marking (`agents_marked`).
 `/admin` is served only to owners and staff. It is its own full-screen app (no SiteShell), built to Shoaib's approved design
 canvas "GameLake admin redesign" (17 Nov 2026): sidebar groups Insights / Live / Community / Partners / Settings, the period switch in the
 section header, a phone tab bar (Overview, Games, Health, More). Shoaib approves mockups as they are: build exactly what was approved,

@@ -1545,3 +1545,52 @@
 .chgDown {
   color: var(--a-dn);
 }
+/* Health: advice column and one row per scheduled job (1 Dec 2026, approved admin prototype) */
+.errTable tbody td.adviceCell {
+  min-width: 200px;
+  max-width: 280px;
+  white-space: normal;
+  color: var(--a-ink2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.errTable .adviceCell b {
+  color: var(--a-muted);
+  font-weight: 600;
+}
+.errTable .adviceCheck b {
+  color: var(--a-warn);
+}
+.jobRow {
+  padding: 9px 0;
+  border-top: 1px solid var(--a-line);
+  font-size: 13px;
+}
+.jobRow:first-of-type {
+  margin-top: 8px;
+}
+.jobHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.jobHead b {
+  font-weight: 600;
+  color: var(--a-ink);
+}
+.jobHead span {
+  font-family: var(--a-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.jobLine {
+  margin-top: 2px;
+  color: var(--a-muted);
+  line-height: 1.45;
+}
+.jobOk {
+  color: var(--a-up);
+}
+.jobBad {
+  color: var(--a-dn);
+}

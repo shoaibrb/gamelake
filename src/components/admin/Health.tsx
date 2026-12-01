@@ -5,7 +5,7 @@
  * detailed logging for one game, the switch to take a game off for repairs, and what to do when something breaks.
  * Data from server/health.ts (perm "health").
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
 import { games } from "@/lib/games";
 import { GAME_TAGS, TAG_LABELS, tagOf, type GameTag, type TagSetting } from "@/lib/gameTags";
@@ -34,7 +34,9 @@ type Crons = {
     no?: number;
     why?: string;
   };
-  pages_clean?: { at?: number };
+  pages_clean?: { at?: number; total?: number; deleted?: number; left?: number; error?: string };
+  agents_marked?: { at?: number; last?: number; total?: number };
+  indexing?: { checked?: { day: string; ok: boolean; why: string } | null };
   cron_errors?: Record<string, CronErr>;
 };
 type Status = "open" | "ignored" | "fixed";
@@ -64,6 +66,11 @@ const whereOf = (e: SiteError) => {
   return (e.src || e.page || "").replace(/^https?:\/\/[^/]+/, "").replace(/:\d+(:\d+)?$/, "");
 };
 
+/** The advice's first sentence, for the table (the whole of it is in the row's details). */
+const firstLine = (why: string) => {
+  const m = /^(.+?[.:])(\s|$)/.exec(why);
+  return m ? m[1].replace(/[.:]$/, "") : why;
+};
 export type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore"; why: string };
 const SEV_ORDER = { high: 0, medium: 1, low: 2 };
 const INJECTED = /^\/[^:.?]*(?:\?[^:]*)?:(?:[2-9]|\d{2,}):\d+$/;
@@ -137,6 +144,7 @@ export function HealthPanel() {
   const [failed, setFailed] = useState(false);
   const [openSig, setOpenSig] = useState<string | null>(null);
   const [dbgGame, setDbgGame] = useState("*");
+  const [dbgMins, setDbgMins] = useState(60);
   const [busy, setBusy] = useState(false);
   const [tables, setTables] = useState<boolean | null>(null);
   const [site, setSite] = useState<boolean | null>(null);
@@ -230,7 +238,8 @@ export function HealthPanel() {
                 <th scope="col" style={{ textAlign: "left" }}>GAME</th>
                 <th scope="col" style={{ textAlign: "left" }}>WHERE</th>
                 <th scope="col">TIMES</th>
-                <th scope="col" style={{ paddingRight: 20 }}>LAST SEEN</th>
+                <th scope="col">LAST SEEN</th>
+                <th scope="col" style={{ textAlign: "left", paddingRight: 20 }}>ADVICE</th>
               </tr>
             </thead>
             <tbody>
@@ -251,14 +260,14 @@ export function HealthPanel() {
               ))}
               {data && !data.errors.length && (
                 <tr>
-                  <td colSpan={5} className={s.empty}>
+                  <td colSpan={6} className={s.empty}>
                     {status === "open" ? "No errors. All quiet." : status === "ignored" ? "Nothing ignored." : "Nothing marked fixed."}
                   </td>
                 </tr>
               )}
               {!data && !failed && (
                 <tr>
-                  <td colSpan={5} className={s.empty}>
+                  <td colSpan={6} className={s.empty}>
                     Loading…
                   </td>
                 </tr>
@@ -303,8 +312,15 @@ export function HealthPanel() {
                     ))}
                   </select>
                 </label>
-                <button type="button" className={s.teal} disabled={busy} onClick={() => post("health/debug", { game: dbgGame, minutes: 60 })}>
-                  Detailed for 1 hour
+                <label className={s.logPick}>
+                  <span>For</span>
+                  <select value={dbgMins} onChange={(e) => setDbgMins(Number(e.target.value))}>
+                    <option value={60}>1 hour</option>
+                    <option value={24 * 60}>24 hours</option>
+                  </select>
+                </label>
+                <button type="button" className={s.teal} disabled={busy} onClick={() => post("health/debug", { game: dbgGame, minutes: dbgMins })}>
+                  Turn on
                 </button>
               </>
             )}
@@ -380,13 +396,14 @@ function ErrorRow({
           {devicesOf(e)}
         </td>
         <td className={s.hot}>{e.n}</td>
-        <td className={s.ink2} style={{ paddingRight: 20 }}>
-          {ago(e.last_at)}
+        <td className={s.ink2}>{ago(e.last_at)}</td>
+        <td className={`${s.adviceCell} ${v.act === "check" ? s.adviceCheck : ""}`} style={{ textAlign: "left", paddingRight: 20 }} title={v.why}>
+          <b>{v.act === "check" ? "Check:" : "Ignore:"}</b> {firstLine(v.why)}
         </td>
       </tr>
       {open && (
         <tr className={s.detailRow}>
-          <td colSpan={5}>
+          <td colSpan={6}>
             <p className={`${s.verdict} ${v.act === "check" ? s.verdictCheck : ""}`}>
               <b>{v.act === "check" ? "Check" : "Safe to ignore"}</b> · {v.why}
             </p>
@@ -430,38 +447,78 @@ function CronCard({ crons }: { crons?: Crons }) {
   const until = (t: number) => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const ix = crons.indexnow_last;
   const errs = Object.entries(crons.cron_errors ?? {}).filter(([, e]) => Date.now() / 1000 - e.at < 7 * 86400);
+  const pc = crons.pages_clean;
+  const ag = crons.agents_marked;
+  const chk = crons.indexing?.checked;
+  const ixLine = ix?.error
+    ? `Failed (${ix.error}).`
+    : ix?.waiting
+      ? `Refused${ix.no && ix.no > 1 ? ` ${ix.no} times in a row` : ""}, nothing sent. ${ix.left ?? 0} pages wait; next try ${until(ix.waiting)}.`
+      : ix?.same
+        ? "No new pages to send."
+        : ix
+          ? `${ix.submitted ?? 0} pages sent${ix.left ? `, ${ix.left} still to send` : ", nothing left"}.`
+          : "Never ran.";
+  // one row a job: what it is, when it last ran (✓ fine, ✗ failed or refused), what it did
+  const jobs: { n: string; at?: number; bad: boolean; line: ReactNode }[] = [
+    {
+      n: "Daily puzzle reminders",
+      at: crons.push_last?.at,
+      bad: !!crons.push_last?.failed && !crons.push_last?.sent,
+      line: crons.push_last ? `Last run sent ${crons.push_last.sent ?? 0} pushes, ${crons.push_last.failed ?? 0} failed.` : "Never ran.",
+    },
+    {
+      n: "IndexNow",
+      at: ix?.at,
+      bad: !!(ix?.error || ix?.waiting),
+      line: (
+        <>
+          {ixLine} Last accepted: {ix?.ok ? `${ix.ok.n} pages ${ago(ix.ok.at)} (${ix.ok.via})` : "none since 25 Nov 2026"}. Accepted in total: {ix?.total ?? 0} pages.
+          {ix?.why && ix.waiting ? ` Search engine said: ${ix.why}` : ""}
+        </>
+      ),
+    },
+    {
+      n: "Index watcher",
+      at: chk ? Date.parse(`${chk.day}T12:00:00Z`) / 1000 : undefined,
+      bad: false,
+      line: chk ? (chk.ok ? `The next step is due: ${chk.why}` : `Not due yet: ${chk.why}`) : "Hasn't checked yet.",
+    },
+    {
+      n: "Old deployments cleanup",
+      at: pc?.at,
+      bad: !!pc?.error,
+      line: pc?.error
+        ? `Failed: ${pc.error}`
+        : pc
+          ? `${pc.deleted ?? 0} deleted last run${pc.left ? ", more to go" : ", the newest 20 kept"}.`
+          : "Never ran (needs the PAGES_TOKEN secret).",
+    },
+    {
+      n: "AI agent marking",
+      at: ag?.at,
+      bad: false,
+      line: ag ? `${ag.last ?? 0} browsers marked last run, ${ag.total ?? 0} in total.` : "Never ran.",
+    },
+  ];
   return (
     <section className={s.card} style={{ minWidth: 0, overflowWrap: "anywhere" }} aria-label="Scheduled jobs">
       <h2>Scheduled jobs</h2>
-      <p>
-        Reminders: {ago(crons.push_last?.at)}
-        {crons.push_last ? ` (${crons.push_last.sent ?? 0} sent, ${crons.push_last.failed ?? 0} failed)` : ""}
-      </p>
-      <div>
-        <p style={{ margin: 0 }}>
-          IndexNow, last run {ago(ix?.at)}:{" "}
-          {ix?.error
-            ? `failed (${ix.error})`
-            : ix?.waiting
-              ? `refused${ix.no && ix.no > 1 ? ` ${ix.no} times in a row` : ""}, nothing sent. ${ix.left ?? 0} pages wait; next try ${until(ix.waiting)}.`
-              : ix?.same
-                ? "no new pages to send."
-                : ix
-                  ? `${ix.submitted ?? 0} pages sent${ix.left ? `, ${ix.left} still to send` : ", nothing left"}.`
-                  : "never ran."}
-        </p>
-        <ul style={{ margin: "6px 0 0", paddingLeft: 18, color: "var(--ink-muted)", fontSize: 13 }}>
-          <li>
-            Last pages accepted:{" "}
-            {ix?.ok ? `${ix.ok.n} pages ${ago(ix.ok.at)} (${ix.ok.via})` : "none recorded since 25 Nov 2026"}
-          </li>
-          <li>Accepted in total: {ix?.total ?? 0} pages</li>
-          {ix?.why && ix.waiting ? <li>Search engine said: {ix.why}</li> : null}
-        </ul>
-        <BrowserIndexNow refused={!!ix?.waiting} />
-      </div>
+      {jobs.map((j) => (
+        <div key={j.n} className={s.jobRow}>
+          <div className={s.jobHead}>
+            <b>{j.n}</b>
+            <span className={!j.at ? s.ink2 : j.bad ? s.jobBad : s.jobOk}>
+              {j.n === "Index watcher" && j.at ? (chk?.day === new Date().toISOString().slice(0, 10) ? "today" : chk?.day) : ago(j.at)}
+              {j.at ? (j.bad ? " ✗" : " ✓") : ""}
+            </span>
+          </div>
+          <div className={s.jobLine}>{j.line}</div>
+          {j.n === "IndexNow" && <BrowserIndexNow refused={!!ix?.waiting} />}
+        </div>
+      ))}
       {errs.length > 0 && (
-        <p>
+        <p className={s.jobBad}>
           Failures this week:{" "}
           {errs.map(([k, e]) => `${k} ${ago(e.at)}: ${e.error}`).join("; ")}
         </p>
