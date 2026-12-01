@@ -4148,6 +4148,10 @@ a time (Newer / Older); phones show who, last seen and status. Scores is a table
 it is at least twice the next player's best, half on a time board; one query per board on the page, ≤ 30; a hint, never acted on).
 Player reports is a table (kind, game + page, language, text + who/email/device/assignee, status select with Start / Mark done / Assign to
 me, the internal note edited in its cell, delete); search also matches the game's name. The account page already matched its board.
+Site and search (2 Dec 2026, board P-Site): Search indexing puts the visits chart and "When the next step is due" side by side
+(`.duo` in seo.module.css, stacked under 1100 px; each rule's detail under it), the held steps are table rows with a status tag
+(Released / Next to come back / Held), Permanent changes and Reminders sit side by side, and a period with no Google visits says so
+instead of an empty chart. Home spotlight, Authors and Publish dates already matched their own approved boards (unchanged).
 Trace fixes (1 Dec 2026, after comparing the live admin with the boards): panels are white (`--a-card`) with 10 px corners everywhere
 (they were the grey raised colour, 16 px); the Overview's KPIs are one strip with dividers; Overview has "Needs you" (new errors,
 moderation, unread mail, index step due: the sidebar's badge counts, passed in from AdminPortal) and a "Top games" table (rounds,

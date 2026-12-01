@@ -26,6 +26,7 @@ const errText = (e: unknown) => (e instanceof ApiError && ERR[e.code]) || "Could
 /** Google visits a day as bars, the baseline as a dashed line. */
 function Chart({ series, baseline }: { series: { day: string; n: number }[]; baseline: number }) {
   if (!series.length) return null;
+  if (!baseline && series.every((p) => !p.n)) return <p className={x.noData}>No Google search visits counted from {series[0].day} to {series.at(-1)!.day}.</p>;
   const W = 720;
   const H = 160;
   const max = Math.max(baseline, ...series.map((p) => p.n), 1);
@@ -71,9 +72,12 @@ function StepRow({ step, n, done, next, at, by, busy, onRelease, onUndo }: { ste
         <div>
           <p className={x.stepName}>{step.label}</p>
           <p className={x.stepInfo}>
-            {step.paths.length} pages · {done ? `released ${at ? when(at) : ""}${by ? ` by ${by}` : ""}` : next ? "next to come back" : "held"}
+            {step.paths.length} pages{done ? ` · released ${at ? when(at) : ""}${by ? ` by ${by}` : ""}` : ""}
           </p>
         </div>
+        <span className={x.stTag} data-st={done ? "done" : next ? "next" : "held"}>
+          {done ? "Released" : next ? "Next to come back" : "Held"}
+        </span>
         <div className={x.stepBtns}>
           <button type="button" className={s.btnGhost} onClick={() => setOpen((v) => !v)} aria-expanded={open}>
             {open ? "Hide pages" : "Show pages"}
@@ -178,41 +182,47 @@ export function IndexingPanel() {
         {err && <p className={x.err}>{err}</p>}
       </section>
 
-      <section className={s.card}>
-        <h2>Google search visits</h2>
-        <p className={s.muted}>From GameLake&apos;s own visit counts: people who came from Google search, bots and the team left out.</p>
-        <div className={x.kpis} style={{ marginTop: 12 }}>
-          <div className={x.kpi}>
-            <b>{check.last7}</b>
-            <span>a day, last 7 days</span>
+      <div className={x.duo}>
+        <section className={s.card}>
+          <h2>Google search visits</h2>
+          <p className={s.muted}>From GameLake&apos;s own visit counts: people who came from Google search, bots and the team left out.</p>
+          <div className={x.kpis} style={{ marginTop: 12 }}>
+            <div className={x.kpi}>
+              <b>{check.last7}</b>
+              <span>a day, last 7 days</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{check.prev7}</b>
+              <span>a day, the 7 before</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{check.baseline}</b>
+              <span>a day before the drop</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{Math.round(check.share * 100)}%</b>
+              <span>of the old level</span>
+            </div>
           </div>
-          <div className={x.kpi}>
-            <b>{check.prev7}</b>
-            <span>a day, the 7 before</span>
-          </div>
-          <div className={x.kpi}>
-            <b>{check.baseline}</b>
-            <span>a day before the drop</span>
-          </div>
-          <div className={x.kpi}>
-            <b>{Math.round(check.share * 100)}%</b>
-            <span>of the old level</span>
-          </div>
-        </div>
-        <Chart series={check.series} baseline={check.baseline} />
-        <h3>When the next step is due</h3>
-        <ul className={x.checks}>
-          {check.checks.map((c) => (
-            <li key={c.label}>
-              <span className={c.ok ? x.ok : x.no} aria-label={c.ok ? "yes" : "not yet"}>
-                {c.ok ? "✓" : "✗"}
-              </span>
-              <span>{c.label}</span>
-              <span>{c.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <Chart series={check.series} baseline={check.baseline} />
+        </section>
+
+        <section className={s.card}>
+          <h2>When the next step is due</h2>
+          <p className={s.muted}>Every line needs a ✓ before the next step comes back by itself.</p>
+          <ul className={x.checks}>
+            {check.checks.map((c) => (
+              <li key={c.label}>
+                <span className={c.ok ? x.ok : x.no} aria-label={c.ok ? "yes" : "not yet"}>
+                  {c.ok ? "✓" : "✗"}
+                </span>
+                <span>{c.label}</span>
+                <span>{c.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section className={s.card}>
         <h2>Pages held back</h2>
@@ -238,83 +248,85 @@ export function IndexingPanel() {
         </ol>
       </section>
 
-      <section className={s.card}>
-        <h2>Permanent changes</h2>
-        <p className={s.muted}>These don&apos;t come back: they were decided once and stay.</p>
-        <div className={x.kpis} style={{ marginTop: 12 }}>
-          <div className={x.kpi}>
-            <b>{plan.merged.length}</b>
-            <span>guides merged (301 to a stronger page of the same game)</span>
+      <div className={x.duo}>
+        <section className={s.card}>
+          <h2>Permanent changes</h2>
+          <p className={s.muted}>These don&apos;t come back: they were decided once and stay.</p>
+          <div className={x.kpis} style={{ marginTop: 12 }}>
+            <div className={x.kpi}>
+              <b>{plan.merged.length}</b>
+              <span>guides merged (301 to a stronger page of the same game)</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{plan.noindex.offtopic ?? 0}</b>
+              <span>off-topic guides kept out of search (couples, party, geography)</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{plan.noindex.utility ?? 0}</b>
+              <span>translated About, Privacy, Terms and Developers pages</span>
+            </div>
+            <div className={x.kpi}>
+              <b>{permanent + plan.merged.length}</b>
+              <span>in all</span>
+            </div>
           </div>
-          <div className={x.kpi}>
-            <b>{plan.noindex.offtopic ?? 0}</b>
-            <span>off-topic guides kept out of search (couples, party, geography)</span>
+          <div className={x.actions} style={{ marginTop: 12 }}>
+            <button type="button" className={s.btnGhost} onClick={() => setShowMerged((v) => !v)} aria-expanded={showMerged}>
+              {showMerged ? "Hide merged guides" : "Show merged guides"}
+            </button>
           </div>
-          <div className={x.kpi}>
-            <b>{plan.noindex.utility ?? 0}</b>
-            <span>translated About, Privacy, Terms and Developers pages</span>
-          </div>
-          <div className={x.kpi}>
-            <b>{permanent + plan.merged.length}</b>
-            <span>in all</span>
-          </div>
-        </div>
-        <div className={x.actions} style={{ marginTop: 12 }}>
-          <button type="button" className={s.btnGhost} onClick={() => setShowMerged((v) => !v)} aria-expanded={showMerged}>
-            {showMerged ? "Hide merged guides" : "Show merged guides"}
-          </button>
-        </div>
-        {showMerged && (
-          <ul className={x.paths} style={{ paddingLeft: 0, marginTop: 12 }}>
-            {plan.merged.map((m) => (
-              <li key={m.from}>
-                <a href={m.to} target="_blank" rel="noopener">
-                  {m.from} → {m.to}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          {showMerged && (
+            <ul className={x.paths} style={{ paddingLeft: 0, marginTop: 12 }}>
+              {plan.merged.map((m) => (
+                <li key={m.from}>
+                  <a href={m.to} target="_blank" rel="noopener">
+                    {m.from} → {m.to}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <section className={s.card}>
-        <h2>Reminders and rebuilds</h2>
-        <form
-          className={x.inline}
-          onSubmit={(e) => {
-            e.preventDefault();
-            act("admin/indexing/notify", { email }, "Saved. Reminders go there from now on.", "PUT");
-          }}
-        >
-          <label className={x.field}>
-            Email the reminder to
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={120} />
-            <small>Sent from hello@gamelake.com when the next step is due, and again a week later if it&apos;s still waiting.</small>
-          </label>
-          <button type="submit" className={s.btnGhost} disabled={busy || email === state.notify}>
-            Save
-          </button>
-        </form>
-        <p className={s.muted} style={{ marginTop: 16 }}>
-          Last daily check: {state.checked ? `${state.checked.day}: ${state.checked.why}` : "not run yet today (runs every few minutes until it has)"}.
-        </p>
-        <p className={s.muted}>
-          Site rebuild:{" "}
-          {!rebuild
-            ? "none asked for yet."
-            : rebuild.error === "no_token"
-              ? "waiting: the tables Worker has no PAGES_TOKEN secret, so start a deploy by hand (Cloudflare › Pages › gamelake › Deployments) or push any commit."
-              : rebuild.error
-                ? `failed (${rebuild.error}). Start a deploy by hand or push any commit.`
-                : rebuild.started
-                  ? `started ${when(rebuild.started)} (${rebuild.why}). It takes about 5 minutes.`
-                  : `asked for ${when(rebuild.wanted)} (${rebuild.why}); it starts within 15 minutes.`}
-        </p>
-        <p className={x.note} style={{ marginTop: 12 }}>
-          The plan itself (which pages, in which order, and the rules above) lives in the code: src/data/indexing/plan.json. Released steps are kept here, and
-          every build reads them.
-        </p>
-      </section>
+        <section className={s.card}>
+          <h2>Reminders and rebuilds</h2>
+          <form
+            className={x.inline}
+            onSubmit={(e) => {
+              e.preventDefault();
+              act("admin/indexing/notify", { email }, "Saved. Reminders go there from now on.", "PUT");
+            }}
+          >
+            <label className={x.field}>
+              Email the reminder to
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={120} />
+              <small>Sent from hello@gamelake.com when the next step is due, and again a week later if it&apos;s still waiting.</small>
+            </label>
+            <button type="submit" className={s.btnGhost} disabled={busy || email === state.notify}>
+              Save
+            </button>
+          </form>
+          <p className={s.muted} style={{ marginTop: 16 }}>
+            Last daily check: {state.checked ? `${state.checked.day}: ${state.checked.why}` : "not run yet today (runs every few minutes until it has)"}.
+          </p>
+          <p className={s.muted}>
+            Site rebuild:{" "}
+            {!rebuild
+              ? "none asked for yet."
+              : rebuild.error === "no_token"
+                ? "waiting: the tables Worker has no PAGES_TOKEN secret, so start a deploy by hand (Cloudflare › Pages › gamelake › Deployments) or push any commit."
+                : rebuild.error
+                  ? `failed (${rebuild.error}). Start a deploy by hand or push any commit.`
+                  : rebuild.started
+                    ? `started ${when(rebuild.started)} (${rebuild.why}). It takes about 5 minutes.`
+                    : `asked for ${when(rebuild.wanted)} (${rebuild.why}); it starts within 15 minutes.`}
+          </p>
+          <p className={x.note} style={{ marginTop: 12 }}>
+            The plan itself (which pages, in which order, and the rules above) lives in the code: src/data/indexing/plan.json. Released steps are kept here, and
+            every build reads them.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

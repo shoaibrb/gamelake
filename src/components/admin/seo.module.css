@@ -46,11 +46,20 @@
 .no { color: var(--a-dn); font-weight: 800; }
 
 /* ---- steps ---- */
-.steps { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.step { border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-side); }
-.step[data-next] { border-color: var(--a-acc); }
-.stepHead { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; }
-@media (max-width: 640px) { .stepHead { grid-template-columns: 34px minmax(0, 1fr); } .stepHead > :last-child { grid-column: 1 / -1; } }
+/* the held steps as table rows (approved board, 2 Dec 2026): number, what comes back, status, buttons */
+.steps { display: grid; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.step { border-bottom: 1px solid var(--a-line); }
+.step[data-next] { background: var(--a-accsoft); }
+.stepHead { display: grid; grid-template-columns: 34px minmax(0, 1fr) 150px auto; gap: 12px; align-items: center; padding: 10px 8px; }
+@media (max-width: 640px) { .stepHead { grid-template-columns: 34px minmax(0, 1fr) auto; } .stepHead > :last-child { grid-column: 1 / -1; } }
+.stTag { justify-self: start; padding: 2px 8px; border-radius: 9999px; background: var(--a-raised); color: var(--a-ink2); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.stTag[data-st="done"] { background: var(--a-accsoft); color: var(--a-acctext); }
+.stTag[data-st="next"] { background: var(--a-warnbg); color: var(--a-warnfg); }
+/* two cards side by side on wide screens (visits | the rules; permanent changes | reminders) */
+.duo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.duo .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.noData { margin: 16px 0 0; padding: 28px 16px; border: 1px dashed var(--a-line); border-radius: 10px; color: var(--ink-muted); font-size: 14px; text-align: center; }
 .num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--a-card); color: var(--a-ink); font: 800 14px var(--font-sans); }
 .step[data-done] .num { background: var(--a-up); color: var(--a-accink); }
 .step[data-next] .num { background: var(--a-acc); color: var(--a-accink); }
@@ -81,3 +90,7 @@
 .inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
 .inline .field { flex: 1 1 260px; }
 .note { margin: 0; padding: 12px 14px; border-left: 3px solid var(--a-teal); border-radius: 0 10px 10px 0; background: var(--a-side); color: var(--a-ink2); font-size: 14px; line-height: 1.5; }
+/* in the narrow card beside the chart, each rule's detail sits under it */
+.duo .checks li { grid-template-columns: 24px minmax(0, 1fr); padding: 8px 12px; row-gap: 2px; }
+.duo .checks li > span:first-child { grid-row: 1 / span 2; align-self: start; padding-top: 2px; }
+.duo .checks li > span:last-child { grid-column: 2; text-align: left; }
