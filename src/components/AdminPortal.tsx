@@ -19,6 +19,7 @@ import { ModerationPanel } from "./admin/Moderation";
 import { NoticesPanel } from "./admin/Notices";
 import { IndexingPanel } from "./admin/Indexing";
 import { AuthorsPanel } from "./admin/Authors";
+import { GuideDatesPanel } from "./admin/GuideDates";
 import { MailPanel } from "./admin/Mail";
 import { HomePanel } from "./admin/Home";
 import { SupportPanel } from "./admin/Support";
@@ -44,17 +45,17 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "pages" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors";
+type Tab = "overview" | "games" | "pages" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors" | "dates";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo" };
-const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "home", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo", dates: "seo" };
+const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "dates", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "pages", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["notices", "moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "support", "ads", "developers"] },
-  { group: "Search", tabs: ["indexing", "authors"] },
+  { group: "Search", tabs: ["indexing", "authors", "dates"] },
   { group: "Settings", tabs: ["home", "team"] },
 ];
 /** Phones: these sit in the tab bar; everything else is under More. */
@@ -79,6 +80,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   team: ["Team", "Who can use this portal, and what each person may do."],
   indexing: ["Search indexing", "Pages held out of Google after the November 2026 core update, and when each step comes back. The site checks every day and emails you when it's time."],
   authors: ["Authors", "The people on your guides' bylines. Changes go live about 20 minutes after you save."],
+  dates: ["Publish dates", "When each guide says it was published and last updated. Changes go live about 20 minutes after you save."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
 const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], pages: [1, 7, 30, 90], people: [7, 30, 90] };
@@ -105,7 +107,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   support: ["Supporters", "The supporter program's switches and its numbers (connecting Patreon is for owners)"],
   export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
   accounts: ["Account tools", "Make one-time password links, edit scores, give XP, badges and rewards. Off unless ticked"],
-  seo: ["Search", "Search indexing (release held pages) and guide authors"],
+  seo: ["Search", "Search indexing (release held pages), guide authors and guide dates"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -367,6 +369,7 @@ export function AdminPortal() {
         {tab === "notices" && <NoticesPanel />}
         {tab === "indexing" && <IndexingPanel />}
         {tab === "authors" && <AuthorsPanel />}
+        {tab === "dates" && <GuideDatesPanel />}
         {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}

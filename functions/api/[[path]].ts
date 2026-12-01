@@ -34,6 +34,7 @@ import { cleanFeatured, parseFeatured } from "../../src/lib/featuredSettings";
 import type { FeaturedSetting } from "../../src/lib/featured";
 import { indexingRoutes, releasedForBuild } from "../../server/indexWatch";
 import { authorRoutes, photoKey, readAuthors } from "../../server/authors";
+import { guideDateRoutes, readGuideDates } from "../../server/guideDates";
 import { isAuthorId } from "../../src/lib/authorsData";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -1284,13 +1285,14 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (art && method === "GET") return await serveArt(db, art[1]);
 
     // What each build reads before it starts (scripts/indexing/pull.mjs): the index plan's released steps
-    // (Admin › Search indexing, server/indexWatch.ts) and the guide authors (Admin › Authors, server/authors.ts).
+    // (Admin › Search indexing, server/indexWatch.ts), the guide authors (Admin › Authors, server/authors.ts) and the guide
+    // dates (Admin › Publish dates, server/guideDates.ts).
     // Builds only, a few a day; nothing private in it.
     if (path === "sitedata" && method === "GET") {
       // kept 30 s per data centre (a build starts minutes after a change), so nobody can make it a database load
       const data = await edgeCached(ctx, "sitedata", 30, async () => {
-        const [indexing, authors] = await Promise.all([releasedForBuild(db), readAuthors(db)]);
-        return { indexing, authors };
+        const [indexing, authors, dates] = await Promise.all([releasedForBuild(db), readAuthors(db), readGuideDates(db)]);
+        return { indexing, authors, dates };
       });
       return json(data, 200, { "cache-control": "no-store" });
     }
@@ -1713,6 +1715,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   // ---- Search indexing (the index plan, server/indexWatch.ts) and guide authors (server/authors.ts): perm seo ----
   if (path === "indexing" || path.startsWith("indexing/")) return await indexingRoutes(db, path, method, req, me.username ?? me.id);
   if (path === "authors" || path.startsWith("authors/")) return await authorRoutes(db, path, method, req, me.username ?? me.id);
+  if (path === "guide-dates" || path.startsWith("guide-dates/")) return await guideDateRoutes(db, path, method, req, me.username ?? me.id);
 
   // ---- notifications: the bell on Me and the floating card (server/notices.ts) ----
   if (path === "notices" || path.startsWith("notices/")) return await noticeRoutes(db, path, method, req, me.username ?? me.id);

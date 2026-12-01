@@ -1,6 +1,7 @@
 // Before every build: what was decided in the admin since the last commit (src/lib/indexPlan.ts, src/content/authors.ts).
 // - index plan steps released in Admin › Search indexing → src/data/indexing/released.json
 // - authors and their guides from Admin › Authors → src/data/authors.json
+// - guide dates from Admin › Publish dates → src/data/guideDates.json
 // A live site older than this script (404, or the old API's 401) keeps the committed files. Any other failure on Cloudflare's build machine stops
 // the build: building with stale data could put released pages back to noindex or drop an author, and a failed build leaves
 // the live site as it was. Locally the committed files are used.
@@ -46,4 +47,8 @@ console.log(`sitedata: ${steps.length} index plan steps released`);
 if (data.authors && typeof data.authors === "object") {
   writeFileSync(new URL("../../src/data/authors.json", import.meta.url), JSON.stringify(data.authors, null, 1) + "\n");
   console.log(`sitedata: ${Object.keys(data.authors.people ?? {}).length} authors`);
+}
+if (data.dates && typeof data.dates === "object") {
+  writeFileSync(new URL("../../src/data/guideDates.json", import.meta.url), JSON.stringify(data.dates) + "\n");
+  console.log(`sitedata: dates of ${Object.keys(data.dates.pages ?? {}).length} guides set in the admin`);
 }

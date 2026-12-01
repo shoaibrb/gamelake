@@ -83,7 +83,8 @@ export function permFor(path: string): Perm | null {
   if (path === "wall" || path === "rows" || path === "featured") return "home";
   if (path === "support" || path.startsWith("support/")) return "support";
   if (path === "notices" || path.startsWith("notices/")) return "notices";
-  // Search indexing (the index plan) and guide authors
+  // Search indexing (the index plan), guide authors and guide dates
   if (path === "indexing" || path.startsWith("indexing/") || path === "authors" || path.startsWith("authors/")) return "seo";
+  if (path === "guide-dates" || path.startsWith("guide-dates/")) return "seo";
   return null;
 }

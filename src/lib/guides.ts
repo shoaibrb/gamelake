@@ -31,6 +31,8 @@ import { gamesSegment } from "@/lib/gameRoute";
 import { variants } from "./variants";
 import { locales, localePath, type Locale } from "./i18n";
 import { mergedInto } from "./indexPlan";
+import rawDates from "@/data/guideDates.json";
+import { cleanGuideDates, datesOn } from "./guideDates";
 
 /** Path segment for the guides in each language: /guides/, /es/guias/, /de/ratgeber/ … */
 export const guidesSegment: Record<Locale, string> = {
@@ -58,7 +60,8 @@ const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, t
 
 const englishOrder = new Map(articles.map((a, i) => [a.slug, i]));
 
-const byLocale: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
+/** Pages as their files have them, dates included (Admin › Publish dates compares against these). */
+const fromFiles: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
   locales.map((l) => [
     l,
     l === "en"
@@ -69,6 +72,21 @@ const byLocale: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
           .map((t) => ({ ...t, locale: l })),
   ]),
 ) as Record<Locale, LocalizedArticle[]>;
+
+/** Dates set in Admin › Publish dates (src/lib/guideDates.ts), laid over the files' dates page by page. */
+const guideDates = cleanGuideDates(rawDates);
+const byLocale: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
+  locales.map((l) => [l, fromFiles[l].map((a) => {
+    const own = guideDates.pages[a.source]?.[l];
+    return own ? { ...a, ...datesOn(a, own) } : a;
+  })]),
+) as Record<Locale, LocalizedArticle[]>;
+
+/** A page's dates as written in its guide file, before Admin › Publish dates: [published, updated]. */
+export function fileDates(source: string, locale: Locale): [string, string] | null {
+  const a = fromFiles[locale].find((x) => x.source === source);
+  return a ? [a.published, a.updated] : null;
+}
 
 /** Guides published in a language, in the English index order. */
 export function localizedArticles(locale: Locale): LocalizedArticle[] {

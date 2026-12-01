@@ -1205,6 +1205,20 @@ JSON-LD: `author`, `translator` and `contributor` (= playtesters: schema.org has
 page's reviewers) on its WebPage (`mainEntityOfPage`). Links show as icons
 (`src/components/ProfileIcons.tsx`: globe, LinkedIn, X, link) on author pages and in the admin; each icon link has an
 aria-label. /admin/guides.json lists each guide's translated languages (`l`).
+## Publish dates (1 Dec 2026)
+Admin › Publish dates (tab `dates`, perm `seo`, Search group; built to Shoaib's approved mockup https://claude.ai/artifact/VE4NMer8vLLEmDSaK1GPSf):
+every guide page's published and updated dates, one language at a time like Admin › Authors › Guides. A row's two date fields edit
+that page; picked guides change together in the side panel (Which date: Updated (default) / Published / Both; How: set one date,
+move by days, or spread evenly over a range in today's order; this language or every language of those guides; a preview with
+warnings). Saved in D1 `settings` key `guide_dates` (`server/guideDates.ts`; the save before is kept in `guide_dates_prev`, so
+"Undo last save" swaps them back), read by every build through /api/sitedata → `src/data/guideDates.json` (pull.mjs); `src/lib/guides.ts`
+lays them over the guide files' dates (`datesOn`, `fileDates`), so JSON-LD, the byline, og times and the sitemap's lastmod follow.
+Only pages whose dates differ from their file are stored. Rules (`src/lib/guideDates.ts`): no date after today (the server takes up
+to tomorrow in UTC), none before `FIRST_DAY`, an updated date is never before its published one; the panel warns about published dates
+before launch (`LAUNCH_DAY` 5 Nov 2026). Shoaib (1 Dec 2026): Updated moves forward when a guide really changes; Published stays the
+day the page first went up (Google compares dates with when it first saw a page). /admin/guides.json rows carry `b` = each page's
+file dates. Test: `/home/claude/tests/dates/play.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=tester`, login.py first).
+
 ## About page, and no Contribute page (27 Nov 2026)
 The About page (`about` in `src/content/legal/<locale>.ts`, 12 languages, rendered by `LegalView.tsx`) says what GameLake is: categories,
 online play, dailies, the 12 languages, fair play and Teach me, playing as a guest or offline, who runs it, and a one-line open-source
