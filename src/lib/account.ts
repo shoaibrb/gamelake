@@ -383,12 +383,62 @@ export async function checkResetLink(token: string) {
 }
 
 /** Sets a new password from a one-time link and signs this device in (every other device is signed out). */
-export async function resetPassword(token: string, password: string) {
-  const r = await api<{ token: string; user: AccountUser; profile: Partial<Profile> | null }>("reset", { method: "POST", body: { token, password } });
+export async function resetPassword(token: string, password: string, keep = false) {
+  const r = await api<{ token: string; user: AccountUser; profile: Partial<Profile> | null }>("reset", { method: "POST", body: { token, password, keep } });
   saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
   setAccount({ token: r.token, user: r.user });
   pushProfileSoon(0);
   void flushScores();
+}
+
+// ---- Sign in with Google / Discord, "Forgot password?", Me › Sign-in methods (server/auth.ts) ----
+export type Provider = "google" | "discord";
+export type Methods = {
+  username: string;
+  password: boolean;
+  email: string | null;
+  emailOk: boolean;
+  google: { email: string | null } | null;
+  discord: { email: string | null } | null;
+  nameAuto: boolean;
+};
+
+/** Leaves for Google/Discord. Sent with this device's guest session, so the guest's progress follows the account. */
+export async function authStart(provider: Provider, link = false) {
+  await ensureSession();
+  const back = location.pathname + location.search;
+  const r = await api<{ url: string }>("auth/start", { method: "POST", body: { provider, back, link } });
+  location.assign(r.url);
+}
+
+/** The page came back from Google/Discord with `#gl-auth=<code>`: trade it for a session. */
+export async function authFinish(code: string) {
+  const r = await api<{ token: string; fresh: boolean; user: AccountUser; profile: Partial<Profile> | null }>("auth/finish", {
+    method: "POST",
+    body: { code },
+    auth: false,
+  });
+  saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
+  setAccount({ token: r.token, user: r.user });
+  pushProfileSoon(0);
+  void flushScores();
+  return r;
+}
+
+export const forgotPassword = (email: string, locale: string) =>
+  api<{ ok: true }>("auth/forgot", { method: "POST", body: { email, locale }, auth: false });
+export const authMethods = () => api<Methods>("auth/methods");
+export const unlinkLogin = (provider: Provider) => api<Methods>("auth/unlink", { method: "POST", body: { provider } });
+export const addEmail = (email: string, locale: string) => api<{ ok: true }>("auth/email", { method: "POST", body: { email, locale } });
+export const setPassword = (password: string, old?: string) => api<Methods>("auth/password", { method: "POST", body: { password, old } });
+export async function usernameFree(u: string) {
+  return api<{ free: boolean; bad?: boolean }>(`auth/username/free?u=${encodeURIComponent(u)}`);
+}
+/** A new Google/Discord account picks its own player name once. */
+export async function pickUsername(username: string) {
+  const r = await api<{ user: AccountUser }>("auth/username", { method: "POST", body: { username } });
+  const acc = getAccount();
+  if (acc) setAccount({ ...acc, user: { ...acc.user, ...r.user } });
 }
 
 export async function logout() {

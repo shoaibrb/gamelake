@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, checkResetLink, resetPassword } from "@/lib/account";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
+import { authStrings } from "@/lib/authStrings";
+import a from "./auth.module.css";
 import r from "./resetPassword.module.css";
 
 type T = { title: string; forName: (n: string) => string; pw: string; again: string; save: string; short: string; mismatch: string; bad: string; done: string; play: string; checking: string; failed: string };
@@ -42,10 +44,15 @@ export function ResetPassword() {
   const [who, setWho] = useState<string | null>(null);
   const [state, setState] = useState<"checking" | "bad" | "form" | "done">("checking");
   const [pw, setPw] = useState("");
-  const [pw2, setPw2] = useState("");
+  const [show, setShow] = useState(false);
+  const [others, setOthers] = useState(true);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const t = STR[loc];
+  const au = authStrings[loc];
+  // a rough strength: length and how many kinds of characters
+  const kinds = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter((x) => x.test(pw)).length;
+  const strength = pw.length === 0 ? 0 : pw.length < 8 ? 1 : pw.length >= 12 && kinds >= 2 ? 4 : kinds >= 2 || pw.length >= 12 ? 3 : 2;
 
   useEffect(() => {
     setLoc(readerLocale());
@@ -68,11 +75,10 @@ export function ResetPassword() {
     e.preventDefault();
     if (!token || busy) return;
     if (pw.length < 8) return setErr(t.short);
-    if (pw !== pw2) return setErr(t.mismatch);
     setBusy(true);
     setErr("");
     try {
-      await resetPassword(token, pw);
+      await resetPassword(token, pw, !others);
       setState("done");
     } catch (x) {
       if (x instanceof ApiError && (x.code === "bad_link" || x.code === "not_found")) setState("bad");
@@ -103,15 +109,26 @@ export function ResetPassword() {
             {who && <p className={r.muted}>{t.forName(who)}</p>}
             <label>
               {t.pw}
-              <input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} minLength={8} maxLength={200} required />
+              <input type={show ? "text" : "password"} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} minLength={8} maxLength={200} required />
             </label>
-            <label>
-              {t.again}
-              <input type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} minLength={8} maxLength={200} required />
+            <div className={a.meter} data-s={strength} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            {strength > 0 && <span className={a.meterWord}>{au.strength[strength === 1 ? 0 : strength === 4 ? 2 : 1]}</span>}
+            <label className={a.tick}>
+              <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+              {au.showPassword}
+            </label>
+            <label className={a.tick}>
+              <input type="checkbox" checked={others} onChange={(e) => setOthers(e.target.checked)} />
+              {au.signOutOthers}
             </label>
             {err && <p className={r.err} role="alert">{err}</p>}
             <button type="submit" className={r.btn} disabled={busy}>
-              {t.save}
+              {au.saveAndPlay}
             </button>
           </form>
         )}

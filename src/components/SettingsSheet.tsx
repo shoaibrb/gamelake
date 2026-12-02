@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, deleteAccount, logout, rename, type AccountUser } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
@@ -12,7 +13,10 @@ import { NotifySwitch, PrivacySettings } from "./SocialSettings";
 import { SupporterSettings } from "./SupporterSettings";
 import { SavedGames } from "./OfflineLists";
 import { Sheet } from "./Sheet";
+import { authStrings } from "@/lib/authStrings";
 import m from "./me.module.css";
+
+const SignInMethods = dynamic(() => import("./auth/SignInMethods"), { ssr: false });
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -120,6 +124,13 @@ export function SettingsSheet({
       <SavedGames locale={locale} />
 
       {user?.claimed && <SupporterSettings locale={locale} />}
+
+      {user?.claimed && open && (
+        <div className={m.group}>
+          <h3 className={m.groupTitle}>{authStrings[locale].methodsTitle}</h3>
+          <SignInMethods locale={locale} />
+        </div>
+      )}
 
       <div className={m.group}>
         <h3 className={m.groupTitle}>{t.account}</h3>

@@ -130,7 +130,7 @@ const bareId = (s: string) => s.trim().replace(/^<|>$/g, "").slice(0, 300);
 const idList = (s: string | undefined | null) => (s ? (s.match(/<[^<>\s]+>/g) ?? []).map(bareId).filter(Boolean) : []);
 const snippetOf = (text: string) => text.replace(/\s+/g, " ").trim().slice(0, 160);
 
-async function readTemplate(db: D1Database): Promise<MailTemplate> {
+export async function readTemplate(db: D1Database): Promise<MailTemplate> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'mail_template'").first<{ value: string }>();
   try {
     return cleanTemplate(row ? JSON.parse(row.value) : null);

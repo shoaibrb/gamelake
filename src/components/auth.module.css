@@ -1,0 +1,354 @@
+/* Sign in with Google / Discord, Forgot password, Pick your player name, Me › Sign-in methods (approved mockup, 2 Dec 2026) */
+.providers {
+  display: grid;
+  gap: 10px;
+  margin-top: var(--space-2);
+}
+.google,
+.discord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font: 700 15px var(--font-sans);
+  cursor: pointer;
+}
+/* Google's own button colours (their branding rules) */
+.google {
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #747775;
+}
+.discord {
+  background: #4752c4;
+  color: #fff;
+  border: 0;
+}
+.google:disabled,
+.discord:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.google:focus-visible,
+.discord:focus-visible,
+.userBtn:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  color: var(--ink-muted);
+  font: 600 13px var(--font-sans);
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.userBtn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  cursor: pointer;
+}
+.privacy {
+  margin: 12px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.privacy a {
+  color: var(--ripple);
+}
+.forgot {
+  align-self: flex-end;
+  margin-top: -6px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.lead {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.note {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.note b {
+  color: var(--ink);
+}
+.sent {
+  display: grid;
+  gap: 10px;
+  justify-items: stretch;
+}
+.mailIcon {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--splash);
+}
+.sent a {
+  text-decoration: none;
+}
+.sent .lead {
+  text-align: center;
+}
+.tip {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.tip button {
+  padding: 0;
+  font-size: 13px;
+}
+
+/* ---- Pick your player name ---- */
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.av {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  border: 2px solid var(--splash);
+  color: var(--ink);
+  font: 800 28px var(--font-sans);
+}
+.badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--surface-raised);
+}
+.badge[data-p="google"] {
+  background: #fff;
+}
+.badge[data-p="discord"] {
+  background: #4752c4;
+  color: #fff;
+}
+.free {
+  margin: 0;
+  font-size: 13px;
+  color: #8fe3a8;
+}
+.bad {
+  margin: 0;
+  font-size: 13px;
+  color: #ff8a7a;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.progress b {
+  display: block;
+  color: var(--ink);
+}
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--splash);
+  color: var(--on-splash);
+}
+.foot {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ---- Sign-in methods ---- */
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-sunken);
+}
+.ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.ico[data-p="google"] {
+  background: #fff;
+}
+.ico[data-p="discord"] {
+  background: #4752c4;
+  color: #fff;
+}
+.txt {
+  flex: 1;
+  min-width: 0;
+}
+.txt b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+.txt span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.txt .ok {
+  color: #8fe3a8;
+}
+.small {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+.small[data-go] {
+  background: var(--splash);
+  color: var(--on-splash);
+  border-color: transparent;
+}
+.small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.inner {
+  display: grid;
+  gap: 8px;
+  padding: 0 14px 14px;
+  margin-top: -6px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--surface-sunken);
+}
+.inner .actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.sub {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.hint {
+  margin: 12px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* ---- the reset page ---- */
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.meter i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.meter[data-s="1"] i:nth-child(-n + 1),
+.meter[data-s="2"] i:nth-child(-n + 2) {
+  background: #f2b84b;
+}
+.meter[data-s="3"] i:nth-child(-n + 3),
+.meter[data-s="4"] i {
+  background: #8fe3a8;
+}
+.meterWord {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.tick.tick {
+  flex-direction: row;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tick.tick input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex: none;
+  accent-color: var(--splash);
+}

@@ -18,6 +18,7 @@ import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { NoticeWatch } from "./notices/NoticeWatch";
 import { FriendWatch } from "./FriendWatch";
+import { AuthWatch } from "./auth/AuthWatch";
 import { ErrorLogger } from "./ErrorLogger";
 import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./OfflineWatcher";
@@ -277,6 +278,7 @@ export function SiteShell({
       <TableNotices locale={locale} />
       <NoticeWatch locale={locale} />
       <FriendWatch />
+      <AuthWatch locale={locale} />
       <ErrorLogger />
       <NavProgress />
       <ConsentBanner locale={locale} />

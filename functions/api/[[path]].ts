@@ -25,6 +25,8 @@ import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { ACCOUNT_SCHEMA, accountRoutes } from "../../server/account";
 import { ensureChat } from "../../server/chat";
 import { mailRoutes } from "../../server/mail";
+import type { Locale } from "../../src/lib/i18n";
+import { AUTH_MIGRATIONS, AUTH_SCHEMA, cleanBack as authBack, cleanEmailAddr, confirmEmail, deleteAuthRows, finishAuth, isProvider, methodsOf, providerReady, sendCheck, sendReset, startAuth, takeHandoff, waysIn, type AuthEnv } from "../../server/auth";
 import { NOTICE_SCHEMA, liveNotices, noticeRoutes } from "../../server/notices";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
@@ -69,6 +71,11 @@ interface Env {
   /** GameLake's Patreon client (patreon.com/portal; encrypted Pages env vars): the supporter program's sign-in (server/support.ts). */
   PATREON_CLIENT_ID?: string;
   PATREON_CLIENT_SECRET?: string;
+  /** Sign in with Google / Discord (server/auth.ts): clients made 2 Dec 2026, ids and secrets as Pages env vars. */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  DISCORD_CLIENT_ID?: string;
+  DISCORD_CLIENT_SECRET?: string;
 }
 
 type User = {
@@ -337,7 +344,7 @@ const PAGES = new Set(["streetfootball", "hidden", "home", "duet", "me", "leader
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS, ...SOCIAL_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS, ...SOCIAL_MIGRATIONS, ...AUTH_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -386,7 +393,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...REPORT_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...REPORT_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA, ...AUTH_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -650,6 +657,7 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM visits WHERE uid = ?").bind(id),
     ...deleteSupportRows(db, id),
     ...deleteSocialRows(db, id),
+    ...deleteAuthRows(db, id),
     db.prepare("DELETE FROM users WHERE id = ?").bind(id),
   ];
 }
@@ -808,7 +816,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     // ---- one-time password links (Admin › Accounts, owners only) ----------------------------
     if ((path === "reset/check" || path === "reset") && method === "POST") {
       if (!(await allow(db, `reset:${ip}`, 20, 3600))) return fail(429, "slow_down");
-      const b = await body<{ token: string; password: string }>(req);
+      const b = await body<{ token: string; password: string; keep?: boolean }>(req);
       const tok = typeof b.token === "string" && /^[A-Za-z0-9_-]{30,80}$/.test(b.token) ? b.token : null;
       if (!tok) return fail(400, "bad_link");
       const hash = await sha256(tok);
@@ -828,8 +836,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       if (!spent.meta.changes) return fail(404, "bad_link");
       await db.batch([
         db.prepare("UPDATE users SET pass_hash = ?, pass_salt = ? WHERE id = ?").bind(await hashPassword(b.password, salt), salt, row.user_id),
-        // every other device is signed out; this one signs in below
-        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),
+        // every other device is signed out (unless the person untick "Sign me out on other devices"); this one signs in below
+        ...(b.keep === true ? [] : [db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id)]),
         db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, 'reset_used', '')").bind(now(), row.username, row.user_id),
       ]);
       const u = await db.prepare("SELECT id, name, username, hat, level, created_at, profile, profile_at FROM users WHERE id = ?").bind(row.user_id).first<User & { profile: string | null; profile_at: number | null }>();
@@ -843,10 +851,66 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       );
     }
 
+    // ---- sign in with Google / Discord, and "Forgot password?" (server/auth.ts) ----------------
+    if (path === "auth/start" && method === "POST") {
+      if (!(await allow(db, `auth:${ip}`, 30, 3600))) return fail(429, "slow_down");
+      const b = await body<{ provider: string; back: string; link: boolean }>(req);
+      if (!isProvider(b.provider)) return fail(400, "bad_provider");
+      if (!providerReady(env as AuthEnv, b.provider)) return fail(503, "not_ready");
+      const me = await currentUser(db, req);
+      if (me?.banned) return fail(403, "banned");
+      const link = b.link === true;
+      if (link && !me?.username) return fail(403, "needs_account");
+      return json({ url: await startAuth(db, env as AuthEnv, url.origin, b.provider, link ? "link" : "in", me?.id ?? "", authBack(b.back)) });
+    }
+    const ab = /^auth\/(google|discord)\/back$/.exec(path);
+    if (ab && method === "GET") {
+      const p = ab[1] as "google" | "discord";
+      const to = !providerReady(env as AuthEnv, p) || !(await allow(db, `auth-back:${ip}`, 30, 3600)) ? "/me/#gl-auth-err=failed" : await finishAuth(db, env as AuthEnv, url, p, playerCountry(req));
+      return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+    }
+    if (path === "auth/finish" && method === "POST") {
+      if (!(await allow(db, `auth-fin:${ip}`, 30, 3600))) return fail(429, "slow_down");
+      const b = await body<{ code: string }>(req);
+      const hand = await takeHandoff(db, b.code);
+      if (!hand) return fail(404, "expired");
+      const u = await db
+        .prepare("SELECT id, name, username, banned, hat, level, created_at, profile, profile_at FROM users WHERE id = ?")
+        .bind(hand.uid)
+        .first<User & { profile: string | null; profile_at: number | null }>();
+      if (!u?.username || u.banned) return fail(404, "expired");
+      const token = await newSession(db, u.id);
+      const team = await staffFor(db, env.ADMIN_USERNAMES, u);
+      return json(
+        { token, fresh: hand.fresh, user: { ...publicUser(u), ...(team ? { staff: team.role } : {}) }, profile: u.profile ? JSON.parse(u.profile) : null, profileAt: u.profile_at },
+        200,
+        team ? adminCookie(token) : clearAdminCookie,
+      );
+    }
+    if (path === "auth/forgot" && method === "POST") {
+      const b = await body<{ email: string; locale: string }>(req);
+      const email = cleanEmailAddr(b.email);
+      if (!email) return fail(400, "bad_email");
+      if (!(await allow(db, `forgot:${ip}`, 8, 3600)) || !(await allow(db, `forgot-e:${email}`, 3, 3600))) return fail(429, "slow_down");
+      const lobby = env.LOBBY;
+      const mailer = lobby ? lobby.get(lobby.idFromName("mailer")) : null;
+      const loc = typeof b.locale === "string" && LOCALES.has(b.locale) ? (b.locale as Locale) : "en";
+      // the same answer whether or not there is an account with this email; the mail goes out after the answer
+      ctx.waitUntil(sendReset(env.DB!, mailer, url.origin, email, loc).catch(() => {}));
+      return json({ ok: true });
+    }
+    if (path === "auth/email/confirm" && method === "GET") {
+      if (!(await allow(db, `confirm:${ip}`, 30, 3600))) return fail(429, "slow_down");
+      const to = await confirmEmail(db, url.searchParams.get("t"), url.searchParams.get("l") ?? "");
+      return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+    }
+
     // ---- login -------------------------------------------------------------
     if (path === "login" && method === "POST") {
       const b = await body<{ username: string; password: string }>(req);
-      const username = cleanUsername(b.username);
+      // a username, or the account's confirmed email (server/auth.ts)
+      const byEmail = typeof b.username === "string" && b.username.includes("@") ? cleanEmailAddr(b.username) : null;
+      const username = byEmail ?? cleanUsername(b.username);
       if (!username || typeof b.password !== "string")
         return fail(400, "bad_login");
       if (
@@ -856,7 +920,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         return fail(429, "slow_down");
       const row = await db
         .prepare(
-          "SELECT id, name, username, hat, level, created_at, pass_hash, pass_salt, profile, profile_at FROM users WHERE username = ?",
+          byEmail
+            ? "SELECT id, name, username, hat, level, created_at, pass_hash, pass_salt, profile, profile_at FROM users WHERE email = ? COLLATE NOCASE AND email_ok = 1"
+            : "SELECT id, name, username, hat, level, created_at, pass_hash, pass_salt, profile, profile_at FROM users WHERE username = ?",
         )
         .bind(username)
         .first<
@@ -1507,6 +1573,76 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         .bind(username, name, await hashPassword(b.password, salt), salt, user.id)
         .run();
       return json({ user: publicUser({ ...user, username, name }) });
+    }
+
+    // ---- the person's own ways in: Me › Sign-in methods (server/auth.ts) ----
+    if (path === "auth/methods" && method === "GET") {
+      const m = await methodsOf(db, user.id);
+      return m ? json(m) : fail(403, "needs_account");
+    }
+    if (path === "auth/unlink" && method === "POST") {
+      const b = await body<{ provider: string }>(req);
+      if (!isProvider(b.provider)) return fail(400, "bad_provider");
+      const m = await methodsOf(db, user.id);
+      if (!m) return fail(403, "needs_account");
+      if (!m[b.provider]) return json(m);
+      // never the last way in
+      if (waysIn(m) <= 1) return fail(409, "last_way");
+      await db.prepare("DELETE FROM user_logins WHERE user_id = ? AND provider = ?").bind(user.id, b.provider).run();
+      return json(await methodsOf(db, user.id));
+    }
+    if (path === "auth/email" && method === "POST") {
+      if (!user.username) return fail(403, "needs_account");
+      const b = await body<{ email: string; locale: string }>(req);
+      const email = cleanEmailAddr(b.email);
+      if (!email) return fail(400, "bad_email");
+      if (!(await allow(db, `email-add:${user.id}`, 5, 3600))) return fail(429, "slow_down");
+      const lobby = env.LOBBY;
+      const mailer = lobby ? lobby.get(lobby.idFromName("mailer")) : null;
+      const loc = typeof b.locale === "string" && LOCALES.has(b.locale) ? (b.locale as Locale) : "en";
+      const r = await sendCheck(db, mailer, url.origin, user.id, email, loc);
+      if (r === "taken") return fail(409, "email_taken");
+      if (r === "failed") return fail(502, "send_failed");
+      return json({ ok: true });
+    }
+    if (path === "auth/username" && method === "POST") {
+      // a new Google/Discord account may pick its own username once ("Pick your player name")
+      const row = await db.prepare("SELECT uname_auto FROM users WHERE id = ?").bind(user.id).first<{ uname_auto: number }>();
+      if (!user.username || !row?.uname_auto) return fail(403, "not_now");
+      const b = await body<{ username: string }>(req);
+      const username = cleanUsername(b.username);
+      if (!username) return fail(400, "bad_username");
+      if (username.toLowerCase() !== user.username.toLowerCase()) {
+        if (!(await allow(db, `uname:${user.id}`, 20, 3600))) return fail(429, "slow_down");
+        const taken = await db.prepare("SELECT 1 FROM users WHERE username = ? AND id != ?").bind(username, user.id).first();
+        if (taken) return fail(409, "username_taken");
+      }
+      const name = cleanName(username) ?? user.name;
+      try {
+        await db.prepare("UPDATE users SET username = ?, name = ?, uname_auto = 0 WHERE id = ?").bind(username, name, user.id).run();
+      } catch {
+        return fail(409, "username_taken");
+      }
+      return json({ user: publicUser({ ...user, username, name }) });
+    }
+    if (path === "auth/username/free" && method === "GET") {
+      const username = cleanUsername(url.searchParams.get("u"));
+      if (!username) return json({ free: false, bad: true });
+      if (!(await allow(db, `ufree:${user.id}`, 120, 3600))) return fail(429, "slow_down");
+      const taken = await db.prepare("SELECT 1 FROM users WHERE username = ? AND id != ?").bind(username, user.id).first();
+      return json({ free: !taken });
+    }
+    if (path === "auth/password" && method === "POST") {
+      if (!user.username) return fail(403, "needs_account");
+      const b = await body<{ password: string; old: string }>(req);
+      if (typeof b.password !== "string" || b.password.length < 8 || b.password.length > 200) return fail(400, "bad_password");
+      if (!(await allow(db, `pw:${user.id}`, 10, 3600))) return fail(429, "slow_down");
+      const row = await db.prepare("SELECT pass_hash, pass_salt FROM users WHERE id = ?").bind(user.id).first<{ pass_hash: string | null; pass_salt: string | null }>();
+      // changing a password needs the old one; an account made with Google/Discord sets its first one freely
+      if (row?.pass_hash && (typeof b.old !== "string" || !row.pass_salt || !safeEqual(await hashPassword(b.old, row.pass_salt), row.pass_hash))) return fail(401, "bad_login");
+      const salt = randomToken(16);
+      await db.prepare("UPDATE users SET pass_hash = ?, pass_salt = ? WHERE id = ?").bind(await hashPassword(b.password, salt), salt, user.id).run();
+      return json(await methodsOf(db, user.id));
     }
 
     if (path === "logout" && method === "POST") {

@@ -938,6 +938,30 @@ use the old strip, in batches of 10.
   (`.withPlates` / `.plates` rules in its CSS, page and full screen). Test: `/home/claude/t/b1/cap2.py <slugs>` (wrangler dev 8788 +
   pages dev 8790; host desktop opens the chat, friend phone opens the sheet).
 
+## Sign in with Google / Discord, emails, "Forgot password?" (2 Dec 2026)
+Shoaib approved the mockup https://claude.ai/artifact/T2YvyRXSD6R398ejd7kNWQ (players: "signing up is hard", "let me reset my password
+myself"). Project doc gamelake-oauth-signin (IDs, URLs). Server `server/auth.ts` (+ `authMail.ts`, 12 locales), routes `auth/*` in
+functions/api (all on the D1 primary: d1session `PRIMARY_ONLY`):
+- OAuth code flow with PKCE for both. POST `auth/start` {provider, back, link} → the provider's address (state row in `oauth_states`,
+  hash only, 15 min, verifier in `extra`); callback GET `/api/auth/<p>/back` (registered in both consoles, plus localhost:8790) redirects to
+  `back#gl-auth=<handoff>` (kind 'hand', 2 min, single use); the page POSTs it to `auth/finish` for a session (the code never sits in a
+  query string). Errors come back as `#gl-auth-err=<code>`, link mode as `#gl-auth-linked=<p>`. `AuthWatch` (SiteShell) loads
+  `auth/AuthReturn.tsx` only when such a hash is there and wipes it from the address.
+- Matching: an existing `user_logins` (provider, subject) row, else an account whose CONFIRMED email (email_ok = 1, unique index
+  `users_email`) equals the provider's verified email, else a new account (the asking guest becomes it). Never link by an unverified
+  email. New accounts get a username from the provider's name (`uname_auto` = 1: one free change on the "You're in" sheet,
+  `auth/username`). Discord's email only when `verified`.
+- Me › Settings › Sign-in methods (`auth/SignInMethods.tsx`): link/unlink (never the last way in: 409 `last_way`), set/change a password
+  (`auth/password`: the old one needed once there is one), add an email (`auth/email` mails a confirm link, `email_checks`, 24 h; GET
+  `auth/email/confirm` → `/me/#gl-email=ok|bad|taken`).
+- "Forgot password?" (`auth/forgot`): the same answer whether or not the email has an account, rate-limited per IP and per email; mails a
+  `pass_resets` row (created_by 'email', 30 min) to `/reset-password/#t=…` (the page Admin › Accounts' links use; "Sign me out on other
+  devices" = `keep: false`, ticked by default). Login takes a username OR a confirmed email.
+- Env (Pages, Production only): GOOGLE_CLIENT_ID/SECRET, DISCORD_CLIENT_ID/SECRET; previews have none (`not_ready`). Words
+  `src/lib/authStrings.ts` (12 locales), styles `components/auth.module.css` (Google's white button with the #747775 border and
+  Discord's #4752C4 are their brand rules). Privacy page section "Signing in with Google, Discord or an email" in 12 languages
+  (`/home/claude/tools/auth/legal.py`).
+
 ## Pages Functions routes (1 Dec 2026)
 `public/_routes.json` lists the ONLY paths that run Pages Functions (/api, /rt, /t, /embed, /admin, /advertise, /support and
 /<lang>/support). Without it, the dynamic folder `functions/[lang]/` made Pages route `/*` through the 1.1 MB Functions bundle,
