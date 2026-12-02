@@ -762,6 +762,57 @@
   font: 700 13px var(--font-sans);
 }
 
+/* party tables of squad games: pick your team */
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.teams > button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.team {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  /* a tint of the card's own ink, so it reads on every game's online card (light or dark) */
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  text-align: left;
+}
+.team small {
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.team > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font: 700 13px var(--font-sans);
+}
+.team .teamMe {
+  font-weight: 800;
+}
+.team .teamHops {
+  opacity: 0.72;
+  font-weight: 500;
+}
+.teamSit.teamSit {
+  min-height: 30px;
+  border-radius: 8px;
+  border: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+  font: 600 12.5px var(--font-sans);
+  cursor: pointer;
+}
+
 /* "Hops fills empty seats" switch under the ways to play */
 .hopsSwitch {
   width: 100%;

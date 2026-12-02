@@ -122,6 +122,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const pend = useRef<{ at: number; cells: Map<number, number>; shown: boolean } | null>(null);
   /** When Play again was pressed online (0 = not waiting): the table's older snapshots still say you're off the mat. */
   const backAt = useRef(0);
+  /** Your blob is out of this round (no room left for a base): the splat card says so. */
+  const elimRef = useRef(false);
   const backSent = useRef(0);
   /** Snapshot timing: average gap and its jitter (ms), so others are drawn only as far behind as this connection needs. */
   const clk = useRef({ off: NaN, late: 0, last: 0, lates: [] as number[], dly: 80, offS: NaN });
@@ -321,6 +323,24 @@ export function GooSquad({ locale }: { locale: Locale }) {
             gooSfx.pop();
             toast(e.v === meId ? x.fPopYou(labelOf(e.by)) : x.fPop(labelOf(e.by), labelOf(e.v)));
           }
+        } else if (e.k === "end") {
+          if (play) toast(x.endgame);
+        } else if (e.k === "win") {
+          if (!play) continue;
+          const mine = meId >= 0 && e.v === meId >> 1;
+          toast(mine ? x.youWin : x.winRound(x.squads[e.v] ?? String(e.v + 1)));
+          if (mine) {
+            say("win", x.youWin);
+            gooSfx.glorp(1);
+          }
+        } else if (e.k === "round") {
+          if (!play) continue;
+          toast(x.newRound);
+          // everyone is back on their base: close the splat card and start a fresh run
+          elimRef.current = false;
+          backAt.current = 0;
+          setEnd(null);
+          freshRun();
         }
       }
     },
@@ -398,6 +418,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
     const m = me.current;
     const row = d.p[seatRef.current];
     ME.current = seatRef.current;
+    if (row) elimRef.current = !!(row[3] & 32);
     if (row) {
       const alive = !!(row[3] & 1);
       const tNow = performance.now();
@@ -598,7 +619,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.problem, mode]);
 
-  /** Splatted and the ghost is gone: the splat card (the run is recorded once). */
+  /** Splatted and the ghost is gone: the splat card (the run is recorded once). Out of the round (`elimRef`): the card says so
+   *  and its button only closes it, to watch the round until the next one starts. */
   outRef.current = () => {
     const rr = run.current;
     if (rr.reported) return;
@@ -619,8 +641,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
       () =>
         setEnd({
           result: "lost",
-          title: x.endTitle,
-          body: x.endBody(pct(rr.peak)),
+          title: elimRef.current ? x.elimTitle : x.endTitle,
+          body: elimRef.current ? x.elimBody : x.endBody(pct(rr.peak)),
           cells: [
             { label: x.best, value: pct(best) },
             { label: x.splats, value: String(rr.kills) },
@@ -630,7 +652,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
           hats: res?.newHats ?? [],
           leveled: res?.leveledUp ?? false,
           newBest,
-          primary: { label: x.again, onClick: playAgain },
+          ...(elimRef.current
+            ? { primary: { label: x.watch, onClick: () => setEnd(null) } }
+            : { primary: { label: x.again, onClick: playAgain } }),
           secondary: { label: x.menu, onClick: toMenu },
         }),
       350,
@@ -907,6 +931,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
           v.label = labelOf(i);
         });
         const mp = g.p[ME.current];
+        if (mp) elimRef.current = !!mp.elim;
         if (play && mp?.out && !run.current.reported) outRef.current();
       } else if (haveMat.current && snaps.current.length) {
         // others drawn just as far behind as this connection's snapshot gaps and jitter need (on the table's clock); you predicted at once

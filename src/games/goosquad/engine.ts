@@ -7,6 +7,12 @@
  * crossing your own splats you. A splatted blob leaves a ghost for `GHOST_S`: its partner touching it revives it (at most
  * once every `REVIVE_CD_S`), an enemy touching it pops it. Partners whose trails touch claim both loops at once (a stitch).
  * Everything runs on a fixed step (`STEP`) and its own seeded random, so a room plays the same from the same inputs.
+ *
+ * Rounds (2 Dec 2026, Shoaib: "when space runs out you can't spawn on someone else's colour, so we end with one winning duo"):
+ * once `END_FILL` of the mat is owned the round is in its endgame (`g.end`, it stays on): a splatted blob only comes back if its
+ * partner revives its ghost, otherwise it is out (`elim`); before that, a squad with no free room for a new base is out too.
+ * A squad that is all out leaves its land free. After `END_S` of endgame the biggest squad still in wins. When one squad is left it wins
+ * (`win` event), and `WIN_S` later the mat is cleared and every squad starts again on its base (`round` event).
  */
 export const N = 170;
 export const CS = 20;
@@ -20,6 +26,12 @@ export const GHOST_S = 5;
 export const NO_REVIVE_S = 1.6;
 export const REVIVE_CD_S = 45;
 export const SHIELD_S = 3;
+/** Share of the mat owned that starts a round's endgame (no new bases from then on). */
+export const END_FILL = 0.65;
+/** Seconds the winning squad's moment lasts before the next round. */
+export const WIN_S = 8;
+/** The endgame lasts at most this long: then the biggest squad still in wins. */
+export const END_S = 180;
 /** Crossing your own line splats you, except its newest `SELF_GRACE` squares (a turn can brush the square it just left). At
  *  the tightest turn a blob circles through about four squares, so a knot closes on a square older than this and splats
  *  (it was 6, and tight knots got away with it: Shoaib, 23 Nov 2026). */
@@ -43,7 +55,15 @@ export type Ev =
   | { k: "stitch"; a: number; b: number; gain: number }
   | { k: "rev"; v: number; by: number }
   | { k: "pop"; v: number; by: number }
-  | { k: "spawn"; v: number };
+  | { k: "spawn"; v: number }
+  /** A squad is out of the round (its blob `v` couldn't come back). */
+  | { k: "elim"; v: number }
+  /** The endgame began: no new bases from here on. */
+  | { k: "end" }
+  /** Squad `v` won the round. */
+  | { k: "win"; v: number }
+  /** A new round: everyone back on their base. */
+  | { k: "round" };
 
 export type Blob = {
   id: number;
@@ -53,6 +73,8 @@ export type Blob = {
   alive: boolean;
   /** Not on the mat at all (a solo room's joining moment). */
   out: boolean;
+  /** Out of this round: its squad had no room left (see the header). */
+  elim?: boolean;
   x: number;
   y: number;
   ang: number;
@@ -83,6 +105,12 @@ export type Game = {
   /** Cells whose owner changed since the last `takeChanges`, with the claim's anchor (the blob that took them, or -1). */
   ch: number[];
   chBy: number[];
+  /** The round's endgame has begun (no new bases), and when (game time). */
+  end?: boolean;
+  endT?: number;
+  /** The squad that won the round, and when (game time); -1 while it runs. */
+  win?: number;
+  winT?: number;
 };
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -118,7 +146,7 @@ function disk(g: Game, cx: number, cy: number, r: number, t: number, by: number)
 }
 
 export function newGame(seed: number, bots: boolean[]): Game {
-  const g: Game = { owner: new Int8Array(N * N).fill(-1), trail: new Int8Array(N * N).fill(-1), p: [], r: seed | 0, t: 0, ev: [], ch: [], chBy: [] };
+  const g: Game = { owner: new Int8Array(N * N).fill(-1), trail: new Int8Array(N * N).fill(-1), p: [], r: seed | 0, t: 0, ev: [], ch: [], chBy: [], win: -1 };
   for (let t = 0; t < SQUADS; t++) {
     const [bx, by] = BASES[t];
     disk(g, bx, by, 4.2, t, -1);
@@ -373,7 +401,7 @@ function steerBot(g: Game, p: Blob) {
   if (ax < CS * 1.5 || ay < CS * 1.5 || ax > WW - CS * 1.5 || ay > WW - CS * 1.5) p.tgt = Math.atan2(WW / 2 - p.y, WW / 2 - p.x);
 }
 
-function freeSpot(g: Game, r: number): [number, number] {
+function freeSpot(g: Game, r: number): [number, number] | null {
   for (let n = 0; n < 400; n++) {
     const cx = 8 + Math.floor(rnd(g) * (N - 16));
     const cy = 8 + Math.floor(rnd(g) * (N - 16));
@@ -386,19 +414,80 @@ function freeSpot(g: Game, r: number): [number, number] {
         }
     if (ok && g.p.every((q) => !q.alive || Math.hypot(q.x / CS - cx, q.y / CS - cy) > r + 10)) return [cx, cy];
   }
-  return [10 + Math.floor(rnd(g) * (N - 20)), 10 + Math.floor(rnd(g) * (N - 20))];
+  // never on another squad's colour: no free room = no base
+  return null;
+}
+
+/** Out of the round: off the mat until the next one. */
+function eliminate(g: Game, p: Blob) {
+  p.alive = false;
+  p.out = true;
+  p.elim = true;
+  p.ghost = 0;
+  for (const k of p.tr) if (g.trail[k] === p.id) g.trail[k] = -1;
+  p.tr = [];
+  g.ev.push({ k: "elim", v: p.id });
+  // the whole squad is out: its land is free for the others
+  if (mateOf(g, p).elim) for (let k = 0; k < N * N; k++) if (g.owner[k] === p.team) setOwner(g, k, -1, -1);
+}
+
+/** A new round: the mat cleared, every squad on its base, everyone back. */
+function newRound(g: Game) {
+  for (let k = 0; k < N * N; k++) {
+    if (g.owner[k] >= 0) setOwner(g, k, -1, -1);
+    g.trail[k] = -1;
+  }
+  g.end = false;
+  g.win = -1;
+  for (let t = 0; t < SQUADS; t++) {
+    const [bx, by] = BASES[t];
+    disk(g, bx, by, 4.2, t, -1);
+    for (let m = 0; m < 2; m++) {
+      const p = g.p[t * 2 + m];
+      p.x = (bx + (m ? 1.6 : -1.6) + 0.5) * CS;
+      p.y = (by + 0.5) * CS;
+      p.alive = true;
+      p.out = false;
+      p.elim = false;
+      p.ghost = 0;
+      p.tr = [];
+      p.wp = [];
+      p.mode = 0;
+      p.kills = 0;
+      p.cell = cellOf(p.x, p.y);
+      p.shield = SHIELD_S;
+    }
+  }
+  g.ev.push({ k: "round" });
 }
 
 /** Back on the mat: next to the partner on squad land, or on a new base when the squad has lost everyone. */
 export function respawn(g: Game, p: Blob) {
   const m = mateOf(g, p);
+  if (p.elim || (g.win ?? -1) >= 0) {
+    // out of this round (or the round is won): wait for the next one
+    p.alive = false;
+    p.out = true;
+    return;
+  }
+  if (g.end) {
+    // the endgame: a splat is for good unless your partner revives your ghost in time
+    eliminate(g, p);
+    return;
+  }
   if (count(g, p.team) > 0 && m.alive && !m.out) {
     const h = nearestOwn(g, m) ?? [m.x, m.y];
     p.x = h[0];
     p.y = h[1];
   } else {
     for (let k = 0; k < N * N; k++) if (g.owner[k] === p.team) setOwner(g, k, -1, -1);
-    const [cx, cy] = freeSpot(g, 4);
+    const spot = g.end ? null : (freeSpot(g, 4) ?? freeSpot(g, 2));
+    if (!spot) {
+      eliminate(g, p);
+      if (!m.alive) eliminate(g, m);
+      return;
+    }
+    const [cx, cy] = spot;
     disk(g, cx, cy, 3.6, p.team, p.id);
     p.x = (cx + 0.5) * CS;
     p.y = (cy + 0.5) * CS;
@@ -452,6 +541,9 @@ export function takeOver(g: Game, p: Blob) {
 export function step(g: Game, aim: (number | null)[], hold?: (i: number) => boolean) {
   const dt = STEP;
   g.t += dt;
+  if ((g.win ?? -1) >= 0 && g.t - (g.winT ?? 0) >= WIN_S) newRound(g);
+  // once a second: has the endgame begun, and is only one squad left?
+  if ((g.win ?? -1) < 0 && Math.floor(g.t) !== Math.floor(g.t - dt)) roundCheck(g);
   for (const p of g.p) {
     if (p.out) continue;
     if (!p.alive) {
@@ -517,6 +609,44 @@ export function step(g: Game, aim: (number | null)[], hold?: (i: number) => bool
         enter(g, p, k);
       }
     }
+  }
+}
+
+function roundCheck(g: Game) {
+  const land = new Array(SQUADS).fill(0);
+  let owned = 0;
+  for (let k = 0; k < N * N; k++)
+    if (g.owner[k] >= 0) {
+      owned++;
+      land[g.owner[k]]++;
+    }
+  if (!g.end && owned >= N * N * END_FILL) {
+    g.end = true;
+    g.endT = g.t;
+    g.ev.push({ k: "end" });
+  }
+  if (!g.end) return;
+  // a squad with nobody on the mat and no ghost left to revive is out (people waiting on the splat card included: coming
+  // back would need a new base), and so is one whose land is all gone while both are down
+  for (let t = 0; t < SQUADS; t++) {
+    const a = g.p[t * 2], b = g.p[t * 2 + 1];
+    if (!a.alive && !b.alive && (land[t] === 0 || (a.ghost <= 0 && b.ghost <= 0)))
+      for (const q of [a, b]) if (!q.elim) eliminate(g, q);
+  }
+  const left = new Set<number>();
+  for (const p of g.p) if (!p.elim) left.add(p.team);
+  if (left.size > 1 && g.t - (g.endT ?? g.t) >= END_S) {
+    // time: the biggest squad still in wins
+    let best = -1;
+    for (const t of left) if (best < 0 || land[t] > land[best]) best = t;
+    left.clear();
+    left.add(best);
+  }
+  if (left.size <= 1) {
+    g.win = left.size ? [...left][0] : -1;
+    if (g.win < 0) return newRound(g);
+    g.winT = g.t;
+    g.ev.push({ k: "win", v: g.win });
   }
 }
 

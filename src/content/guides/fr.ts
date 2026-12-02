@@ -1108,7 +1108,7 @@ const fr: GuideSet = {
     },
     twotruths: {
       intro:
-        "Jouez gratuitement à Deux vérités et un mensonge en ligne : le grand classique pour mieux se connaître, en couple, entre amis ou en soirée. Écrivez trois choses sur vous, deux vraies et une fausse, et les autres essaient de trouver le mensonge. En panne d'idées ? Touchez Donne-moi une idée pour des débuts de phrase tirés de cinq packs, de Nous deux à Soirée. Faites tourner un seul téléphone, ou jouez chacun sur le vôtre avec un lien d'invitation.",
+        "Jouez gratuitement à Deux vérités et un mensonge en ligne : le grand classique pour mieux se connaître, en couple, entre amis ou en soirée. Écrivez trois choses sur vous, deux vraies et une fausse, et les autres essaient de trouver le mensonge. En panne d'idées ? Touchez Donne-moi une idée pour des débuts de phrase tirés de cinq packs, de Entre amis à Soirée. Faites tourner un seul téléphone, ou jouez chacun sur le vôtre avec un lien d'invitation.",
       howTo: [
         "Ajoutez les prénoms (de 2 à 8), choisissez un pack et le nombre de tours par joueur, puis touchez Ouvrir le dossier.",
         "Celui qui raconte écrit trois phrases sur lui, indique le mensonge et valide. Les autres ne regardent pas.",
@@ -1546,7 +1546,7 @@ const fr: GuideSet = {
         ["Qu'est-ce qu'un jeu io ?", "Un jeu io est un jeu multijoueur rapide dans le navigateur, où beaucoup de joueurs partagent une carte et où l'on peut entrer à tout moment. Goo Squad est un jeu io de territoire : tu t'agrandis en traçant des boucles et tu perds si quelqu'un coupe ta ligne."],
         ["Combien de personnes jouent dans une salle ?", "Seize : huit équipes de deux. Dans une salle entre amis, tes amis prennent des places et Hops occupe les places libres, donc la salle est toujours pleine."],
         ["Comment jouer avec des amis ?", "Choisis Salle entre amis, invite-les avec le lien ou le code et choisis combien de places sont pour des personnes. Les amis assis côte à côte sont dans la même équipe."],
-        ["Le jeu a-t-il un chrono ?", "Non. Comme les autres jeux io, il ne s'arrête pas : tu joues jusqu'à te faire écraser, puis tu reviens."],
+        ["Le jeu a-t-il un chrono ?", "Pas de chrono pendant que tu joues, mais la salle se joue en manches. Quand la plus grande partie du tapis est prise, plus aucune base n'apparaît : écrasé, tu es éliminé sauf si ton partenaire te ranime, et la dernière équipe en jeu (ou la plus grande au bout de trois minutes) gagne la manche. Puis tout le monde repart sur un tapis vierge."],
         ["Goo Squad est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand territoire au classement."],
       ],
     },

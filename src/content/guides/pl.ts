@@ -1106,7 +1106,7 @@ const pl: GuideSet = {
     },
     twotruths: {
       intro:
-        "Zagraj za darmo online w Dwie prawdy i jedno kłamstwo: klasyczną grę na poznanie się dla par, znajomych i na imprezy. Napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, a reszta spróbuje je złapać. Brak pomysłów? Dotknij Daj mi pomysł, by zobaczyć początki zdań z pięciu zestawów, od My dwoje po Impreza. Podawajcie sobie jeden telefon albo grajcie każde na swoim z linkiem zaproszenia.",
+        "Zagraj za darmo online w Dwie prawdy i jedno kłamstwo: klasyczną grę na poznanie się dla par, znajomych i na imprezy. Napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, a reszta spróbuje je złapać. Brak pomysłów? Dotknij Daj mi pomysł, by zobaczyć początki zdań z pięciu zestawów, od Przyjaciele po Impreza. Podawajcie sobie jeden telefon albo grajcie każde na swoim z linkiem zaproszenia.",
       howTo: [
         "Dodaj imiona (od 2 do 8), wybierz zestaw i liczbę kolejek na osobę, a potem dotknij Otwórz akta.",
         "Opowiadający pisze trzy zdania o sobie, zaznacza kłamstwo i zatwierdza. Reszta nie patrzy.",
@@ -1544,7 +1544,7 @@ const pl: GuideSet = {
         ["Czym jest gra io?", "Gra io to szybka gra wieloosobowa w przeglądarce, w której wielu graczy dzieli jedną mapę, a dołączyć można w każdej chwili. Goo Squad to gra io o zajmowaniu terenu: rośniesz, rysując pętle, a tracisz, gdy ktoś przetnie twoją linię."],
         ["Ile osób gra w jednym pokoju?", "Szesnaście: osiem drużyn po dwie osoby. W pokoju ze znajomymi przyjaciele zajmują miejsca, a Hops wypełnia wolne, więc pokój jest zawsze pełny."],
         ["Jak grać ze znajomymi?", "Wybierz Pokój ze znajomymi, zaproś ich linkiem lub kodem i ustal, ile miejsc jest dla ludzi. Znajomi na sąsiednich miejscach grają w jednej drużynie."],
-        ["Czy gra ma limit czasu?", "Nie. Jak inne gry io trwa bez końca: grasz, dopóki ktoś cię nie rozpłaszczy, a potem wracasz."],
+        ["Czy gra ma limit czasu?", "Podczas gry nie ma zegara, ale pokój gra w rundach. Gdy większość maty jest zajęta, nie pojawiają się nowe bazy: rozpłaszczony odpadasz, chyba że partner cię ożywi, a rundę wygrywa ostatnia drużyna w grze (albo największa po trzech minutach). Potem wszyscy zaczynają od nowa na czystej macie."],
         ["Czy Goo Squad jest darmowe?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy teren do rankingu."],
       ],
     },

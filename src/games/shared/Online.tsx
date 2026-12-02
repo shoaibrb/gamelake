@@ -701,7 +701,38 @@ export function OnlineOverlay({
                 <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
               </p>
             )}
-            {big && view && (
+            {big && view && meta.squads && meta.pickSeats ? (
+              <div className={o.teams} data-ol="teams">
+                {Array.from({ length: Math.ceil(view.size / meta.squads) }, (_, k) => (
+                  <div key={k} className={o.team}>
+                    <small>{t.team(k + 1)}</small>
+                    {Array.from({ length: meta.squads! }, (_, j) => {
+                      const i = k * meta.squads! + j;
+                      if (i >= view.size) return <span key={j} className={o.teamHops}>{t.hopsMate}</span>;
+                      const p = view.seats[i];
+                      if (p && !p.bot) {
+                        return (
+                          <span key={j} className={i === view.you ? o.teamMe : undefined}>
+                            {i === view.you ? t.you : p.name}
+                            {i === hostOf(view) && <em className={o.hostTag}>{t.host}</em>}
+                          </span>
+                        );
+                      }
+                      return (
+                        <button key={j} type="button" className={o.teamSit} onClick={() => table.send({ t: "seat", seat: i })}>
+                          {t.sitHere}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+                {isHost && seated >= 2 && (
+                  <button type="button" className={ms.ghost} data-ol="ghost" onClick={() => table.send({ t: "shuffle" })}>
+                    {t.shuffleTeams}
+                  </button>
+                )}
+              </div>
+            ) : big && view && (
               <ul className={o.seated} aria-label={t.atTable(seated, view.size)}>
                 {view.seats.map((p, i) =>
                   p ? (

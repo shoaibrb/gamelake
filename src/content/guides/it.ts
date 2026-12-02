@@ -1105,7 +1105,7 @@ const it: GuideSet = {
     },
     twotruths: {
       intro:
-        "Gioca gratis online a Due verità e una bugia: il classico per conoscersi meglio, in coppia, con gli amici o a una festa. Scrivi tre cose su di te, due vere e una bugia, e gli altri provano a scoprire la bugia. Ti mancano idee? Tocca Dammi un'idea per inizi di frase da cinque pacchetti, da Noi due a Festa. Passatevi un solo telefono o giocate ognuno sul suo con un link d'invito.",
+        "Gioca gratis online a Due verità e una bugia: il classico per conoscersi meglio, in coppia, con gli amici o a una festa. Scrivi tre cose su di te, due vere e una bugia, e gli altri provano a scoprire la bugia. Ti mancano idee? Tocca Dammi un'idea per inizi di frase da cinque pacchetti, da Tra amici a Festa. Passatevi un solo telefono o giocate ognuno sul suo con un link d'invito.",
       howTo: [
         "Aggiungi i nomi (da 2 a 8), scegli un pacchetto e quanti turni a testa, poi tocca Apri il fascicolo.",
         "Chi racconta scrive tre frasi su di sé, segna la bugia e conferma. Gli altri non guardano.",
@@ -1543,7 +1543,7 @@ const it: GuideSet = {
         ["Cos'è un gioco io?", "Un gioco io è un gioco multigiocatore veloce nel browser, in cui molti giocatori condividono una mappa e puoi entrare in qualsiasi momento. Goo Squad è un gioco io di territorio: cresci tracciando giri e perdi se qualcuno taglia la tua linea."],
         ["Quante persone giocano in una stanza?", "Sedici: otto squadre da due. In una stanza con amici i tuoi amici prendono i posti e Hops occupa quelli vuoti, così la stanza è sempre piena."],
         ["Come gioco con gli amici?", "Scegli Stanza con amici, invitali con il link o il codice e decidi quanti posti sono per persone. Gli amici seduti vicini giocano nella stessa squadra."],
-        ["Il gioco ha un timer?", "No. Come gli altri giochi io va avanti all'infinito: giochi finché non ti spiaccicano, poi rientri."],
+        ["Il gioco ha un timer?", "Mentre giochi non c'è un orologio, ma la stanza gioca a round. Quando gran parte del tappetino è presa non compaiono più basi nuove: se ti spiaccicano sei fuori, a meno che il compagno non ti rianimi, e vince il round l'ultima squadra in gioco (o la più grande dopo tre minuti). Poi tutti ripartono su un tappetino pulito."],
         ["Goo Squad è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download né registrazione. Accedi per mettere il tuo territorio più grande in classifica."],
       ],
     },

@@ -1211,7 +1211,7 @@ const en: GuideSet = {
     },
     twotruths: {
       intro:
-        "Play Two Truths and a Lie online free: the classic getting-to-know-you game for couples, friends and parties. Write three things about yourself, two true and one a lie, and the others try to catch the lie. Stuck for ideas? Tap Give me an idea for sentence starters from five packs, from Us two to Party. Pass one phone around, or play on separate phones with an invite link.",
+        "Play Two Truths and a Lie online free: the classic getting-to-know-you game for couples, friends and parties. Write three things about yourself, two true and one a lie, and the others try to catch the lie. Stuck for ideas? Tap Give me an idea for sentence starters from five packs, from Friends to Party. Pass one phone around, or play on separate phones with an invite link.",
       howTo: [
         "Add the players' names (2 to 8), pick a pack and how many turns each, and press Open the case.",
         "The teller writes three statements about themself, marks the one that's a lie and locks it in. Everyone else looks away.",
@@ -1573,7 +1573,7 @@ const en: GuideSet = {
         ["What is an io game?", "An io game is a quick multiplayer browser game where many players share one map and you can join at any moment. Goo Squad is a territory io game: you grow your land by drawing loops and lose it if someone cuts your line."],
         ["How many people play in a room?", "Sixteen: eight squads of two. In a party room your friends take seats and Hops fills every empty seat, so the room is always full."],
         ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Friends in seats next to each other play in the same squad."],
-        ["Does the game have a timer?", "No. Like other io games it goes on and on: you play until you are splatted, then jump back in."],
+        ["Does the game have a timer?", "No clock while you play, but the room plays in rounds. Once most of the mat is taken, no new bases appear: a splat is for good unless your partner revives you, and the last squad left (or the biggest one after three minutes) wins the round. Then everyone starts again on a clean mat."],
         ["Is Goo Squad free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest turf on the leaderboard."],
       ],
     },

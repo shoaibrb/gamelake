@@ -64,6 +64,9 @@ export type GameMeta = {
   partnersWhen?: { key: string; value: string };
   /** People pick their own seat while the table waits, and the host can shuffle the seats (party games). */
   pickSeats?: boolean;
+  /** Teams of this many in seat order, always (Goo Squad, Kite Fight: seats 0+1, 2+3, …). With pickSeats the waiting card
+   *  shows the teams so people choose who they play with; a team short of people gets Hops. */
+  squads?: number;
   /** Hops never takes an empty seat at the start: the table plays with the people at it (Mind Dial, Two Truths and a Lie). */
   noHops?: boolean;
   /** The option that, set to "1" on a private table, makes it a table for one (Escape Room's solo game): one seat, it starts
@@ -372,13 +375,13 @@ export const TABLE_GAMES = {
   // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it
   huddleup: { kind: "live", seats: { min: 2, max: 8 }, noHops: true },
   // Goo Squad party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops fills every empty seat; the room never ends
-  goosquad: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  goosquad: { kind: "live", seats: { min: 2, max: 16 }, friendsOnly: true, pickSeats: true, squads: 2, dropIn: true },
   // Kite Fight party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops flies every empty seat; the sky never closes
-  kitefight: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  kitefight: { kind: "live", seats: { min: 2, max: 16 }, friendsOnly: true, pickSeats: true, squads: 2, dropIn: true },
   // Firefly Choir party rooms: up to 16 people, every choir for itself, Hops sings every empty seat; the garden never closes
-  dominorush: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
-  shadowtag: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
-  fireflychoir: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  dominorush: { kind: "live", seats: { min: 2, max: 16 }, friendsOnly: true, pickSeats: true, dropIn: true },
+  shadowtag: { kind: "live", seats: { min: 2, max: 16 }, friendsOnly: true, pickSeats: true, dropIn: true },
+  fireflychoir: { kind: "live", seats: { min: 2, max: 16 }, friendsOnly: true, pickSeats: true, dropIn: true },
   // Three-Legged Dash: 2–8 people, two to a pair, one runner each on their own device; Hops runs the empty seats (a whole
   // pair, or the partner of someone who came alone)
   threelegged: { kind: "live", seats: { min: 2, max: 8 } },

@@ -17,7 +17,8 @@ export const LIVE_HZ = 30;
 const LOG_MAX = 90_000;
 const EV_MAX = 200;
 
-/** A blob in a snapshot: x, y (px), heading ×100, flags (1 alive, 2 trailing, 4 out, 8 no revive, 16 shielded), ghost ×10. */
+/** A blob in a snapshot: x, y (px), heading ×100, flags (1 alive, 2 trailing, 4 out, 8 no revive, 16 shielded, 32 out of
+ *  the round), ghost ×10. */
 export type BlobRow = [number, number, number, number, number];
 export type GooSnap = {
   k: "s";
@@ -30,6 +31,8 @@ export type GooSnap = {
   /** With `f`: every blob's trail cells. */
   tr?: number[][];
   e?: Ev[];
+  /** While the round is in its endgame or won: [1, winning squad or -1]. */
+  rd?: [number, number];
 };
 export type GooIn = { k: "a"; a: number } | { k: "back" } | { k: "full" };
 export type GooLive = {
@@ -118,7 +121,7 @@ export function liveTick(s: GooLive, now: number, bots: boolean[]): boolean {
 
 const rowOf = (s: GooLive, i: number): BlobRow => {
   const p = s.g.p[i];
-  const fl = (p.alive ? 1 : 0) | (p.tr.length ? 2 : 0) | (p.out ? 4 : 0) | (p.norev ? 8 : 0) | (p.shield > 0 ? 16 : 0);
+  const fl = (p.alive ? 1 : 0) | (p.tr.length ? 2 : 0) | (p.out ? 4 : 0) | (p.norev ? 8 : 0) | (p.shield > 0 ? 16 : 0) | (p.elim ? 32 : 0);
   return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100), fl, Math.max(0, Math.round(p.ghost * 10))];
 };
 
@@ -141,6 +144,7 @@ export function rle(owner: Int8Array): number[] {
 
 export function liveSnap(s: GooLive, seat: number): GooSnap {
   const snap: GooSnap = { k: "s", t: Math.round(s.g.t * 1000) / 1000, p: s.g.p.map((_, i) => rowOf(s, i)) };
+  if (s.g.end || (s.g.win ?? -1) >= 0) snap.rd = [1, s.g.win ?? -1];
   const end = s.base + s.log.length / 2;
   const evEnd = s.evBase + s.ev.length;
   if (s.cur[seat] < s.base) {

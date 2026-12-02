@@ -1105,7 +1105,7 @@ const sv: GuideSet = {
     },
     twotruths: {
       intro:
-        "Spela Två sanningar och en lögn gratis online: klassikern för att lära känna varandra, för par, vänner och fester. Skriv tre saker om dig själv, två sanna och en lögn, och de andra försöker hitta lögnen. Har du ingen idé? Tryck på Ge mig en idé för meningsstarter från fem paket, från Vi två till Fest. Skicka runt en telefon eller spela på var sin med en inbjudningslänk.",
+        "Spela Två sanningar och en lögn gratis online: klassikern för att lära känna varandra, för par, vänner och fester. Skriv tre saker om dig själv, två sanna och en lögn, och de andra försöker hitta lögnen. Har du ingen idé? Tryck på Ge mig en idé för meningsstarter från fem paket, från Vänner till Fest. Skicka runt en telefon eller spela på var sin med en inbjudningslänk.",
       howTo: [
         "Lägg till namnen (2 till 8), välj ett paket och hur många turer per spelare, och tryck på Öppna akten.",
         "Den som berättar skriver tre påståenden om sig själv, markerar lögnen och låser. Alla andra tittar bort.",
@@ -1543,7 +1543,7 @@ const sv: GuideSet = {
         ["Vad är ett io-spel?", "Ett io-spel är ett snabbt flerspelarspel i webbläsaren där många spelare delar en karta och du kan hoppa in när som helst. Goo Squad är ett io-spel om områden: du växer genom att dra rundor och förlorar om någon skär av din linje."],
         ["Hur många spelar i ett rum?", "Sexton: åtta lag om två. I ett festrum tar dina vänner platser och Hops fyller varje tom plats, så rummet är alltid fullt."],
         ["Hur spelar jag med vänner?", "Välj Festrum, bjud in vänner med länken eller koden och välj hur många platser som är för människor. Vänner på platser bredvid varandra spelar i samma lag."],
-        ["Har spelet en tidsgräns?", "Nej. Som andra io-spel fortsätter det hela tiden: du spelar tills du blir klafsad och hoppar sedan in igen."],
+        ["Har spelet en tidsgräns?", "Ingen klocka medan du spelar, men rummet spelas i rundor. När det mesta av mattan är taget kommer inga nya baser: blir du klafsad är du ute om inte din partner väcker dig, och sista laget kvar (eller det största efter tre minuter) vinner rundan. Sedan börjar alla om på en ren matta."],
         ["Är Goo Squad gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto. Logga in för att få ditt största område på topplistan."],
       ],
     },

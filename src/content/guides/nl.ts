@@ -1109,7 +1109,7 @@ const nl: GuideSet = {
     },
     twotruths: {
       intro:
-        "Speel Twee waarheden en een leugen gratis online: het klassieke kennismakingsspel voor stellen, vrienden en feestjes. Schrijf drie dingen over jezelf, twee waar en één gelogen, en de anderen proberen de leugen te vinden. Geen inspiratie? Tik op Geef me een idee voor zinsbeginnetjes uit vijf pakketten, van Wij tweeën tot Feestje. Geef één telefoon door of speel ieder op je eigen telefoon met een uitnodigingslink.",
+        "Speel Twee waarheden en een leugen gratis online: het klassieke kennismakingsspel voor stellen, vrienden en feestjes. Schrijf drie dingen over jezelf, twee waar en één gelogen, en de anderen proberen de leugen te vinden. Geen inspiratie? Tik op Geef me een idee voor zinsbeginnetjes uit vijf pakketten, van Vrienden tot Feestje. Geef één telefoon door of speel ieder op je eigen telefoon met een uitnodigingslink.",
       howTo: [
         "Voer de namen in (2 tot 8), kies een pakket en hoeveel beurten per speler, en tik op Open het dossier.",
         "Wie vertelt, schrijft drie zinnen over zichzelf, kiest de leugen en legt die vast. De rest kijkt niet.",
@@ -1546,7 +1546,7 @@ const nl: GuideSet = {
         ["Wat is een io-game?", "Een io-game is een snel multiplayerspel in de browser waarin veel spelers één kaart delen en je op elk moment kunt instappen. Goo Squad is een io-game over gebied: je groeit door rondjes te trekken en verliest als iemand je lijn doorsnijdt."],
         ["Hoeveel mensen spelen in een kamer?", "Zestien: acht teams van twee. In een feestkamer nemen je vrienden plekken in en vult Hops elke lege plek, zodat de kamer altijd vol is."],
         ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Vrienden op plekken naast elkaar spelen in hetzelfde team."],
-        ["Heeft het spel een timer?", "Nee. Zoals andere io-games gaat het maar door: je speelt tot je geplet wordt en stapt dan weer in."],
+        ["Heeft het spel een timer?", "Tijdens het spelen loopt er geen klok, maar de kamer speelt in rondes. Is het grootste deel van de mat bezet, dan komen er geen nieuwe bases meer: geplet ben je eruit, tenzij je partner je redt, en het laatste team (of na drie minuten het grootste) wint de ronde. Daarna begint iedereen opnieuw op een schone mat."],
         ["Is Goo Squad gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste gebied op het scorebord te zetten."],
       ],
     },

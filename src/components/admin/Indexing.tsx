@@ -178,32 +178,50 @@ export function IndexingPanel() {
             </div>
           )}
         </div>
+        <ol className={x.stepper} aria-label={`${state.steps.length} of ${plan.steps.length} steps released`}>
+          {plan.steps.map((p, i) => {
+            const done = state.steps.includes(p.id);
+            const next = nextStep?.id === p.id;
+            return (
+              <li key={p.id} data-done={done || undefined} data-next={next || undefined} title={`${p.label} · ${p.paths.length} pages`}>
+                <i aria-hidden="true" />
+                <span>
+                  {i + 1}. {p.label.replace(/^Translated guides, /, "Guides ")}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <p className={x.stepperNote}>
+          {state.steps.length} of {plan.steps.length} steps released · {held} pages held
+        </p>
         {msg && <p className={x.msg}>{msg}</p>}
         {err && <p className={x.err}>{err}</p>}
       </section>
 
+      <section className={`${s.card} ${x.strip}`} aria-label="Google search visits">
+        <div>
+          <b>{check.last7}</b>
+          <span>Google visits a day, last 7 days</span>
+        </div>
+        <div>
+          <b>{check.prev7}</b>
+          <span>a day, the 7 before</span>
+        </div>
+        <div>
+          <b>{check.baseline}</b>
+          <span>a day before the drop</span>
+        </div>
+        <div>
+          <b>{check.baseline ? `${Math.round(check.share * 100)}%` : "—"}</b>
+          <span>of the old level</span>
+        </div>
+      </section>
+
       <div className={x.duo}>
         <section className={s.card}>
-          <h2>Google search visits</h2>
+          <h2>Google search visits a day</h2>
           <p className={s.muted}>From GameLake&apos;s own visit counts: people who came from Google search, bots and the team left out.</p>
-          <div className={x.kpis} style={{ marginTop: 12 }}>
-            <div className={x.kpi}>
-              <b>{check.last7}</b>
-              <span>a day, last 7 days</span>
-            </div>
-            <div className={x.kpi}>
-              <b>{check.prev7}</b>
-              <span>a day, the 7 before</span>
-            </div>
-            <div className={x.kpi}>
-              <b>{check.baseline}</b>
-              <span>a day before the drop</span>
-            </div>
-            <div className={x.kpi}>
-              <b>{Math.round(check.share * 100)}%</b>
-              <span>of the old level</span>
-            </div>
-          </div>
           <Chart series={check.series} baseline={check.baseline} />
         </section>
 

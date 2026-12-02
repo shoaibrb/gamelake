@@ -48,7 +48,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Drain:** while your shadow lies on another player, their glow flows into yours a little every second. Anyone's shadow can drain anyone, big or small.",
-            "**Tag:** if a player is **wholly inside** your shadow for about a second, they're **tagged out**. You take **half their glow**, and the rest drops as motes where they stood.",
+            "**Tag:** if a player is **wholly inside** your shadow for just over half a second, they're **tagged out**. You take **half their glow**, and the rest drops as motes where they stood.",
             "**Only bigger beats smaller:** a shadow is only a little wider than the player who casts it, so only a bigger player's shadow can hold all of a smaller one. A ring fills round anyone who is being held: get out before it closes.",
           ],
         },

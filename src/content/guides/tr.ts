@@ -1107,7 +1107,7 @@ const tr: GuideSet = {
     },
     twotruths: {
       intro:
-        "İki Doğru Bir Yalan'ı online ve ücretsiz oyna: çiftler, arkadaşlar ve partiler için klasik tanışma oyunu. Kendin hakkında üç şey yaz, ikisi doğru biri yalan; diğerleri yalanı yakalamaya çalışsın. Fikir mi lazım? İkimiz'den Parti'ye beş paketten cümle başlangıçları için Bana fikir ver'e dokun. Tek telefonu dolaştırın ya da davet linkiyle herkes kendi telefonunda oynasın.",
+        "İki Doğru Bir Yalan'ı online ve ücretsiz oyna: çiftler, arkadaşlar ve partiler için klasik tanışma oyunu. Kendin hakkında üç şey yaz, ikisi doğru biri yalan; diğerleri yalanı yakalamaya çalışsın. Fikir mi lazım? Arkadaşlar'dan Parti'ye beş paketten cümle başlangıçları için Bana fikir ver'e dokun. Tek telefonu dolaştırın ya da davet linkiyle herkes kendi telefonunda oynasın.",
       howTo: [
         "Oyuncuların adlarını ekle (2–8), bir paket ve kişi başı tur sayısını seç, sonra Dosyayı aç'a dokun.",
         "Anlatan kendisi hakkında üç cümle yazar, yalan olanı işaretler ve onaylar. Diğerleri bakmaz.",
@@ -1544,7 +1544,7 @@ const tr: GuideSet = {
         ["io oyunu nedir?", "io oyunu, birçok oyuncunun tek bir haritayı paylaştığı ve istediğin an katılabildiğin hızlı bir tarayıcı oyunudur. Goo Squad bir alan kapma io oyunudur: tur çizerek büyürsün, biri çizgini keserse kaybedersin."],
         ["Bir odada kaç kişi oynar?", "On altı: ikişerli sekiz takım. Parti odasında arkadaşların yerlere oturur, boşlukları Hops doldurur; oda hep doludur."],
         ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını belirle. Yan yana oturan arkadaşlar aynı takımda olur."],
-        ["Oyunun süresi var mı?", "Hayır. Diğer io oyunları gibi bitmez: ezilene kadar oynar, sonra yeniden girersin."],
+        ["Oyunun süresi var mı?", "Oynarken saat yok ama oda turlarla oynanır. Matın çoğu alınınca yeni üs çıkmaz: ezilirsen ortağın seni canlandırmadıkça oyundan çıkarsın; turu ayakta kalan son takım (ya da üç dakika sonra en büyük takım) kazanır. Sonra herkes temiz bir matta yeniden başlar."],
         ["Goo Squad ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve üyelik gerekmez. En büyük alanını sıralamaya yazdırmak için giriş yap."],
       ],
     },

@@ -1107,7 +1107,7 @@ const pt: GuideSet = {
     },
     twotruths: {
       intro:
-        "Jogue Duas verdades e uma mentira online grátis: o clássico para se conhecer melhor, a dois, com amigos ou numa festa. Escreva três coisas sobre você, duas verdades e uma mentira, e os outros tentam descobrir a mentira. Sem ideias? Toque em Me dá uma ideia para ver começos de frase de cinco pacotes, de Nós dois a Festa. Passem um celular só ou joguem cada um no seu com um link de convite.",
+        "Jogue Duas verdades e uma mentira online grátis: o clássico para se conhecer melhor, a dois, com amigos ou numa festa. Escreva três coisas sobre você, duas verdades e uma mentira, e os outros tentam descobrir a mentira. Sem ideias? Toque em Me dá uma ideia para ver começos de frase de cinco pacotes, de Amigos a Festa. Passem um celular só ou joguem cada um no seu com um link de convite.",
       howTo: [
         "Adicione os nomes (de 2 a 8), escolha um pacote e quantas rodadas por jogador, e toque em Abrir o caso.",
         "Quem conta escreve três frases sobre si, marca qual é a mentira e confirma. Os outros não olham.",
@@ -1545,7 +1545,7 @@ const pt: GuideSet = {
         ["O que é um jogo io?", "Um jogo io é um jogo multijogador rápido de navegador em que muitos jogadores dividem um mapa e você pode entrar a qualquer momento. Goo Squad é um jogo io de território: você cresce traçando voltas e perde terreno se alguém cortar sua linha."],
         ["Quantas pessoas jogam numa sala?", "Dezesseis: oito esquadrões de dois. Numa sala de festa seus amigos ocupam lugares e o Hops preenche os vazios, então a sala está sempre cheia."],
         ["Como jogo com amigos?", "Escolha Sala de festa, convide os amigos com o link ou o código e escolha quantos lugares são para pessoas. Amigos em lugares vizinhos ficam no mesmo esquadrão."],
-        ["O jogo tem cronômetro?", "Não. Como outros jogos io, ele não para: você joga até ser esmagado e depois entra de novo."],
+        ["O jogo tem cronômetro?", "Não há relógio enquanto você joga, mas a sala funciona em rodadas. Quando quase todo o tapete tem dono, não surgem bases novas: quem é esmagado fica fora, a não ser que o parceiro o reviva, e vence a rodada o último esquadrão de pé (ou o maior depois de três minutos). Depois todos recomeçam num tapete limpo."],
         ["Goo Squad é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para pôr seu maior território no ranking."],
       ],
     },

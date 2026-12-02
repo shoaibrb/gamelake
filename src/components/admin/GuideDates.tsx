@@ -419,7 +419,6 @@ export function GuideDatesPanel() {
               onChange={(e) => slice.forEach((r) => pick(r.s, e.target.checked))}
             />
             <span>Guide · {LANG_EN[lang]} page</span>
-            <span>Game</span>
             <span>Published</span>
             <span>Updated</span>
             <span>Shows on the page</span>
@@ -440,7 +439,7 @@ export function GuideDatesPanel() {
                 <span className={d.title}>
                   <b>{title}</b>
                   <small>
-                    {r.s}
+                    {r.g} · {r.s}
                     {own && (
                       <>
                         {" · "}
@@ -451,7 +450,6 @@ export function GuideDatesPanel() {
                     )}
                   </small>
                 </span>
-                <span className={x.game}>{r.g}</span>
                 <label className={d.cell}>
                   <small>Published</small>
                   <input
@@ -478,7 +476,9 @@ export function GuideDatesPanel() {
                     onChange={(ev) => editRow(r.s, "updated", ev.target.value)}
                   />
                 </label>
-                <span className={d.shows}>{e.updated === e.published ? `Published ${show(e.published)}` : `Updated ${show(e.updated)}`}</span>
+                <span className={d.shows} data-upd={e.updated === e.published ? undefined : ""}>
+                  {e.updated === e.published ? `Published ${show(e.published)}` : `Updated ${show(e.updated)}`}
+                </span>
               </div>
             );
           })}

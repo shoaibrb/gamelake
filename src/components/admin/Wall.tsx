@@ -213,25 +213,20 @@ function Spots({
                 >
                   {src && <img src={src} alt="" loading="lazy" />}
                   <span className={w.n}>{i + 1}</span>
-                  <span className={w.tag}>
-                    <Ico d={auto ? AUTO_I : PIN} size={13} />
-                  </span>
+                  <span className={w.tag}>{auto ? "AUTO" : "PIN"}</span>
+                  <span className={w.tileName}>{nameOf(x.id)}</span>
                 </button>
               );
             })}
           </div>
           <div className={w.legend}>
             <span>
-              <i className={w.legPin}>
-                <Ico d={PIN} size={12} />
-              </i>
-              Pinned: stays in this spot
+              <i className={w.legPin}>PIN</i>
+              stays in this spot
             </span>
             <span>
-              <i className={w.legAuto}>
-                <Ico d={AUTO_I} size={11} />
-              </i>
-              Auto: the next automatic game that isn&apos;t pinned
+              <i className={w.legAuto}>AUTO</i>
+              the next most played game that isn&apos;t pinned
             </span>
             <span>{legend}</span>
           </div>

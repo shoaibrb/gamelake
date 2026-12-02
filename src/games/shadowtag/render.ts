@@ -379,7 +379,7 @@ export class Renderer {
       if (Number.isNaN(x)) continue;
       const y = my[k];
       if (!seen(x, y, 40)) continue;
-      const s = 34 + Math.sin(tw + k * 1.7) * 5;
+      const s = 44 + Math.sin(tw + k * 1.7) * 6;
       c.drawImage(this.mote, x - s / 2, y - s / 2, s, s);
     }
 

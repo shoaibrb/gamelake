@@ -1107,7 +1107,7 @@ const es: GuideSet = {
     },
     twotruths: {
       intro:
-        "Juega gratis a Dos verdades y una mentira online: el clásico para conocerse mejor, en pareja, con amigos o en una fiesta. Escribe tres cosas sobre ti, dos verdades y una mentira, y los demás intentan pillar la mentira. ¿Sin ideas? Toca Dame una idea para ver comienzos de frase de cinco packs, de Nosotros dos a Fiesta. Pasen un solo móvil o jueguen cada uno en el suyo con un enlace de invitación.",
+        "Juega gratis a Dos verdades y una mentira online: el clásico para conocerse mejor, en pareja, con amigos o en una fiesta. Escribe tres cosas sobre ti, dos verdades y una mentira, y los demás intentan pillar la mentira. ¿Sin ideas? Toca Dame una idea para ver comienzos de frase de cinco packs, de Amigos a Fiesta. Pasen un solo móvil o jueguen cada uno en el suyo con un enlace de invitación.",
       howTo: [
         "Añade los nombres (de 2 a 8), elige un pack y cuántos turnos por jugador, y pulsa Abrir el caso.",
         "Quien cuenta escribe tres frases sobre sí mismo, marca cuál es la mentira y la confirma. Los demás no miran.",
@@ -1545,7 +1545,7 @@ const es: GuideSet = {
         ["¿Qué es un juego io?", "Un juego io es un juego multijugador rápido de navegador en el que muchos jugadores comparten un mapa y puedes entrar en cualquier momento. Goo Squad es un juego io de territorio: ganas terreno trazando vueltas y lo pierdes si alguien corta tu línea."],
         ["¿Cuántas personas juegan en una sala?", "Dieciséis: ocho escuadrones de dos. En una sala de fiesta tus amigos ocupan asientos y Hops llena los vacíos, así que la sala siempre está completa."],
         ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y decide cuántos asientos son para personas. Los amigos en asientos contiguos van en el mismo escuadrón."],
-        ["¿El juego tiene tiempo límite?", "No. Como otros juegos io, sigue y sigue: juegas hasta que te aplastan y vuelves a entrar."],
+        ["¿El juego tiene tiempo límite?", "No hay reloj mientras juegas, pero la sala va por rondas. Cuando casi toda la alfombrilla tiene dueño ya no aparecen bases nuevas: si te aplastan quedas fuera salvo que tu compañero te reviva, y gana la ronda el último escuadrón en pie (o el más grande a los tres minutos). Luego todos empiezan otra vez en una alfombrilla limpia."],
         ["¿Goo Squad es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu mayor terreno en la clasificación."],
       ],
     },

@@ -29,9 +29,9 @@ export const DAY_S = 114;
 export const NIGHT_S = 6;
 export const CYCLE_S = DAY_S + NIGHT_S;
 /** Glow a second your shadow takes from a rival standing in it. */
-export const DRAIN = 4;
+export const DRAIN = 6;
 /** Whole body in one rival's shadow this long = tagged out. */
-export const TAG_S = 1;
+export const TAG_S = 0.6;
 /** A new player starts with this much glow, and can't be drained or tagged for a moment. */
 export const START_G = 4;
 export const SHIELD_S = 3;
@@ -42,14 +42,14 @@ export const FADE_S = 1.4;
 /** Sun motes: always this many about, plus up to M_DROP from tagged players (they fade after DROP_S). A picked mote comes back
  *  somewhere sunny after M_BACK_S, while the yard holds less than BUDGET glow in all (players and motes): there is only so
  *  much sun to go round, so the biggest players grow by catching others. */
-export const M_BASE = 700;
+export const M_BASE = 1100;
 export const M_DROP = 500;
 export const M_MAX = M_BASE + M_DROP;
-export const M_BACK_S = 7;
-export const BUDGET = 3200;
+export const M_BACK_S = 4;
+export const BUDGET = 4600;
 export const DROP_S = 22;
 /** How far past your edge you pick a mote up. */
-export const PICK = 20;
+export const PICK = 30;
 /** Glow a mote is worth (dropped ones too). */
 export const MOTE = 1;
 /** Glow over LEAK_FROM slowly spills as motes behind you (LEAK of it a second): a huge player can't just sit on their glow,

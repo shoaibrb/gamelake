@@ -3254,6 +3254,13 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   Others' splats show from the newest snapshot, not 110 ms later. Test `/home/claude/tests/goo/jit2.py`.
   Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
   an empty room closes and the next Play opens a new one).
+- Rounds (2 Dec 2026, Shoaib: "when space runs out you can't spawn on someone else's colour, so we end with one winning duo"):
+  a squad that lost everyone gets a new base only on FREE room (`freeSpot` returns null, never another squad's land); no room =
+  out of the round (`elim`, row flag 32). Once `END_FILL` 65% of the mat is owned the endgame starts (`g.end`, sticky, event `end`):
+  a splat is for good unless your partner revives your ghost, a squad all out leaves its land free, and the last squad left wins
+  (`win`); after `END_S` 180 s of endgame the biggest squad still in wins. `WIN_S` 8 s later `newRound` clears the mat and every
+  squad starts on its base again (`round`: the page closes the splat card). Snapshots carry `rd` while it's endgame/won. Elim
+  players get "Out of the round" with Watch the round. Bot rounds last ~7 min (`/home/claude/t/goo/rounds.ts`).
 - Fixes (23 Nov 2026, Shoaib): a knot in your own line splats (`SELF_GRACE` 3 squares, was 6; the page's foresee uses the same);
   Play again online waits for the table to put you back (`backAt`, resends `back` each second, `BACK_MS` 4 s) instead of showing the
   splat card again from snapshots already on their way; your claim is coloured in the moment you get home (`predictClaim`, the
@@ -3412,6 +3419,8 @@ chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mo
   hands, cap with brim, a warm glow halo), canopies over them (you show through as a dashed ring), tag rings, glow flowing out of drained
   players, sunrise/sunset light and the night tint. HUD: sun arc ("Sunset in 0:41"), Brightest glow board, minimap, feed, coach line (20 s),
   "Get out!" while held, Dash button with its wait as a ring. Sound effects `audio.ts`; music gameMusic `shadowtag`.
+- Retuned 2 Dec 2026 (Shoaib: "more shine, easier to find, tagging takes too long"): M_BASE 1100 motes (was 700), BUDGET 4600, M_BACK_S 4,
+  PICK 30, motes drawn bigger (44 px); TAG_S 0.6 s (was 1), DRAIN 6.
 - Indexed in English only (`indexIn: ["en"]` in games.ts, Shoaib's pick under the no-thin-translations rule, 23 Nov 2026): the other 11
   language pages work for players but say noindex and are left out of the sitemap and hreflang (`indexOnly` in seo.ts, sitemap.ts). A new
   game whose name only one market searches does the same.
@@ -3447,6 +3456,13 @@ Truths); own Cozy frame.
   (`/home/claude/tools/dominorush/guides.py`, `splice_guides.py`). Cover `/home/claude/tools/dominorush/cover/` (cover.ts staged with the real
   renderer, esbuild, shot.py at 2×). Tests `/home/claude/tests/dominorush/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev +
   pages dev: same floor, the table scores A's topple), `full.py`.
+
+## io games: any party size, and teams (2 Dec 2026)
+Shoaib couldn't open a party room for 4 (he and 3 friends): the five io games had `sizes: [2, 4, … 16]`, so "Start with 3"
+and odd seat counts were refused. They now take any size 2–16 (the engines always run 16 blobs; seats past the table's size,
+and a lone person's partner, are Hops). Squad games set `squads: 2` (Goo Squad, Kite Fight): with `pickSeats` the waiting card
+shows the teams (`o.teams`, Team n, Sit here = `{t:"seat"}`, host's Shuffle teams = `{t:"shuffle"}`, a team past the size says
+Hops; words `team`, `sitHere`, `shuffleTeams`, `hopsMate` in onlineStrings, 12 locales).
 
 ## io games: Controls card (23 Nov 2026)
 Every io game's start card has a Controls card (Shoaib: "a button in the menu to check controls"): `IoControls` +
@@ -3627,7 +3643,11 @@ applies them (`remote`), so both see the same notes, Harmony and in-sync count. 
 `/home/claude/tools/duet/full.py` (a key bot plays a whole song, timed off the page's audio clock read in the same task as the Play click: expect 100%), `/home/claude/tests/dunet.py` (two browsers on
 `wrangler dev` + `pages dev`; chart from `/home/claude/tools/duet/chart.ts <song> <diff>`).
 
-## Two Truths and a Lie (17 Nov 2026)
+## Two Truths and a Lie (17 Nov 2026; a friends game since 2 Dec 2026)
+Shoaib, 2 Dec 2026: a game for friends that couples can play, not a couples game. Category `word`, genre `wordparty` "Party games
+with friends" (with Hopsketch and Stop!, both moved out of guess/wordplay); blurbs say friends, family and couples; the "Us two"
+idea pack (id `tt_us` kept for saves and tables) is now Friends with friendship starters in 12 languages (guides name it). It still
+uses the Velvet frame and stays on the couples page's evening list.
 `src/games/twotruths/` (id `twotruths`, /games/two-truths-and-a-lie/; Ahrefs US: ideas 7.6K KD 2, examples 2.4K KD 0, how to play 400 KD 9).
 Shoaib picked look A "Lie Detector" from the mockups: dark interrogation room, polygraph strip (`.meter`, `.trace` spikes on a pick), cream case
 cards in Courier Prime, red LIE / green TRUE stamps, amber buttons, TOP SECRET folder end card. `engine.ts` (`cleanTale`, `hopsTale`,
@@ -4676,6 +4696,9 @@ planting updates only the leg chains, runners farther than 28 m animate every ot
 (legIK, springs) is skipped for motion-captured bodies. Online snapshots are packed (`packRace`/`unpackRace`: runners as value lists
 under one key list, ~3.5 KB instead of 6.5 KB, built once per table step for every seat).
 City Rooftops look (16 Nov 2026, Shoaib: "grab the materials for the track … something for sky"): a drawn cartoon sky (puffy clouds from two noise layers, crisp edges, lit tops and blue-lilac undersides; Shoaib: a photo sky looked "slapped there", stay cheap), stone roof slabs (`slab_*`, large_grey_tiles), parapet brick (`pbrick_*`, red_bricks_04), three more facades (`FACADES`: yellow brick, sandstone, stucco tints), one daylight window glass, `DAYLIGHT` (less fill, stronger side sun, sky reflections from `skyEnvironment`), weathering in `groundMaterial` (world-space stains), contact shade strips along parapet bases (`contactShade`) and a stepped coping. Phones and quality 0 skip the sky reflections and the floor weathering (the two per-pixel extras).
+
+Open question (2 Dec 2026): Shoaib saw "a big yellow blur" of light under the runners on Harbour Docks. Not reproduced in
+headless Chrome (swiftshader, desktop and Android UAs, quality 0 and 1): needs his screenshot and device. Tracked in GitHub issue #4.
 
 ## Escape room for two (17 Nov 2026)
 `src/games/escaperoom/` (id `escaperoom`, /games/online-escape-room/; es/it/pl escape-room-online, pt jogo-de-fuga, tr kacis-odasi, fr

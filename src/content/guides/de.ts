@@ -1107,7 +1107,7 @@ const de: GuideSet = {
     },
     twotruths: {
       intro:
-        "Spiel Zwei Wahrheiten, eine Lüge kostenlos online: der Klassiker zum Kennenlernen für Paare, Freunde und Partys. Schreib drei Dinge über dich, zwei wahr und eins gelogen, und die anderen versuchen, die Lüge zu finden. Keine Idee? Tipp auf Gib mir eine Idee für Satzanfänge aus fünf Paketen, von Wir zwei bis Party. Gebt ein Handy herum oder spielt mit einem Einladungslink jeder auf seinem eigenen.",
+        "Spiel Zwei Wahrheiten, eine Lüge kostenlos online: der Klassiker zum Kennenlernen für Paare, Freunde und Partys. Schreib drei Dinge über dich, zwei wahr und eins gelogen, und die anderen versuchen, die Lüge zu finden. Keine Idee? Tipp auf Gib mir eine Idee für Satzanfänge aus fünf Paketen, von Freunde bis Party. Gebt ein Handy herum oder spielt mit einem Einladungslink jeder auf seinem eigenen.",
       howTo: [
         "Trag die Namen ein (2 bis 8), wähl ein Paket und wie viele Runden pro Person, und tipp auf Akte öffnen.",
         "Wer erzählt, schreibt drei Aussagen über sich, markiert die Lüge und legt sie fest. Alle anderen schauen weg.",
@@ -1545,7 +1545,7 @@ const de: GuideSet = {
         ["Was ist ein io-Spiel?", "Ein io-Spiel ist ein schnelles Mehrspieler-Browserspiel, bei dem viele Spieler eine Karte teilen und du jederzeit einsteigen kannst. Goo Squad ist ein Gebiets-io-Spiel: Du wächst, indem du Runden ziehst, und verlierst, wenn jemand deine Linie durchschneidet."],
         ["Wie viele spielen in einem Raum?", "Sechzehn: acht Teams zu zweit. Im Partyraum nehmen deine Freunde Plätze ein, und Hops füllt jeden freien Platz, damit der Raum immer voll ist."],
         ["Wie spiele ich mit Freunden?", "Wähle Partyraum, lade Freunde per Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Freunde auf benachbarten Plätzen spielen im selben Team."],
-        ["Hat das Spiel ein Zeitlimit?", "Nein. Wie andere io-Spiele geht es immer weiter: Du spielst, bis du zerplatschst, und steigst dann wieder ein."],
+        ["Hat das Spiel ein Zeitlimit?", "Beim Spielen läuft keine Uhr, aber der Raum spielt in Runden. Ist der Großteil der Matte belegt, entstehen keine neuen Basen mehr: Wer zerplatscht, ist raus, außer der Partner belebt ihn wieder, und das letzte Team (oder nach drei Minuten das größte) gewinnt die Runde. Dann beginnen alle neu auf einer leeren Matte."],
         ["Ist Goo Squad kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um dein größtes Gebiet in die Bestenliste zu bringen."],
       ],
     },
