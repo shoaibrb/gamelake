@@ -212,14 +212,14 @@ function AllDeals({ v, onOpen }: { v: State; onOpen: (t: Tab) => void }) {
         <table className={ins.table}>
           <thead>
             <tr>
-              <th>SPONSOR</th>
-              <th style={{ textAlign: "left" }}>PLACEMENT</th>
-              <th style={{ textAlign: "left" }}>WHERE</th>
-              <th style={{ textAlign: "left" }}>DATES</th>
-              <th style={{ textAlign: "left" }}>STATUS</th>
-              <th>SEEN</th>
-              <th>PEOPLE</th>
-              <th>CLICKS</th>
+              <th>Sponsor</th>
+              <th style={{ textAlign: "left" }}>Placement</th>
+              <th style={{ textAlign: "left" }}>Where</th>
+              <th style={{ textAlign: "left" }}>Dates</th>
+              <th style={{ textAlign: "left" }}>Status</th>
+              <th>Seen</th>
+              <th>People</th>
+              <th>Clicks</th>
             </tr>
           </thead>
           <tbody>
@@ -283,11 +283,11 @@ function SponsorList({ v, onEdit }: { v: State; onEdit: (s: Sponsor | "new") => 
         <table className={ins.table}>
           <thead>
             <tr>
-              <th>SPONSOR</th>
-              <th style={{ textAlign: "left" }}>LINK</th>
-              <th style={{ textAlign: "left" }}>CONTACT</th>
-              <th>DEALS</th>
-              <th>RUNNING</th>
+              <th>Sponsor</th>
+              <th style={{ textAlign: "left" }}>Link</th>
+              <th style={{ textAlign: "left" }}>Contact</th>
+              <th>Deals</th>
+              <th>Running</th>
             </tr>
           </thead>
           <tbody>
@@ -1206,11 +1206,11 @@ export function ReportView({ name, from, to, d, logo, reward, printHead }: { nam
         <table>
           <thead>
             <tr>
-              <th scope="col">PLACEMENT</th>
-              <th scope="col">WHERE</th>
-              <th scope="col">SEEN</th>
-              <th scope="col">PEOPLE</th>
-              <th scope="col">CLICKS</th>
+              <th scope="col">Placement</th>
+              <th scope="col">Where</th>
+              <th scope="col">Seen</th>
+              <th scope="col">People</th>
+              <th scope="col">Clicks</th>
             </tr>
           </thead>
           <tbody>

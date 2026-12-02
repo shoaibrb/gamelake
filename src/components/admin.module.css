@@ -14,7 +14,7 @@
 .head h1,
 .gate h1 {
   margin: 0;
-  font: 800 40px/1 var(--font-display);
+  font: 600 24px/1 var(--font-display);
 }
 .gate {
   max-width: 520px;
@@ -32,18 +32,18 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
-  background: var(--a-side);
+  border-radius: 8px;
+  background: var(--a-raised);
 }
 .tabs button,
 .pills button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 28px;
+  padding: 0 11px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 6px;
   background: transparent;
   color: var(--a-ink2);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 .tabs button:hover,
@@ -52,8 +52,10 @@
 }
 .tabs button[aria-pressed="true"],
 .pills button[aria-pressed="true"] {
-  background: var(--a-raised);
+  background: var(--a-card);
   color: var(--a-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
 }
 /* a filter's count inside its pill (Accounts) */
 .pillCount {
@@ -170,7 +172,7 @@
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--a-ink2);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -184,7 +186,7 @@
   background: var(--a-raised);
   color: var(--a-ink2);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .tabLine button[aria-selected="true"] .count {
   background: var(--a-acc);
@@ -199,12 +201,12 @@
 }
 .card h2 {
   margin: 0;
-  font: 800 22px var(--font-display);
+  font: 600 16px var(--font-display);
 }
 .card h3,
 .drawer h3 {
   margin: var(--space-6) 0 var(--space-2);
-  font: 800 16px var(--font-display);
+  font: 600 15px var(--font-display);
 }
 .muted {
   margin: 6px 0 0;
@@ -232,11 +234,11 @@
 }
 .tile span {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .tile b {
-  font: 800 32px/1.1 var(--font-display);
+  font: 600 26px/1.1 var(--font-display);
 }
 .tile small {
   font-size: 12px;
@@ -329,7 +331,7 @@
   font-size: 14px;
 }
 .hname {
-  font-weight: 700;
+  font-weight: 600;
 }
 .htrack {
   height: 14px;
@@ -343,7 +345,7 @@
   background: var(--ripple);
 }
 .hval {
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 .hval small {
@@ -372,13 +374,13 @@
 .rename input,
 .field input,
 .slotId {
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side);
   color: var(--a-ink);
-  font: 400 15px var(--font-sans);
+  font: 400 14px var(--font-sans);
   box-sizing: border-box;
 }
 .toolbar input {
@@ -412,7 +414,7 @@ button.tr:hover {
   background: transparent;
   color: var(--ink-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: default;
 }
 .who {
@@ -437,7 +439,7 @@ button.tr:hover {
   color: var(--on-buoy);
   font-style: normal;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .linkBtn {
   overflow: hidden;
@@ -447,7 +449,7 @@ button.tr:hover {
   background: none;
   padding: 0;
   color: var(--splash-text);
-  font: 700 14px var(--font-sans);
+  font: 600 13.5px var(--font-sans);
   text-align: left;
   cursor: pointer;
 }
@@ -484,14 +486,14 @@ button.tr:hover {
 }
 .drawer h2 {
   margin: 0 40px 0 0;
-  font: 800 26px var(--font-display);
+  font: 600 20px var(--font-display);
 }
 .close {
   position: absolute;
   top: 16px;
   right: 16px;
   width: 40px;
-  height: 40px;
+  height: 34px;
   border: 0;
   border-radius: 50%;
   background: var(--surface-raised);
@@ -524,13 +526,13 @@ button.tr:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-acc);
   color: var(--a-accink);
-  font: 700 14px var(--font-sans);
+  font: 600 13.5px var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -544,10 +546,13 @@ button.tr:hover {
   cursor: default;
 }
 .btnGhost {
-  border: 1px solid var(--a-faint);
-  background: transparent;
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
   color: var(--a-ink);
-  font-weight: 600;
+  font-weight: 500;
+}
+.btnGhost:hover {
+  border-color: var(--a-muted);
 }
 .btnWarn {
   background: var(--a-dn);
@@ -572,7 +577,7 @@ button.tr:hover {
   gap: 6px;
   margin-top: var(--space-6);
   max-width: 420px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
 }
 /* Ads (approved board, 2 Dec 2026): switches and settings | the ad units as tables, Save across the bottom */
@@ -707,7 +712,7 @@ button.tr:hover {
 }
 .archived summary {
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 @media (max-width: 720px) {
   .siteRow {
@@ -753,7 +758,7 @@ button.tr:hover {
   background: var(--deep);
   color: var(--ink);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: capitalize;
 }
 .perms {
@@ -767,7 +772,7 @@ button.tr:hover {
   gap: 10px;
   align-items: flex-start;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--surface-sunken);
   cursor: pointer;
 }
@@ -860,6 +865,8 @@ button.tr:hover {
    page reads these, and the site's own tokens are pointed at them, so a page never needs its own colours. Pairs
    used as text pass WCAG AA on --a-card, --a-bg and --a-raised. */
 .tokens {
+  line-height: 1.45;
+  font-size: 14px;
   --a-bg: #f2f5f7;
   --a-side: #ffffff;
   --a-card: #ffffff;
@@ -957,12 +964,14 @@ button.tr:hover {
   position: sticky;
   top: 0;
   flex: none;
-  width: 248px;
+  width: 240px;
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
   box-sizing: border-box;
-  padding: 24px 14px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
   background: var(--a-side);
   border-right: 1px solid var(--a-line);
   scrollbar-width: thin;
@@ -970,36 +979,44 @@ button.tr:hover {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px 10px;
+  gap: 9px;
+  padding: 0 6px 14px;
   color: var(--a-ink);
   text-decoration: none;
 }
+.brand i {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--a-acc);
+  color: var(--a-accink);
+  font: 700 13px var(--font-sans);
+  font-style: normal;
+}
 .brand b {
-  font: 800 22px var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 15px var(--font-sans);
 }
 .brand span {
-  font-size: 11px;
-  font-weight: 700;
-  background: var(--a-raised);
   color: var(--a-muted);
-  padding: 3px 8px;
-  border-radius: 9999px;
-  text-transform: uppercase;
+  font: 500 15px var(--font-sans);
+}
+.side > * {
+  flex-shrink: 0;
 }
 .nav {
   display: block;
 }
 .navGroup {
   display: grid;
-  gap: 2px;
+  gap: 1px;
 }
 .navLabel {
-  margin: 18px 12px 6px;
+  margin: 16px 10px 5px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--a-muted);
 }
@@ -1007,42 +1024,44 @@ button.tr:hover {
 .moreList button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 8px 12px;
+  height: 32px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 6px;
   background: transparent;
   color: var(--a-ink2);
-  font: 600 14px var(--font-sans);
+  font: 400 14px var(--font-sans);
   text-align: left;
   cursor: pointer;
 }
 .navGroup button:hover {
-  background: var(--a-card);
-  color: var(--a-ink);
-}
-.navGroup button[aria-current="page"] {
   background: var(--a-raised);
   color: var(--a-ink);
 }
+.navGroup button[aria-current="page"] {
+  background: var(--a-accsoft);
+  color: var(--a-acctext);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--a-acc);
+}
 .badge {
   margin-left: auto;
-  background: var(--a-bad);
-  color: var(--a-accink);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 9999px;
+  background: var(--a-badbg);
+  color: var(--a-bad);
+  font: 600 11.5px var(--a-mono);
+  padding: 0 7px;
+  border-radius: 9px;
 }
 .adminMain {
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  padding: 32px 40px 48px;
+  padding: 22px 32px 40px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 .sectionHead {
   position: relative;
@@ -1113,14 +1132,21 @@ button.tr:hover {
   cursor: default;
 }
 .sectionHead h1 {
-  margin: 0;
-  font: 800 36px/40px var(--font-display);
-  letter-spacing: -0.02em;
+  margin: 2px 0 4px;
+  font: 600 24px/30px var(--font-display);
+  letter-spacing: -0.01em;
 }
 .sectionHead p {
-  margin: 6px 0 0;
+  margin: 0;
+  max-width: 760px;
   color: var(--a-muted);
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--a-muted);
+  font-size: 12.5px;
 }
 .periodPick {
   display: none;
@@ -1143,7 +1169,7 @@ button.tr:hover {
     flex-wrap: nowrap;
   }
   .sectionHead h1 {
-    font-size: 22px;
+    font-size: 16px;
     line-height: 28px;
   }
   .sectionHead p,
@@ -1158,7 +1184,7 @@ button.tr:hover {
     color: var(--a-ink);
     border-radius: 9999px;
     padding: 8px 14px;
-    font: 600 14px var(--font-sans);
+    font: 500 13.5px var(--font-sans);
   }
   .tabBar {
     position: fixed;
@@ -1188,7 +1214,7 @@ button.tr:hover {
   }
   .tabBar button[aria-current="page"] {
     color: var(--a-lime);
-    font-weight: 700;
+    font-weight: 600;
   }
   .tabBar .badge {
     position: absolute;
@@ -1212,7 +1238,7 @@ button.tr:hover {
     padding: 8px 14px calc(20px + env(safe-area-inset-bottom));
     background: var(--a-side);
     border-top: 1px solid var(--a-line);
-    border-radius: 20px 20px 0 0;
+    border-radius: 10px 20px 0 0;
   }
   .moreList button {
     min-height: 44px;
@@ -1231,7 +1257,7 @@ button.tr:hover {
   gap: 12px;
 }
 .tilesBig .tile b {
-  font-size: 36px;
+  font-size: 24px;
 }
 .defs {
   margin: 8px 0 0;
@@ -1254,7 +1280,7 @@ button.tr:hover {
 }
 .field .colorRow input[type="color"] {
   width: 52px;
-  min-height: 42px;
+  min-height: 34px;
   padding: 4px;
   cursor: pointer;
 }
@@ -1266,7 +1292,7 @@ button.tr:hover {
   width: 220px;
   max-width: 100%;
   height: 64px;
-  border-radius: 12px;
+  border-radius: 7px;
   border: 2px solid var(--line);
 }
 .lookWarn {
@@ -1280,7 +1306,7 @@ button.tr:hover {
   min-height: 28px;
   padding: 0 12px;
   border-radius: 8px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---- Analytics sections (Overview, Audience, Games, Trends, Sponsor report) ---- */
@@ -1294,14 +1320,14 @@ button.tr:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 34px;
   padding: 0 2px;
   margin-bottom: -2px;
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
   color: var(--ink-muted);
-  font: 700 15px var(--font-sans);
+  font: 600 15px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -1340,7 +1366,7 @@ button.tr:hover {
   border: 0;
   background: none;
   color: var(--splash-text, var(--splash));
-  font: 700 14px var(--font-sans);
+  font: 600 13.5px var(--font-sans);
   cursor: pointer;
 }
 .linkBtn:hover {
@@ -1367,7 +1393,7 @@ button.tr:hover {
   color: var(--ink-muted);
 }
 .todayRow b {
-  font: 800 20px var(--font-sans);
+  font: 600 18px var(--font-sans);
 }
 .chips {
   display: flex;
@@ -1414,7 +1440,7 @@ button.tr:hover {
   border: 1px solid var(--buoy);
   border-radius: var(--radius-full);
   color: var(--buoy-text, var(--buoy));
-  font: 700 12px var(--font-sans);
+  font: 600 12px var(--font-sans);
   font-style: normal;
   white-space: nowrap;
 }
@@ -1455,34 +1481,37 @@ button.tr:hover {
 .seg {
   display: flex;
   gap: 2px;
-  padding: 4px;
-  background: var(--a-card);
+  padding: 3px;
+  background: var(--a-raised);
   border: 1px solid var(--a-line);
-  border-radius: 9999px;
+  border-radius: 8px;
 }
 .seg button {
   background: transparent;
   border: 0;
   color: var(--a-ink2);
-  font: 600 14px var(--font-sans);
-  padding: 8px 14px;
-  border-radius: 9999px;
+  font: 500 13px var(--font-sans);
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 6px;
   cursor: pointer;
 }
 .seg button[aria-pressed="true"] {
-  background: var(--a-acc);
-  color: var(--a-accink);
+  background: var(--a-card);
+  color: var(--a-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
 }
 
 /* any plain button in a section (no class of its own): the design's outline button, never the browser's grey one */
 :where(.adminMain) button:where(:not([class]):not([role])) {
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--a-faint);
-  border-radius: 12px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--a-line);
+  border-radius: 7px;
   background: transparent;
   color: var(--a-ink);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 :where(.adminMain) button:where(:not([class]):not([role])):hover {
@@ -1497,24 +1526,24 @@ button.tr:hover {
 :where(.adminMain) select {
   appearance: none;
   -webkit-appearance: none;
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 38px 0 12px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238fa1b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
   color: var(--a-ink);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 :where(.adminMain) input:where([type="text"], [type="search"], [type="url"], [type="email"], [type="password"], [type="number"], [type="date"], :not([type])),
 :where(.adminMain) textarea {
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side);
   color: var(--a-ink);
-  font: 400 15px var(--font-sans);
+  font: 400 14px var(--font-sans);
   box-sizing: border-box;
 }
 :where(.adminMain) textarea {
@@ -1654,8 +1683,8 @@ button.tr:hover {
   background: var(--a-line);
   color: var(--a-acctext);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .okTag {
   background: var(--a-raised);
@@ -1668,7 +1697,7 @@ button.tr:hover {
 .compare {
   padding: 6px 14px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side);
 }
 .compare > div {
@@ -1756,9 +1785,9 @@ button.tr:hover {
   align-items: center;
   justify-content: center;
   width: 40px;
-  height: 40px;
+  height: 34px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: transparent;
   color: var(--a-ink2);
   cursor: pointer;
@@ -1801,7 +1830,7 @@ button.tr:hover {
   .itemActions .btn,
   .itemActions .btnGhost {
     flex: 1;
-    min-height: 44px;
+    min-height: 34px;
   }
   .headActions .btnGhost {
     width: 44px;
@@ -1815,7 +1844,7 @@ button.tr:hover {
 .card h3.cardTitle,
 .cardTitle {
   margin: 0;
-  font: 700 17px var(--font-sans);
+  font: 600 15px var(--font-sans);
 }
 .hint {
   margin: 6px 0 0;
@@ -1829,13 +1858,13 @@ button.tr:hover {
   align-items: center;
   justify-content: center;
   width: 64px;
-  height: 44px;
+  height: 34px;
   border: 1px solid var(--a-line);
   border-radius: 8px;
   background: var(--a-side);
   color: var(--a-warn);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .switchRow > .thumb + span {
   flex: 1;
@@ -1860,7 +1889,7 @@ button.tr:hover {
   gap: 6px;
   min-width: 0;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--a-ink2);
 }
 .formField > span:first-child {
@@ -1926,7 +1955,7 @@ button.tr:hover {
   gap: 12px;
   padding: 10px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 7px;
   background: transparent;
   color: var(--a-ink);
   text-align: left;
@@ -1982,13 +2011,13 @@ button.tr:hover {
 .spHead i {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: 10px;
   object-fit: cover;
   background: var(--a-raised);
 }
 .spHead h2 {
   margin: 0;
-  font: 700 24px var(--font-sans);
+  font: 600 20px var(--font-sans);
 }
 .placeList {
   display: flex;
@@ -2064,7 +2093,7 @@ button.tr:hover {
   border: 1px solid;
   border-radius: 9999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2093,7 +2122,7 @@ button.tr:hover {
 .ticks li::before {
   content: "✓";
   color: var(--a-up);
-  font-weight: 700;
+  font-weight: 600;
 }
 .bundle .cardFoot {
   justify-content: flex-start;
@@ -2154,7 +2183,7 @@ button.tr:hover {
 }
 .sheetHead h2 {
   margin: 0;
-  font: 700 22px var(--font-sans);
+  font: 600 16px var(--font-sans);
 }
 .report {
   display: flex;
@@ -2168,7 +2197,7 @@ button.tr:hover {
 }
 .reportHead h2 {
   margin: 0;
-  font: 800 28px var(--font-display);
+  font: 600 22px var(--font-display);
 }
 .reportKpis {
   display: grid;
@@ -2178,7 +2207,7 @@ button.tr:hover {
 .reportKpis b {
   display: block;
   margin-top: 8px;
-  font: 800 30px/34px var(--font-sans);
+  font: 600 24px/27px var(--font-sans);
 }
 .reportKpis small {
   display: block;
@@ -2189,9 +2218,8 @@ button.tr:hover {
 .kcap {
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .reportTable {
   overflow-x: auto;
@@ -2220,7 +2248,7 @@ button.tr:hover {
   color: var(--a-ink2);
 }
 .reportTable tbody td:last-child {
-  font-weight: 700;
+  font-weight: 600;
 }
 .reportTable th:last-child,
 .reportTable td:last-child {
@@ -2229,8 +2257,8 @@ button.tr:hover {
 .reportTable thead th {
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .reportTable tbody tr {
   border-top: 1px solid var(--a-line);
@@ -2342,10 +2370,10 @@ button.tr:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 34px;
   padding: 4px 8px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side);
 }
 .dateField input[type="date"] {
@@ -2364,7 +2392,7 @@ button.tr:hover {
   border-radius: 9999px;
   background: var(--a-raised);
   color: var(--a-ink);
-  font: 700 12px var(--font-sans);
+  font: 600 12px var(--font-sans);
   cursor: pointer;
 }
 .puzzle .itemActions {
@@ -2392,7 +2420,7 @@ button.tr:hover {
   max-height: 720px;
   overflow: auto;
   padding: 0 4px 16px;
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-bg);
   zoom: 0.8;
 }
@@ -2414,7 +2442,7 @@ button.tr:hover {
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--ink-muted);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 .lang[aria-pressed="true"] {
@@ -2433,13 +2461,13 @@ button.tr:hover {
 .addRow input {
   flex: 1;
   min-width: 0;
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-side);
   color: var(--a-ink);
-  font: 400 15px var(--font-sans);
+  font: 400 14px var(--font-sans);
 }
 .excluded {
   list-style: none;
@@ -2489,7 +2517,7 @@ button.tr:hover {
 }
 .homeRule legend {
   padding: 0 6px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .homeRule > button {
   align-self: flex-start;
@@ -2569,7 +2597,7 @@ button.tr:hover {
   gap: 4px;
   min-width: 0;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .giveGrid input,
@@ -2658,7 +2686,7 @@ button.tr:hover {
   padding: 3px 10px;
   border-radius: 9999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--surface-sunken);
   color: var(--ink-muted);
 }
@@ -2688,7 +2716,7 @@ button.tr:hover {
   display: grid;
   gap: 4px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .qNote textarea {
@@ -2740,13 +2768,13 @@ button.tr:hover {
 }
 .embTabs button {
   flex: none;
-  min-height: 44px;
+  min-height: 34px;
   padding: 0 14px;
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--ink-muted);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 .embTabs button[aria-selected="true"] {
@@ -2772,10 +2800,10 @@ button.tr:hover {
   gap: 8px;
 }
 .embChips button {
-  min-height: 36px;
+  min-height: 32px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 9999px;
+  border-radius: 7px;
   background: transparent;
   color: var(--ink);
   font: 600 13px var(--font-sans);
@@ -2810,9 +2838,8 @@ button.tr:hover {
 .embTable thead th {
   color: var(--ink-muted);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .embTable tbody tr {
   border-top: 1px solid var(--line);
@@ -2831,7 +2858,7 @@ button.tr:hover {
   border: 0;
   background: none;
   color: var(--ink);
-  font: 700 14px var(--font-sans);
+  font: 600 13.5px var(--font-sans);
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2845,7 +2872,7 @@ button.tr:hover {
   padding: 3px 9px;
   border-radius: 9999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--a-accink);
 }
 .embHow[data-how="hidden"] {
@@ -2859,15 +2886,15 @@ button.tr:hover {
 }
 .embStatus[data-st="New"] {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .embStatus[data-st="Partner"] {
   color: var(--splash-text, var(--splash));
-  font-weight: 700;
+  font-weight: 600;
 }
 .embStatus[data-st="Review"] {
   color: var(--a-dn);
-  font-weight: 700;
+  font-weight: 600;
 }
 .embStatus[data-st="Blocked"] {
   color: var(--a-dn);
@@ -2922,7 +2949,7 @@ button.tr:hover {
   flex-direction: column;
   gap: 2px;
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--surface-sunken);
 }
 .embNums small {
@@ -2936,7 +2963,7 @@ button.tr:hover {
 .embChipBtn {
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 9999px;
+  border-radius: 7px;
   background: var(--surface-sunken);
   color: var(--ink);
   font: 13px var(--font-sans);
@@ -2993,19 +3020,19 @@ button.tr:hover {
   border-bottom: 1px solid var(--a-line);
 }
 .homeTabs > button {
-  height: 40px;
+  height: 34px;
   padding: 0 14px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--a-muted);
-  font: 600 14px var(--font-sans, Figtree, sans-serif);
+  font: 500 13.5px var(--font-sans, Figtree, sans-serif);
   cursor: pointer;
 }
 .homeTabs > button[aria-selected="true"] {
   border-bottom-color: var(--a-acc);
   color: var(--a-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Admin › Pages (approved mockup): Export after the period on computers; on phones the period is a full-width switch under the title */
@@ -3038,7 +3065,7 @@ button.tr:hover {
     font-size: 13px;
   }
   .headWide h1 {
-    font-size: 30px;
+    font-size: 24px;
     line-height: 36px;
   }
 }
@@ -3055,7 +3082,7 @@ button.tr:hover {
   padding: 0 10px;
   border: 1px solid var(--a-line);
   border-radius: 7px;
-  background: var(--a-card);
+  background: var(--a-raised);
   color: var(--a-muted);
   font: 400 13px var(--font-sans);
   cursor: pointer;
@@ -3065,8 +3092,8 @@ button.tr:hover {
 .themeSwitch {
   display: flex;
   gap: 2px;
-  margin: 18px 4px 0;
-  padding: 2px;
+  margin: auto 4px 0;
+  padding: 3px;
   border: 1px solid var(--a-line);
   border-radius: 8px;
   background: var(--a-raised);
@@ -3095,7 +3122,7 @@ button.tr:hover {
 .jumpBox {
   width: min(560px, 100%);
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-card);
   color: var(--a-ink);
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.25);
@@ -3110,7 +3137,7 @@ button.tr:hover {
   border-bottom: 1px solid var(--a-line);
   background: transparent;
   color: var(--a-ink);
-  font: 400 16px var(--font-sans);
+  font: 400 14px var(--font-sans);
   outline: none;
 }
 .jumpBox ul { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow-y: auto; }
@@ -3119,7 +3146,7 @@ button.tr:hover {
   width: 100%;
   justify-content: space-between;
   align-items: center;
-  height: 40px;
+  height: 34px;
   padding: 0 12px;
   border: 0;
   border-radius: 7px;

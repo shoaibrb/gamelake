@@ -418,11 +418,11 @@ export function GuideDatesPanel() {
               checked={allPicked}
               onChange={(e) => slice.forEach((r) => pick(r.s, e.target.checked))}
             />
-            <span>GUIDE · {LANG_EN[lang].toUpperCase()} PAGE</span>
-            <span>GAME</span>
-            <span>PUBLISHED</span>
-            <span>UPDATED</span>
-            <span>SHOWS ON THE PAGE</span>
+            <span>Guide · {LANG_EN[lang]} page</span>
+            <span>Game</span>
+            <span>Published</span>
+            <span>Updated</span>
+            <span>Shows on the page</span>
           </div>
           {slice.map((r) => {
             const e = eff(data, r.s, lang)!;
@@ -564,7 +564,7 @@ export function GuideDatesPanel() {
             </div>
 
             <fieldset className={d.group}>
-              <legend>WHICH DATE</legend>
+              <legend>Which date</legend>
               <div className={d.fields}>
                 {(["u", "p", "both"] as const).map((f) => (
                   <button key={f} type="button" aria-pressed={field === f} onClick={() => setField(f)}>
@@ -620,7 +620,7 @@ export function GuideDatesPanel() {
             </label>
 
             <div className={d.group}>
-              <span className={d.legend}>PREVIEW</span>
+              <span className={d.legend}>Preview</span>
               <div className={d.preview}>
                 {plan.changes.slice(0, 8).map((c) => {
                   const k = field === "p" ? "published" : "updated";

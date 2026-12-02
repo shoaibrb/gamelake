@@ -234,12 +234,12 @@ export function HealthPanel() {
           <table className={`${s.table} ${s.errTable}`}>
             <thead>
               <tr>
-                <th scope="col" style={{ textAlign: "left", paddingLeft: 20 }}>WHAT WENT WRONG</th>
-                <th scope="col" style={{ textAlign: "left" }}>GAME</th>
-                <th scope="col" style={{ textAlign: "left" }}>WHERE</th>
-                <th scope="col">TIMES</th>
-                <th scope="col">LAST SEEN</th>
-                <th scope="col" style={{ textAlign: "left", paddingRight: 20 }}>ADVICE</th>
+                <th scope="col" style={{ textAlign: "left", paddingLeft: 20 }}>What went wrong</th>
+                <th scope="col" style={{ textAlign: "left" }}>Game</th>
+                <th scope="col" style={{ textAlign: "left" }}>Where</th>
+                <th scope="col">Times</th>
+                <th scope="col">Last seen</th>
+                <th scope="col" style={{ textAlign: "left", paddingRight: 20 }}>Advice</th>
               </tr>
             </thead>
             <tbody>
@@ -632,9 +632,9 @@ function GamesCard({
       </div>
       <div className={s.gamesList}>
         <div className={s.gamesRowHead} aria-hidden="true">
-          <span>GAME</span>
-          <span>BADGE</span>
-          <span>LIVE</span>
+          <span>Game</span>
+          <span>Badge</span>
+          <span>Live</span>
         </div>
         {rows.map(({ g, tag, off: isOff }) => (
           <div key={g.id} className={s.gamesRow} data-off={isOff || undefined}>

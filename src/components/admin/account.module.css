@@ -20,7 +20,7 @@
 }
 .page h2 {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .crumbs {
   display: flex;
@@ -62,12 +62,12 @@
 .warnText {
   color: var(--a-warn);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .redText {
   color: var(--a-dn);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* header */
@@ -89,8 +89,8 @@
   background: var(--a-info);
   display: grid;
   place-items: center;
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: 600;
 }
 .who {
   flex: 1 1 360px;
@@ -106,8 +106,8 @@
   gap: 10px;
 }
 .nameRow h1 {
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 .chips {
@@ -148,7 +148,7 @@
   border-radius: 999px;
   padding: 2px 8px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 .actions {
@@ -161,11 +161,11 @@
 .btnRed,
 .btnWatch,
 .btnSolidAmber {
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 16px;
   border-radius: 10px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .btn {
@@ -225,7 +225,7 @@
 }
 .signal {
   background: var(--a-warnbg);
-  border-radius: 12px;
+  border-radius: 7px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -237,7 +237,7 @@
 .medium,
 .weak {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .strong {
   color: var(--a-dn);
@@ -260,7 +260,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -279,7 +279,7 @@
   color: var(--a-warnfg);
 }
 .noteBox input {
-  height: 40px;
+  height: 34px;
   border-radius: 10px;
   border: 1px solid var(--a-warnline);
   background: var(--a-warnbg);
@@ -299,7 +299,7 @@
   border: 0;
   background: var(--a-warn);
   color: var(--a-accink);
-  font-weight: 800;
+  font-weight: 600;
 }
 .btnWatch {
   border: 1px solid var(--a-warnline);
@@ -318,7 +318,7 @@
   margin: 0;
   padding: 12px 16px;
   border: 1px solid var(--a-line);
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-card);
   color: var(--a-ink2);
 }
@@ -347,7 +347,7 @@
 }
 .tab[aria-selected="true"] {
   color: var(--a-ink);
-  font-weight: 800;
+  font-weight: 600;
   border-bottom-color: var(--a-lime);
 }
 .tabN {
@@ -387,7 +387,7 @@
 .seg button[aria-pressed="true"] {
   background: var(--a-raised);
   color: var(--a-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .tiles {
   display: grid;
@@ -404,13 +404,13 @@
   gap: 2px;
 }
 .tile b {
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 600;
 }
 .tileL {
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .tileS {
   color: var(--a-ink2);
@@ -506,8 +506,8 @@
   padding: 10px 0 4px;
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .ev {
   display: grid;
@@ -581,7 +581,7 @@
   background: var(--a-raised);
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 600;
 }
 .mateText {
   flex: 1;
@@ -590,7 +590,7 @@
   flex-direction: column;
 }
 .mateText b {
-  font-weight: 700;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -615,7 +615,7 @@
   padding: 10px 12px;
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
 }
 .table td {
@@ -647,7 +647,7 @@
   font-weight: 600;
 }
 .search input {
-  height: 40px;
+  height: 34px;
   padding: 0 12px;
   border: 1px solid var(--a-line);
   border-radius: 10px;
@@ -668,7 +668,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
@@ -680,7 +680,7 @@
 }
 .filters button[aria-pressed="true"] {
   background: var(--a-raised);
-  font-weight: 700;
+  font-weight: 600;
 }
 .convo {
   overflow: hidden;
@@ -767,7 +767,7 @@
   }
   .phoneBar button {
     flex: 1;
-    min-height: 44px;
+    min-height: 34px;
     padding: 0 6px;
   }
   .watchNote {
@@ -817,7 +817,7 @@
 }
 .ageSave input {
   flex: 1 1 220px;
-  height: 40px;
+  height: 34px;
   border-radius: 10px;
   border: 1px solid var(--a-line);
   background: var(--a-raised);

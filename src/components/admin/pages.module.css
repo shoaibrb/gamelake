@@ -41,10 +41,10 @@
   margin-top: 6px;
 }
 .tileValue b {
-  font: 800 30px/1.1 var(--font-display);
+  font: 600 24px/1.1 var(--font-display);
 }
 .tileValue span {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
 }
 .tileNote {
@@ -70,7 +70,7 @@
   color: var(--a-ink2);
   padding: 7px 14px;
   border-radius: 99px;
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
   min-height: 0;
 }
@@ -144,7 +144,7 @@
   border-bottom: 1px solid var(--a-line);
   color: var(--a-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .th {
   all: unset;
@@ -164,7 +164,7 @@
   text-align: right;
 }
 .strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 .row {
   padding: 10px 16px;
@@ -194,7 +194,7 @@
 .tag {
   flex: none;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 7px;
   border-radius: 6px;
   color: var(--a-accink);
@@ -286,7 +286,7 @@
 }
 .panelTitle {
   margin: 10px 0 2px;
-  font: 800 22px/28px var(--font-display);
+  font: 600 16px/20px var(--font-display);
 }
 .panelPath {
   color: var(--a-muted);
@@ -337,7 +337,7 @@
   color: var(--a-muted);
 }
 .panelHead {
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 .from {
@@ -439,7 +439,7 @@
     margin-top: 4px;
   }
   .tileValue b {
-    font-size: 24px;
+    font-size: 20px;
   }
   .tileValue span {
     font-size: 12px;
@@ -534,8 +534,8 @@
     background: none;
     color: var(--a-ink);
     padding: 10px;
-    border-radius: 12px;
-    font: 600 14px var(--font-sans);
+    border-radius: 7px;
+    font: 500 13.5px var(--font-sans);
     cursor: pointer;
   }
 }
@@ -564,7 +564,7 @@
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--a-line);
   background: var(--a-card);
-  border-radius: 20px 20px 0 0;
+  border-radius: 10px 20px 0 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -579,7 +579,7 @@
 }
 .sheetTitle {
   margin: 8px 0 2px;
-  font: 800 20px/1.25 var(--font-display);
+  font: 600 18px/1.25 var(--font-display);
 }
 .mini {
   display: grid;
@@ -588,7 +588,7 @@
 }
 .mini > div {
   background: var(--a-bg);
-  border-radius: 12px;
+  border-radius: 7px;
   padding: 10px;
 }
 .mini > div > div {

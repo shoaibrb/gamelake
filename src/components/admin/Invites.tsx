@@ -603,7 +603,7 @@ export function InviteHealth({ range }: { range: number }) {
         <table className={s.people}>
           <thead>
             <tr>
-              <th scope="col">GAME</th>
+              <th scope="col">Game</th>
               <th scope="col" className={v.r}>
                 INVITES
               </th>
@@ -617,7 +617,7 @@ export function InviteHealth({ range }: { range: number }) {
                 PLAYED
               </th>
               <th scope="col">WHY FRIENDS DIDN&apos;T GET IN</th>
-              <th scope="col">LAST TEST</th>
+              <th scope="col">Last test</th>
             </tr>
           </thead>
           <tbody>

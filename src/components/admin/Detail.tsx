@@ -592,10 +592,10 @@ export function GameDetail({
           <table className={`${s.table} ${s.plain}`}>
             <thead>
               <tr>
-                <th scope="col">MODE</th>
-                <th scope="col">ROUNDS</th>
-                <th scope="col">FINISHED</th>
-                <th scope="col">WON</th>
+                <th scope="col">Mode</th>
+                <th scope="col">Rounds</th>
+                <th scope="col">Finished</th>
+                <th scope="col">Won</th>
               </tr>
             </thead>
             <tbody>
@@ -833,11 +833,11 @@ export function SourcesPage({ period, back }: { period: Period; back: () => void
     .filter((g) => (!chan || g.channel === chan) && (!q || `${g.name} ${g.raw.map((r) => r.source).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
     .sort((a, b) => val(b) - val(a));
   const head: [SourceSort, string][] = [
-    ["visitors", "PEOPLE"],
-    ["change", "CHANGE"],
-    ["played", "PLAYED"],
-    ["back", "CAME BACK"],
-    ["active", "TIME A VISIT"],
+    ["visitors", "People"],
+    ["change", "Change"],
+    ["played", "Played"],
+    ["back", "Came back"],
+    ["active", "Time a visit"],
   ];
   const rep = useReport({
     title: "How people find GameLake",
@@ -925,7 +925,7 @@ export function SourcesPage({ period, back }: { period: Period; back: () => void
         <table className={s.table}>
           <thead>
             <tr>
-              <th scope="col">SOURCE</th>
+              <th scope="col">Source</th>
               {head.map(([k, label]) => (
                 <th key={k} scope="col" aria-sort={sort === k ? "descending" : undefined}>
                   <button type="button" onClick={() => setSort(k)}>
@@ -1065,11 +1065,11 @@ export function CountriesPage({ period, back, open }: { period: Period; back: ()
       .sort((a, b) => (sort === "name" ? countryName(a.country).localeCompare(countryName(b.country)) : val(b) - val(a)));
   }, [known, q, sort]);
   const head: [SortKey, string][] = [
-    ["visitors", "PLAYERS"],
-    ["fresh", "NEW"],
-    ["backPct", "CAME BACK"],
-    ["active", "TIME A VISIT"],
-    ["rounds", "ROUNDS"],
+    ["visitors", "Players"],
+    ["fresh", "New"],
+    ["backPct", "Came back"],
+    ["active", "Time a visit"],
+    ["rounds", "Rounds"],
   ];
   const rep = useReport({
     title: "Where GameLake's players come from",
@@ -1446,11 +1446,11 @@ export function CountryDetail({
         <table className={s.table}>
           <thead>
             <tr>
-              <th scope="col">PLAYER</th>
-              <th scope="col">LAST SEEN</th>
-              <th scope="col">DAYS</th>
-              <th scope="col">GAMES</th>
-              <th scope="col">TIME</th>
+              <th scope="col">Player</th>
+              <th scope="col">Last seen</th>
+              <th scope="col">Days</th>
+              <th scope="col">Games</th>
+              <th scope="col">Time</th>
               <th scope="col" style={{ textAlign: "left" }}>
                 DEVICE
               </th>

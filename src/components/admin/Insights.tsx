@@ -527,12 +527,12 @@ export function InsightsOverview({
                 <table className={s.table}>
                   <thead>
                     <tr>
-                      <th scope="col">GAME</th>
+                      <th scope="col">Game</th>
                       <th scope="col">ROUNDS ↓</th>
-                      <th scope="col">FINISHED</th>
-                      <th scope="col">AVG TIME</th>
-                      <th scope="col">QUIT EARLY</th>
-                      <th scope="col">CHANGE</th>
+                      <th scope="col">Finished</th>
+                      <th scope="col">Avg time</th>
+                      <th scope="col">Quit early</th>
+                      <th scope="col">Change</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -743,17 +743,17 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   const devAll = dev.reduce((a, x) => a + n0(x.started), 0);
 
   const head: [SortKey, string][] = [
-    ["opened", "OPENED"],
-    ["started", "PLAYED"],
-    ["finPct", "FINISHED"],
-    ["quitPct", "QUIT"],
-    ["active", "AVG TIME"],
-    ["again", "AGAIN"],
-    ["shares", "SHARES"],
+    ["opened", "Opened"],
+    ["started", "Played"],
+    ["finPct", "Finished"],
+    ["quitPct", "Quit"],
+    ["active", "Avg time"],
+    ["again", "Again"],
+    ["shares", "Shares"],
   ];
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const cats: (Category | "all" | "online")[] = ["all", "online", "cards", "board", "puzzle", "word", "arcade", "io", "couples"];
-  const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "PLAYED" ? "games played" : l === "QUIT" ? "quit rate" : l === "FINISHED" ? "finish rate" : l.toLowerCase()])]);
+  const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "Played" ? "games played" : l === "Quit" ? "quit rate" : l === "Finished" ? "finish rate" : l.toLowerCase()])]);
 
   return (
     <div className={s.page}>
@@ -774,7 +774,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
             <thead>
               <tr>
                 <th scope="col">
-                  <button type="button" onClick={() => setSort("name")}>GAME</button>
+                  <button type="button" onClick={() => setSort("name")}>Game</button>
                 </th>
                 {head.map(([k, label]) => (
                   <Fragment key={k}>
@@ -784,10 +784,10 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
                         {sort === k ? " ↓" : ""}
                       </button>
                     </th>
-                    {k === "started" && range > 1 && <th scope="col">TREND</th>}
+                    {k === "started" && range > 1 && <th scope="col">Trend</th>}
                   </Fragment>
                 ))}
-                <th scope="col">ERRORS</th>
+                <th scope="col">Errors</th>
               </tr>
             </thead>
             <tbody>
@@ -1048,7 +1048,7 @@ function ComeBack({ d }: { d: InsightsData | null }) {
         <thead>
           <tr>
             <th scope="col" style={{ textAlign: "left" }}>{by === "day" ? "FIRST VISIT" : "FIRST GAME"}</th>
-            <th scope="col">PLAYERS</th>
+            <th scope="col">Players</th>
             {WINDOWS.map((n) => (
               <th key={n} scope="col">DAY {n}</th>
             ))}
@@ -1102,10 +1102,10 @@ function LeaveTable({ title, rows, label, open }: { title: string; rows?: LeaveR
       <thead>
         <tr>
           <th scope="col" style={{ textAlign: "left" }}>{title}</th>
-          <th scope="col">VISITS</th>
-          <th scope="col">UNDER 1 MIN</th>
-          <th scope="col">PLAYED</th>
-          <th scope="col">QUIT</th>
+          <th scope="col">Visits</th>
+          <th scope="col">Under 1 min</th>
+          <th scope="col">Played</th>
+          <th scope="col">Quit</th>
         </tr>
       </thead>
       <tbody>
@@ -1320,8 +1320,8 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
               Counted per visit; ▲▼ is the change in quick exits from the period before.
             </p>
             <div className={`${s.cols} ${s.even}`}>
-              <LeaveTable title="PAGE LANGUAGE" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
-              <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} open={openCountry} />
+              <LeaveTable title="Page language" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
+              <LeaveTable title="Country" rows={d?.byCountry} label={(k) => countryName(k)} open={openCountry} />
             </div>
           </section>
         </>
@@ -1452,15 +1452,15 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
             <table className={s.people}>
               <thead>
                 <tr>
-                  <th scope="col">PLAYER</th>
-                  <th scope="col">LAST SEEN</th>
-                  <th scope="col">DAYS</th>
-                  <th scope="col">VISITS</th>
-                  <th scope="col">GAMES</th>
-                  <th scope="col">TIME</th>
-                  <th scope="col">WHERE</th>
-                  <th scope="col">FAVOURITE GAMES</th>
-                  <th scope="col">FOUND US VIA</th>
+                  <th scope="col">Player</th>
+                  <th scope="col">Last seen</th>
+                  <th scope="col">Days</th>
+                  <th scope="col">Visits</th>
+                  <th scope="col">Games</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Where</th>
+                  <th scope="col">Favourite games</th>
+                  <th scope="col">Found us via</th>
                 </tr>
               </thead>
               <tbody>

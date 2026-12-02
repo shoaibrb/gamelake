@@ -698,6 +698,7 @@ export function AuthorsPanel() {
           ‹ People
         </button>
       )}
+      <div className={x.duo}>
       <div className={x.card}>
         <div className={x.cardHead}>
           <h2>Profile</h2>
@@ -766,7 +767,7 @@ export function AuthorsPanel() {
 
       <div className={x.card}>
         <h2>Links</h2>
-        <div className={x.two}>
+        <div className={x.linkList}>
           {LINKS.map((f) => (
             <LinkField key={f.k} kind={f.k} label={f.label} value={a.links[f.k]} placeholder={f.ph} problem={linkProblem(a.links[f.k], f.host)} onChange={(v) => setA({ links: { ...a.links, [f.k]: v } })} />
           ))}
@@ -789,15 +790,23 @@ export function AuthorsPanel() {
         </div>
         <span className={x.hint}>Shown as icons on their author page. Add up to {AUTHOR_LIMITS.other} other profiles.</span>
       </div>
+      </div>
 
       <div className={x.card}>
-        <h2>Knows about</h2>
-        <div className={x.chips}>
+        <div className={x.cardHead}>
+          <h2>Knows about</h2>
+          <span className={x.hint}>
+            {a.knows.length} of {AUTHOR_LIMITS.knows} · shown on their author page
+          </span>
+        </div>
+        <div className={x.chipField}>
           {a.knows.map((k) => (
             <span key={k} className={x.chip}>
               {k}
               <button type="button" aria-label={`Remove ${k}`} onClick={() => setA({ knows: a.knows.filter((o) => o !== k) })}>
-                ×
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
               </button>
             </span>
           ))}
@@ -844,8 +853,11 @@ export function AuthorsPanel() {
             <div className={x.stats}>
               {ROLE_ORDER.map((k) => (
                 <span key={k}>
-                  <b>{n[k]}</b> {ROLE_COUNT[k]}
-                  {dflt.includes(k) && <em> (the default)</em>}
+                  <b>{n[k]}</b>
+                  <span>
+                    {ROLE_COUNT[k]}
+                    {dflt.includes(k) && <em> · the default</em>}
+                  </span>
                 </span>
               ))}
             </div>
@@ -858,9 +870,13 @@ export function AuthorsPanel() {
         );
       })()}
 
-      <div className={x.end}>
+      <div className={x.dangerRow}>
+        <div>
+          <b>Remove {a.name || "this person"}</b>
+          <span className={x.hint}>Their page goes and their bylines fall back to the default writer.</span>
+        </div>
         <button type="button" className={x.danger} onClick={removePerson}>
-          Remove {a.name || "this person"}
+          Remove
         </button>
       </div>
     </section>
@@ -1068,9 +1084,9 @@ export function AuthorsPanel() {
           <div className={x.table}>
             <div className={x.row} data-head="">
               <input type="checkbox" className={x.cb} aria-label="Pick this page" checked={allPicked} onChange={(e) => slice.forEach((g) => pick(g.s, e.target.checked))} />
-              <span>GUIDE · {LANG_EN[lang].toUpperCase()} PAGE</span>
-              <span>GAME</span>
-              <span>PEOPLE</span>
+              <span>Guide · {LANG_EN[lang]} page</span>
+              <span>Game</span>
+              <span>People</span>
               <span />
             </div>
             {slice.map((g) => {

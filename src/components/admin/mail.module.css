@@ -13,13 +13,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 34px;
   padding: 0 20px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 7px;
   background: var(--a-acc);
   color: var(--a-accink);
-  font: 700 15px var(--font-sans);
+  font: 600 15px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -64,9 +64,8 @@
 }
 .cap {
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--a-muted);
 }
 
@@ -99,7 +98,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--a-ink2);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   text-align: left;
   cursor: pointer;
 }
@@ -114,7 +113,7 @@
   margin-left: auto;
   color: var(--a-muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .folders > .tplLink {
   margin-top: auto;
@@ -129,9 +128,8 @@
   line-height: 17px;
 }
 .usageCap {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   margin-bottom: 4px;
 }
 .bar {
@@ -164,7 +162,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
+  height: 34px;
   padding: 0 12px;
   border: 1px solid var(--a-line);
   border-radius: 10px;
@@ -192,7 +190,7 @@
   height: 32px;
   padding: 0 14px;
   border: 1px solid var(--a-line);
-  border-radius: 9999px;
+  border-radius: 7px;
   background: transparent;
   color: var(--a-ink2);
   font: 600 13px var(--font-sans);
@@ -266,7 +264,7 @@
 .row[data-unread] .from,
 .row[data-unread] .subj {
   color: var(--a-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .time {
   margin-left: auto;
@@ -309,7 +307,7 @@
 }
 .tool {
   width: 40px;
-  height: 40px;
+  height: 34px;
   display: grid;
   place-items: center;
   border: 0;
@@ -336,7 +334,7 @@
 }
 .subject {
   margin: 0;
-  font: 700 24px/30px var(--font-display);
+  font: 600 20px/25px var(--font-display);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
@@ -361,14 +359,14 @@
 }
 .avatar {
   width: 40px;
-  height: 40px;
+  height: 34px;
   flex: none;
   border-radius: 9999px;
   background: var(--a-accsoft);
   color: var(--a-acctext);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 600;
 }
 .msg[data-out] .avatar {
   background: var(--a-acc);
@@ -415,7 +413,7 @@
 .warn {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: 7px;
   background: rgba(255, 138, 87, 0.14);
   color: var(--a-dn);
   font-size: 14px;
@@ -496,7 +494,7 @@
   resize: vertical;
   background: transparent;
   color: var(--a-ink);
-  font: 400 15px/24px var(--font-sans);
+  font: 400 14px/24px var(--font-sans);
 }
 .sigLine {
   padding: 0 16px 12px;
@@ -534,7 +532,7 @@
   border-radius: 8px;
   background: transparent;
   color: var(--a-ink2);
-  font: 800 15px var(--font-sans);
+  font: 600 15px var(--font-sans);
   cursor: pointer;
 }
 .fmt:hover,
@@ -556,14 +554,14 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--a-line);
-  border-radius: 9999px;
+  border-radius: 8px;
   background: var(--a-card);
 }
 .seg button {
   height: 30px;
   padding: 0 12px;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 7px;
   background: transparent;
   color: var(--a-muted);
   font: 600 13px var(--font-sans);
@@ -605,12 +603,12 @@
   border: 0;
   background: transparent;
   color: var(--a-acc);
-  font: 600 14px var(--font-sans);
+  font: 500 13.5px var(--font-sans);
   cursor: pointer;
 }
 .h1 {
   margin: 6px 0 0;
-  font: 800 36px/40px var(--font-display);
+  font: 600 24px/27px var(--font-display);
   letter-spacing: -0.02em;
 }
 .headBtns {
@@ -686,7 +684,7 @@
   font: 400 14px var(--font-sans);
 }
 .subjInput {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
 }
 .addrChip {
@@ -753,7 +751,7 @@
   resize: vertical;
   background: transparent;
   color: var(--a-ink);
-  font: 400 15px/24px var(--font-sans);
+  font: 400 14px/24px var(--font-sans);
 }
 .formFoot {
   display: flex;
@@ -854,7 +852,7 @@
   float: left;
   width: 100%;
   margin-bottom: 4px;
-  font: 700 18px var(--font-display);
+  font: 600 15px var(--font-display);
 }
 .tField {
   display: flex;
@@ -868,7 +866,7 @@
 }
 .tField input,
 .tField textarea {
-  min-height: 40px;
+  min-height: 34px;
   box-sizing: border-box;
   padding: 8px 12px;
   border: 1px solid var(--a-line);
@@ -938,12 +936,12 @@
 }
 .close {
   width: 40px;
-  height: 40px;
+  height: 34px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--a-ink2);
-  font-size: 22px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -959,7 +957,7 @@
   display: none;
 }
 .folderPill {
-  height: 40px;
+  height: 34px;
   padding: 0 14px;
   border: 1px solid var(--a-line);
   border-radius: 9999px;
@@ -997,8 +995,8 @@
     border-top: 1px solid var(--a-line);
   }
   .phoneList .search {
-    height: 42px;
-    border-radius: 12px;
+    height: 34px;
+    border-radius: 7px;
   }
   .phoneList .search input {
     font-size: 15px;
@@ -1017,7 +1015,7 @@
     border-radius: 10px;
     background: var(--a-acc);
     color: var(--a-accink);
-    font: 700 15px var(--font-sans);
+    font: 600 15px var(--font-sans);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     cursor: pointer;
   }
@@ -1037,12 +1035,12 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 44px;
+    min-height: 34px;
     padding: 0 8px;
     border: 0;
     background: transparent;
     color: var(--a-ink);
-    font: 700 15px var(--font-sans);
+    font: 600 15px var(--font-sans);
     cursor: pointer;
   }
   .backBtn svg {
@@ -1056,14 +1054,14 @@
   }
   .phoneTools .tool {
     width: 44px;
-    height: 44px;
+    height: 34px;
   }
   .phoneThread .read {
     padding: 16px;
     gap: 14px;
   }
   .phoneThread .subject {
-    font-size: 22px;
+    font-size: 16px;
     line-height: 28px;
   }
   .phoneThread .msg {
@@ -1090,7 +1088,7 @@
     padding: 12px 12px 14px;
     background: var(--a-card);
     border-top: 1px solid var(--a-line);
-    border-radius: 20px 20px 0 0;
+    border-radius: 10px 20px 0 0;
   }
   .replySheet .replyHead {
     padding: 0;
@@ -1106,7 +1104,7 @@
     height: 120px;
     padding: 12px;
     border: 1px solid var(--a-line);
-    border-radius: 12px;
+    border-radius: 7px;
     background: var(--a-side);
     font-size: 15px;
     line-height: 22px;
@@ -1128,9 +1126,9 @@
     display: grid;
     place-items: center;
     width: 44px;
-    height: 44px;
+    height: 34px;
     border: 1px solid var(--a-line);
-    border-radius: 12px;
+    border-radius: 7px;
     background: transparent;
     color: var(--a-ink2);
   }
@@ -1143,7 +1141,7 @@
     padding: 0 22px;
   }
   .h1 {
-    font-size: 26px;
+    font-size: 20px;
     line-height: 30px;
   }
   .pageHead .headBtns {

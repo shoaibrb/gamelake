@@ -4139,6 +4139,18 @@ visit's source, `classify`)); its four KPIs show changes (`prevNewBack`, `prevAc
 (`admin/CustomPeriod.tsx`: a first day, to today; the API's `rangeOf` takes 1–365 days on `insights` and `insights/*`; detail pages show
 the custom period pressed). Overview chart days are buttons: a click opens `DayPanel` (that day's numbers, the same day of the period
 before, games played from `gameDays`).
+Type and density (2 Dec 2026, Shoaib: the live admin "mismatches by a lot" with the prototype): the prototype's scale is now the
+admin's, in every admin CSS file: body 14px/1.45 (`.tokens` sets both: the site's 24px line-height made every block loose), page
+title 24px/600 with the menu group as an eyebrow above it, card headings 15px/600, no 700/800 weights anywhere, buttons, inputs and
+selects 34 px tall with 7 px corners (cards 10 px), segmented switches (period, tabs, pills, seg) = a raised track with the picked
+one as a white chip with a shadow, never a filled pill; table headers sentence case 12px/500 on the raised colour (write header
+text in sentence case in the TSX, never ALL CAPS); KPI numbers in IBM Plex Mono 26px with sentence-case labels; nav items 32 px,
+regular weight, the current one accent-soft with a 2 px accent edge; brand = the accent "G" tile + "GameLake Admin"; the
+abandoned-games line is the warn colours. New admin CSS keeps to that scale. Authors › People (same day, canvas
+https://claude.ai/artifact/F7nbsJWe7haFYpbz1XCq4E): Profile and Links side by side when there's room (`.duo`), links one per row,
+"Knows about" tags inside one field with the × inside each tag (the global plain-button rule gave the × a 34 px min-height: set
+`min-height: 0; padding: 0` on any small icon button), numbers as tiles, Remove in its own row; languages wrap in a grid on
+Authors › Guides and Publish dates.
 Players and safety (2 Dec 2026, boards P-Safety / P-Account): Moderation's four numbers are buttons that open their queue
 (Open reports and Appeals say how old the oldest is; Held for review is now the Muted now tile's line), the queues are a tab line, and
 "How chat is moderated" folds away (`<details>`). Accounts is a table (joined, last seen, level, games, age answer, Status: banned / held /

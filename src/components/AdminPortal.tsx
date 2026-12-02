@@ -330,7 +330,8 @@ export function AdminPortal() {
     <div className={`${s.tokens} ${s.shell}`} data-theme={theme}>
       <nav aria-label="Admin sections" className={s.side}>
         <Link href="/" className={s.brand}>
-          <b>gamelake</b>
+          <i aria-hidden="true">G</i>
+          <b>GameLake</b>
           <span>Admin</span>
         </Link>
         <button type="button" className={s.jump} onClick={() => setPalette(true)}>
@@ -371,6 +372,7 @@ export function AdminPortal() {
         <div style={{ display: openPlayer ? "none" : "contents" }}>
         {!sub && <header className={`${s.sectionHead} ${tab === "pages" || tab === "tables" ? s.headWide : ""}`}>
           <div>
+            {groups.find((g) => g.tabs.includes(tab)) && <p className={s.eyebrow}>{groups.find((g) => g.tabs.includes(tab))!.group}</p>}
             <h1>{TAB_INFO[tab][0]}</h1>
             <p>{TAB_INFO[tab][1]}</p>
           </div>
@@ -649,13 +651,13 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
         <table className={`${ins.table} ${s.accTable}`}>
           <thead>
             <tr>
-              <th>PLAYER</th>
-              <th style={{ textAlign: "left" }}>JOINED</th>
-              <th style={{ textAlign: "left" }}>LAST SEEN</th>
-              <th>LEVEL</th>
-              <th>GAMES</th>
-              <th style={{ textAlign: "left" }}>AGE ANSWER</th>
-              <th style={{ textAlign: "left" }}>STATUS</th>
+              <th>Player</th>
+              <th style={{ textAlign: "left" }}>Joined</th>
+              <th style={{ textAlign: "left" }}>Last seen</th>
+              <th>Level</th>
+              <th>Games</th>
+              <th style={{ textAlign: "left" }}>Age answer</th>
+              <th style={{ textAlign: "left" }}>Status</th>
             </tr>
           </thead>
           <tbody>
@@ -817,12 +819,12 @@ function ScoreList({ rows, onDeleted, onOpen, onEdit }: { rows: Score[]; onDelet
       <table className={`${ins.table} ${s.scoreTable}`}>
         <thead>
           <tr>
-            {onOpen && <th>PLAYER</th>}
-            <th style={{ textAlign: "left" }}>GAME</th>
-            <th style={{ textAlign: "left" }}>BOARD</th>
-            <th>SCORE</th>
-            <th style={{ textAlign: "left" }}>WHEN</th>
-            {looks && <th style={{ textAlign: "left" }}>LOOKS</th>}
+            {onOpen && <th>Player</th>}
+            <th style={{ textAlign: "left" }}>Game</th>
+            <th style={{ textAlign: "left" }}>Board</th>
+            <th>Score</th>
+            <th style={{ textAlign: "left" }}>When</th>
+            {looks && <th style={{ textAlign: "left" }}>Looks</th>}
             <th aria-label="Actions" />
           </tr>
         </thead>
@@ -1091,7 +1093,7 @@ function AdsPanel() {
                     {head.toUpperCase()}
                     {!master && <span className={s.unitOff}> · master switch off</span>}
                   </th>
-                  <th style={{ textAlign: "left" }}>UNIT ID</th>
+                  <th style={{ textAlign: "left" }}>Unit ID</th>
                   <th>ON</th>
                 </tr>
               </thead>
@@ -1257,13 +1259,13 @@ function ReportsPanel() {
           <table className={`${ins.table} ${s.reportTable}`}>
             <thead>
               <tr>
-                <th>KIND</th>
-                <th style={{ textAlign: "left" }}>GAME</th>
-                <th style={{ textAlign: "left" }}>LANG</th>
-                <th style={{ textAlign: "left" }}>WHAT THEY WROTE</th>
-                <th style={{ textAlign: "left" }}>WHEN</th>
-                <th style={{ textAlign: "left" }}>STATUS</th>
-                <th style={{ textAlign: "left" }}>INTERNAL NOTE</th>
+                <th>Kind</th>
+                <th style={{ textAlign: "left" }}>Game</th>
+                <th style={{ textAlign: "left" }}>Lang</th>
+                <th style={{ textAlign: "left" }}>What they wrote</th>
+                <th style={{ textAlign: "left" }}>When</th>
+                <th style={{ textAlign: "left" }}>Status</th>
+                <th style={{ textAlign: "left" }}>Internal note</th>
                 <th aria-label="Delete" />
               </tr>
             </thead>
@@ -1805,7 +1807,7 @@ function EmbedSites() {
               <DrawerBack onClose={() => setSel(null)} label="Embeds" title={picked.site} />
               <div className={s.embDetailHead}>
                 <div style={{ minWidth: 0 }}>
-                  <small className={s.dim}>SITE</small>
+                  <small className={s.dim}>Site</small>
                   <h3>{picked.site}</h3>
                   {picked.hosts.some((h) => h !== picked.site) && <small className={s.dim}>{picked.hosts.filter((h) => h !== picked.site).join(", ")}</small>}
                 </div>
@@ -1832,12 +1834,12 @@ function EmbedSites() {
                 </div>
               </div>
               <div>
-                <small className={s.dim}>HOW WE FOUND IT</small>
+                <small className={s.dim}>How we found it</small>
                 <p style={{ margin: "4px 0 0" }}>{HOW_WHY[picked.how ?? "ref"]}</p>
               </div>
               {picked.games.some((g) => g.game !== "_copy") && (
                 <div>
-                  <small className={s.dim}>GAMES ON THIS SITE</small>
+                  <small className={s.dim}>Games on this site</small>
                   <div className={s.chips}>
                     {picked.games
                       .filter((g) => g.game !== "_copy")
