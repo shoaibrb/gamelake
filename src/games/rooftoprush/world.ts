@@ -3380,8 +3380,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     }
   }
   // shield bubble and trap net
-  const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: "#7fe7ff", emissive: "#33c9ff", emissiveIntensity: 0.5, transparent: true, opacity: 0.22, flatShading: true, depthWrite: false }));
-  bubble.position.y = 1.05;
+  // (a smooth, faint bubble standing on the roof: the old faceted one sank into the floor and read as a pale blob round
+  // the runner, Shoaib 2 Dec 2026)
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshStandardMaterial({ color: "#9feaff", emissive: "#33c9ff", emissiveIntensity: 0.35, transparent: true, opacity: 0.12, depthWrite: false }));
+  bubble.scale.set(0.72, 1.02, 0.72);
+  bubble.position.y = 1.04;
+  bubble.castShadow = false;
   root.add(bubble);
   const net = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.0, 1)), new THREE.LineBasicMaterial({ color: "#efe3c8" }));
   net.position.y = 1.0;
@@ -3399,11 +3403,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     trail.add(st);
   }
   root.add(trail);
-  const aura = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 8, 32), new THREE.MeshBasicMaterial({ color: "#ff7aa8", transparent: true, opacity: 0.8 }));
+  // a thin ring at the feet (it was thick and bright enough to read as a coloured blob under the runner from the chase camera)
+  const aura = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.022, 6, 40), new THREE.MeshBasicMaterial({ color: "#ff7aa8", transparent: true, opacity: 0.55, depthWrite: false }));
   aura.rotation.x = Math.PI / 2;
   aura.position.y = 0.05;
   root.add(aura);
-  const grabRing = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.07, 8, 32), new THREE.MeshBasicMaterial({ color: "#ff6b2c", transparent: true, opacity: 0.9 }));
+  const grabRing = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.03, 6, 40), new THREE.MeshBasicMaterial({ color: "#ff6b2c", transparent: true, opacity: 0.75, depthWrite: false }));
   grabRing.rotation.x = Math.PI / 2;
   grabRing.position.y = 0.06;
   root.add(grabRing);
@@ -3429,7 +3434,10 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const zipOff = new THREE.Vector3(), zipWant = new THREE.Vector3(), cableP = new THREE.Vector3(), gripP = new THREE.Vector3();
   let puffed = -1, kicked = -1;
   let phase = r.id * 0.7;
+  // the body casts its shadow; the see-through effects (bubble, rings, speed streaks) never do: an effect's shadow fell on
+  // the roof as a dark blob under the runner
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
+  for (const fx of [bubble, aura, grabRing, trail, goo, net]) fx.traverse((o) => { (o as THREE.Mesh).castShadow = false; });
   // every joint eases toward its target pose, so poses blend instead of snapping
   const J = { bx: 0, bz: 0, by: 0, byaw: 0, tx: -0.18, ty: 0, lL: 0, lR: 0, kL: 0, kR: 0, fL: 0, fR: 0, lzL: 0, lzR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
   const T = { ...J };

@@ -13,13 +13,13 @@ import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { No3d } from "../shared/No3d";
-import { CS, N, newGame, respawn, SEATS, SELF_GRACE, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
+import { bounds, CS, N, newGame, respawn, SEATS, SELF_GRACE, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type BlobRow, type GooSnap } from "./live";
 import { botNames } from "./names";
 import { easyRoom, hopsSeatName } from "../shared/hopsRoom";
@@ -60,7 +60,7 @@ const FONTS = "/fonts/boardroom.css";
 const BEST = "gl-goosquad-best";
 const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
-const pct = (cells: number) => `${((cells / (N * N)) * 100).toFixed(1)}%`;
+const pct = (cells: number, area = N * N) => `${((cells / area) * 100).toFixed(1)}%`;
 const lerpAng = (a: number, b: number, k: number) => a + angDiff(b, a) * k;
 
 function loadBest() {
@@ -131,6 +131,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const predicted = useRef(0);
   const sent = useRef({ a: 9, at: 0 });
   const haveMat = useRef(false);
+  /** The mat's scale at this table (a party room without bots plays on a smaller mat), and the seats nobody holds there. */
+  const zRef = useRef(1);
+  const awayRef = useRef<boolean[]>(Array(SEATS).fill(false));
+  const areaNow = () => bounds({ z: zRef.current }).area;
+  const setZ = (z: number) => {
+    if (z === zRef.current) return;
+    zRef.current = z;
+    const b = bounds({ z });
+    ren.current?.setBounds(b.lo, b.hi);
+  };
   const shownRef = useRef<VBlob[]>([]);
   const askedFull = useRef(0);
   const [matReady, setMatReady] = useState(false);
@@ -415,6 +425,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
       if (snaps.current.length > 12) snaps.current.shift();
     }
     // your own blob: predicted here, eased onto the table's
+    setZ(d.z ?? 1);
+    awayRef.current = d.p.map((q) => !!(q[3] & 64));
     const m = me.current;
     const row = d.p[seatRef.current];
     ME.current = seatRef.current;
@@ -495,6 +507,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
     ME.current = -1;
     netOwner.current.fill(-1);
     ren.current?.bind(netOwner.current);
+    setZ(1);
+    awayRef.current = Array(SEATS).fill(false);
   };
 
   /** Hops' room right here (no table server: embeds, or tables unavailable): the room behind the start card, with you in one
@@ -507,6 +521,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
     setMode("solo");
     modeRef.current = "solo";
     if (ren.current) ren.current.bind(game.current.owner);
+    setZ(1);
+    awayRef.current = Array(SEATS).fill(false);
     const g = game.current;
     // a squad that isn't the biggest, so you start somewhere with room
     const order = [...Array(SQUADS).keys()].sort(() => Math.random() - 0.5);
@@ -642,7 +658,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
         setEnd({
           result: "lost",
           title: elimRef.current ? x.elimTitle : x.endTitle,
-          body: elimRef.current ? x.elimBody : x.endBody(pct(rr.peak)),
+          body: elimRef.current ? x.elimBody : x.endBody(pct(rr.peak, areaNow())),
           cells: [
             { label: x.best, value: pct(best) },
             { label: x.splats, value: String(rr.kills) },
@@ -854,7 +870,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       predicted.current++;
       pend.current = pd;
       r.changed(cells, x0, y0, t / 1000);
-      const gain = (cells.length / (N * N)) * 100;
+      const gain = (cells.length / areaNow()) * 100;
       if (gain > 0.05) r.pop(x0, y0 - 30, `+${gain.toFixed(1)}%`, TEAMS[team].css);
       r.squish(meId);
       if (phaseRef.current === "play") {
@@ -1002,8 +1018,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
               }
               const sub = Math.ceil((SPEED * dt) / (CS * 0.4));
               for (let st = 0; st < sub && !m.frozen; st++) {
-                m.x = clamp(m.x + (Math.cos(m.ang) * SPEED * dt) / sub + sx / sub, CS * 1.5, WW - CS * 1.5);
-                m.y = clamp(m.y + (Math.sin(m.ang) * SPEED * dt) / sub + sy / sub, CS * 1.5, WW - CS * 1.5);
+                const { b0, b1 } = bounds({ z: zRef.current });
+                m.x = clamp(m.x + (Math.cos(m.ang) * SPEED * dt) / sub + sx / sub, b0 + CS * 1.5, b1 - CS * 1.5);
+                m.y = clamp(m.y + (Math.sin(m.ang) * SPEED * dt) / sub + sy / sub, b0 + CS * 1.5, b1 - CS * 1.5);
                 const kc = cellOf(m.x, m.y);
                 if (kc !== m.cell) {
                   const from = m.cell;
@@ -1064,11 +1081,13 @@ export function GooSquad({ locale }: { locale: Locale }) {
         for (let q = 0; q < N * N; q++) if (owner[q] >= 0) c[owner[q]]++;
         const mt = meV?.team ?? 0;
         if (meV?.alive) run.current.peak = Math.max(run.current.peak, c[mt]);
-        const ord = [...Array(SQUADS).keys()].sort((p, q) => c[q] - c[p]);
+        // squads with nobody in them (a party room without bots) aren't on the board
+        const ord = [...Array(SQUADS).keys()].filter((t) => !(awayRef.current[t * 2] && awayRef.current[t * 2 + 1])).sort((p, q) => c[q] - c[p]);
         const narrow = stage.clientWidth < 640;
         const top = ord.slice(0, narrow ? 3 : 5);
         if (!top.includes(mt)) top.push(mt);
-        const board = top.map((t) => ({ t, v: (c[t] / (N * N)) * 100, r: ord.indexOf(t) + 1 }));
+        const area = isOnline ? areaNow() : N * N;
+        const board = top.map((t) => ({ t, v: (c[t] / area) * 100, r: ord.indexOf(t) + 1 }));
         let dead = "";
         let deadSub = "";
         if (meV && !meV.alive && !meV.out) {
@@ -1076,7 +1095,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
           dead = x.splat;
           deadSub = meV.norev ? x.cooldown : mate.alive ? x.canRevive(mate.label, Math.max(0, Math.ceil(meV.ghost))) : x.downToo(mate.label);
         }
-        setHud({ land: (c[mt] / (N * N)) * 100, rank: ord.indexOf(mt) + 1, kills: run.current.kills, board, dead, deadSub });
+        setHud({ land: (c[mt] / area) * 100, rank: ord.indexOf(mt) + 1, kills: run.current.kills, board, dead, deadSub });
         const mc = miniRef.current?.getContext("2d");
         if (mc && miniRef.current) r.mini(mc, miniRef.current.width, vis, meV);
       }
@@ -1248,6 +1267,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
                 {isNet && table.phase === "live" && tview && (
                   <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
                     <EmotePicker table={table} locale={locale} />
+                    <RoomInvite table={table} locale={locale} />
                     {tview.chat && <TableChat table={table} locale={locale} colors={TEAMS.flatMap((t) => [t.css, t.css])} />}
                   </div>
                 )}

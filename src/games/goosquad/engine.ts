@@ -75,6 +75,8 @@ export type Blob = {
   out: boolean;
   /** Out of this round: its squad had no room left (see the header). */
   elim?: boolean;
+  /** Not in the room at all: a party room started with "Fill seats" off keeps the seats nobody holds empty. */
+  away?: boolean;
   x: number;
   y: number;
   ang: number;
@@ -111,7 +113,21 @@ export type Game = {
   /** The squad that won the round, and when (game time); -1 while it runs. */
   win?: number;
   winT?: number;
+  /** The mat's scale (a party room with "Fill seats" off plays on a smaller square in the middle; 1 = the whole mat). */
+  z?: number;
 };
+
+/** The part of the mat in play: cells lo..hi−1 on both axes, the same in world units, and how many cells that is. */
+export function bounds(g: Pick<Game, "z">) {
+  const lo = Math.round((N * (1 - (g.z ?? 1))) / 2);
+  const hi = N - lo;
+  return { lo, hi, b0: lo * CS, b1: hi * CS, area: (hi - lo) * (hi - lo) };
+}
+/** A squad's base, pulled towards the middle on a smaller mat. */
+function baseOf(g: Game, t: number): [number, number] {
+  const z = g.z ?? 1;
+  return [Math.round(N / 2 + (BASES[t][0] - N / 2) * z), Math.round(N / 2 + (BASES[t][1] - N / 2) * z)];
+}
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 export const cellOf = (x: number, y: number) => clamp(Math.floor(y / CS), 0, N - 1) * N + clamp(Math.floor(x / CS), 0, N - 1);
@@ -134,9 +150,10 @@ function setOwner(g: Game, k: number, t: number, by: number) {
 }
 
 function disk(g: Game, cx: number, cy: number, r: number, t: number, by: number) {
+  const { lo, hi } = bounds(g);
   for (let j = Math.floor(cy - r); j <= cy + r; j++)
     for (let i = Math.floor(cx - r); i <= cx + r; i++) {
-      if (i < 1 || j < 1 || i >= N - 1 || j >= N - 1) continue;
+      if (i < lo + 1 || j < lo + 1 || i >= hi - 1 || j >= hi - 1) continue;
       if ((i - cx) ** 2 + (j - cy) ** 2 > r * r) continue;
       const k = j * N + i;
       setOwner(g, k, t, by);
@@ -145,11 +162,12 @@ function disk(g: Game, cx: number, cy: number, r: number, t: number, by: number)
     }
 }
 
-export function newGame(seed: number, bots: boolean[]): Game {
+export function newGame(seed: number, bots: boolean[], o?: { z?: number; away?: boolean[] }): Game {
   const g: Game = { owner: new Int8Array(N * N).fill(-1), trail: new Int8Array(N * N).fill(-1), p: [], r: seed | 0, t: 0, ev: [], ch: [], chBy: [], win: -1 };
+  if (o?.z && o.z < 1) g.z = o.z;
   for (let t = 0; t < SQUADS; t++) {
-    const [bx, by] = BASES[t];
-    disk(g, bx, by, 4.2, t, -1);
+    const [bx, by] = baseOf(g, t);
+    if (!(o?.away?.[t * 2] && o.away[t * 2 + 1])) disk(g, bx, by, 4.2, t, -1);
     for (let m = 0; m < 2; m++) {
       const id = t * 2 + m;
       const a = rnd(g) * Math.PI * 2;
@@ -158,13 +176,37 @@ export function newGame(seed: number, bots: boolean[]): Game {
       g.p.push({ id, team: t, bot: bots[id] ?? true, alive: true, out: false, x, y, ang: a, tgt: a, tr: [], cell: cellOf(x, y), ghost: 0, gx: 0, gy: 0, norev: false, rcd: 0, shield: SHIELD_S, kills: 0, by: -1, wp: [], mode: 0, think: rnd(g) * 0.2, agg: 0.3 + rnd(g) * 0.6 });
     }
   }
+  for (const p of g.p) if (o?.away?.[p.id]) setAway(g, p, true);
   return g;
 }
 
 export function shares(g: Game): number[] {
   const c = new Array(SQUADS).fill(0);
   for (let k = 0; k < N * N; k++) if (g.owner[k] >= 0) c[g.owner[k]]++;
-  return c.map((v) => (v / (N * N)) * 100);
+  const area = bounds(g).area;
+  return c.map((v) => (v / area) * 100);
+}
+
+/**
+ * A seat nobody holds in a party room with "Fill seats" off (on), or someone sitting down in it (off): an away blob is off
+ * the mat altogether, and a squad with both away has no land. Coming back goes through `respawn` (or `takeOver`).
+ */
+export function setAway(g: Game, p: Blob, on: boolean) {
+  if (!on) {
+    if (p.away) {
+      p.away = false;
+      respawn(g, p);
+    }
+    return;
+  }
+  if (p.away) return;
+  p.away = true;
+  p.alive = false;
+  p.out = true;
+  p.ghost = 0;
+  for (const k of p.tr) if (g.trail[k] === p.id) g.trail[k] = -1;
+  p.tr = [];
+  if (mateOf(g, p).away) for (let k = 0; k < N * N; k++) if (g.owner[k] === p.team) setOwner(g, k, -1, -1);
 }
 
 function count(g: Game, t: number) {
@@ -232,7 +274,7 @@ function claim(g: Game, t: number, ps: Blob[]): number {
       const tr = g.trail[k];
       if (tr >= 0 && g.p[tr].team !== t) kill(g, g.p[tr], by);
     }
-  return ((count(g, t) - before) / (N * N)) * 100;
+  return ((count(g, t) - before) / bounds(g).area) * 100;
 }
 
 function enter(g: Game, p: Blob, k: number) {
@@ -357,7 +399,10 @@ function think(g: Game, p: Blob) {
         [x2, y2],
         [x3, y3],
       ] as [number, number][]
-    ).map((w) => [clamp(w[0], CS * 2, WW - CS * 2), clamp(w[1], CS * 2, WW - CS * 2)]);
+    ).map((w) => {
+      const { b0, b1 } = bounds(g);
+      return [clamp(w[0], b0 + CS * 2, b1 - CS * 2), clamp(w[1], b0 + CS * 2, b1 - CS * 2)];
+    });
     p.mode = 1;
   }
   if (p.mode === 1 && !p.wp.length) {
@@ -398,13 +443,15 @@ function steerBot(g: Game, p: Blob) {
   }
   const ax = p.x + Math.cos(p.ang) * CS * 1.5;
   const ay = p.y + Math.sin(p.ang) * CS * 1.5;
-  if (ax < CS * 1.5 || ay < CS * 1.5 || ax > WW - CS * 1.5 || ay > WW - CS * 1.5) p.tgt = Math.atan2(WW / 2 - p.y, WW / 2 - p.x);
+  const { b0, b1 } = bounds(g);
+  if (ax < b0 + CS * 1.5 || ay < b0 + CS * 1.5 || ax > b1 - CS * 1.5 || ay > b1 - CS * 1.5) p.tgt = Math.atan2(WW / 2 - p.y, WW / 2 - p.x);
 }
 
 function freeSpot(g: Game, r: number): [number, number] | null {
+  const { lo, hi } = bounds(g);
   for (let n = 0; n < 400; n++) {
-    const cx = 8 + Math.floor(rnd(g) * (N - 16));
-    const cy = 8 + Math.floor(rnd(g) * (N - 16));
+    const cx = lo + 8 + Math.floor(rnd(g) * (hi - lo - 16));
+    const cy = lo + 8 + Math.floor(rnd(g) * (hi - lo - 16));
     let ok = true;
     for (let j = cy - r - 2; j <= cy + r + 2 && ok; j++)
       for (let i = cx - r - 2; i <= cx + r + 2; i++)
@@ -440,10 +487,11 @@ function newRound(g: Game) {
   g.end = false;
   g.win = -1;
   for (let t = 0; t < SQUADS; t++) {
-    const [bx, by] = BASES[t];
-    disk(g, bx, by, 4.2, t, -1);
+    const [bx, by] = baseOf(g, t);
+    if (!(g.p[t * 2].away && g.p[t * 2 + 1].away)) disk(g, bx, by, 4.2, t, -1);
     for (let m = 0; m < 2; m++) {
       const p = g.p[t * 2 + m];
+      if (p.away) continue;
       p.x = (bx + (m ? 1.6 : -1.6) + 0.5) * CS;
       p.y = (by + 0.5) * CS;
       p.alive = true;
@@ -464,6 +512,7 @@ function newRound(g: Game) {
 /** Back on the mat: next to the partner on squad land, or on a new base when the squad has lost everyone. */
 export function respawn(g: Game, p: Blob) {
   const m = mateOf(g, p);
+  p.away = false;
   if (p.elim || (g.win ?? -1) >= 0) {
     // out of this round (or the round is won): wait for the next one
     p.alive = false;
@@ -600,9 +649,10 @@ export function step(g: Game, aim: (number | null)[], hold?: (i: number) => bool
     if (p.ang > Math.PI) p.ang -= Math.PI * 2;
     else if (p.ang < -Math.PI) p.ang += Math.PI * 2;
     const sub = Math.ceil((SPEED * dt) / (CS * 0.4));
+    const { b0, b1 } = bounds(g);
     for (let s = 0; s < sub && p.alive; s++) {
-      p.x = clamp(p.x + (Math.cos(p.ang) * SPEED * dt) / sub, CS * 1.5, WW - CS * 1.5);
-      p.y = clamp(p.y + (Math.sin(p.ang) * SPEED * dt) / sub, CS * 1.5, WW - CS * 1.5);
+      p.x = clamp(p.x + (Math.cos(p.ang) * SPEED * dt) / sub, b0 + CS * 1.5, b1 - CS * 1.5);
+      p.y = clamp(p.y + (Math.sin(p.ang) * SPEED * dt) / sub, b0 + CS * 1.5, b1 - CS * 1.5);
       const k = cellOf(p.x, p.y);
       if (k !== p.cell) {
         p.cell = k;
@@ -620,7 +670,7 @@ function roundCheck(g: Game) {
       owned++;
       land[g.owner[k]]++;
     }
-  if (!g.end && owned >= N * N * END_FILL) {
+  if (!g.end && owned >= bounds(g).area * END_FILL) {
     g.end = true;
     g.endT = g.t;
     g.ev.push({ k: "end" });
@@ -630,11 +680,12 @@ function roundCheck(g: Game) {
   // back would need a new base), and so is one whose land is all gone while both are down
   for (let t = 0; t < SQUADS; t++) {
     const a = g.p[t * 2], b = g.p[t * 2 + 1];
+    if (a.away && b.away) continue;
     if (!a.alive && !b.alive && (land[t] === 0 || (a.ghost <= 0 && b.ghost <= 0)))
-      for (const q of [a, b]) if (!q.elim) eliminate(g, q);
+      for (const q of [a, b]) if (!q.elim && !q.away) eliminate(g, q);
   }
   const left = new Set<number>();
-  for (const p of g.p) if (!p.elim) left.add(p.team);
+  for (const p of g.p) if (!p.elim && !p.away) left.add(p.team);
   if (left.size > 1 && g.t - (g.endT ?? g.t) >= END_S) {
     // time: the biggest squad still in wins
     let best = -1;

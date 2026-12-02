@@ -31,6 +31,7 @@ import {
   type TableOptions,
   type TableView,
   wonBy,
+  isPartyRoom,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
@@ -92,6 +93,8 @@ type Player = {
   cc?: string;
   /** A filler player (tables/src/persona.ts): played by Hops' brain like `bot`, shown to people as a person. */
   fill?: boolean;
+  /** Party rooms, before the start: pressed Ready. */
+  ready?: boolean;
 };
 
 /** Countries whose flag a seat never shows (content rule). */
@@ -183,6 +186,8 @@ type State = {
   /** Which fillers this table seats (tables/src/skill.ts): looked up from the person's record just before they sit. */
   fillPick?: FillPick;
   fillUntil?: number;
+  /** A party room started with "Fill seats" off: seats without a person stay empty in the game (no bots). */
+  noFill?: boolean;
 };
 
 const json = (data: unknown, status = 200) =>
@@ -286,6 +291,7 @@ export class Table extends DurableObject<Env> {
   private ctxOf(s: State): TableCtx {
     return {
       bots: s.seats.map((p) => !!p?.bot),
+      ...(s.noFill ? { absent: s.seats.map((p) => !p || !!p.bot) } : {}),
       rand,
       host: s.host,
       options: s.options,
@@ -377,7 +383,8 @@ export class Table extends DurableObject<Env> {
       const meta = metaOf(b.game);
       // a public drop-in room is always full size: Hops holds every seat nobody sits in
       const room = !b.invite && meta.dropIn && typeof b.room === "string" && /^rooms:[a-z0-9:]{1,60}$/.test(b.room) ? b.room : null;
-      let size = soloTable(b.game, !!b.invite, options) ? 1 : room ? meta.seats.max : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      // a public drop-in room, and a party room (no seat count up front: anyone with the link may come), are as big as the game allows
+      let size = soloTable(b.game, !!b.invite, options) ? 1 : room || (b.invite && isPartyRoom(b.game)) ? meta.seats.max : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
       if (size > 1 && meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
       this.s = {
@@ -995,7 +1002,12 @@ export class Table extends DurableObject<Env> {
           // a quick match that found nobody, in a game with no offline game against Hops (Bingo, Christmas Quiz):
           // the one waiting starts here with Hops in the empty seats (results between fewer than two people aren't recorded)
           const alone = !s.invite && !meta.friendsOnly && !meta.noHops && seated === 1 && m.fill !== false;
-          if (!alone) {
+          if (s.invite && isPartyRoom(s.game)) {
+            // a party room starts whenever the host likes: with "Fill seats" on bots make it busy (even for one), off it needs
+            // two people, and the seats nobody holds stay empty (late arrivals still drop in)
+            if (m.fill === false && seated < 2) return;
+            s.noFill = m.fill === false;
+          } else if (!alone) {
             // the host can start a bigger table early; Hops fills the empty seats…
             // …once at least one friend has sat down
             if (seated < Math.max(2, meta.seats.min - 1)) return;
@@ -1052,6 +1064,12 @@ export class Table extends DurableObject<Env> {
         const fills = s.seats.filter((p) => p?.fill).length;
         s.seats.forEach((p, i) => p?.fill && (s.rematch[i] = true));
         if (humans.length && humans.every((i) => s.rematch[i]) && (s.size > 2 || humans.length + fills === 2)) this.start(s);
+        break;
+      }
+      case "ready": {
+        // party rooms, before the start: Ready (the host starts whenever they like; this only tells them)
+        if (!isPartyRoom(s.game) || s.status !== "waiting") return;
+        s.seats[seat]!.ready = !!m.on;
         break;
       }
       case "seat": {
@@ -1524,7 +1542,7 @@ export class Table extends DurableObject<Env> {
       p
         ? p.fill
           ? { name: p.name, hat: p.hat, level: p.level, here: true, ...(p.cc ? { cc: p.cc } : {}) }
-          : { ...(p.bot || p.uid.startsWith("hop-") ? {} : { id: p.uid }), name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.cc && !p.bot ? { cc: p.cc } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) }
+          : { ...(p.bot || p.uid.startsWith("hop-") ? {} : { id: p.uid }), name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.cc && !p.bot ? { cc: p.cc } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}), ...(p.ready && s.status === "waiting" ? { ready: true } : {}) }
         : null;
     const meta = metaOf(s.game);
     const v: TableView = {
@@ -1545,6 +1563,7 @@ export class Table extends DurableObject<Env> {
       now: Date.now(),
     };
     if (talks(s)) v.chat = s.seats[you]?.chat ?? { can: "guest" };
+    if (s.noFill) v.fill = false;
     if (meta.kind === "turn" && s.round > 0 && s.g !== null) {
       const plug = this.turnPlugin(s);
       v.turn = plug.turn(s.g);

@@ -6,7 +6,7 @@
  * brim the way they run), tree canopies over them, the tag ring filling on whoever is being held, glow flowing out of a drained
  * player, names and pop-ups, and the light of the hour (warm at sunrise and sunset, blue at night) in screen space.
  */
-import { A, inShade, radiusOf, segDist, shadowLen, shadowW, sunAt, TREES, type Sun } from "./engine";
+import { A as FULL_A, inShade, radiusOf, segDist, shadowLen, shadowW, sunAt, TREES, type Sun } from "./engine";
 import { paintAsphalt } from "./art/asphalt";
 
 /** The eight shirt colours (start card picker, players, minimap). */
@@ -124,8 +124,8 @@ function yardChalk(): Chalk[] {
   // stars here and there
   const r = rng(77);
   for (let i = 0; i < 22; i++) {
-    const x = (r() * 2 - 1) * (A - 160);
-    const y = (r() * 2 - 1) * (A - 160);
+    const x = (r() * 2 - 1) * (FULL_A - 160);
+    const y = (r() * 2 - 1) * (FULL_A - 160);
     if (Math.abs(x) < 560 && Math.abs(y) < 340) continue;
     out.push({ kind: "star", c: [Y, B, P, G, W][i % 5], w: 6, p: [x, y, 22 + r() * 26] });
   }
@@ -144,6 +144,8 @@ export class Renderer {
   cx = 0;
   cy = 0;
   zoom = 0.8;
+  /** Half the side of the arena at this table (a party room without bots plays on a smaller one). */
+  A = FULL_A;
   lowQ = false;
   /** Keep the zoom as set (covers and guide shots). */
   fixed = false;
@@ -303,22 +305,22 @@ export class Renderer {
     // outside the fence: a grass verge
     c.fillStyle = "#5f8f4a";
     const far = 3000;
-    c.fillRect(-A - far, -A - far, far * 2 + A * 2, far);
-    c.fillRect(-A - far, A, far * 2 + A * 2, far);
-    c.fillRect(-A - far, -A, far, A * 2);
-    c.fillRect(A, -A, far, A * 2);
+    c.fillRect(-this.A - far, -this.A - far, far * 2 + this.A * 2, far);
+    c.fillRect(-this.A - far, this.A, far * 2 + this.A * 2, far);
+    c.fillRect(-this.A - far, -this.A, far, this.A * 2);
+    c.fillRect(this.A, -this.A, far, this.A * 2);
     // a kerb, then the chain-link fence with posts
     c.strokeStyle = "#b9bcc4";
     c.lineWidth = 16;
-    c.strokeRect(-A - 8, -A - 8, A * 2 + 16, A * 2 + 16);
+    c.strokeRect(-this.A - 8, -this.A - 8, this.A * 2 + 16, this.A * 2 + 16);
     c.strokeStyle = "rgba(220,226,236,0.55)";
     c.lineWidth = 3;
     c.setLineDash([10, 8]);
-    c.strokeRect(-A - 26, -A - 26, A * 2 + 52, A * 2 + 52);
+    c.strokeRect(-this.A - 26, -this.A - 26, this.A * 2 + 52, this.A * 2 + 52);
     c.setLineDash([]);
     c.fillStyle = "#e4e7ee";
-    for (let p = -A; p <= A; p += 150)
-      for (const [px, py] of [[p, -A - 26], [p, A + 26], [-A - 26, p], [A + 26, p]] as const)
+    for (let p = -this.A; p <= this.A; p += 150)
+      for (const [px, py] of [[p, -this.A - 26], [p, this.A + 26], [-this.A - 26, p], [this.A + 26, p]] as const)
         if (seen(px, py, 20)) {
           c.beginPath();
           c.arc(px, py, 9, 0, Math.PI * 2);
@@ -694,7 +696,7 @@ export class Renderer {
   }
 
   mini(c: CanvasRenderingContext2D, size: number, kids: VKid[], t: number) {
-    const s = size / (A * 2 + 120);
+    const s = size / (this.A * 2 + 120);
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, size, size);
     c.fillStyle = "rgba(20,22,34,0.75)";
@@ -702,10 +704,11 @@ export class Renderer {
     c.fill();
     c.strokeStyle = "rgba(255,255,255,0.4)";
     c.lineWidth = 1.5;
-    c.strokeRect(size / 2 - A * s, size / 2 - A * s, A * 2 * s, A * 2 * s);
+    c.strokeRect(size / 2 - this.A * s, size / 2 - this.A * s, this.A * 2 * s, this.A * 2 * s);
     const sun = sunAt(t);
     c.fillStyle = sun.night ? "rgba(255,255,255,0.12)" : "rgba(120,200,110,0.55)";
     for (const [tx, ty, tr] of TREES) {
+      if (Math.abs(tx) > this.A || Math.abs(ty) > this.A) continue;
       c.beginPath();
       c.arc(size / 2 + tx * s, size / 2 + ty * s, Math.max(2, tr * s), 0, Math.PI * 2);
       c.fill();

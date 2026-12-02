@@ -21,7 +21,9 @@ import {
   type TableOptions,
   type TableView,
   checkOptions,
+  isPartyRoom,
 } from "./tableProtocol";
+import { partyWords } from "./partyWords";
 import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
 import { postWished, wantPost } from "@/lib/social";
@@ -254,7 +256,9 @@ export function OnlineOverlay({
       const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
       // posting a challenge (Friends › Post one) never stops on the setup: the defaults do
       const posting = postWished(game);
-      if (posting || ((!multi || n) && (!hasOpts || o2))) void table.invite(multi ? (n ?? meta.seats.min) : undefined, o2 ?? opts);
+      // a party room has no seat count: the host opens the room and anyone with the link comes in
+      if (isPartyRoom(game) && !posting) void table.invite(meta.seats.max, o2 ?? opts);
+      else if (posting || ((!multi || n) && (!hasOpts || o2))) void table.invite(multi ? (n ?? meta.seats.min) : undefined, o2 ?? opts);
       else {
         if (n) setSize(n);
         if (o2) setOpts(o2);
@@ -301,7 +305,8 @@ export function OnlineOverlay({
     setPosting(false);
     void table.invite(n, o2 ?? opts);
   };
-  const inviteFriend = () => (meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite());
+  const inviteFriend = () =>
+    isPartyRoom(game) ? void table.invite(meta.seats.max) : meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite();
 
   if (phase === "idle")
     return (
@@ -587,6 +592,8 @@ export function OnlineOverlay({
   const isHost = view ? hostOf(view) === view.you : false;
   const shownOptions = hasOptions ? (view?.options ?? (phase === "joining" ? table.joinOptions : null)) : null;
   const big = !!view && view.size > 2;
+  const party = isPartyRoom(game) && !table.isQuick;
+  const pw = partyWords[locale];
   /** our own new table after Rematch on Together, with the people asked */
   const rematch = !!friend && !!table.asked?.length && (!view || hostOf(view) === view.you);
   /** A friend who opened the link while the host's phone was away from the page: the table waits for them. */
@@ -661,8 +668,16 @@ export function OnlineOverlay({
               </>
               ) : (
               <>
-                <h2 className={o.title} data-ol="title">{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
-                <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
+                <h2 className={o.title} data-ol="title">{party ? (view && !isHost ? t.joinedTitle : pw.roomTitle) : big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
+                <p className={ms.endBody}>
+                  {party
+                    ? view && !isHost
+                      ? pw.joinedBody(view.seats[hostOf(view)]?.name ?? t.host)
+                      : pw.roomBody
+                    : big && view && !isHost
+                      ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host)
+                      : t.inviteBody}
+                </p>
               </>
               )
             )}
@@ -696,12 +711,13 @@ export function OnlineOverlay({
               </div>
             )}
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
-            {!away && !(rematch && !big) && !(table.posted && !big) && (
+            {party && view && !away && <PartyLobby view={view} table={table} locale={locale} isHost={isHost} squads={meta.squads} look={o} />}
+            {!party && !away && !(rematch && !big) && !(table.posted && !big) && (
               <p className={o.waiting} data-ol="waiting">
                 <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
               </p>
             )}
-            {big && view && meta.squads && meta.pickSeats ? (
+            {party ? null : big && view && meta.squads && meta.pickSeats ? (
               <div className={o.teams} data-ol="teams">
                 {Array.from({ length: Math.ceil(view.size / meta.squads) }, (_, k) => (
                   <div key={k} className={o.team}>
@@ -744,7 +760,7 @@ export function OnlineOverlay({
                 )}
               </ul>
             )}
-            {big && isHost && seated >= 2 && realOnly && !noHops && canSeat(game, seated) && (
+            {!party && big && isHost && seated >= 2 && realOnly && !noHops && canSeat(game, seated) && (
               <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={() => table.start(false)}>
                 <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">▶</span>
                 <span>
@@ -752,7 +768,7 @@ export function OnlineOverlay({
                 </span>
               </button>
             )}
-            {big && isHost && seated >= 2 && !hopsless && (
+            {!party && big && isHost && seated >= 2 && !hopsless && (
               <button type="button" className={o.choice} data-ol="choice" onClick={() => table.start()}>
                 <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                 <span>
@@ -1222,5 +1238,167 @@ export function EmoteBubble({ text, mine }: { text: string | null; mine: boolean
     <div className={`${o.bubble} ${mine ? o.bubbleMine : o.bubbleTheirs}`} role="status">
       {text}
     </div>
+  );
+}
+
+/**
+ * A party room's lobby (the io games, Shoaib 2 Dec 2026): who is in, who pressed Ready, and for the host the "Fill seats"
+ * switch (on by default: bots make the room busy; off: only the people here play, on a smaller map) and Start, which works
+ * at any time. In squad games the people sit in teams (Sit here moves you); with Fill seats off a person without a partner
+ * plays alone.
+ */
+function PartyLobby({ view, table, locale, isHost, squads, look }: { view: TableView; table: TableApi; locale: Locale; isHost: boolean; squads?: number; look: typeof o }) {
+  const t = onlineStrings[locale];
+  const pw = partyWords[locale];
+  const [fill, setFill] = useState(true);
+  const host = hostOf(view);
+  const people = view.seats.map((p, i) => ({ p, i })).filter((x): x is { p: NonNullable<typeof x.p>; i: number } => !!x.p && !x.p.bot);
+  const readyN = people.filter((x) => x.i === host || x.p.ready).length;
+  const meReady = !!view.seats[view.you]?.ready;
+  const canStart = fill || people.length >= 2;
+  const chip = (x: { p: NonNullable<TableView["seats"][number]>; i: number }) => (
+    <>
+      {x.i === view.you ? t.you : x.p.name}
+      {x.i === host && <span className={look.hostTag}>{t.host}</span>}
+      {x.i !== host && x.p.ready && <span className={look.readyTag} aria-label={pw.ready}>✓</span>}
+    </>
+  );
+  let teams: number[] = [];
+  if (squads) {
+    const taken = new Set(people.map((x) => Math.floor(x.i / squads)));
+    teams = [...taken].sort((a, b) => a - b);
+    // one more team to sit in, while there is room
+    for (let k = 0; k * squads < view.size; k++)
+      if (!taken.has(k)) {
+        teams.push(k);
+        break;
+      }
+  }
+  return (
+    <>
+      <p className={look.waiting} data-ol="waiting">
+        <span className={look.dots} aria-hidden="true" /> {pw.inRoom(people.length, readyN)}
+      </p>
+      {squads ? (
+        <div className={look.teams} data-ol="teams">
+          {teams.map((k) => (
+            <div key={k} className={look.team}>
+              <small>{t.team(k + 1)}</small>
+              {Array.from({ length: squads }, (_, j) => {
+                const i = k * squads + j;
+                const p = view.seats[i];
+                if (p && !p.bot)
+                  return (
+                    <span key={j} className={i === view.you ? look.teamMe : undefined}>
+                      {chip({ p, i })}
+                    </span>
+                  );
+                return (
+                  <button key={j} type="button" className={look.teamSit} onClick={() => table.send({ t: "seat", seat: i })}>
+                    {t.sitHere}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+          {isHost && people.length >= 2 && (
+            <button type="button" className={ms.ghost} data-ol="ghost" onClick={() => table.send({ t: "shuffle" })}>
+              {t.shuffleTeams}
+            </button>
+          )}
+        </div>
+      ) : (
+        <ul className={look.seated} aria-label={pw.inRoom(people.length, readyN)}>
+          {people.map((x) => (
+            <li key={x.i}>{chip(x)}</li>
+          ))}
+        </ul>
+      )}
+      {isHost ? (
+        <>
+          <button type="button" role="switch" aria-checked={fill} className={look.hopsSwitch} data-ol="hops" onClick={() => setFill((v) => !v)}>
+            <span>
+              <b>{pw.fill}</b>
+              <small>{fill ? pw.fillOn : pw.fillOff}</small>
+            </span>
+            <span className={`${look.toggle} ${fill ? look.toggleOn : ""}`} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`${look.choice} ${look.choicePrimary}`}
+            data-ol="choice"
+            data-hot=""
+            disabled={!canStart}
+            onClick={() => table.start(fill)}
+          >
+            <span className={look.choiceIcon} aria-hidden="true" data-ol="ico">▶</span>
+            <span>
+              <b>{pw.start}</b>
+              {!canStart && <small>{pw.needTwo}</small>}
+            </span>
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className={`${look.choice} ${meReady ? "" : look.choicePrimary}`}
+          data-ol="choice"
+          data-hot={meReady ? undefined : ""}
+          aria-pressed={meReady}
+          onClick={() => table.send({ t: "ready", on: !meReady })}
+        >
+          <span className={look.choiceIcon} aria-hidden="true" data-ol="ico">{meReady ? "✓" : "✋"}</span>
+          <span>
+            <b>{meReady ? pw.ready : pw.imReady}</b>
+            {meReady && <small>{pw.notReady}</small>}
+          </span>
+        </button>
+      )}
+    </>
+  );
+}
+
+/**
+ * Party rooms during play: Invite sends the room's link again (share sheet, else copy), so friends who come late, or who
+ * dropped out, get in while the room runs. Nothing at public rooms (strangers) or tables that aren't party rooms.
+ */
+export function RoomInvite({ table, locale, className }: { table: TableApi; locale: Locale; className?: string }) {
+  const pw = partyWords[locale];
+  const [done, setDone] = useState(false);
+  const v = table.view;
+  if (!v || !v.invite || !isPartyRoom(v.game) || !table.inviteUrl) return null;
+  const url = table.inviteUrl;
+  const go = async () => {
+    table.noteInvite?.();
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ url });
+        return;
+      }
+    } catch {
+      /* closed the sheet: copy instead */
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setDone(true);
+      setTimeout(() => setDone(false), 1800);
+    } catch {
+      /* clipboard blocked */
+    }
+  };
+  return (
+    <button type="button" className={className ?? o.roundBtn} aria-label={done ? pw.copied : pw.invite} title={done ? pw.copied : pw.invite} onClick={() => void go()}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {done ? (
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        ) : (
+          <>
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+            <path d="M19 8v6M16 11h6" />
+          </>
+        )}
+      </svg>
+    </button>
   );
 }

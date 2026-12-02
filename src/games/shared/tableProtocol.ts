@@ -414,6 +414,10 @@ export const TABLE_GAMES = {
 export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
+/** A party room (the io games): no seat count up front. The host opens a room for up to `seats.max`, people press Ready,
+ *  the host starts whenever they like (with "Fill seats" on, bots make the room busy), and the link keeps working while the
+ *  room runs, so friends who come late or drop out get in. */
+export const isPartyRoom = (g: TableGame): boolean => !!metaOf(g).dropIn;
 /** The host's seat in a view (older tables without `host`: the first person). */
 export const hostOf = (v: TableView) => (typeof v.host === "number" ? v.host : v.seats.findIndex((p) => p && !p.bot));
 /**
@@ -493,6 +497,8 @@ export type SeatInfo = {
   cc?: string;
   /** Turns in a row this player let run out; in a 2-player game Hops covered the first, a second loses. */
   missed?: number;
+  /** Party rooms (io games), before the start: this person pressed Ready. */
+  ready?: boolean;
 };
 
 export type RaceView = {
@@ -550,6 +556,8 @@ export type TableView = {
   race?: RaceView;
   /** Private tables: whether you may type (absent at quick-match tables: emotes only). */
   chat?: ChatGate;
+  /** Party rooms started with "Fill seats" off: only the people in the room play (absent = filled). */
+  fill?: false;
 };
 
 export type ClientMsg =
@@ -560,6 +568,8 @@ export type ClientMsg =
   /** Host: start a bigger table now (Hops fills the empty seats, or with `fill: false` the table shrinks to the
    *  people at it), or the next round without waiting for everyone. */
   | { t: "start"; fill?: boolean }
+  /** Party rooms (io games), before the start: Ready, or not ready after all. */
+  | { t: "ready"; on: boolean }
   /** Host: hand the host role to another person's seat. */
   | { t: "host"; seat: number }
   /** Host, between games at a private table: change the options for the next round. */

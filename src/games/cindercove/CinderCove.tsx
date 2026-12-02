@@ -200,8 +200,13 @@ export function CinderCove({ locale }: { locale: Locale }) {
   );
 
   const restart = useCallback(() => {
-    if (!game.current || modeRef.current === "online" || game.current.done) return;
+    if (!game.current || game.current.done) return;
     const g = game.current;
+    // online: the level starts again for both friends (a way out when you're both stuck)
+    if (modeRef.current === "online") {
+      sendRef.current({ t: "live", d: { k: "go", lv: LEVELS.indexOf(g.lv), gen: net.current.gen } });
+      return;
+    }
     const deaths = g.deaths + 1;
     game.current = newGame(g.lv);
     game.current.deaths = deaths;
@@ -760,11 +765,9 @@ export function CinderCove({ locale }: { locale: Locale }) {
                 <CozyStat label={x.gems} value={`${hud.gems}/${lv.gems.length}`} />
                 <CozyStat label={x.time} value={fmt(hud.time)} />
                 {online && <CozyStat label={x.youAre(me === WICK ? x.wick : x.drip)} value={<i className={s.dot} style={{ background: me === WICK ? WICK_COL.core : DRIP_COL.core }} />} />}
-                {!online && (
-                  <button type="button" className={cz.tool} onClick={restart} aria-label={x.retry} title={x.retry}>
-                    <Icon d={<><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v5h5" /></>} />
-                  </button>
-                )}
+                <button type="button" className={cz.tool} onClick={restart} aria-label={x.retry} title={x.retry}>
+                  <Icon d={<><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v5h5" /></>} />
+                </button>
               </>
             ) : undefined
           }

@@ -9,7 +9,8 @@
  * A splatted person waits on the splat card until they press Play again (`{k:"back"}`); Hops' blobs come straight back.
  * The room never ends: people come and go, Hops takes a leaver's blob.
  */
-import { newGame, respawn, SEATS, shares, step, STEP, takeChanges, takeEvents, takeOver, type Ev, type Game } from "./engine";
+import { newGame, respawn, SEATS, setAway, shares, step, STEP, takeChanges, takeEvents, takeOver, type Ev, type Game } from "./engine";
+import { scaleFor } from "../shared/ioArena";
 import { botNames } from "./names";
 
 /** 30 a second (was 20, 23 Nov 2026): what you do reaches the room ~8 ms sooner on average and others move more smoothly. */
@@ -18,7 +19,7 @@ const LOG_MAX = 90_000;
 const EV_MAX = 200;
 
 /** A blob in a snapshot: x, y (px), heading ×100, flags (1 alive, 2 trailing, 4 out, 8 no revive, 16 shielded, 32 out of
- *  the round), ghost ×10. */
+ *  the round, 64 not in the room: a seat nobody holds in a party room without bots), ghost ×10. */
 export type BlobRow = [number, number, number, number, number];
 export type GooSnap = {
   k: "s";
@@ -33,6 +34,8 @@ export type GooSnap = {
   e?: Ev[];
   /** While the round is in its endgame or won: [1, winning squad or -1]. */
   rd?: [number, number];
+  /** The mat's scale when it isn't the whole mat (a party room without bots). */
+  z?: number;
 };
 export type GooIn = { k: "a"; a: number } | { k: "back" } | { k: "full" };
 export type GooLive = {
@@ -53,10 +56,12 @@ export type GooLive = {
 
 const fin = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-export function liveInit(n: number, rand: () => number, now: number, humans: string[]): GooLive {
+export function liveInit(n: number, rand: () => number, now: number, humans: string[], absent?: boolean[]): GooLive {
   n = Math.max(1, Math.min(SEATS, n));
   const bots = Array.from({ length: SEATS }, (_, i) => i >= n);
-  const g = newGame(Math.floor(rand() * 2 ** 31), bots);
+  // a party room without bots: the seats nobody holds (and every seat past the table's) stay empty, on a smaller mat
+  const away = absent ? Array.from({ length: SEATS }, (_, i) => i >= n || !!absent[i]) : undefined;
+  const g = newGame(Math.floor(rand() * 2 ** 31), bots, away ? { z: scaleFor(away), away } : undefined);
   takeChanges(g);
   takeEvents(g);
   const names = botNames(rand, SEATS).map((b, i) => (i < n && humans[i] ? humans[i] : b));
@@ -84,11 +89,20 @@ export function liveSeated(s: GooLive, seat: number, name?: string) {
 }
 
 /** Step to `now`. True now and then (about every 30 s) so the table saves the room. */
-export function liveTick(s: GooLive, now: number, bots: boolean[]): boolean {
+export function liveTick(s: GooLive, now: number, bots: boolean[], absent?: boolean[]): boolean {
   const g = s.g;
   for (let i = 0; i < SEATS; i++) {
     const bot = i >= s.n || !!bots[i];
     const p = g.p[i];
+    // a party room without bots: a seat empties when its person leaves, and fills again when someone sits in it
+    if (absent) {
+      const gone = i >= s.n || !!absent[i];
+      if (gone !== !!p.away) setAway(g, p, gone);
+      if (gone) {
+        p.bot = true;
+        continue;
+      }
+    }
     if (bot && !p.bot && p.out) respawn(g, p);
     p.bot = bot;
   }
@@ -121,7 +135,7 @@ export function liveTick(s: GooLive, now: number, bots: boolean[]): boolean {
 
 const rowOf = (s: GooLive, i: number): BlobRow => {
   const p = s.g.p[i];
-  const fl = (p.alive ? 1 : 0) | (p.tr.length ? 2 : 0) | (p.out ? 4 : 0) | (p.norev ? 8 : 0) | (p.shield > 0 ? 16 : 0) | (p.elim ? 32 : 0);
+  const fl = (p.alive ? 1 : 0) | (p.tr.length ? 2 : 0) | (p.out ? 4 : 0) | (p.norev ? 8 : 0) | (p.shield > 0 ? 16 : 0) | (p.elim ? 32 : 0) | (p.away ? 64 : 0);
   return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100), fl, Math.max(0, Math.round(p.ghost * 10))];
 };
 
@@ -145,6 +159,7 @@ export function rle(owner: Int8Array): number[] {
 export function liveSnap(s: GooLive, seat: number): GooSnap {
   const snap: GooSnap = { k: "s", t: Math.round(s.g.t * 1000) / 1000, p: s.g.p.map((_, i) => rowOf(s, i)) };
   if (s.g.end || (s.g.win ?? -1) >= 0) snap.rd = [1, s.g.win ?? -1];
+  if (s.g.z && s.g.z < 1) snap.z = s.g.z;
   const end = s.base + s.log.length / 2;
   const evEnd = s.evBase + s.ev.length;
   if (s.cur[seat] < s.base) {

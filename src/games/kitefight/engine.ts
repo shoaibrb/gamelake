@@ -89,9 +89,13 @@ export type Kite = {
   /** Where its last check for cuts left it (the swept path between checks is what cuts). */
   px: number;
   py: number;
+  /** Not in the room: a seat nobody holds in a party room with "Fill seats" off. */
+  away?: boolean;
 };
 
 export type Game = {
+  /** The sky's scale (a party room without bots flies in a smaller one; 1 = the whole sky). */
+  z?: number;
   p: Kite[];
   /** Spools: x, y (x = NaN for an empty slot), life left (Infinity for the base ones). */
   sx: Float64Array;
@@ -117,6 +121,11 @@ export function rnd(g: Game) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+/** The radius of the sky in play. */
+export const skyR = (g: Pick<Game, "z">) => R * (g.z ?? 1);
+/** How many plain spools lie about (fewer in a smaller sky, so it's as full as the big one). */
+const spoolN = (g: Game) => Math.round(SP_BASE * (g.z ?? 1) ** 2);
+
 function randomSpot(g: Game, inner: number) {
   const a = rnd(g) * Math.PI * 2;
   const d = Math.sqrt(rnd(g)) * inner;
@@ -124,7 +133,8 @@ function randomSpot(g: Game, inner: number) {
 }
 
 function placeSpool(g: Game, k: number) {
-  const [x, y] = randomSpot(g, R - EDGE - 40);
+  if (k >= spoolN(g)) return;
+  const [x, y] = randomSpot(g, skyR(g) - EDGE - 40);
   g.sx[k] = x;
   g.sy[k] = y;
   g.sl[k] = Infinity;
@@ -142,7 +152,7 @@ function dropSpool(g: Game, x: number, y: number) {
     }
 }
 
-export function newGame(seed: number, bots: boolean[]): Game {
+export function newGame(seed: number, bots: boolean[], o?: { z?: number; away?: boolean[] }): Game {
   const g: Game = {
     p: [],
     sx: new Float64Array(SP_MAX).fill(NaN),
@@ -154,6 +164,7 @@ export function newGame(seed: number, bots: boolean[]): Game {
     spCh: new Set(),
     checkAt: 0,
   };
+  if (o?.z && o.z < 1) g.z = o.z;
   for (let k = 0; k < SP_BASE; k++) placeSpool(g, k);
   for (let id = 0; id < SEATS; id++) {
     const k: Kite = {
@@ -162,6 +173,10 @@ export function newGame(seed: number, bots: boolean[]): Game {
       want: false, agg: 0.12 + rnd(g) * 0.3, skill: 0.35 + rnd(g) * 0.5, wx: 0, wy: 0, px: 0, py: 0,
     };
     g.p.push(k);
+    if (o?.away?.[id]) {
+      k.away = true;
+      continue;
+    }
     launch(g, k);
     // a room starts with strings of different lengths, so it looks lived-in from the first second
     k.len = START_LEN + Math.floor(rnd(g) * 90) * M;
@@ -182,10 +197,11 @@ export function launch(g: Game, k: Kite) {
   let bd = -1;
   const mate = g.p[k.id ^ 1];
   for (let tries = 0; tries < 12; tries++) {
-    let c = randomSpot(g, R * 0.78);
+    const sr = skyR(g);
+    let c = randomSpot(g, sr * 0.78);
     if (mate?.alive && mate !== k && tries < 6) {
       const a = rnd(g) * Math.PI * 2;
-      c = [clamp(mate.x + Math.cos(a) * 260, -R * 0.8, R * 0.8), clamp(mate.y + Math.sin(a) * 260, -R * 0.8, R * 0.8)];
+      c = [clamp(mate.x + Math.cos(a) * 260, -sr * 0.8, sr * 0.8), clamp(mate.y + Math.sin(a) * 260, -sr * 0.8, sr * 0.8)];
     }
     const d = Math.min(clearOf(c[0], c[1]), 900);
     if (d > bd) {
@@ -202,6 +218,7 @@ export function launch(g: Game, k: Kite) {
   k.aim = k.ang;
   k.alive = true;
   k.out = false;
+  k.away = false;
   k.boost = false;
   k.len = START_LEN;
   k.peak = START_LEN;
@@ -218,6 +235,22 @@ export function launch(g: Game, k: Kite) {
   k.wy = k.y;
   k.think = 0;
   g.ev.push({ k: "spawn", v: k.id });
+}
+
+/** A seat nobody holds in a party room without bots (on), or someone sitting down in it (off): an away kite is out of the
+ *  sky, string and all; coming back launches it. */
+export function setAway(g: Game, k: Kite, on: boolean) {
+  if (!on) {
+    if (k.away) launch(g, k);
+    return;
+  }
+  if (k.away) return;
+  k.away = true;
+  k.alive = false;
+  k.out = true;
+  k.down = 0;
+  k.s = [];
+  k.i0 = 0;
 }
 
 /** A person takes over Hops' kite (or their own comes back): the kite and its string stay, a moment of shield. */
@@ -427,7 +460,7 @@ export function step(g: Game, aims: (number | null)[], pull: boolean[], steered:
           k.s = [];
           k.i0 = 0;
         }
-      } else if (k.bot) {
+      } else if (k.bot && !k.away) {
         k.down += STEP;
         if (k.down > 3) launch(g, k);
       }
@@ -447,9 +480,10 @@ export function step(g: Game, aims: (number | null)[], pull: boolean[], steered:
     }
     // the wind at the edge of the sky turns you back
     const d = Math.hypot(k.x, k.y);
-    if (d > R - EDGE) {
+    const sr = skyR(g);
+    if (d > sr - EDGE) {
       const home = Math.atan2(-k.y, -k.x);
-      const f = clamp((d - (R - EDGE)) / EDGE, 0, 1);
+      const f = clamp((d - (sr - EDGE)) / EDGE, 0, 1);
       want = want === null ? home : want + wrap(home - want) * f;
     }
     if (want !== null) k.ang += clamp(wrap(want - k.ang), -TURN * STEP, TURN * STEP);
@@ -458,9 +492,9 @@ export function step(g: Game, aims: (number | null)[], pull: boolean[], steered:
     const sp = k.boost ? BOOST : SPEED;
     k.x += Math.cos(k.ang) * sp * STEP;
     k.y += Math.sin(k.ang) * sp * STEP;
-    if (d > R) {
-      k.x *= R / d;
-      k.y *= R / d;
+    if (d > sr) {
+      k.x *= sr / d;
+      k.y *= sr / d;
     }
     grow(k);
     // reel in spools
@@ -608,7 +642,7 @@ function fly(g: Game, k: Kite) {
   const sp = nearestSpool(g, k, 700);
   if (sp >= 0) k.aim = Math.atan2(g.sy[sp] - k.y, g.sx[sp] - k.x) + noise;
   else {
-    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, R * 0.7);
+    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, skyR(g) * 0.7);
     k.aim = Math.atan2(k.wy - k.y, k.wx - k.x) + noise;
   }
 }

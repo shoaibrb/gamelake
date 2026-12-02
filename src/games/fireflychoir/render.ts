@@ -106,11 +106,7 @@ export class Renderer {
     this.lit = canvas(LIT, LIT);
     this.litC = this.lit.getContext("2d")!;
     GLOWS.forEach((g) => this.glows.push(glowSprite(g, 64)));
-    // the hedge: soft clumps round the garden's edge, a few rows deep
-    let seed = 7;
-    const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let row = 0; row < 3; row++)
-      for (let a = 0; a < Math.PI * 2; a += 34 / (R + row * 50)) this.hedge.push({ a: a + r() * 0.01, d: R + 10 + row * 55 + r() * 20, r: 34 + r() * 26, k: row });
+    this.buildHedge();
     for (let i = 0; i < 64 * 64; i++) {
       const x = ((i % 64) + 0.5) / 64 * 2 - 1;
       const y = (Math.floor(i / 64) + 0.5) / 64 * 2 - 1;
@@ -147,6 +143,24 @@ export class Renderer {
     this.mineN = 0;
   }
 
+  /** The garden's radius at this table (a party room without bots plays in a smaller garden). */
+  sr = R;
+  setRadius(sr: number) {
+    if (Math.abs(sr - this.sr) < 0.5) return;
+    this.sr = sr;
+    this.buildHedge();
+    this.mine.fill(0);
+    this.mineN = 0;
+  }
+  /** The hedge: soft clumps round the garden's edge, a few rows deep. */
+  private buildHedge() {
+    this.hedge.length = 0;
+    const R0 = this.sr;
+    let seed = 7;
+    const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let row = 0; row < 3; row++)
+      for (let a = 0; a < Math.PI * 2; a += 34 / (R0 + row * 50)) this.hedge.push({ a: a + r() * 0.01, d: R0 + 10 + row * 55 + r() * 20, r: 34 + r() * 26, k: row });
+  }
   /** A song: the ring, the lawn lit in its colour, and the choir's flash. `mine`: it was yours (counts for "meadow lit"). */
   sing(id: number, x: number, y: number, r: number, glow: number, perfect: boolean, mine: boolean) {
     this.rings.push({ x, y, r, t: 0, c: glow, perfect, follow: id });
@@ -167,9 +181,10 @@ export class Renderer {
     this.litC.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
     this.litC.globalCompositeOperation = "source-over";
     if (mine) {
-      const cr = (r / (2 * R)) * 64;
-      const cx = ((x + R) / (2 * R)) * 64;
-      const cy = ((y + R) / (2 * R)) * 64;
+      const SR = this.sr;
+      const cr = (r / (2 * SR)) * 64;
+      const cx = ((x + SR) / (2 * SR)) * 64;
+      const cy = ((y + SR) / (2 * SR)) * 64;
       for (let gy = Math.floor(cy - cr); gy <= cy + cr; gy++)
         for (let gx = Math.floor(cx - cr); gx <= cx + cr; gx++) {
           if (gx < 0 || gy < 0 || gx >= 64 || gy >= 64) continue;
@@ -311,7 +326,7 @@ export class Renderer {
     c.globalAlpha = 1;
     c.globalCompositeOperation = "source-over";
     // past the hedge: dark
-    const er = c.createRadialGradient(S(0), Sy(0), (R - 160) * z, S(0), Sy(0), (R + 40) * z);
+    const er = c.createRadialGradient(S(0), Sy(0), (this.sr - 160) * z, S(0), Sy(0), (this.sr + 40) * z);
     er.addColorStop(0, "rgba(3,4,14,0)");
     er.addColorStop(1, "rgba(3,4,14,0.92)");
     c.fillStyle = er;
@@ -593,14 +608,15 @@ export class Renderer {
     c.beginPath();
     c.arc(size / 2, size / 2, r, 0, Math.PI * 2);
     c.stroke();
-    const vw = (this.w / this.zoom / (2 * R)) * r * 2;
-    const vh = (this.h / this.zoom / (2 * R)) * r * 2;
+    const SR = this.sr;
+    const vw = (this.w / this.zoom / (2 * SR)) * r * 2;
+    const vh = (this.h / this.zoom / (2 * SR)) * r * 2;
     c.strokeStyle = "rgba(220,228,255,0.3)";
-    c.strokeRect(size / 2 + (this.cx / R) * r - vw / 2, size / 2 + (this.cy / R) * r - vh / 2, vw, vh);
+    c.strokeRect(size / 2 + (this.cx / SR) * r - vw / 2, size / 2 + (this.cy / SR) * r - vh / 2, vw, vh);
     for (const k of leads) {
       if (!k.alive) continue;
-      const x = size / 2 + (k.x / R) * r;
-      const y = size / 2 + (k.y / R) * r;
+      const x = size / 2 + (k.x / SR) * r;
+      const y = size / 2 + (k.y / SR) * r;
       c.fillStyle = GLOWS[k.glow % GLOWS.length];
       c.beginPath();
       c.arc(x, y, Math.min(6, 2 + Math.sqrt(k.n) / 4) + (k.you ? 1 : 0), 0, Math.PI * 2);

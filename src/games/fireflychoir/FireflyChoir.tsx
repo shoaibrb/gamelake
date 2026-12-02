@@ -13,7 +13,7 @@ import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx"
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -107,6 +107,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   const canRef = useRef<HTMLCanvasElement>(null);
   const miniRef = useRef<HTMLCanvasElement>(null);
   const ren = useRef<Renderer | null>(null);
+  const gardenRef = useRef(R);
   const game = useRef<Game>(newGame((Math.random() * 2 ** 31) | 0, Array(SEATS).fill(true)));
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
@@ -353,6 +354,9 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
 
   onSnap.current = (d) => {
     if (!d || d.k !== "s" || modeRef.current === "solo") return;
+    // the garden's size at this table (a party room without bots plays in a smaller one)
+    gardenRef.current = R * (d.z ?? 1);
+    ren.current?.setRadius(gardenRef.current);
     if (!d.w && !haveGarden.current) {
       const t = performance.now();
       if (t - askedFull.current > 1000) {
@@ -550,6 +554,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
     snaps.current = [];
     later.current = [];
     me.current = freshMe();
+    gardenRef.current = R;
+    ren.current?.setRadius(R);
     ME.current = -1;
     clk.current = { off: NaN, late: 0, last: 0, lates: [], dly: 80, offS: NaN };
     netWx.current.fill(NaN);
@@ -565,6 +571,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
+    gardenRef.current = R;
+    ren.current?.setRadius(R);
     const g = game.current;
     const id = Math.floor(Math.random() * SEATS);
     ME.current = -1;
@@ -999,9 +1007,10 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
               m.x += Math.cos(m.ang) * spd * dt + ex;
               m.y += Math.sin(m.ang) * spd * dt + ey;
               const d = Math.hypot(m.x, m.y);
-              if (d > R) {
-                m.x *= R / d;
-                m.y *= R / d;
+              const GR = gardenRef.current;
+              if (d > GR) {
+                m.x *= GR / d;
+                m.y *= GR / d;
               }
               remember(m, now);
               v.x = m.x;
@@ -1304,6 +1313,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
                 {isNet && table.phase === "live" && tview && (
                   <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
                     <EmotePicker table={table} locale={locale} />
+                    <RoomInvite table={table} locale={locale} />
                     {tview.chat && <TableChat table={table} locale={locale} colors={GLOWS.flatMap((c) => [c, c])} />}
                   </div>
                 )}

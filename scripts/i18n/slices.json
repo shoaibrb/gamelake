@@ -415,6 +415,9 @@
    "onlineStrings",
    "partnerWords"
   ],
+  "src/games/shared/partyWords.ts": [
+   "partyWords"
+  ],
   "src/games/shared/rematchWords.ts": [
    "rematchWords"
   ],

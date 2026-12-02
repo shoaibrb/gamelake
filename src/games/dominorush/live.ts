@@ -7,8 +7,9 @@
  * the packs that changed and the events; a page that just arrived gets every domino and pack once. A knocked-over person waits on
  * the end card until they press Play again (`{k:"back"}`); Hops' runners come straight back.
  */
-import { allDominoes, allPacks, newGame, respawn, SEATS, step, STEP, takeDominoes, takeEvents, takeOver, takePacks, type Ev, type Game, type Runner } from "./engine";
+import { allDominoes, allPacks, newGame, respawn, SEATS, setAway, step, STEP, takeDominoes, takeEvents, takeOver, takePacks, type Ev, type Game, type Runner } from "./engine";
 import { botNames } from "./names";
+import { scaleFor } from "../shared/ioArena";
 
 export const LIVE_HZ = 30;
 const EV_MAX = 300;
@@ -19,6 +20,8 @@ const LOG_MAX = 40_000;
 export type RunRow = [number, number, number, number, number, number, number];
 export type RushSnap = {
   k: "s";
+  /** The arena's scale when it isn't the whole arena (a party room without bots). */
+  z?: number;
   t: number;
   p: RunRow[];
   /** Domino changes since this seat's last snapshot, [slot, code, x, y]; on arrival every domino (`full`). */
@@ -51,10 +54,12 @@ export type RushLive = {
 
 const fin = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-export function liveInit(n: number, rand: () => number, now: number, humans: string[]): RushLive {
+export function liveInit(n: number, rand: () => number, now: number, humans: string[], absent?: boolean[]): RushLive {
   n = Math.max(1, Math.min(SEATS, n));
   const bots = Array.from({ length: SEATS }, (_, i) => i >= n);
-  const g = newGame(Math.floor(rand() * 2 ** 31), bots);
+  // a party room without bots: the seats nobody holds stay empty, in a smaller arena
+  const away = absent ? Array.from({ length: SEATS }, (_, i) => i >= n || !!absent[i]) : undefined;
+  const g = newGame(Math.floor(rand() * 2 ** 31), bots, away ? { z: scaleFor(away), away } : undefined);
   // the floor was warmed up with Hops in every seat: the people's runners start fresh (no points, a new hand)
   for (let i = 0; i < n; i++) {
     g.p[i].bot = true;
@@ -101,11 +106,19 @@ function trim(log: number[], base: number, width: number) {
 }
 
 /** Step to `now`. True now and then (about every 30 s) so the table saves the room. */
-export function liveTick(s: RushLive, now: number, bots: boolean[]): boolean {
+export function liveTick(s: RushLive, now: number, bots: boolean[], absent?: boolean[]): boolean {
   const g = s.g;
   for (let i = 0; i < SEATS; i++) {
     const bot = i >= s.n || !!bots[i];
     const p = g.p[i];
+    if (absent) {
+      const gone = i >= s.n || !!absent[i];
+      if (gone !== !!p.away) setAway(g, p, gone);
+      if (gone) {
+        p.bot = true;
+        continue;
+      }
+    }
     if (bot && !p.bot && p.out) respawn(g, p);
     p.bot = bot;
   }
@@ -138,7 +151,7 @@ export function liveTick(s: RushLive, now: number, bots: boolean[]): boolean {
   return false;
 }
 
-export const flagsOf = (k: Runner) => (k.alive ? 1 : 0) | (k.danger ? 2 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.look & 7) << 4);
+export const flagsOf = (k: Runner) => (k.alive ? 1 : 0) | (k.danger ? 2 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.look & 7) << 4) | (k.away ? 128 : 0);
 
 export function liveSnap(s: RushLive, seat: number): RushSnap {
   const g = s.g;
@@ -147,6 +160,7 @@ export function liveSnap(s: RushLive, seat: number): RushSnap {
     t: Math.round(g.t * 1000) / 1000,
     p: g.p.map((p) => [Math.round(p.x), Math.round(p.y), Math.round(p.ang * 100), flagsOf(p), p.pts, p.hand, p.line]),
   };
+  if (g.z && g.z < 1) snap.z = g.z;
   const dEnd = s.dBase + s.dlog.length / 4;
   if (s.dCur[seat] < s.dBase) {
     snap.d = allDominoes(g);

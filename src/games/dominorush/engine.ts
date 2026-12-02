@@ -57,6 +57,8 @@ export type Ev =
 
 export type Runner = {
   id: number;
+  /** Not in the room: a seat nobody holds in a party room with "Fill seats" off. */
+  away?: boolean;
   /** Hops runs it (empty seats, leavers, every seat but yours offline). */
   bot: boolean;
   alive: boolean;
@@ -95,6 +97,8 @@ export type Runner = {
 };
 
 export type Game = {
+  /** The arena's scale (a party room without bots plays on a smaller one; 1 = the whole arena). */
+  z?: number;
   p: Runner[];
   /** Domino slots: position, the angle it faces, owner (−1 = empty), state (0 standing, 1 falling, 2 fallen), timer, who knocked
    *  it over, the previous and next domino of its line (−1 none). */
@@ -144,12 +148,20 @@ export function rnd(g: Game) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+/** Half the side of the arena in play. */
+export const arenaA = (g: Pick<Game, "z">) => A * (g.z ?? 1);
+/** How many of the base pick-ups lie about (fewer on a smaller arena, so it's as full as the big one), and how much the arena
+ *  holds in all. */
+const baseN = (g: Game) => Math.round(P_BASE * (g.z ?? 1) ** 2);
+const budgetOf = (g: Game) => BUDGET * (g.z ?? 1) ** 2;
+
 function randomSpot(g: Game, inner: number): [number, number] {
   return [(rnd(g) * 2 - 1) * inner, (rnd(g) * 2 - 1) * inner];
 }
 
 function placePack(g: Game, k: number) {
-  const [x, y] = randomSpot(g, A - EDGE - 30);
+  if (k >= baseN(g)) return;
+  const [x, y] = randomSpot(g, arenaA(g) - EDGE - 30);
   g.px[k] = x;
   g.py[k] = y;
   g.pl[k] = 0;
@@ -161,7 +173,7 @@ const logPlace = (g: Game, s: number) => g.dLog.push(s, (g.dOwn[s] << 2) | 0, Ma
 const logFall = (g: Game, s: number) => g.dLog.push(s, (g.dBy[s] << 2) | 1, 0, 0);
 const logGone = (g: Game, s: number) => g.dLog.push(s, 2, 0, 0);
 
-export function newGame(seed: number, bots: boolean[]): Game {
+export function newGame(seed: number, bots: boolean[], o?: { z?: number; away?: boolean[] }): Game {
   const g: Game = {
     p: [],
     dx: new Float64Array(D_MAX),
@@ -189,6 +201,7 @@ export function newGame(seed: number, bots: boolean[]): Game {
     gridAt: -1,
   };
   for (let s = D_MAX - 1; s >= 0; s--) g.free.push(s);
+  if (o?.z && o.z < 1) g.z = o.z;
   for (let k = 0; k < P_BASE; k++) placePack(g, k);
   for (let id = 0; id < SEATS; id++) {
     const k: Runner = {
@@ -198,6 +211,10 @@ export function newGame(seed: number, bots: boolean[]): Game {
       skill: id % 5 === 4 ? 0.85 + rnd(g) * 0.1 : 0.4 + rnd(g) * 0.45, agg: id % 5 === 4 ? 0.6 : 0.1 + rnd(g) * 0.3, want: 0, wx: 0, wy: 0, prey: -1, toppleWant: false,
     };
     g.p.push(k);
+    if (o?.away?.[id]) {
+      k.away = true;
+      continue;
+    }
     launch(g, k);
     k.shield = 0;
     k.age = GRACE_S * rnd(g);
@@ -220,7 +237,7 @@ export function launch(g: Game, k: Runner) {
   let best: [number, number] = [0, 0];
   let bd = -1;
   for (let tries = 0; tries < 12; tries++) {
-    const c = randomSpot(g, A * 0.82);
+    const c = randomSpot(g, arenaA(g) * 0.82);
     const d = Math.min(clearOf(c[0], c[1]), 700);
     if (d > bd) {
       bd = d;
@@ -234,6 +251,7 @@ export function launch(g: Game, k: Runner) {
   k.aim = k.ang;
   k.alive = true;
   k.out = false;
+  k.away = false;
   k.hand = START_HAND;
   k.pts = 0;
   k.down = 0;
@@ -384,8 +402,8 @@ function stand(g: Game, k: Runner) {
   logPlace(g, s);
 }
 
-export function edgeAim(x: number, y: number, want: number | null): number | null {
-  const out = Math.max(Math.abs(x), Math.abs(y)) - (A - EDGE);
+export function edgeAim(x: number, y: number, want: number | null, lim = A): number | null {
+  const out = Math.max(Math.abs(x), Math.abs(y)) - (lim - EDGE);
   if (out <= 0) return want;
   const home = Math.atan2(-y, -x);
   const f = clamp(out / EDGE, 0, 1);
@@ -403,7 +421,7 @@ export function step(g: Game, aims: (number | null)[], topples: boolean[], steer
           k.out = true;
           k.down = 0;
         }
-      } else if (k.bot) {
+      } else if (k.bot && !k.away) {
         k.down += STEP;
         if (k.down > 3) launch(g, k);
       }
@@ -423,13 +441,13 @@ export function step(g: Game, aims: (number | null)[], topples: boolean[], steer
         topple(g, k);
       }
     }
-    want = edgeAim(k.x, k.y, want);
+    want = edgeAim(k.x, k.y, want, arenaA(g));
     if (want !== null) k.ang += clamp(wrap(want - k.ang), -TURN * STEP, TURN * STEP);
     k.ang = wrap(k.ang);
     const ox = k.x;
     const oy = k.y;
-    k.x = clamp(k.x + Math.cos(k.ang) * SPEED * STEP, -A, A);
-    k.y = clamp(k.y + Math.sin(k.ang) * SPEED * STEP, -A, A);
+    k.x = clamp(k.x + Math.cos(k.ang) * SPEED * STEP, -arenaA(g), arenaA(g));
+    k.y = clamp(k.y + Math.sin(k.ang) * SPEED * STEP, -arenaA(g), arenaA(g));
     k.run += Math.hypot(k.x - ox, k.y - oy);
     if (k.run >= SPACING) {
       k.run -= SPACING;
@@ -474,12 +492,13 @@ export function step(g: Game, aims: (number | null)[], topples: boolean[], steer
   }
   // picked packs come back, while the floor has room for them
   let total = -1;
-  for (let s = 0; s < P_BASE; s++) {
+  const bn = baseN(g);
+  for (let s = 0; s < bn; s++) {
     if (!Number.isNaN(g.px[s])) continue;
     g.pl[s] -= STEP;
     if (g.pl[s] > 0) continue;
     if (total < 0) total = dominoesIn(g);
-    if (total >= BUDGET) {
+    if (total >= budgetOf(g)) {
       g.pl[s] = 1 + rnd(g) * 2;
       continue;
     }
@@ -494,6 +513,20 @@ export function dominoesIn(g: Game) {
   for (const k of g.p) if (k.alive) n += k.hand + k.line;
   for (let s = 0; s < P_BASE; s++) if (!Number.isNaN(g.px[s])) n += PACK;
   return n;
+}
+
+/** A seat nobody holds in a party room without bots (on), or someone sitting down in it (off): an away player is off the
+ *  arena; coming back launches them. */
+export function setAway(g: Game, k: Runner, on: boolean) {
+  if (!on) {
+    if (k.away) launch(g, k);
+    return;
+  }
+  if (k.away) return;
+  k.away = true;
+  k.alive = false;
+  k.out = true;
+  k.down = 0;
 }
 
 /** A knocked-over person waits for Play again; then they come back somewhere clear. */
@@ -657,7 +690,7 @@ function run(g: Game, k: Runner) {
   const m = nearestPack(g, k, 700);
   if (m >= 0 && k.hand < HAND_MAX - 10) k.aim = Math.atan2(g.py[m] - k.y, g.px[m] - k.x) + noise;
   else {
-    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, A * 0.7);
+    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, arenaA(g) * 0.7);
     k.aim = Math.atan2(k.wy - k.y, k.wx - k.x) + noise;
   }
 }

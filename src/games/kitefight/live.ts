@@ -9,14 +9,16 @@
  * shortens it the same way on both). A page that just arrived gets every string and every spool once (`f`, `sp`).
  * A cut person waits on the end card until they press Fly again (`{k:"back"}`); Hops' kites go straight back up.
  */
-import { allSpools, newGame, respawn, SEATS, step, STEP, stringOf, takeEvents, takeOver, takeSpools, type Ev, type Game } from "./engine";
+import { allSpools, newGame, respawn, SEATS, setAway, step, STEP, stringOf, takeEvents, takeOver, takeSpools, type Ev, type Game } from "./engine";
 import { botNames } from "./names";
+import { scaleFor } from "../shared/ioArena";
 
 export const LIVE_HZ = 30;
 const EV_MAX = 200;
 const SP_LOG_MAX = 30_000;
 
-/** A kite in a snapshot: x, y, heading ×100, flags (1 alive, 2 pulling, 4 out, 8 shielded; shape << 4, paint << 6), string length. */
+/** A kite in a snapshot: x, y, heading ×100, flags (1 alive, 2 pulling, 4 out, 8 shielded; shape << 4, paint << 6; 512 not in
+ *  the room: a seat nobody holds in a party room without bots), string length. */
 export type KiteRow = [number, number, number, number, number];
 export type KiteSnap = {
   k: "s";
@@ -28,6 +30,8 @@ export type KiteSnap = {
   sp?: number[];
   f?: number[][];
   e?: Ev[];
+  /** The sky's scale when it isn't the whole sky (a party room without bots). */
+  z?: number;
 };
 export type KiteIn = { k: "a"; a: number; b?: number } | { k: "back" } | { k: "full" } | { k: "look"; s: number; p: number };
 export type KiteLive = {
@@ -49,10 +53,12 @@ export type KiteLive = {
 
 const fin = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-export function liveInit(n: number, rand: () => number, now: number, humans: string[]): KiteLive {
+export function liveInit(n: number, rand: () => number, now: number, humans: string[], absent?: boolean[]): KiteLive {
   n = Math.max(1, Math.min(SEATS, n));
   const bots = Array.from({ length: SEATS }, (_, i) => i >= n);
-  const g = newGame(Math.floor(rand() * 2 ** 31), bots);
+  // a party room without bots: the seats nobody holds stay empty, in a smaller sky
+  const away = absent ? Array.from({ length: SEATS }, (_, i) => i >= n || !!absent[i]) : undefined;
+  const g = newGame(Math.floor(rand() * 2 ** 31), bots, away ? { z: scaleFor(away), away } : undefined);
   takeSpools(g);
   takeEvents(g);
   const names = botNames(rand, SEATS).map((b, i) => (i < n && humans[i] ? humans[i] : b));
@@ -90,11 +96,19 @@ export function liveSeated(s: KiteLive, seat: number, name?: string) {
 }
 
 /** Step to `now`. True now and then (about every 30 s) so the table saves the room. */
-export function liveTick(s: KiteLive, now: number, bots: boolean[]): boolean {
+export function liveTick(s: KiteLive, now: number, bots: boolean[], absent?: boolean[]): boolean {
   const g = s.g;
   for (let i = 0; i < SEATS; i++) {
     const bot = i >= s.n || !!bots[i];
     const p = g.p[i];
+    if (absent) {
+      const gone = i >= s.n || !!absent[i];
+      if (gone !== !!p.away) setAway(g, p, gone);
+      if (gone) {
+        p.bot = true;
+        continue;
+      }
+    }
     if (bot && !p.bot && p.out) respawn(g, p);
     p.bot = bot;
   }
@@ -127,7 +141,7 @@ export function liveTick(s: KiteLive, now: number, bots: boolean[]): boolean {
 }
 
 export const flagsOf = (k: Game["p"][number]) =>
-  (k.alive ? 1 : 0) | (k.boost ? 2 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.shape & 3) << 4) | ((k.paint & 7) << 6);
+  (k.alive ? 1 : 0) | (k.boost ? 2 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.shape & 3) << 4) | ((k.paint & 7) << 6) | (k.away ? 512 : 0);
 
 const rowOf = (s: KiteLive, i: number): KiteRow => {
   const p = s.g.p[i];
@@ -136,6 +150,7 @@ const rowOf = (s: KiteLive, i: number): KiteRow => {
 
 export function liveSnap(s: KiteLive, seat: number): KiteSnap {
   const snap: KiteSnap = { k: "s", t: Math.round(s.g.t * 1000) / 1000, p: s.g.p.map((_, i) => rowOf(s, i)) };
+  if (s.g.z && s.g.z < 1) snap.z = s.g.z;
   const end = s.base + s.log.length / 3;
   const evEnd = s.evBase + s.ev.length;
   if (s.cur[seat] < s.base) {

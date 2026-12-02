@@ -1473,12 +1473,12 @@ const en: GuideSet = {
     },
     shadowtag: {
       intro:
-        "Shadow Tag is a free io game of tag for 16 players, right in your browser, and every one of them is playing for themselves. The sun crosses the sky over an asphalt schoolyard, and every player casts a shadow away from it: long in the morning and at sunset, short at noon, and longer the bigger you are. Lay your shadow on a rival and their glow flows into you. Hold all of a smaller player inside your shadow for a moment and they are tagged out, and half of their glow is yours. Tree shade is safe, and at night nobody can be tagged. Play now and you drop straight into a yard that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+        "Shadow Tag is a free io game of tag for 16 players, right in your browser, and every one of them is playing for themselves. The sun crosses the sky over an asphalt schoolyard, and every player casts a shadow away from it: long in the morning and at sunset, short at noon, and longer the bigger you are. Lay your shadow on a rival and their glow flows into you. Keep a smaller player in your shadow for a moment and they are tagged out, and half of their glow is yours. Tree shade is safe, and at night nobody can be tagged. Play now and you drop straight into a yard that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
       howTo: [
         "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the yard and you run that way.",
         "Run over the sun motes lying about the yard to pick them up. Each one adds to your glow, and more glow makes you bigger.",
         "Watch the sun at the top of the screen. Shadows point away from it: west in the morning, north at noon, east at sunset, and they are longest at the two ends of the day.",
-        "Stand so your shadow lies on another player and their glow flows into yours. If a smaller player is wholly inside your shadow for a moment, they are tagged out and you take half their glow.",
+        "Stand so your shadow lies on another player and their glow flows into yours. Keep a smaller player's middle in your shadow for a second in all (slipping out only drains the tag ring slowly) and they are tagged out: you take half their glow.",
         "Keep out of bigger players' shadows. A ring fills round you while one holds all of you: dash out before it closes, or run into the shade under a tree, where nothing can drain or tag you.",
         "Dash with Space, a click or the round Dash button on a phone. It is short and needs a moment to come back, so use it to escape or to catch.",
         "If you are tagged out you see your end card: your brightest glow, how many you tagged, your best place and your time in the sun.",

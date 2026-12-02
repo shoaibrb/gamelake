@@ -8,12 +8,12 @@ import type { LivePlugin } from "./types";
 export const fireflychoir: LivePlugin<ChoirLive> = {
   kind: "live",
   hz: LIVE_HZ,
-  init: (n, rand, _round, now, ctx) => liveInit(n, rand, now, (ctx?.names ?? []).map((m, i) => (ctx?.bots[i] ? "" : m))),
+  init: (n, rand, _round, now, ctx) => liveInit(n, rand, now, (ctx?.names ?? []).map((m, i) => (ctx?.bots[i] ? "" : m)), ctx?.absent),
   input: (s, seat, d, now) => {
     liveInput(s, seat, d, now);
     return null;
   },
-  tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots ?? []),
+  tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots ?? [], ctx?.absent),
   snap: (s, seat) => liveSnap(s, seat),
   seated: (s, seat) => liveSeated(s, seat),
   result: () => null,

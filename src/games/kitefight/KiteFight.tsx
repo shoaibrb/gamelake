@@ -13,7 +13,7 @@ import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -156,6 +156,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const canRef = useRef<HTMLCanvasElement>(null);
   const miniRef = useRef<HTMLCanvasElement>(null);
   const ren = useRef<Renderer | null>(null);
+  const skyRef = useRef(R);
   const game = useRef<Game>(newGame((Math.random() * 2 ** 31) | 0, Array(SEATS).fill(true)));
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
@@ -355,6 +356,9 @@ export function KiteFight({ locale }: { locale: Locale }) {
 
   onSnap.current = (d) => {
     if (!d || d.k !== "s" || modeRef.current === "solo") return;
+    // the sky's size at this table (a party room without bots flies in a smaller one)
+    skyRef.current = R * (d.z ?? 1);
+    if (ren.current) ren.current.sr = skyRef.current;
     if (!d.f && !haveSky.current) {
       const t = performance.now();
       if (t - askedFull.current > 1000) {
@@ -491,6 +495,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
     setSkyReady(false);
     snaps.current = [];
     me.current = freshMe();
+    skyRef.current = R;
+    if (ren.current) ren.current.sr = R;
     ME.current = -1;
     netSx.current.fill(NaN);
     netSy.current.fill(NaN);
@@ -504,6 +510,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
     easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
+    skyRef.current = R;
+    if (ren.current) ren.current.sr = R;
     modeRef.current = "solo";
     const g = game.current;
     const id = Math.floor(Math.random() * SEATS);
@@ -1018,9 +1026,10 @@ export function KiteFight({ locale }: { locale: Locale }) {
               m.x += Math.cos(m.ang) * spd * dt + ex;
               m.y += Math.sin(m.ang) * spd * dt + ey;
               const d = Math.hypot(m.x, m.y);
-              if (d > R) {
-                m.x *= R / d;
-                m.y *= R / d;
+              const SR = skyRef.current;
+              if (d > SR) {
+                m.x *= SR / d;
+                m.y *= SR / d;
               }
               remember(m, now);
               v.x = m.x;
@@ -1324,6 +1333,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
                 {isNet && table.phase === "live" && tview && (
                   <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
                     <EmotePicker table={table} locale={locale} />
+                    <RoomInvite table={table} locale={locale} />
                     {tview.chat && <TableChat table={table} locale={locale} colors={PAINTS.flatMap((p) => [p.base, p.base])} />}
                   </div>
                 )}

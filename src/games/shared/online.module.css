@@ -715,8 +715,8 @@
   margin-right: 5px;
   padding: 1px 7px;
   border-radius: var(--radius-full);
-  background: var(--surface-sunken);
-  color: var(--ink-muted);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
   font: 700 11px var(--font-sans);
   letter-spacing: 0.02em;
 }
@@ -752,13 +752,26 @@
   justify-content: center;
   gap: 6px;
 }
+.readyTag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font: 800 11px var(--font-sans);
+}
 .seated li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  background: var(--surface-sunken);
+  /* a tint of the card's own ink, so it reads on dark and light looks alike (a navy pill on a cream card hid the names) */
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
   font: 700 13px var(--font-sans);
 }
 

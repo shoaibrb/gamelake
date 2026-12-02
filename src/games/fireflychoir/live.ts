@@ -9,8 +9,9 @@
  * and the events; a page that just arrived gets every wild firefly once (`w`). A scattered person waits on the end card until
  * they press Play again (`{k:"back"}`); Hops' choirs come straight back.
  */
-import { allWild, blink, newGame, respawn, SEATS, step, STEP, takeEvents, takeOver, takeWild, type Ev, type Game } from "./engine";
+import { allWild, blink, newGame, respawn, SEATS, setAway, step, STEP, takeEvents, takeOver, takeWild, type Ev, type Game } from "./engine";
 import { botNames } from "./names";
+import { scaleFor } from "../shared/ioArena";
 
 export const LIVE_HZ = 30;
 /** How far back a blink may be dated (seconds before the table's now). */
@@ -22,6 +23,8 @@ const W_LOG_MAX = 30_000;
 export type LeadRow = [number, number, number, number, number, number];
 export type ChoirSnap = {
   k: "s";
+  /** The arena's scale when it isn't the whole arena (a party room without bots). */
+  z?: number;
   t: number;
   p: LeadRow[];
   /** Wild fireflies changed since this seat's last snapshot, [slot, x, y] (x = 1e9: gone). */
@@ -48,10 +51,12 @@ export type ChoirLive = {
 
 const fin = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-export function liveInit(n: number, rand: () => number, now: number, humans: string[]): ChoirLive {
+export function liveInit(n: number, rand: () => number, now: number, humans: string[], absent?: boolean[]): ChoirLive {
   n = Math.max(1, Math.min(SEATS, n));
   const bots = Array.from({ length: SEATS }, (_, i) => i >= n);
-  const g = newGame(Math.floor(rand() * 2 ** 31), bots);
+  // a party room without bots: the seats nobody holds stay empty, in a smaller arena
+  const away = absent ? Array.from({ length: SEATS }, (_, i) => i >= n || !!absent[i]) : undefined;
+  const g = newGame(Math.floor(rand() * 2 ** 31), bots, away ? { z: scaleFor(away), away } : undefined);
   takeWild(g);
   takeEvents(g);
   const names = botNames(rand, SEATS).map((b, i) => (i < n && humans[i] ? humans[i] : b));
@@ -87,11 +92,19 @@ export function liveSeated(s: ChoirLive, seat: number, name?: string) {
 const NO_BLINKS: number[][] = Array.from({ length: SEATS }, () => []);
 
 /** Step to `now`. True now and then (about every 30 s) so the table saves the room. */
-export function liveTick(s: ChoirLive, now: number, bots: boolean[]): boolean {
+export function liveTick(s: ChoirLive, now: number, bots: boolean[], absent?: boolean[]): boolean {
   const g = s.g;
   for (let i = 0; i < SEATS; i++) {
     const bot = i >= s.n || !!bots[i];
     const p = g.p[i];
+    if (absent) {
+      const gone = i >= s.n || !!absent[i];
+      if (gone !== !!p.away) setAway(g, p, gone);
+      if (gone) {
+        p.bot = true;
+        continue;
+      }
+    }
     if (bot && !p.bot && p.out) respawn(g, p);
     p.bot = bot;
   }
@@ -123,7 +136,7 @@ export function liveTick(s: ChoirLive, now: number, bots: boolean[]): boolean {
   return false;
 }
 
-export const flagsOf = (k: Game["p"][number]) => (k.alive ? 1 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.glow & 7) << 4);
+export const flagsOf = (k: Game["p"][number]) => (k.alive ? 1 : 0) | (k.out ? 4 : 0) | (k.shield > 0 ? 8 : 0) | ((k.glow & 7) << 4) | (k.away ? 128 : 0);
 
 const rowOf = (s: ChoirLive, i: number): LeadRow => {
   const p = s.g.p[i];
@@ -132,6 +145,7 @@ const rowOf = (s: ChoirLive, i: number): LeadRow => {
 
 export function liveSnap(s: ChoirLive, seat: number): ChoirSnap {
   const snap: ChoirSnap = { k: "s", t: Math.round(s.g.t * 1000) / 1000, p: s.g.p.map((_, i) => rowOf(s, i)) };
+  if (s.g.z && s.g.z < 1) snap.z = s.g.z;
   const end = s.base + s.log.length / 3;
   const evEnd = s.evBase + s.ev.length;
   if (s.cur[seat] < s.base) {

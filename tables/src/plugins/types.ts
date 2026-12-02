@@ -12,6 +12,8 @@ export type Rand = () => number;
 export type TableCtx = {
   /** Seats Hops plays right now (empty seats he filled, people who left). */
   bots: boolean[];
+  /** Party rooms started with "Fill seats" off: seats nobody holds, which stay out of the game (no bot plays them). */
+  absent?: boolean[];
   rand: Rand;
   /** The host's seat, or -1. */
   host: number;

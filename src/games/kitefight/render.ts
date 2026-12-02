@@ -58,6 +58,8 @@ export class Renderer {
   cx = 0;
   cy = 0;
   zoom = 0.9;
+  /** The sky's radius at this table (a party room without bots flies in a smaller sky). */
+  sr = R;
   private tile: HTMLCanvasElement | OffscreenCanvas | null = null;
   private tileScale = 0;
   private sparks: Spark[] = [];
@@ -275,7 +277,7 @@ export class Renderer {
     }
 
     // the storm past the edge of the sky
-    const er = c.createRadialGradient(S(0), Sy(0), (R - 260) * z, S(0), Sy(0), (R + 80) * z);
+    const er = c.createRadialGradient(S(0), Sy(0), (this.sr - 260) * z, S(0), Sy(0), (this.sr + 80) * z);
     er.addColorStop(0, "rgba(96,60,104,0)");
     er.addColorStop(0.7, "rgba(96,60,104,0.35)");
     er.addColorStop(1, "rgba(70,40,82,0.72)");
@@ -505,14 +507,15 @@ export class Renderer {
     c.lineWidth = 1.5;
     c.stroke();
     // the view
-    const vw = (this.w / this.zoom / (2 * R)) * r * 2;
-    const vh = (this.h / this.zoom / (2 * R)) * r * 2;
+    const SR = this.sr;
+    const vw = (this.w / this.zoom / (2 * SR)) * r * 2;
+    const vh = (this.h / this.zoom / (2 * SR)) * r * 2;
     c.strokeStyle = "rgba(90,60,80,0.4)";
-    c.strokeRect(size / 2 + (this.cx / R) * r - vw / 2, size / 2 + (this.cy / R) * r - vh / 2, vw, vh);
+    c.strokeRect(size / 2 + (this.cx / SR) * r - vw / 2, size / 2 + (this.cy / SR) * r - vh / 2, vw, vh);
     for (const k of kites) {
       if (!k.alive) continue;
-      const x = size / 2 + (k.x / R) * r;
-      const y = size / 2 + (k.y / R) * r;
+      const x = size / 2 + (k.x / SR) * r;
+      const y = size / 2 + (k.y / SR) * r;
       c.fillStyle = PAINTS[k.paint % PAINTS.length].base;
       c.beginPath();
       c.arc(x, y, k.you ? 4.5 : 2.6, 0, Math.PI * 2);

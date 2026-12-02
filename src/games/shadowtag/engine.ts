@@ -29,9 +29,11 @@ export const DAY_S = 114;
 export const NIGHT_S = 6;
 export const CYCLE_S = DAY_S + NIGHT_S;
 /** Glow a second your shadow takes from a rival standing in it. */
-export const DRAIN = 6;
-/** Whole body in one rival's shadow this long = tagged out. */
-export const TAG_S = 0.6;
+export const DRAIN = 4;
+/** A player whose middle stays in one bigger rival's shadow this long in all = tagged out. Stepping out doesn't start it
+ *  again: the tag ring drains at HOLD_FADE of the speed it filled, so a chase that keeps catching them adds up. */
+export const TAG_S = 1;
+export const HOLD_FADE = 0.35;
 /** A new player starts with this much glow, and can't be drained or tagged for a moment. */
 export const START_G = 4;
 export const SHIELD_S = 3;
@@ -71,6 +73,8 @@ export type Ev =
 
 export type Kid = {
   id: number;
+  /** Not in the room: a seat nobody holds in a party room with "Fill seats" off. */
+  away?: boolean;
   /** Hops plays it (empty seats, leavers, every seat but yours offline). */
   bot: boolean;
   alive: boolean;
@@ -110,6 +114,8 @@ export type Kid = {
 };
 
 export type Game = {
+  /** The arena's scale (a party room without bots plays on a smaller one; 1 = the whole arena). */
+  z?: number;
   p: Kid[];
   /** Motes: x, y (x = NaN for an empty slot), life left (Infinity for the base ones). */
   mx: Float64Array;
@@ -189,17 +195,25 @@ export function inShade(x: number, y: number, s: Sun) {
 
 /* ---------------- the yard ---------------- */
 
+/** Half the side of the arena in play. */
+export const arenaA = (g: Pick<Game, "z">) => A * (g.z ?? 1);
+/** How many of the base pick-ups lie about (fewer on a smaller arena, so it's as full as the big one), and how much the arena
+ *  holds in all. */
+const baseN = (g: Game) => Math.round(M_BASE * (g.z ?? 1) ** 2);
+const budgetOf = (g: Game) => BUDGET * (g.z ?? 1) ** 2;
+
 function randomSpot(g: Game, inner: number): [number, number] {
   return [(rnd(g) * 2 - 1) * inner, (rnd(g) * 2 - 1) * inner];
 }
 
 function placeMote(g: Game, k: number) {
+  if (k >= baseN(g)) return;
   const s = sunAt(g.t);
   let x = 0;
   let y = 0;
   // motes lie in the sun
   for (let i = 0; i < 6; i++) {
-    [x, y] = randomSpot(g, A - EDGE - 30);
+    [x, y] = randomSpot(g, arenaA(g) - EDGE - 30);
     if (!inShade(x, y, s)) break;
   }
   g.mx[k] = x;
@@ -211,15 +225,15 @@ function placeMote(g: Game, k: number) {
 function dropMote(g: Game, x: number, y: number) {
   for (let k = M_BASE; k < M_MAX; k++)
     if (Number.isNaN(g.mx[k])) {
-      g.mx[k] = clamp(x, -A + 20, A - 20);
-      g.my[k] = clamp(y, -A + 20, A - 20);
+      g.mx[k] = clamp(x, -arenaA(g) + 20, arenaA(g) - 20);
+      g.my[k] = clamp(y, -arenaA(g) + 20, arenaA(g) - 20);
       g.ml[k] = DROP_S;
       g.mCh.add(k);
       return;
     }
 }
 
-export function newGame(seed: number, bots: boolean[]): Game {
+export function newGame(seed: number, bots: boolean[], o?: { z?: number; away?: boolean[] }): Game {
   const g: Game = {
     p: [],
     mx: new Float64Array(M_MAX).fill(NaN),
@@ -232,6 +246,7 @@ export function newGame(seed: number, bots: boolean[]): Game {
     mCh: new Set(),
   };
   g.t = 8 + rnd(g) * 30;
+  if (o?.z && o.z < 1) g.z = o.z;
   for (let k = 0; k < M_BASE; k++) placeMote(g, k);
   for (let id = 0; id < SEATS; id++) {
     const k: Kid = {
@@ -241,6 +256,10 @@ export function newGame(seed: number, bots: boolean[]): Game {
       skill: id % 5 === 4 ? 0.85 + rnd(g) * 0.1 : 0.4 + rnd(g) * 0.45, agg: id % 5 === 4 ? 0.6 : 0.1 + rnd(g) * 0.3, wx: 0, wy: 0, dashWant: false, prey: -1, lk: 0,
     };
     g.p.push(k);
+    if (o?.away?.[id]) {
+      k.away = true;
+      continue;
+    }
     launch(g, k);
     // a room starts with players of different sizes, so it looks lived-in from the first second
     k.glow = START_G + Math.floor(rnd(g) * rnd(g) * 90);
@@ -260,7 +279,7 @@ export function launch(g: Game, k: Kid) {
   let best: [number, number] = [0, 0];
   let bd = -1;
   for (let tries = 0; tries < 12; tries++) {
-    const c = randomSpot(g, A * 0.82);
+    const c = randomSpot(g, arenaA(g) * 0.82);
     const d = Math.min(clearOf(c[0], c[1]), 700);
     if (d > bd) {
       bd = d;
@@ -274,6 +293,7 @@ export function launch(g: Game, k: Kid) {
   k.aim = k.ang;
   k.alive = true;
   k.out = false;
+  k.away = false;
   k.glow = START_G;
   k.peak = START_G;
   k.tags = 0;
@@ -347,16 +367,23 @@ function shadows(g: Game) {
         c.glow += take;
         c.peak = Math.max(c.peak, c.glow);
         v.draining += DRAIN;
-        // all of them inside it (only a bigger player's shadow can hold all of a smaller one)
-        if (d + rv <= sr && d < wholeBy) {
+        // their middle in it, and the shadow is wide enough to hold all of them (only a bigger player's can)
+        if (sr >= rv && d < wholeBy) {
           wholeBy = d;
           whole = c.id;
         }
       }
-    if (whole >= 0 && whole === v.under) v.held += STEP;
-    else {
+    if (whole >= 0) {
+      // the ring keeps what it had: half of it when someone else's shadow takes over
+      if (whole !== v.under) v.held = v.under >= 0 ? v.held * 0.5 : 0;
       v.under = whole;
-      v.held = whole >= 0 ? STEP : 0;
+      v.held += STEP;
+    } else if (v.under >= 0) {
+      v.held -= STEP * HOLD_FADE;
+      if (v.held <= 0) {
+        v.held = 0;
+        v.under = -1;
+      }
     }
     if (v.held >= TAG_S) tagOut(g, v, g.p[v.under]);
   }
@@ -385,8 +412,8 @@ function tagOut(g: Game, v: Kid, by: Kid) {
 
 /** The fence turns you back: near it, where you want to head bends toward the middle of the yard (the page does the same for
  *  your own runner, so its guess matches the table's). */
-export function fenceAim(x: number, y: number, want: number | null): number | null {
-  const out = Math.max(Math.abs(x), Math.abs(y)) - (A - EDGE);
+export function fenceAim(x: number, y: number, want: number | null, lim = A): number | null {
+  const out = Math.max(Math.abs(x), Math.abs(y)) - (lim - EDGE);
   if (out <= 0) return want;
   const home = Math.atan2(-y, -x);
   const f = clamp(out / EDGE, 0, 1);
@@ -404,7 +431,7 @@ export function step(g: Game, aims: (number | null)[], dashes: boolean[], steere
           k.out = true;
           k.down = 0;
         }
-      } else if (k.bot) {
+      } else if (k.bot && !k.away) {
         k.down += STEP;
         if (k.down > 3) launch(g, k);
       }
@@ -426,12 +453,12 @@ export function step(g: Game, aims: (number | null)[], dashes: boolean[], steere
         dash(g, k);
       }
     }
-    want = fenceAim(k.x, k.y, want);
+    want = fenceAim(k.x, k.y, want, arenaA(g));
     if (want !== null) k.ang += clamp(wrap(want - k.ang), -TURN * STEP, TURN * STEP);
     k.ang = wrap(k.ang);
     const sp = speedOf(k.glow) * (k.dash > 0 ? DASH_X : 1);
-    k.x = clamp(k.x + Math.cos(k.ang) * sp * STEP, -A, A);
-    k.y = clamp(k.y + Math.sin(k.ang) * sp * STEP, -A, A);
+    k.x = clamp(k.x + Math.cos(k.ang) * sp * STEP, -arenaA(g), arenaA(g));
+    k.y = clamp(k.y + Math.sin(k.ang) * sp * STEP, -arenaA(g), arenaA(g));
     // a big glow spills behind you
     if (k.glow > LEAK_FROM) {
       const lose = (k.glow - LEAK_FROM * 0.5) * LEAK * STEP;
@@ -463,12 +490,13 @@ export function step(g: Game, aims: (number | null)[], dashes: boolean[], steere
   shadows(g);
   // picked base motes come back somewhere sunny, while the yard has room for them
   let total = -1;
-  for (let s = 0; s < M_BASE; s++) {
+  const bn = baseN(g);
+  for (let s = 0; s < bn; s++) {
     if (!Number.isNaN(g.mx[s])) continue;
     g.ml[s] -= STEP;
     if (g.ml[s] > 0) continue;
     if (total < 0) total = glowIn(g);
-    if (total >= BUDGET) {
+    if (total >= budgetOf(g)) {
       g.ml[s] = 1 + rnd(g) * 2;
       continue;
     }
@@ -492,6 +520,20 @@ export function glowIn(g: Game) {
   for (const k of g.p) if (k.alive) n += k.glow;
   for (let s = 0; s < M_MAX; s++) if (!Number.isNaN(g.mx[s])) n += MOTE;
   return n;
+}
+
+/** A seat nobody holds in a party room without bots (on), or someone sitting down in it (off): an away player is off the
+ *  arena; coming back launches them. */
+export function setAway(g: Game, k: Kid, on: boolean) {
+  if (!on) {
+    if (k.away) launch(g, k);
+    return;
+  }
+  if (k.away) return;
+  k.away = true;
+  k.alive = false;
+  k.out = true;
+  k.down = 0;
 }
 
 /** A tagged person waits for Play again; then they come back somewhere clear. */
@@ -638,7 +680,7 @@ function run(g: Game, k: Kid) {
   const m = nearestMote(g, k, 700);
   if (m >= 0) k.aim = Math.atan2(g.my[m] - k.y, g.mx[m] - k.x) + noise;
   else {
-    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, A * 0.7);
+    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, arenaA(g) * 0.7);
     k.aim = Math.atan2(k.wy - k.y, k.wx - k.x) + noise;
   }
 }

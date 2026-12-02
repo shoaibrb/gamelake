@@ -224,8 +224,13 @@ export function HuddleUp({ locale }: { locale: Locale }) {
   );
 
   const restart = useCallback(() => {
-    if (!game.current || modeRef.current === "online" || game.current.done) return;
+    if (!game.current || game.current.done) return;
     const g = game.current;
+    // online: the level starts again for everyone (a way out when the crates are stuck)
+    if (modeRef.current === "online") {
+      sendRef.current({ t: "live", d: { k: "go", lv: LEVELS.indexOf(g.lv), gen: net.current.gen } });
+      return;
+    }
     const falls = g.falls + 1;
     game.current = newGame(g.lv, g.n);
     game.current.falls = falls;
@@ -842,11 +847,9 @@ export function HuddleUp({ locale }: { locale: Locale }) {
                 <CozyStat label={x.home} value={`${hud.home}/${hud.all}`} />
                 <CozyStat label={x.time} value={fmt(hud.time)} />
                 {online && <CozyStat label={x.youAre} value={<i className={s.dot} style={colorOf(me)} />} />}
-                {!online && (
-                  <button type="button" className={cz.tool} onClick={restart} aria-label={x.retry} title={x.retry}>
-                    <Icon d={<><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v5h5" /></>} />
-                  </button>
-                )}
+                <button type="button" className={cz.tool} onClick={restart} aria-label={x.retry} title={x.retry}>
+                  <Icon d={<><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v5h5" /></>} />
+                </button>
               </>
             ) : undefined
           }

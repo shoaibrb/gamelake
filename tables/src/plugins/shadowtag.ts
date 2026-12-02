@@ -8,12 +8,12 @@ import type { LivePlugin } from "./types";
 export const shadowtag: LivePlugin<TagLive> = {
   kind: "live",
   hz: LIVE_HZ,
-  init: (n, rand, _round, now, ctx) => liveInit(n, rand, now, (ctx?.names ?? []).map((m, i) => (ctx?.bots[i] ? "" : m))),
+  init: (n, rand, _round, now, ctx) => liveInit(n, rand, now, (ctx?.names ?? []).map((m, i) => (ctx?.bots[i] ? "" : m)), ctx?.absent),
   input: (s, seat, d) => {
     liveInput(s, seat, d);
     return null;
   },
-  tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots ?? []),
+  tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots ?? [], ctx?.absent),
   snap: (s, seat) => liveSnap(s, seat),
   seated: (s, seat) => liveSeated(s, seat),
   result: () => null,

@@ -69,6 +69,8 @@ export type Lead = {
   /** Hops flies it (empty seats, leavers, every seat but yours offline). */
   bot: boolean;
   alive: boolean;
+  /** Not in the room: a seat nobody holds in a party room with "Fill seats" off. */
+  away?: boolean;
   /** Not in the garden at all (scattered, waiting to come back). */
   out: boolean;
   x: number;
@@ -103,6 +105,8 @@ export type Lead = {
 };
 
 export type Game = {
+  /** The garden's scale (a party room without bots plays in a smaller one; 1 = the whole garden). */
+  z?: number;
   p: Lead[];
   /** Wild fireflies: x, y (x = NaN for an empty slot), life left (Infinity for the base ones). */
   wx: Float64Array;
@@ -135,8 +139,15 @@ function randomSpot(g: Game, inner: number) {
   return [Math.cos(a) * d, Math.sin(a) * d];
 }
 
+/** The radius of the garden in play. */
+export const gardenR = (g: Pick<Game, "z">) => R * (g.z ?? 1);
+/** Wild fireflies and the light the garden holds, fewer in a smaller garden so it's as full as the big one. */
+const wildN = (g: Game) => Math.round(W_BASE * (g.z ?? 1) ** 2);
+const budgetOf = (g: Game) => BUDGET * (g.z ?? 1) ** 2;
+
 function placeWild(g: Game, k: number) {
-  const [x, y] = randomSpot(g, R - EDGE - 40);
+  if (k >= wildN(g)) return;
+  const [x, y] = randomSpot(g, gardenR(g) - EDGE - 40);
   g.wx[k] = x;
   g.wy[k] = y;
   g.wl[k] = Infinity;
@@ -166,7 +177,7 @@ export function nearestBeat(t: number) {
   return { b, err: t - b * BEAT_S };
 }
 
-export function newGame(seed: number, bots: boolean[]): Game {
+export function newGame(seed: number, bots: boolean[], o?: { z?: number; away?: boolean[] }): Game {
   const g: Game = {
     p: [],
     wx: new Float64Array(W_MAX).fill(NaN),
@@ -178,6 +189,7 @@ export function newGame(seed: number, bots: boolean[]): Game {
     ev: [],
     wCh: new Set(),
   };
+  if (o?.z && o.z < 1) g.z = o.z;
   for (let k = 0; k < W_BASE; k++) placeWild(g, k);
   for (let id = 0; id < SEATS; id++) {
     const k: Lead = {
@@ -187,6 +199,10 @@ export function newGame(seed: number, bots: boolean[]): Game {
       skill: id % 5 === 4 ? 0.85 + rnd(g) * 0.05 : 0.5 + rnd(g) * 0.4, agg: id % 5 === 4 ? 0.7 : 0.15 + rnd(g) * 0.35, wx: 0, wy: 0, planAt: NaN,
     };
     g.p.push(k);
+    if (o?.away?.[id]) {
+      k.away = true;
+      continue;
+    }
     launch(g, k);
     // a room starts with choirs of different sizes, so it looks lived-in from the first second
     k.n = START_N + Math.floor(rnd(g) * rnd(g) * 34);
@@ -206,7 +222,7 @@ export function launch(g: Game, k: Lead) {
   let best: number[] = [0, 0];
   let bd = -1;
   for (let tries = 0; tries < 12; tries++) {
-    const c = randomSpot(g, R * 0.78);
+    const c = randomSpot(g, gardenR(g) * 0.78);
     const d = Math.min(clearOf(c[0], c[1]), 800);
     if (d > bd) {
       bd = d;
@@ -220,6 +236,7 @@ export function launch(g: Game, k: Lead) {
   k.aim = k.ang;
   k.alive = true;
   k.out = false;
+  k.away = false;
   k.n = START_N;
   k.peak = START_N;
   k.streak = 0;
@@ -344,7 +361,7 @@ export function step(g: Game, aims: (number | null)[], blinks: number[][], steer
           k.out = true;
           k.down = 0;
         }
-      } else if (k.bot) {
+      } else if (k.bot && !k.away) {
         k.down += STEP;
         if (k.down > 3) launch(g, k);
       }
@@ -367,18 +384,19 @@ export function step(g: Game, aims: (number | null)[], blinks: number[][], steer
     }
     // the hedge round the garden turns you back
     const d = Math.hypot(k.x, k.y);
-    if (d > R - EDGE) {
+    const GR = gardenR(g);
+    if (d > GR - EDGE) {
       const home = Math.atan2(-k.y, -k.x);
-      const f = clamp((d - (R - EDGE)) / EDGE, 0, 1);
+      const f = clamp((d - (GR - EDGE)) / EDGE, 0, 1);
       want = want === null ? home : want + wrap(home - want) * f;
     }
     if (want !== null) k.ang += clamp(wrap(want - k.ang), -TURN * STEP, TURN * STEP);
     const sp = speedOf(k.n);
     k.x += Math.cos(k.ang) * sp * STEP;
     k.y += Math.sin(k.ang) * sp * STEP;
-    if (d > R) {
-      k.x *= R / d;
-      k.y *= R / d;
+    if (d > GR) {
+      k.x *= GR / d;
+      k.y *= GR / d;
     }
   }
   // a beat's window has closed: who didn't sing it
@@ -407,12 +425,13 @@ export function step(g: Game, aims: (number | null)[], blinks: number[][], steer
   }
   // brought-in base fireflies come back somewhere else, while the garden has room for them
   let total = -1;
-  for (let s = 0; s < W_BASE; s++) {
+  const wn = wildN(g);
+  for (let s = 0; s < wn; s++) {
     if (!Number.isNaN(g.wx[s])) continue;
     g.wl[s] -= STEP;
     if (g.wl[s] > 0) continue;
     if (total < 0) total = lightIn(g);
-    if (total >= BUDGET) {
+    if (total >= budgetOf(g)) {
       g.wl[s] = 1 + rnd(g) * 2;
       continue;
     }
@@ -436,6 +455,20 @@ export function lightIn(g: Game) {
   for (const k of g.p) if (k.alive) n += k.n;
   for (let s = 0; s < W_MAX; s++) if (!Number.isNaN(g.wx[s])) n++;
   return n;
+}
+
+/** A seat nobody holds in a party room without bots (on), or someone sitting down in it (off): an away lead is out of the
+ *  garden, choir and all; coming back launches it. */
+export function setAway(g: Game, k: Lead, on: boolean) {
+  if (!on) {
+    if (k.away) launch(g, k);
+    return;
+  }
+  if (k.away) return;
+  k.away = true;
+  k.alive = false;
+  k.out = true;
+  k.down = 0;
 }
 
 /** A scattered person waits for Play again; then their lead comes back somewhere clear. */
@@ -564,7 +597,7 @@ function fly(g: Game, k: Lead) {
   const w = nearestWild(g, k, 650);
   if (w >= 0) k.aim = Math.atan2(g.wy[w] - k.y, g.wx[w] - k.x) + noise;
   else {
-    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, R * 0.7);
+    if (Math.hypot(k.wx - k.x, k.wy - k.y) < 120) [k.wx, k.wy] = randomSpot(g, gardenR(g) * 0.7);
     k.aim = Math.atan2(k.wy - k.y, k.wx - k.x) + noise;
   }
 }

@@ -13,7 +13,7 @@ import { haptic, setMusicIntensity, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -109,6 +109,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   const canRef = useRef<HTMLCanvasElement>(null);
   const miniRef = useRef<HTMLCanvasElement>(null);
   const ren = useRef<Renderer | null>(null);
+  /** Half the side of the arena at this table (a party room without bots plays on a smaller one). */
+  const arenaRef = useRef(A);
   const game = useRef<Game>(newGame((Math.random() * 2 ** 31) | 0, Array(SEATS).fill(true)));
   const names = useRef<string[]>(botNames(Math.random, SEATS));
   const ME = useRef(-1);
@@ -304,6 +306,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
 
   onSnap.current = (d) => {
     if (!d || d.k !== "s" || modeRef.current === "solo") return;
+    arenaRef.current = A * (d.z ?? 1);
+    if (ren.current) ren.current.A = arenaRef.current;
     if (!d.m && !haveYard.current) {
       const t = performance.now();
       if (t - askedFull.current > 1000) {
@@ -453,6 +457,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
     snaps.current = [];
     later.current = [];
     me.current = freshMe();
+    arenaRef.current = A;
+    if (ren.current) ren.current.A = A;
     ME.current = -1;
     clk.current = { off: NaN, late: 0, last: 0, lates: [], dly: 80, offS: NaN };
     netMx.current.fill(NaN);
@@ -467,6 +473,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
     easyRoom(game.current);
     if (modeRef.current !== "solo") table.leave();
     setMode("solo");
+    arenaRef.current = A;
+    if (ren.current) ren.current.A = A;
     modeRef.current = "solo";
     const g = game.current;
     const id = Math.floor(Math.random() * SEATS);
@@ -883,7 +891,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
             if (m.dash > 0) m.dash = Math.max(0, m.dash - dt);
             if (m.cool > 0) m.cool = Math.max(0, m.cool - dt);
             if (m.on) {
-              const want = fenceAim(m.x, m.y, aim.current ?? m.ang) ?? m.ang;
+              const want = fenceAim(m.x, m.y, aim.current ?? m.ang, arenaRef.current) ?? m.ang;
               const da = angDiff(want, m.ang);
               m.ang = angDiff(m.ang + clamp(da, -TURN * dt, TURN * dt), 0);
               const ez = 1 - Math.exp(-dt * 10);
@@ -897,8 +905,8 @@ export function ShadowTag({ locale }: { locale: Locale }) {
                 h.x += ex;
                 h.y += ey;
               }
-              m.x = clamp(m.x + Math.cos(m.ang) * spd * dt + ex, -A, A);
-              m.y = clamp(m.y + Math.sin(m.ang) * spd * dt + ey, -A, A);
+              m.x = clamp(m.x + Math.cos(m.ang) * spd * dt + ex, -arenaRef.current, arenaRef.current);
+              m.y = clamp(m.y + Math.sin(m.ang) * spd * dt + ey, -arenaRef.current, arenaRef.current);
               remember(m, now);
               v.x = m.x;
               v.y = m.y;
@@ -1248,6 +1256,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
                 {isNet && table.phase === "live" && tview && (
                   <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
                     <EmotePicker table={table} locale={locale} />
+                    <RoomInvite table={table} locale={locale} />
                     {tview.chat && <TableChat table={table} locale={locale} colors={LOOKS.flatMap((c) => [c, c])} />}
                   </div>
                 )}

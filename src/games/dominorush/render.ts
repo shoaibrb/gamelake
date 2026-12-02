@@ -5,7 +5,7 @@
  * of standing dominoes in its runner's colour, waves as dominoes tipping over and lying flat with their pips up (edged in the colour
  * of whoever knocked them over), the runners, names and pop-ups.
  */
-import { A, SPACING } from "./engine";
+import { A as FULL_A, SPACING } from "./engine";
 
 /** The eight colours (start card picker, runners, minimap). Red first: the poster's own red is yours by default. */
 export const LOOKS = ["#d62828", "#1d4e9e", "#f2b705", "#2a9d5c", "#ef7b2d", "#7b5ea7", "#111111", "#e85fa0"];
@@ -54,6 +54,8 @@ export class Renderer {
   cx = 0;
   cy = 0;
   zoom = 0.9;
+  /** Half the side of the arena at this table (a party room without bots plays on a smaller one). */
+  A = FULL_A;
   lowQ = false;
   fixed = false;
   private sparks: Spark[] = [];
@@ -132,29 +134,29 @@ export class Renderer {
     c.fillRect(0, 0, this.w, this.h);
     c.setTransform(dpr * z, 0, 0, dpr * z, (this.w / 2 - this.cx * z + ox) * dpr, (this.h / 2 - this.cy * z + oy) * dpr);
     c.fillStyle = PAPER;
-    c.fillRect(-A, -A, A * 2, A * 2);
+    c.fillRect(-this.A, -this.A, this.A * 2, this.A * 2);
     this.shapes(seen);
     c.strokeStyle = "rgba(17,17,17,0.11)";
     c.lineWidth = 1 / z;
     c.beginPath();
-    const gx0 = Math.max(-A, Math.floor((this.cx - vw) / 80) * 80);
-    const gx1 = Math.min(A, this.cx + vw);
-    const gy0 = Math.max(-A, Math.floor((this.cy - vh) / 80) * 80);
-    const gy1 = Math.min(A, this.cy + vh);
+    const gx0 = Math.max(-this.A, Math.floor((this.cx - vw) / 80) * 80);
+    const gx1 = Math.min(this.A, this.cx + vw);
+    const gy0 = Math.max(-this.A, Math.floor((this.cy - vh) / 80) * 80);
+    const gy1 = Math.min(this.A, this.cy + vh);
     for (let x = gx0; x <= gx1; x += 80) {
-      c.moveTo(x, Math.max(-A, gy0));
+      c.moveTo(x, Math.max(-this.A, gy0));
       c.lineTo(x, gy1);
     }
     for (let y = gy0; y <= gy1; y += 80) {
-      c.moveTo(Math.max(-A, gx0), y);
+      c.moveTo(Math.max(-this.A, gx0), y);
       c.lineTo(gx1, y);
     }
     c.stroke();
     c.fillStyle = INK;
-    c.fillRect(-A - 30, -A - 30, A * 2 + 60, 30);
-    c.fillRect(-A - 30, A, A * 2 + 60, 30);
-    c.fillRect(-A - 30, -A, 30, A * 2);
-    c.fillRect(A, -A, 30, A * 2);
+    c.fillRect(-this.A - 30, -this.A - 30, this.A * 2 + 60, 30);
+    c.fillRect(-this.A - 30, this.A, this.A * 2 + 60, 30);
+    c.fillRect(-this.A - 30, -this.A, 30, this.A * 2);
+    c.fillRect(this.A, -this.A, 30, this.A * 2);
 
     // --- packs: a little stack of three dominoes
     for (let k = 0; k < px.length; k++) {
@@ -393,7 +395,7 @@ export class Renderer {
   }
 
   mini(c: CanvasRenderingContext2D, size: number, runs: VRun[]) {
-    const s = size / (A * 2 + 120);
+    const s = size / (this.A * 2 + 120);
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, size, size);
     c.fillStyle = PAPER;

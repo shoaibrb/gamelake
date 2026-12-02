@@ -54,18 +54,18 @@ const BLUR = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D s;uniform float tx;
 void main(){vec4 a=vec4(0);float w=0.;for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){float k=exp(-float(i*i+j*j)/2.6);a+=k*texture(s,uv+vec2(i,j)*tx*.45);w+=k;}o=a/w;}`;
 const BAKE = `#version 300 es
-precision highp float;in vec2 uv;out vec4 o;uniform float ww;${COMMON}
+precision highp float;in vec2 uv;out vec4 o;uniform float ww,hw;${COMMON}
 vec3 wood(vec2 p){float pl=floor(p.y/170.);float y=p.y-pl*170.;float hx=h1(vec2(pl,3.));
  float g=fbm(vec2(p.x*.0035+hx*40.,y*.045+pl*7.));float r=sin(g*26.+y*.05)*.5+.5;
  vec3 c=mix(vec3(.30,.17,.09),vec3(.50,.30,.16),.35+.4*r+.25*(hx-.5));c*=.92+.12*vn(vec2(p.x*.02,y*.6));
  float jx=mod(p.x+hx*900.,1100.);c*=1.-.55*smoothstep(3.,0.,min(y,170.-y))-.5*smoothstep(3.,0.,min(jx,1100.-jx));return c;}
-void main(){vec2 p=-700.+uv*(ww+1400.);float dm=sdb(p-ww*.5,vec2(ww*.5+46.),34.);vec3 c;
+void main(){vec2 p=-700.+uv*(ww+1400.);float dm=sdb(p-ww*.5,vec2(hw+46.),34.);vec3 c;
  if(dm>0.){c=wood(p);c*=1.-.55*exp(-dm/26.)*smoothstep(-10.,40.,dm);}
  else{c=vec3(.17,.41,.34)*(.88+.2*fbm(p*.004)+.03*(vn(p*.15)-.5));c=mix(c,c*1.35+.04,smoothstep(-7.,-1.,dm)*.6);}
  vec2 lc=p-vec2(ww*.42,ww*.38);c*=.74+.38*exp(-dot(lc,lc)/(2300.*2300.));o=vec4(c,1);}`;
 const FS = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;
-uniform sampler2D A1,A2,B1,B2,BG,V;uniform vec2 cam,res;uniform float sc,tm,ww,gm;uniform vec3 col[8];uniform vec3 mc;${COMMON}
+uniform sampler2D A1,A2,B1,B2,BG,V;uniform vec2 cam,res;uniform float sc,tm,ww,gm,hw;uniform vec3 col[8];uniform vec3 mc;${COMMON}
 const float TK=.9;
 float smp(sampler2D S1,sampler2D S2,vec2 u,int t){return t<4?texture(S1,u)[t]:texture(S2,u)[t-4];}
 void pick(vec4 x,vec4 y,out float m,out int t){m=x.r;t=0;if(x.g>m){m=x.g;t=1;}if(x.b>m){m=x.b;t=2;}if(x.a>m){m=x.a;t=3;}if(y.r>m){m=y.r;t=4;}if(y.g>m){m=y.g;t=5;}if(y.b>m){m=y.b;t=6;}if(y.a>m){m=y.a;t=7;}}
@@ -86,14 +86,14 @@ vec3 shade(vec3 c,vec2 U,vec2 p,float m,int t,float wob,float thr,float lt){floa
  if(t==2||t==6){vec2 g=floor(p*.08);vec2 f=fract(p*.08)-.5;float r=h1(g);if(r>.84){float d=length(f-vec2(h1(g+1.)-.5,h1(g+2.)-.5)*.5);s+=smoothstep(.09,.05,d)*smoothstep(.0,.06,d)*.3;}}
  return mix(c,s,smoothstep(thr-.012,thr+.012,m+wob));}
 void main(){vec2 fc=gl_FragCoord.xy;vec2 p=cam+(fc-res*.5)*vec2(1,-1)/sc;float px=1./sc;
- vec3 c=texture(BG,(p+700.)/(ww+1400.)).rgb;float dm=sdb(p-ww*.5,vec2(ww*.5+46.),34.);
+ vec3 c=texture(BG,(p+700.)/(ww+1400.)).rgb;float dm=sdb(p-ww*.5,vec2(hw+46.),34.);vec2 q=p-(ww*.5-hw);
  if(dm<0.){c*=1.+.07*(vn(p*1.3)-.5);
   vec2 m20=abs(mod(p+10.,20.)-10.),m100=abs(mod(p+50.,100.)-50.),m500=abs(mod(p+250.,500.)-250.);
   float l=max(lw(min(m20.x,m20.y),.3,px)*.07,max(lw(min(m100.x,m100.y),.6,px)*.15,lw(min(m500.x,m500.y),1.1,px)*.26));
-  float d1=abs(dot(p,vec2(.7071,-.7071))),d2=abs(dot(p-vec2(0.,ww),vec2(.7071,.7071))),d3=abs(dot(p-vec2(ww*.5,0.),vec2(.866,-.5)));
+  float d1=abs(dot(q,vec2(.7071,-.7071))),d2=abs(dot(q-vec2(0.,hw*2.),vec2(.7071,.7071))),d3=abs(dot(q-vec2(hw,0.),vec2(.866,-.5)));
   l=max(l,max(lw(d1,.5,px),max(lw(d2,.5,px),lw(d3,.5,px)))*.09);
-  if(p.y<-14.&&p.y>-40.){float m=abs(mod(p.x+10.,20.)-10.),m1=abs(mod(p.x+50.,100.)-50.);l=max(l,max(lw(m,.5,px)*step(-24.,p.y),lw(m1,.8,px))*.55);}
-  if(p.x<-14.&&p.x>-40.){float m=abs(mod(p.y+10.,20.)-10.),m1=abs(mod(p.y+50.,100.)-50.);l=max(l,max(lw(m,.5,px)*step(-24.,p.x),lw(m1,.8,px))*.55);}
+  if(q.y<-14.&&q.y>-40.){float m=abs(mod(q.x+10.,20.)-10.),m1=abs(mod(q.x+50.,100.)-50.);l=max(l,max(lw(m,.5,px)*step(-24.,q.y),lw(m1,.8,px))*.55);}
+  if(q.x<-14.&&q.x>-40.){float m=abs(mod(q.y+10.,20.)-10.),m1=abs(mod(q.y+50.,100.)-50.);l=max(l,max(lw(m,.5,px)*step(-24.,q.x),lw(m1,.8,px))*.55);}
   vec2 lq=p-vec2(ww*.42,ww*.38);c=mix(c,vec3(.62,.86,.76)*(.74+.38*exp(-dot(lq,lq)/(2300.*2300.))),l);
   vec2 sv=(fc-res*.5)/res.y-vec2(-.35,.3);c+=vec3(.05,.07,.06)*exp(-dot(sv,sv)*3.5);}
  vec2 U=p/ww;
@@ -216,18 +216,10 @@ export class Renderer {
     this.bA = [0, 1, 2, 3].map(() => this.tex(M, M, null));
     this.fA = this.bA.map((t) => this.fbo(t));
     this.tV = this.tex(N, N, this.dV);
-    // the desk and the mat, baked once
+    // the desk and the mat, baked once (again if the mat's size changes: a party room without bots plays on a smaller one)
     this.tBG = this.tex(BGW, BGW, null, true);
-    const fBG = this.fbo(this.tBG);
-    gl.useProgram(pK.p);
-    gl.viewport(0, 0, BGW, BGW);
-    gl.uniform1f(pK.u.ww, WW);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fBG);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.bindTexture(gl.TEXTURE_2D, this.tBG);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.deleteFramebuffer(fBG);
+    this.pK = pK;
+    this.bake();
     this.cols = TEAMS.flatMap((t) => t.col);
     const SPR = 4;
     this.body = TEAMS.map((t) => {
@@ -681,6 +673,7 @@ export class Renderer {
     gl.uniform1f(u.sc, this.scale * this.gdpr);
     gl.uniform1f(u.tm, T);
     gl.uniform1f(u.ww, WW);
+    gl.uniform1f(u.hw, this.hw);
     gl.uniform1f(u.gm, o.play ? 1 : 0);
     gl.uniform3fv(u.col, this.cols);
     gl.uniform3fv(u.mc, TEAMS[o.me?.team ?? 0].col);
@@ -854,8 +847,11 @@ export class Renderer {
     m.getContext("2d")!.putImageData(img, 0, 0);
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.imageSmoothingEnabled = false;
-    c.drawImage(m, 0, 0, N, N, 0, 0, size, size);
-    const k = size / WW;
+    const lo = this.lo, span = this.hi - this.lo;
+    c.drawImage(m, lo, lo, span, span, 0, 0, size, size);
+    const k = size / (span * CS);
+    const o0 = lo * CS;
+    c.translate(-o0 * k, -o0 * k);
     c.lineCap = "round";
     c.lineJoin = "round";
     for (const p of b) {
@@ -880,9 +876,40 @@ export class Renderer {
       c.lineWidth = 2;
       c.stroke();
     }
+    c.setTransform(1, 0, 0, 1, 0, 0);
   }
   private mimg: ImageData | null = null;
   private mcan: HTMLCanvasElement | null = null;
+
+  private pK: Prog;
+  /** Half the width of the mat in play (world units). */
+  private hw = WW / 2;
+  private bake() {
+    const gl = this.gl;
+    const fBG = this.fbo(this.tBG);
+    gl.useProgram(this.pK.p);
+    gl.viewport(0, 0, BGW, BGW);
+    gl.uniform1f(this.pK.u.ww, WW);
+    gl.uniform1f(this.pK.u.hw, this.hw);
+    gl.bindVertexArray(this.vaoQ);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fBG);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, this.tBG);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.deleteFramebuffer(fBG);
+  }
+  /** The part of the mat in play, in cells (lo..hi on both axes): the desk shows past it. */
+  setBounds(lo: number, hi: number) {
+    const hw = ((hi - lo) * CS) / 2;
+    if (Math.abs(hw - this.hw) < 0.5) return;
+    this.hw = hw;
+    this.lo = lo;
+    this.hi = hi;
+    this.bake();
+  }
+  private lo = 0;
+  private hi = N;
 
   dispose() {
     const gl = this.gl;

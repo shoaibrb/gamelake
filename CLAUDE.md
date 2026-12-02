@@ -3134,6 +3134,8 @@ next (or the same) one for both (`gen`). Never ends (result null), like Draw Tog
 (two lagged clients through the plugin) and `/home/claude/tests/hsnet.py` (two browsers on `wrangler dev` + `pages dev`, port 8790).
 
 ## Cinder Cove (fire and water co-op, 21 Nov 2026)
+Restart in co-op (2 Dec 2026, Shoaib: "instances where you get stuck"): the restart button shows online too in Cinder Cove,
+Heartstring and Huddle Up (Seesaw had it): it sends `{k:"go", lv: <this level>}`, so the level starts again for everyone.
 `src/games/cindercove/` (id `cindercove`, /games/fire-and-water-game/; slugs on each market's own words from Ahrefs: tr ates-ve-su
 (ateş ve su 171K KD 3), pl ogien-i-woda (22K), pt fogo-e-agua (21K KD 0), es fuego-y-agua (10K), de feuer-und-wasser (2.3K),
 fr jeu-feu-et-eau, it fuoco-e-acqua, nl vuur-en-water, sv eld-och-vatten; ja/ko cinder-cove). The NAME stays Cinder Cove in every
@@ -3421,6 +3423,10 @@ chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mo
   "Get out!" while held, Dash button with its wait as a ring. Sound effects `audio.ts`; music gameMusic `shadowtag`.
 - Retuned 2 Dec 2026 (Shoaib: "more shine, easier to find, tagging takes too long"): M_BASE 1100 motes (was 700), BUDGET 4600, M_BACK_S 4,
   PICK 30, motes drawn bigger (44 px); TAG_S 0.6 s (was 1), DRAIN 6.
+- Tagging (2 Dec 2026, Shoaib: "it requires too much precision"; picked A + B): a tag needs only the victim's MIDDLE in a shadow
+  wide enough to hold them (`sr >= rv`, so still only bigger tags smaller), and the ring never resets: it fills while they're in,
+  drains at `HOLD_FADE` 0.35 when they slip out, halves when another shadow takes over. TAG_S back to 1 s, DRAIN back to 4
+  (the shorter tag of earlier that day was reverted). Bot-only rooms tag ~9–10 a minute either way (`/home/claude/t/st/sim.ts`).
 - Indexed in English only (`indexIn: ["en"]` in games.ts, Shoaib's pick under the no-thin-translations rule, 23 Nov 2026): the other 11
   language pages work for players but say noindex and are left out of the sitemap and hreflang (`indexOnly` in seo.ts, sitemap.ts). A new
   game whose name only one market searches does the same.
@@ -3457,12 +3463,26 @@ Truths); own Cozy frame.
   renderer, esbuild, shot.py at 2×). Tests `/home/claude/tests/dominorush/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev +
   pages dev: same floor, the table scores A's topple), `full.py`.
 
-## io games: any party size, and teams (2 Dec 2026)
-Shoaib couldn't open a party room for 4 (he and 3 friends): the five io games had `sizes: [2, 4, … 16]`, so "Start with 3"
-and odd seat counts were refused. They now take any size 2–16 (the engines always run 16 blobs; seats past the table's size,
-and a lone person's partner, are Hops). Squad games set `squads: 2` (Goo Squad, Kite Fight): with `pickSeats` the waiting card
-shows the teams (`o.teams`, Team n, Sit here = `{t:"seat"}`, host's Shuffle teams = `{t:"shuffle"}`, a team past the size says
-Hops; words `team`, `sitHere`, `shuffleTeams`, `hopsMate` in onlineStrings, 12 locales).
+## io games: party rooms (2 Dec 2026)
+Shoaib couldn't open a party room for 4, then asked for no seat count at all. `isPartyRoom(game)` (tableProtocol.ts) = the io games
+(`dropIn`). Play a friend makes a room as big as the game allows (`/init` gives an invite party room `seats.max`, the card never
+asks how many). The lobby is `PartyLobby` in Online.tsx (words `partyWords.ts`, 12 locales): "n in the room · m ready", people
+(squad games: their teams, Sit here = `{t:"seat"}`, host's Shuffle teams; empty teams past the first open one aren't shown),
+joiners press Ready (`{t:"ready", on}`, `Player.ready`, `SeatInfo.ready`; it only tells the host), the host has the "Fill seats"
+switch (on by default, not remembered) and Start, which works at any time (alone with Fill on; 2 people with it off).
+- Fill seats off: `State.noFill`, `view.fill = false`, and the plugins get `ctx.absent` (seats without a person). Each io
+  engine has `away` units (out of the game: no land, no string, never respawned by Hops) via `setAway`, and `Game.z` =
+  `scaleFor(absent)` (src/games/shared/ioArena.ts: sqrt(people/10), 0.45–1): Goo Squad plays on a centred square of the mat
+  (`bounds(g)`, bases pulled in, desk past it: render `setBounds` re-bakes the mat, minimap crops), Kite Fight / Firefly Choir
+  in a smaller disc (`skyR`, `gardenR`; renderer `sr` / `setRadius`), Shadow Tag / Domino Rush on a smaller square (`arenaA`,
+  `fenceAim`/`edgeAim(x, y, want, lim)`, renderer `A`). Pick-ups and budgets scale by z². Snapshots carry `z` and an away bit
+  (Goo 64, Kite 512, the others 128); pages read `d.z` and reset to 1 for solo/public rooms. A squad game's odd person plays alone.
+- The link works while anyone is in the room: a late friend drops into a bot seat (Fill on) or an empty one (off: the unit comes
+  back from away), someone who left comes back to their own seat. During play `RoomInvite` (Online.tsx, beside the emotes) shares
+  or copies the link again.
+- Test `/home/claude/t/party/run.py <slug> on|off` (wrangler dev 8788 + pages dev 8790: host desktop, friend phone presses Ready,
+  Start, a late third browser) and `/home/claude/t/io/sim.ts` (every engine with 3 people of 16, a late join, a leaver: nobody
+  alive outside the arena, no away unit alive).
 
 ## io games: Controls card (23 Nov 2026)
 Every io game's start card has a Controls card (Shoaib: "a button in the menu to check controls"): `IoControls` +
@@ -4697,8 +4717,10 @@ planting updates only the leg chains, runners farther than 28 m animate every ot
 under one key list, ~3.5 KB instead of 6.5 KB, built once per table step for every seat).
 City Rooftops look (16 Nov 2026, Shoaib: "grab the materials for the track … something for sky"): a drawn cartoon sky (puffy clouds from two noise layers, crisp edges, lit tops and blue-lilac undersides; Shoaib: a photo sky looked "slapped there", stay cheap), stone roof slabs (`slab_*`, large_grey_tiles), parapet brick (`pbrick_*`, red_bricks_04), three more facades (`FACADES`: yellow brick, sandstone, stucco tints), one daylight window glass, `DAYLIGHT` (less fill, stronger side sun, sky reflections from `skyEnvironment`), weathering in `groundMaterial` (world-space stains), contact shade strips along parapet bases (`contactShade`) and a stepped coping. Phones and quality 0 skip the sky reflections and the floor weathering (the two per-pixel extras).
 
-Open question (2 Dec 2026): Shoaib saw "a big yellow blur" of light under the runners on Harbour Docks. Not reproduced in
-headless Chrome (swiftshader, desktop and Android UAs, quality 0 and 1): needs his screenshot and device. Tracked in GitHub issue #4.
+Effect blobs (2 Dec 2026, Shoaib's screenshot: coloured blobs under runners online): the shield bubble, boost/double-jump aura,
+grab ring, speed streaks and goo cast shadows (three's shadow map ignores transparency, so a see-through bubble cast a solid
+blob on the roof) and the faceted bubble sank into the floor. Now none of them casts a shadow, the bubble is a smooth faint
+sphere standing on the roof, the rings are thin. If blobs still show, ask which power the runner had.
 
 ## Escape room for two (17 Nov 2026)
 `src/games/escaperoom/` (id `escaperoom`, /games/online-escape-room/; es/it/pl escape-room-online, pt jogo-de-fuga, tr kacis-odasi, fr

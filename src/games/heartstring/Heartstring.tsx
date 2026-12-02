@@ -180,8 +180,13 @@ export function Heartstring({ locale }: { locale: Locale }) {
   );
 
   const restart = useCallback(() => {
-    if (!game.current || modeRef.current === "online") return;
+    if (!game.current) return;
     const g = game.current;
+    // online: the level starts again for both friends (a way out when you're both stuck)
+    if (modeRef.current === "online") {
+      sendRef.current({ t: "live", d: { k: "go", lv: LEVELS.indexOf(g.lv), gen: net.current.gen } });
+      return;
+    }
     const deaths = g.deaths + 1;
     game.current = newGame(g.lv);
     game.current.deaths = deaths;
@@ -648,14 +653,12 @@ export function Heartstring({ locale }: { locale: Locale }) {
             {active ? x.blu : x.rosa}
           </button>
         )}
-        {!online && (
-        <button type="button" className={s.hudBtn} onClick={restart} aria-label={x.retry}>
+        <button type="button" className={s.hudBtn} onClick={restart} aria-label={x.retry} title={x.retry}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 12a8 8 0 1 0 2.5-5.8" />
             <path d="M4 4v5h5" />
           </svg>
         </button>
-        )}
       </div>
       <div className={s.stage} ref={stageRef}>
         <canvas ref={canvasRef} className={s.canvas} />
