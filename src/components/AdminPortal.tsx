@@ -37,7 +37,7 @@ import { AdminPerms, useCan } from "./admin/exportAccess";
 
 
 
-type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[]; age?: number; status?: string };
+type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[]; age?: number; status?: string; email?: string | null; email_ok?: number; logins?: { provider: string; email: string | null }[] };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number; odd?: boolean };
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
@@ -582,6 +582,29 @@ const AGE_ANSWER = ["Not asked", "13 or older", "Under 13", "Asked again"];
 const STATUS_WORD: Record<string, string> = { fine: "Fine", banned: "Banned", held: "Held", muted: "Muted", flagged: "Flagged", agesigns: "Age signs", empty: "Empty guest" };
 const shortDate = (t: number) => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: Date.now() / 1000 - t > 300 * 86400 ? "numeric" : undefined });
 
+/** Admin › Accounts' Email cell: the account's email (a dot when not confirmed yet), else the one Google or Discord gave, and
+ *  G / D for each linked sign-in. */
+function PlayerEmail({ p }: { p: Player }) {
+  const mail = p.email || p.logins?.find((l) => l.email)?.email || "";
+  return (
+    <span className={s.mailCell}>
+      {mail ? (
+        <span className={s.mailAddr} title={p.email ? (p.email_ok ? "Confirmed" : "Not confirmed yet") : "From their Google / Discord sign-in"}>
+          {mail}
+        </span>
+      ) : (
+        <span className={s.dim}>—</span>
+      )}
+      {p.email && !p.email_ok && <i className={s.mailWait}>not confirmed</i>}
+      {p.logins?.map((l) => (
+        <b key={l.provider} className={s.mailVia} title={`Signs in with ${l.provider === "google" ? "Google" : "Discord"}`}>
+          {l.provider === "google" ? "G" : "D"}
+        </b>
+      ))}
+    </span>
+  );
+}
+
 function Players({ onOpen }: { onOpen: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
@@ -610,7 +633,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <div className={ins.page}>
       <div className={s.toolbar}>
-        <input type="search" placeholder="Search name, username or ID" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="Search players" />
+        <input type="search" placeholder="Search name, username, email or ID" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="Search players" />
         <div className={s.pills} role="group" aria-label="Show">
           {PLAYER_FILTERS.map(([f, label]) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => (setFilter(f), setPage(0))}>
@@ -652,6 +675,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
           <thead>
             <tr>
               <th>Player</th>
+              <th style={{ textAlign: "left" }}>Email</th>
               <th style={{ textAlign: "left" }}>Joined</th>
               <th style={{ textAlign: "left" }}>Last seen</th>
               <th>Level</th>
@@ -669,6 +693,9 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
                     {p.username ? <em>@{p.username}</em> : <em className={s.dim}>guest</em>}
                     <Flag code={p.country} />
                   </span>
+                </td>
+                <td style={{ textAlign: "left" }}>
+                  <PlayerEmail p={p} />
                 </td>
                 <td style={{ textAlign: "left" }} className={ins.mono}>
                   {shortDate(p.created_at)}
@@ -688,7 +715,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
             ))}
             {data && !data.rows.length && (
               <tr>
-                <td colSpan={7} className={ins.empty}>
+                <td colSpan={8} className={ins.empty}>
                   Nobody here.
                 </td>
               </tr>

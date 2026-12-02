@@ -233,10 +233,12 @@ export async function accountRoutes(db: D1Database, path: string, method: string
     const days = Math.max(0, Math.min(400, Number(url.searchParams.get("days") ?? 30) | 0));
     const since = days ? t - days * 86400 : 0;
     const user = await db
-      .prepare("SELECT id, name, username, level, xp, hat, country, created_at, seen_at, banned, age FROM users WHERE id = ?")
+      .prepare("SELECT id, name, username, level, xp, hat, country, created_at, seen_at, banned, age, email, email_ok, pass_hash IS NOT NULL AS has_pass FROM users WHERE id = ?")
       .bind(uid)
       .first<{ id: string; age: number }>();
     if (!user) return json({ error: "not_found" }, 404);
+    const logins =
+      (await db.prepare("SELECT provider, email, created_at FROM user_logins WHERE user_id = ? ORDER BY created_at").bind(uid).all<{ provider: string; email: string | null; created_at: number }>().catch(() => null))?.results ?? [];
     const [{ visits, rounds, acts }, people, sc, chat, mute] = await Promise.all([
       visitsOf(db, uid, since),
       peopleOf(db, uid),
@@ -302,6 +304,7 @@ export async function accountRoutes(db: D1Database, path: string, method: string
     ev.sort((a, b) => b.at - a.at);
     return json({
       user,
+      logins,
       tz,
       devices,
       mute,

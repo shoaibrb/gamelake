@@ -957,6 +957,7 @@ functions/api (all on the D1 primary: d1session `PRIMARY_ONLY`):
 - "Forgot password?" (`auth/forgot`): the same answer whether or not the email has an account, rate-limited per IP and per email; mails a
   `pass_resets` row (created_by 'email', 30 min) to `/reset-password/#t=…` (the page Admin › Accounts' links use; "Sign me out on other
   devices" = `keep: false`, ticked by default). Login takes a username OR a confirmed email.
+- Admin › Accounts shows each account's email ("not confirmed" while waiting; else the Google/Discord one) with G / D for linked sign-ins, and search matches emails (users and user_logins); the account page lists Email, each provider's email and what they sign in with.
 - Env (Pages, Production only): GOOGLE_CLIENT_ID/SECRET, DISCORD_CLIENT_ID/SECRET; previews have none (`not_ready`). Words
   `src/lib/authStrings.ts` (12 locales), styles `components/auth.module.css` (Google's white button with the #747775 border and
   Discord's #4752C4 are their brand rules). Privacy page section "Signing in with Google, Discord or an email" in 12 languages

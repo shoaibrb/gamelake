@@ -825,3 +825,22 @@
   padding: 0 12px;
   font: inherit;
 }
+/* how the account signs in, under the name: email (confirmed or not), Google / Discord, password */
+.signIns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--a-ink);
+  overflow-wrap: anywhere;
+}
+.mail {
+  color: var(--a-ink);
+  font-family: var(--a-mono);
+  font-size: 13px;
+}
+.mail:hover {
+  color: var(--a-acctext);
+}

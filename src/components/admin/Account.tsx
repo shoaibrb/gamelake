@@ -16,7 +16,8 @@ import a from "./account.module.css";
  * steps, Account tools. Times show in the player's own hours (visits.tz).
  */
 
-type User = { id: string; name: string; username: string | null; level: number; xp: number | null; hat: string; country: string | null; created_at: number; seen_at: number; banned: number; age: number };
+type User = { id: string; name: string; username: string | null; level: number; xp: number | null; hat: string; country: string | null; created_at: number; seen_at: number; banned: number; age: number; email: string | null; email_ok: number; has_pass: number };
+type Login = { provider: string; email: string | null; created_at: number };
 type Said = { id: number; at: number; tbl: string; game: string; text: string; age: number | null };
 type Review = { id: number; at: number; by: string; kind: string; note: string };
 type Person = { id: string; name: string; username: string | null; age: number; banned: number; muted: boolean; friend: number | null; tables: number; games: string[]; last: number; how: string; lines: number; reported: "them" | "me" | "" };
@@ -31,6 +32,7 @@ type Signals = {
 };
 type Ev = { at: number; k: string; game?: string; text: string; code?: string };
 type Overview = {
+  logins?: Login[];
   user: User;
   tz: number | null;
   devices: string[];
@@ -202,6 +204,7 @@ export function AccountPage({ id, onClose, onOpen, tools, scores }: { id: string
                 {u.xp != null && ` · ${u.xp.toLocaleString()} XP`} · joined {new Date(u.created_at * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · last seen {ago(u.seen_at)}
                 {o.devices.length > 0 && ` · ${o.devices.length} device${o.devices.length > 1 ? "s" : ""}`}
               </div>
+              <SignIns u={u} logins={o.logins ?? []} />
               <div className={a.chips}>
                 <span className={`${a.chip} ${AGE_CLASS[u.age] ?? a.ageNone}`}>Says: {AGE_LABEL[u.age] ?? "?"}</span>
                 {o.mute ? <span className={`${a.chip} ${a.chipRed}`}>Chat: {o.mute.kind} until {new Date(o.mute.until * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span> : <span className={a.chip}>{u.age === 1 ? "Can chat" : "No chat"}</span>}
@@ -859,6 +862,40 @@ function StepsTab({ o, openCase }: { o: Overview; openCase: () => void }) {
           </div>
         ))}
       </section>
+    </div>
+  );
+}
+
+const PROVIDER: Record<string, string> = { google: "Google", discord: "Discord" };
+
+/** How this account signs in: its email (confirmed or waiting), Google / Discord with the email each gave, a password. */
+function SignIns({ u, logins }: { u: User; logins: Login[] }) {
+  const ways = [...logins.map((l) => PROVIDER[l.provider] ?? l.provider), ...(u.has_pass ? ["password"] : [])];
+  return (
+    <div className={a.signIns}>
+      <span>
+        <span className={a.muted}>Email </span>
+        {u.email ? (
+          <>
+            <a href={`mailto:${u.email}`} className={a.mail}>
+              {u.email}
+            </a>{" "}
+            <span className={`${a.chip} ${u.email_ok ? a.ageOk : a.ageNone}`}>{u.email_ok ? "Confirmed" : "Not confirmed yet"}</span>
+          </>
+        ) : (
+          <span className={a.muted}>none</span>
+        )}
+      </span>
+      {logins.map((l) => (
+        <span key={l.provider}>
+          <span className={a.muted}>{PROVIDER[l.provider] ?? l.provider} </span>
+          {l.email && l.email.toLowerCase() !== (u.email ?? "").toLowerCase() ? l.email : <span className={a.muted}>{l.email ? "same email" : "no email given"}</span>}
+        </span>
+      ))}
+      <span>
+        <span className={a.muted}>Signs in with </span>
+        {ways.length ? ways.join(", ") : <span className={a.muted}>nothing yet (guest)</span>}
+      </span>
     </div>
   );
 }

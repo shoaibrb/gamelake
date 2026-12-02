@@ -107,8 +107,8 @@ async function playersWhere(db: D1Database, filter: string, q: string): Promise<
   let where = "1 = 1";
   const args: (string | number)[] = [];
   if (q) {
-    where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
-    args.push(`%${q}%`, `%${q}%`, q);
+    where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.email LIKE ? OR u.id = ? OR u.id IN (SELECT user_id FROM user_logins WHERE email LIKE ?))";
+    args.push(`%${q}%`, `%${q}%`, `%${q}%`, q, `%${q}%`);
   }
   // Guests who never finished a game (a new device, cleared storage, a bot) are clutter, not players:
   // they are kept out of "All" and "Guests" and listed under "Empty guests" instead.
@@ -1997,7 +1997,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const { where, args } = await playersWhere(db, filter, q);
     const rows = await db
       .prepare(
-        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at, u.age,
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at, u.age, u.email, u.email_ok,
           (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
          FROM users u WHERE ${where} ORDER BY u.seen_at DESC LIMIT 50 OFFSET ?`,
       )
@@ -2007,7 +2007,17 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const total = (await db.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${where}`).bind(...args).first<{ n: number }>())?.n ?? 0;
     const emptyIdle = (await db.prepare(EMPTY_GUESTS_SQL.count).bind(now() - EMPTY_GUEST_DAYS * 86400).first<{ n: number }>())?.n ?? 0;
     const status = await playerStatus(db, list);
-    return json({ rows: list.map((r) => ({ ...r, status: status.get(r.id) ?? "fine" })), total, emptyIdle });
+    // Google / Discord sign-ins of the ≤ 50 listed players (one IN query; their emails stand in when the account has none)
+    const logins = new Map<string, { provider: string; email: string | null }[]>();
+    if (list.length) {
+      const got = await db
+        .prepare(`SELECT user_id, provider, email FROM user_logins WHERE user_id IN (${list.map(() => "?").join(",")})`)
+        .bind(...list.map((r) => r.id))
+        .all<{ user_id: string; provider: string; email: string | null }>()
+        .catch(() => null);
+      for (const l of got?.results ?? []) logins.set(l.user_id, [...(logins.get(l.user_id) ?? []), { provider: l.provider, email: l.email }]);
+    }
+    return json({ rows: list.map((r) => ({ ...r, status: status.get(r.id) ?? "fine", logins: logins.get(r.id) ?? [] })), total, emptyIdle });
   }
 
   // how many players each filter holds (Admin › Accounts' chips); asked once when the page opens, not per keystroke

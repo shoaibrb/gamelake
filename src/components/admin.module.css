@@ -101,19 +101,21 @@
 .oddRow {
   background: color-mix(in srgb, var(--a-badbg) 55%, transparent);
 }
-/* Accounts on a phone: who, last seen and status; joined, level, games and the age answer are on their account page */
+/* Accounts on a phone: who, last seen and status; email, joined, level, games and the age answer are on their account page */
 @media (max-width: 640px) {
   .accTable {
     min-width: 0;
   }
   .accTable th:nth-child(2),
   .accTable td:nth-child(2),
-  .accTable th:nth-child(4),
-  .accTable td:nth-child(4),
+  .accTable th:nth-child(3),
+  .accTable td:nth-child(3),
   .accTable th:nth-child(5),
   .accTable td:nth-child(5),
   .accTable th:nth-child(6),
-  .accTable td:nth-child(6) {
+  .accTable td:nth-child(6),
+  .accTable th:nth-child(7),
+  .accTable td:nth-child(7) {
     display: none;
   }
   .accTable td:first-child {
@@ -3160,3 +3162,37 @@ button.tr:hover {
 .jumpBox li button[aria-current="true"] { background: var(--a-accsoft); }
 .jumpNone { padding: 12px; color: var(--a-muted); font-size: 13.5px; }
 @media (max-width: 900px) { .jump { display: none; } }
+
+/* Admin › Accounts' Email cell */
+.mailCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+}
+.mailAddr {
+  font-family: var(--a-mono);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.mailWait {
+  font-style: normal;
+  font-family: inherit;
+  color: var(--a-warnfg);
+  font-size: 12px;
+}
+.mailVia {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--a-line);
+  color: var(--a-ink2);
+  font-size: 11px;
+  font-weight: 500;
+}
