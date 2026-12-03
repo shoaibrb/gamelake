@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type CSSProperties } from "react";
+import { useId, useMemo, type CSSProperties } from "react";
 import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, HIDDEN_LOOK, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
@@ -43,13 +43,16 @@ export function FramedAvatar({
   const place = crownPlace(frame);
   const style = (look ? { "--ring": look.ring } : undefined) as CSSProperties | undefined;
   const svg = avatarSvg(avatar, uid);
+  // The same object every render: React 19 writes innerHTML again whenever the object is new, which restarted the
+  // avatar's animation on every re-render (Me re-renders each second for its clock: the "jerk").
+  const html = useMemo(() => ({ __html: svg ?? "" }), [svg]);
   return (
     <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${fx ? m[fx] : ""}`} style={style} data-place={place || undefined} aria-hidden="true">
       {avatar === "hops" ? (
         // eslint-disable-next-line @next/next/no-img-element -- static export; Hops as an offline opponent
         <img className={m.favIn} src="/hop/face-happy.svg" alt="" style={{ objectFit: "cover" }} />
       ) : svg ? (
-        <span className={`${m.favIn} ${m.favArt}`} dangerouslySetInnerHTML={{ __html: svg }} />
+        <span className={`${m.favIn} ${m.favArt}`} dangerouslySetInnerHTML={html} />
       ) : (
         <span className={m.favIn} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>
           {name.slice(0, 1).toUpperCase() || "★"}

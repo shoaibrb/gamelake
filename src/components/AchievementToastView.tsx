@@ -2,8 +2,10 @@
 
 import type { Locale } from "@/lib/i18n";
 import { retentionStrings } from "@/lib/retentionStrings";
+import { trophyStrings } from "@/lib/trophyStrings";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
-import { Mascot } from "@/games/shared/Mascot";
+import { Medal, emblemFor, MEDAL_TIER } from "./Medal";
+import { localePath } from "@/lib/i18n";
 import s from "./retention.module.css";
 
 /** The toast itself (strings, Hops): loaded only when an achievement unlocks. */
@@ -17,14 +19,17 @@ export default function AchievementToastView({ locale, current, onClose }: { loc
       {a && (
         <div key={current} className={s.toast}>
           <div className={s.toastHop} aria-hidden="true">
-            <Mascot mood="win" size={60} />
+            <Medal tier={MEDAL_TIER[current] ?? "c"} emblem={emblemFor(current)} size={60} />
           </div>
           <div className={s.toastText}>
             <span className={s.toastKicker}>{t.toast}</span>
             <b className={s.toastName}>
-              <span aria-hidden="true">{a.icon}</span> {name}
+              {name}
             </b>
-            <span className={s.toastHopLine}>{t.hop(name)}</span>
+            <span className={s.toastHopLine}>{trophyStrings[locale].line}</span>
+            <a className={s.toastWear} href={`${localePath(locale, "me/")}#rewards`} onClick={onClose}>
+              {trophyStrings[locale].wear}
+            </a>
           </div>
           <button
             type="button"

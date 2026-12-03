@@ -13,17 +13,20 @@
   --ring: conic-gradient(#00d1c1, #1e6bff, #6a3cff, #00d1c1);
   --pedge: linear-gradient(90deg, #00d1c1, #1e6bff, #6a3cff, #1e6bff, #00d1c1);
   font-family: Figtree, var(--font-sans), sans-serif;
+  /* nothing of Me's backdrop may reach above the page into the site header (the aurora and abyss covered the
+     search box on phones): clip at the page's top edge only, sideways and below stay open */
+  clip-path: inset(0 -100vw -400px -100vw);
 }
 /* Abyss behind the whole page, edge to edge, fading into the site's navy at the top and bottom */
 .page::before {
   content: "";
   position: absolute;
   z-index: -2;
-  top: calc(-1 * var(--page-top, 32px));
+  top: 0;
   bottom: -64px;
   left: calc(50% - 50vw);
   width: 100vw;
-  background: linear-gradient(180deg, #03050a, #03050a calc(100% - 160px), var(--surface, #0d1420));
+  background: linear-gradient(180deg, var(--surface, #0d1420), #03050a 120px, #03050a calc(100% - 160px), var(--surface, #0d1420));
   pointer-events: none;
 }
 /* the aurora behind the stage: full width of the window (body clips the overflow) and faded out at the bottom by a
@@ -102,10 +105,7 @@
   background: none;
   border-radius: 50%;
   cursor: pointer;
-  animation: bob 4s ease-in-out infinite;
-  /* its own layer: the bob and the spinning rings move on the graphics card instead of repainting every frame (they jittered) */
-  will-change: transform;
-  backface-visibility: hidden;
+  /* no bob of its own: the avatar's art floats inside the frame on one clock (a second bob here made it twitch) */
 }
 .avBtn > span:first-of-type {
   --fs: 184px;
@@ -481,6 +481,10 @@
   scrollbar-width: none;
 }
 .road::-webkit-scrollbar { display: none; }
+/* on a scrolling road the last card fades out at the edge, so it reads as "more this way" and not as cut off */
+@media (max-width: 999px) {
+  .road { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+}
 .rcol {
   position: relative;
   display: flex;
@@ -551,11 +555,15 @@
 @keyframes rise {
   from { height: 0; }
 }
-.rctier { margin-top: 10px; font: 800 9px Figtree, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #93a2b8; }
+/* the tier sits on the left so the tick or lock on the right never covers it ("LEGENDARY" ran under the tick on phones) */
+.rctier { align-self: flex-start; margin: 11px 30px 0 10px; font: 800 9px Figtree, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #93a2b8; white-space: nowrap; }
 .rc[data-tier="r"] .rctier { color: #7fe8dc; }
 .rc[data-tier="e"] .rctier { color: #c9b8ff; }
 .rc[data-tier="l"] .rctier { color: #ffd166; }
-.rcart { height: 66px; margin-top: 8px; display: grid; place-items: center; }
+.rcart { height: 66px; margin-top: 8px; display: grid; place-items: center; overflow: visible; }
+/* tall art (a card back) is scaled down to the box instead of running into the name under it */
+.rcart > * { max-height: 100%; }
+.rcart > img { width: auto; height: 100%; }
 .rc[data-state="off"] .rcart { filter: grayscale(1) brightness(0.4) contrast(0.9); }
 .rc[data-state="lit"] .rcart { filter: saturate(1.15) brightness(1.08); }
 .rcname { margin: 8px 5px 0; font: 800 13px/1.2 Figtree, sans-serif; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -575,10 +583,10 @@
 .tick,
 .lock {
   position: absolute !important;
-  top: 8px;
-  right: 8px;
-  width: 22px;
-  height: 22px;
+  top: 7px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -885,3 +893,4 @@
   .story { margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .vsMid svg { animation: none; } }
+.vsBeat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 178, 58, 0.1); color: #ffd9a0; font: 700 14px/1.4 Figtree, sans-serif; }

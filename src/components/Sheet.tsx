@@ -16,6 +16,7 @@ export function Sheet({
   aside,
   footer,
   look,
+  wide,
 }: {
   open: boolean;
   onClose: () => void;
@@ -30,6 +31,8 @@ export function Sheet({
   footer?: ReactNode;
   /** Me's sheets wear the Abyss + Limint look (approved 3 Dec 2026); every other sheet stays as it is. */
   look?: "abyss";
+  /** A wider card on a computer (Settings: menu beside the section). */
+  wide?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -57,7 +60,7 @@ export function Sheet({
   if (!mounted || !open) return null;
   return createPortal(
     <div className={`${m.scrim} ${look ? m.scrimAbyss : ""}`} onClick={onClose}>
-      <div ref={box} className={`${m.sheet} ${look ? m.sheetAbyss : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} className={`${m.sheet} ${look ? m.sheetAbyss : ""} ${wide ? m.sheetWide : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <div className={m.handle} aria-hidden="true">
           <span />
         </div>

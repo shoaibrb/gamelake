@@ -409,7 +409,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
           </button>
         </div>
         {allBadges ? (
-          <AchievementsGrid locale={locale} profile={profile} />
+          <AchievementsGrid locale={locale} profile={profile} bare />
         ) : (
           <>
             <ul className={m.badges}>

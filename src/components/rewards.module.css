@@ -280,20 +280,33 @@
   text-overflow: ellipsis;
   vertical-align: top;
 }
-/* enamel plates with a metal rim by tier (Shoaib approved, 3 Dec 2026): steel, teal, violet, gold; only Legendary shines */
-/* Title plates, as the approved "How titles look" board: a nameplate in its tier's metal (steel, teal, violet,
-   gold), dark letters pressed in, a lit top edge and a darker lip; only Legendary shines. */
+/* Title tags, "B · Gradient tag" of the approved board (canvas "GameLake Me: fixes round 2", 3 Dec 2026): each tier's
+   colour runs light to deep with a thin rim and a soft top highlight, dark bold letters (6.1–15.9 : 1 at every point
+   of the gradient), a small diamond in the letters' colour so tiers differ without colour alone; Legendary shines. */
 .tt_c, .tt_r, .tt_e, .tt_l {
-  background: linear-gradient(180deg, var(--ml), var(--mt) 50%, var(--md));
-  color: #0a0f18;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 2px 0 var(--md), 0 4px 8px rgba(0, 0, 0, 0.4);
-  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  border-radius: 999px;
+  padding-inline: 0.75em;
+  background: linear-gradient(135deg, var(--ta), var(--tb));
+  color: var(--tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 0 0 1px var(--te), 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-family: Figtree, var(--font-body, sans-serif);
+  font-weight: 800;
+  text-shadow: none;
 }
-.tt_c { --mt: #8e98a8; --ml: #ccd1d8; --md: #474c54; }
-.tt_r { --mt: #1fb3a6; --ml: #9addd7; --md: #105a53; }
-.tt_e { --mt: #7a5cff; --ml: #c3b6ff; --md: #3d2e80; }
-.tt_l { --mt: #ffb000; --ml: #ffdb8c; --md: #805800; }
+.tt_c::before, .tt_r::before, .tt_e::before, .tt_l::before {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.38em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.tt_c { --ta: #eef2f6; --tb: #a9b3c2; --tx: #121820; --te: #7f8a9a; }
+.tt_r { --ta: #a8f5ec; --tb: #33bfae; --tx: #04201d; --te: #1b8a7d; }
+.tt_e { --ta: #e0d6ff; --tb: #9a80ff; --tx: #150a33; --te: #6b4fe0; }
+.tt_l { --ta: #fff0b8; --tb: #ffb21c; --tx: #2a1a00; --te: #c98400; }
 .tt_l::after {
   content: "";
   position: absolute;
@@ -310,8 +323,13 @@
 }
 
 /* the avatars' own motion (src/lib/avatarArt.ts) */
-.favArt :global(.gla3-bob) { animation: gla3Bob 2.6s ease-in-out infinite; }
-.favArt :global(.gla3-float) { animation: gla3Float 3.2s ease-in-out infinite; }
+/* One clock for the float, the bob and the shadow (3.6 s, soft start and stop), each turning around its own shape
+   (fill-box) rather than the picture's top-left corner: the old 2.6/3.2 s pair beat against Me's stage bob and swung. */
+.favArt :global(.gla3-bob),
+.favArt :global(.gla3-float),
+.favArt :global(.gla3-shad) { animation: gla3Bob 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+.favArt :global(.gla3-float) { animation-name: gla3Float; }
+.favArt :global(.gla3-shad) { animation-name: gla3Shad; transform-origin: 50% 50%; }
 .favArt :global(.gla3-squish) { animation: gla3Squish 1.8s ease-in-out infinite; transform-origin: 60px 100px; }
 .favArt :global(.gla3-blink) { animation: gla3Blink 4.2s infinite; }
 .favArt :global(.gla3-flap) { animation: gla3Flap 0.18s linear infinite; }
@@ -321,8 +339,9 @@
 .favArt :global(.gla3-t0) { animation: gla3Tent 1.4s ease-in-out infinite; }
 .favArt :global(.gla3-t1) { animation: gla3Tent 1.4s ease-in-out -0.7s infinite; }
 .favArt :global(.gla3-wing) { animation: gla3Wing 1.2s ease-in-out infinite; transform-origin: 50% 60%; transform-box: fill-box; }
-@keyframes gla3Bob { 50% { transform: translateY(-4px); } }
-@keyframes gla3Float { 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes gla3Bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes gla3Float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+@keyframes gla3Shad { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.84); opacity: 0.65; } }
 @keyframes gla3Squish { 50% { transform: scale(1.06, 0.94) translateY(3px); } }
 @keyframes gla3Blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes gla3Flap { 50% { transform: scaleY(0.55); } }

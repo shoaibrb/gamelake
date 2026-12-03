@@ -881,3 +881,53 @@
 .hubSponsor {
   margin: 8px 0 4px;
 }
+
+/* Trophies (approved board "Achievements, badges, trophies: one thing, one name", 3 Dec 2026): won ones as lit medals
+   with the day and "title ready", locked ones as grey medals with progress; the toast shows the medal and Wear title. */
+.achIcon {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+}
+.achOn .achIcon {
+  background: none;
+}
+.achOff .achIcon {
+  filter: none;
+  opacity: 1;
+}
+.achOn {
+  background: color-mix(in srgb, #83ee80 8%, var(--surface-sunken));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #83ee80 40%, transparent);
+}
+.achOn .achMeta {
+  color: #83ee80;
+}
+.achBar span {
+  background: #83ee80;
+}
+.toastHop {
+  display: block;
+  flex: none;
+}
+.toastHopLine {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted-on-deep, #a0b0c3);
+}
+.toastWear {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #83ee80;
+  color: #06210a;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+}
+.toastWear:focus-visible {
+  outline: 2px solid #eef2f8;
+  outline-offset: 2px;
+}

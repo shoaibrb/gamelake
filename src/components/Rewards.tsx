@@ -330,7 +330,7 @@ export function RewardsSheet({
       {tab === "badges" && (
         <>
           <p className={r.note}>{l.badgesNote}</p>
-          <AchievementsGrid locale={locale} profile={profile} />
+          <AchievementsGrid locale={locale} profile={profile} bare />
         </>
       )}
 

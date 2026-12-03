@@ -32,6 +32,11 @@ export type MeMoreStrings = {
     empty: string;
     tabs: [string, string, string, string];
     markAll: string;
+    fresh: string;
+    earlier: string;
+    settings: string;
+    settingsShort: string;
+    playToday: string;
     challenged: string;
     took: string;
     posted: string;
@@ -49,6 +54,9 @@ export type MeMoreStrings = {
     eventLine: string;
   };
   pushQuiet: string;
+  rivalBeat: string;
+  takeBack: string;
+  setNav: { profile: string; nameLook: string; on: string; off: string };
   pushKinds: Record<"daily" | "streak" | "challenge" | "reward", [string, string]>;
 };
 
@@ -78,10 +86,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "games",
     dayStreak: "day streak",
     favourite: "favourite",
-    newBadges: "new badges",
+    newBadges: "new trophies",
     bestRank: "best weekly rank",
-    inbox: {empty: "Challenges, rewards and news will show up here.", tabs: ["All", "Friends", "Rewards", "News"], markAll: "Mark all read", challenged: "{who} challenged you to {game}.", took: "{who} took your challenge in {game}.", posted: "{who} posted a challenge in {game}.", friendReq: "{who} wants to be friends.", playedTogether: "You played {game} together.", newReward: "New reward: {name} is yours.", crown: ["gold crown", "silver crown", "bronze crown"], streakEnds: "Your {n}-day streak ends tonight. One daily keeps it going.", playNow: "Play now", notNow: "Not now", accept: "Accept", decline: "Decline", wearIt: "Wear it", takeIt: "Take it", eventLine: "{event}: {days}. {prize} in {left} more days."},
+    inbox: {empty: "Challenges, rewards and news will show up here.", tabs: ["All", "Friends", "Rewards", "News"], markAll: "Mark all read", challenged: "{who} challenged you to {game}.", took: "{who} took your challenge in {game}.", posted: "{who} posted a challenge in {game}.", friendReq: "{who} wants to be friends.", playedTogether: "You played {game} together.", newReward: "New reward: {name} is yours.", crown: ["gold crown", "silver crown", "bronze crown"], streakEnds: "Your {n}-day streak ends tonight. One daily keeps it going.", playNow: "Play now", notNow: "Not now", accept: "Accept", decline: "Decline", wearIt: "Wear it", takeIt: "Take it", eventLine: "{event}: {days}. {prize} in {left} more days.", fresh: "New", earlier: "Earlier", settings: "Choose what we notify you about", settingsShort: "Notification settings", playToday: "Play today's {game}"},
     pushQuiet: "On this device · quiet 23:00–08:00",
+    rivalBeat: "{who} beat your {game} best: {score}.",
+    takeBack: "Take it back",
+    setNav: { profile: "Profile", nameLook: "Name, look and title", on: "On", off: "Off" },
     pushKinds: { daily: ["Daily puzzles", "Every morning at 9:00"], streak: ["Streak about to end", "8 pm, only on days you haven't played"], challenge: ["Challenges and rematches", "When a friend wants a game"], reward: ["Rewards unlocked", "A note when something new is yours"] },
   },
   es: {
@@ -109,10 +120,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "partidas",
     dayStreak: "días de racha",
     favourite: "favorito",
-    newBadges: "insignias nuevas",
+    newBadges: "trofeos nuevos",
     bestRank: "mejor puesto semanal",
-    inbox: {empty: "Aquí aparecerán retos, recompensas y novedades.", tabs: ["Todo", "Amigos", "Premios", "Novedades"], markAll: "Marcar todo como leído", challenged: "{who} te ha retado a {game}.", took: "{who} aceptó tu reto en {game}.", posted: "{who} publicó un reto en {game}.", friendReq: "{who} quiere ser tu amigo.", playedTogether: "Jugasteis a {game} juntos.", newReward: "Nueva recompensa: {name} ya es tuya.", crown: ["corona de oro", "corona de plata", "corona de bronce"], streakEnds: "Tu racha de {n} días termina esta noche. Un diario la mantiene.", playNow: "Jugar ya", notNow: "Ahora no", accept: "Aceptar", decline: "Rechazar", wearIt: "Ponérmela", takeIt: "Aceptar reto", eventLine: "{event}: {days}. {prize} en {left} días más."},
+    inbox: {empty: "Aquí aparecerán retos, recompensas y novedades.", tabs: ["Todo", "Amigos", "Premios", "Novedades"], markAll: "Marcar todo como leído", challenged: "{who} te ha retado a {game}.", took: "{who} aceptó tu reto en {game}.", posted: "{who} publicó un reto en {game}.", friendReq: "{who} quiere ser tu amigo.", playedTogether: "Jugasteis a {game} juntos.", newReward: "Nueva recompensa: {name} ya es tuya.", crown: ["corona de oro", "corona de plata", "corona de bronce"], streakEnds: "Tu racha de {n} días termina esta noche. Un diario la mantiene.", playNow: "Jugar ya", notNow: "Ahora no", accept: "Aceptar", decline: "Rechazar", wearIt: "Ponérmela", takeIt: "Aceptar reto", eventLine: "{event}: {days}. {prize} en {left} días más.", fresh: "Nuevas", earlier: "Antes", settings: "Elige de qué te avisamos", settingsShort: "Ajustes de avisos", playToday: "Juega al {game} de hoy"},
     pushQuiet: "En este dispositivo · silencio 23:00–08:00",
+    rivalBeat: "{who} superó tu récord en {game}: {score}.",
+    takeBack: "Recupéralo",
+    setNav: { profile: "Perfil", nameLook: "Nombre, aspecto y título", on: "Sí", off: "No" },
     pushKinds: { daily: ["Desafíos diarios", "Cada mañana a las 9:00"], streak: ["Racha a punto de acabar", "A las 20:00, solo los días que no has jugado"], challenge: ["Retos y revanchas", "Cuando un amigo quiere jugar"], reward: ["Recompensas nuevas", "Un aviso cuando algo nuevo es tuyo"] },
   },
   pt: {
@@ -140,10 +154,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "partidas",
     dayStreak: "dias seguidos",
     favourite: "favorito",
-    newBadges: "novas medalhas",
+    newBadges: "novos troféus",
     bestRank: "melhor posição semanal",
-    inbox: {empty: "Desafios, recompensas e novidades vão aparecer aqui.", tabs: ["Tudo", "Amigos", "Recompensas", "Novidades"], markAll: "Marcar tudo como lido", challenged: "{who} desafiou você em {game}.", took: "{who} aceitou seu desafio em {game}.", posted: "{who} postou um desafio em {game}.", friendReq: "{who} quer ser seu amigo.", playedTogether: "Vocês jogaram {game} juntos.", newReward: "Nova recompensa: {name} agora é sua.", crown: ["coroa de ouro", "coroa de prata", "coroa de bronze"], streakEnds: "Sua sequência de {n} dias acaba hoje à noite. Um diário mantém ela viva.", playNow: "Jogar agora", notNow: "Agora não", accept: "Aceitar", decline: "Recusar", wearIt: "Usar", takeIt: "Aceitar", eventLine: "{event}: {days}. {prize} em mais {left} dias."},
+    inbox: {empty: "Desafios, recompensas e novidades vão aparecer aqui.", tabs: ["Tudo", "Amigos", "Recompensas", "Novidades"], markAll: "Marcar tudo como lido", challenged: "{who} desafiou você em {game}.", took: "{who} aceitou seu desafio em {game}.", posted: "{who} postou um desafio em {game}.", friendReq: "{who} quer ser seu amigo.", playedTogether: "Vocês jogaram {game} juntos.", newReward: "Nova recompensa: {name} agora é sua.", crown: ["coroa de ouro", "coroa de prata", "coroa de bronze"], streakEnds: "Sua sequência de {n} dias acaba hoje à noite. Um diário mantém ela viva.", playNow: "Jogar agora", notNow: "Agora não", accept: "Aceitar", decline: "Recusar", wearIt: "Usar", takeIt: "Aceitar", eventLine: "{event}: {days}. {prize} em mais {left} dias.", fresh: "Novas", earlier: "Anteriores", settings: "Escolha sobre o que avisamos", settingsShort: "Configurações de avisos", playToday: "Jogue o {game} de hoje"},
     pushQuiet: "Neste aparelho · silêncio 23:00–08:00",
+    rivalBeat: "{who} bateu seu recorde em {game}: {score}.",
+    takeBack: "Recupere",
+    setNav: { profile: "Perfil", nameLook: "Nome, visual e título", on: "Ligado", off: "Desligado" },
     pushKinds: { daily: ["Desafios diários", "Toda manhã às 9:00"], streak: ["Sequência quase acabando", "Às 20:00, só nos dias em que você não jogou"], challenge: ["Desafios e revanches", "Quando um amigo quer jogar"], reward: ["Recompensas desbloqueadas", "Um aviso quando algo novo é seu"] },
   },
   tr: {
@@ -171,10 +188,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "oyun",
     dayStreak: "günlük seri",
     favourite: "favori",
-    newBadges: "yeni rozet",
+    newBadges: "yeni kupa",
     bestRank: "en iyi haftalık sıra",
-    inbox: {empty: "Meydan okumalar, ödüller ve haberler burada görünecek.", tabs: ["Tümü", "Arkadaşlar", "Ödüller", "Haberler"], markAll: "Tümünü okundu say", challenged: "{who} sana {game} için meydan okudu.", took: "{who} {game} meydan okumanı kabul etti.", posted: "{who} {game} için meydan okuma açtı.", friendReq: "{who} arkadaşın olmak istiyor.", playedTogether: "Birlikte {game} oynadınız.", newReward: "Yeni ödül: {name} artık senin.", crown: ["altın taç", "gümüş taç", "bronz taç"], streakEnds: "{n} günlük serin bu gece bitiyor. Bir günlük oyun seriyi sürdürür.", playNow: "Hemen oyna", notNow: "Şimdi değil", accept: "Kabul et", decline: "Reddet", wearIt: "Kullan", takeIt: "Kabul et", eventLine: "{event}: {days}. {prize} için {left} gün kaldı."},
+    inbox: {empty: "Meydan okumalar, ödüller ve haberler burada görünecek.", tabs: ["Tümü", "Arkadaşlar", "Ödüller", "Haberler"], markAll: "Tümünü okundu say", challenged: "{who} sana {game} için meydan okudu.", took: "{who} {game} meydan okumanı kabul etti.", posted: "{who} {game} için meydan okuma açtı.", friendReq: "{who} arkadaşın olmak istiyor.", playedTogether: "Birlikte {game} oynadınız.", newReward: "Yeni ödül: {name} artık senin.", crown: ["altın taç", "gümüş taç", "bronz taç"], streakEnds: "{n} günlük serin bu gece bitiyor. Bir günlük oyun seriyi sürdürür.", playNow: "Hemen oyna", notNow: "Şimdi değil", accept: "Kabul et", decline: "Reddet", wearIt: "Kullan", takeIt: "Kabul et", eventLine: "{event}: {days}. {prize} için {left} gün kaldı.", fresh: "Yeni", earlier: "Daha önce", settings: "Hangi bildirimleri alacağını seç", settingsShort: "Bildirim ayarları", playToday: "Bugünün {game} oyununu oyna"},
     pushQuiet: "Bu cihazda · sessiz 23:00–08:00",
+    rivalBeat: "{who}, {game} rekorunu geçti: {score}.",
+    takeBack: "Geri al",
+    setNav: { profile: "Profil", nameLook: "Ad, görünüm ve unvan", on: "Açık", off: "Kapalı" },
     pushKinds: { daily: ["Günlük bulmacalar", "Her sabah 9:00'da"], streak: ["Seri bitmek üzere", "20:00'de, yalnızca oynamadığın günler"], challenge: ["Meydan okumalar ve rövanşlar", "Bir arkadaşın oynamak istediğinde"], reward: ["Açılan ödüller", "Yeni bir şey senin olduğunda bir not"] },
   },
   fr: {
@@ -202,10 +222,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "parties",
     dayStreak: "jours de série",
     favourite: "favori",
-    newBadges: "nouveaux badges",
+    newBadges: "nouveaux trophées",
     bestRank: "meilleur rang de la semaine",
-    inbox: {empty: "Les défis, récompenses et actus apparaîtront ici.", tabs: ["Tout", "Amis", "Récompenses", "Actus"], markAll: "Tout marquer comme lu", challenged: "{who} vous défie à {game}.", took: "{who} a relevé votre défi à {game}.", posted: "{who} a lancé un défi à {game}.", friendReq: "{who} veut devenir votre ami.", playedTogether: "Vous avez joué à {game} ensemble.", newReward: "Nouvelle récompense : {name} est à vous.", crown: ["couronne d'or", "couronne d'argent", "couronne de bronze"], streakEnds: "Votre série de {n} jours s'arrête ce soir. Un défi du jour suffit à la garder.", playNow: "Jouer", notNow: "Plus tard", accept: "Accepter", decline: "Refuser", wearIt: "La porter", takeIt: "Relever", eventLine: "{event} : {days}. {prize} dans {left} jours."},
+    inbox: {empty: "Les défis, récompenses et actus apparaîtront ici.", tabs: ["Tout", "Amis", "Récompenses", "Actus"], markAll: "Tout marquer comme lu", challenged: "{who} vous défie à {game}.", took: "{who} a relevé votre défi à {game}.", posted: "{who} a lancé un défi à {game}.", friendReq: "{who} veut devenir votre ami.", playedTogether: "Vous avez joué à {game} ensemble.", newReward: "Nouvelle récompense : {name} est à vous.", crown: ["couronne d'or", "couronne d'argent", "couronne de bronze"], streakEnds: "Votre série de {n} jours s'arrête ce soir. Un défi du jour suffit à la garder.", playNow: "Jouer", notNow: "Plus tard", accept: "Accepter", decline: "Refuser", wearIt: "La porter", takeIt: "Relever", eventLine: "{event} : {days}. {prize} dans {left} jours.", fresh: "Nouveau", earlier: "Plus tôt", settings: "Choisis ce dont on te prévient", settingsShort: "Réglages des notifications", playToday: "Joue au {game} du jour"},
     pushQuiet: "Sur cet appareil · silence 23 h–8 h",
+    rivalBeat: "{who} a battu ton record à {game} : {score}.",
+    takeBack: "Reprends-le",
+    setNav: { profile: "Profil", nameLook: "Nom, look et titre", on: "Activé", off: "Désactivé" },
     pushKinds: { daily: ["Défis du jour", "Chaque matin à 9 h"], streak: ["Série sur le point de s'arrêter", "À 20 h, seulement les jours sans partie"], challenge: ["Défis et revanches", "Quand un ami veut jouer"], reward: ["Récompenses débloquées", "Un mot quand quelque chose de nouveau est à vous"] },
   },
   de: {
@@ -233,10 +256,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "Spiele",
     dayStreak: "Tage Serie",
     favourite: "Lieblingsspiel",
-    newBadges: "neue Abzeichen",
+    newBadges: "neue Trophäen",
     bestRank: "bester Wochenplatz",
-    inbox: {empty: "Herausforderungen, Belohnungen und Neues erscheinen hier.", tabs: ["Alle", "Freunde", "Belohnungen", "Neues"], markAll: "Alle als gelesen markieren", challenged: "{who} fordert dich zu {game} heraus.", took: "{who} hat deine Herausforderung in {game} angenommen.", posted: "{who} hat eine Herausforderung in {game} gestellt.", friendReq: "{who} möchte mit dir befreundet sein.", playedTogether: "Ihr habt zusammen {game} gespielt.", newReward: "Neue Belohnung: {name} gehört dir.", crown: ["Goldkrone", "Silberkrone", "Bronzekrone"], streakEnds: "Deine {n}-Tage-Serie endet heute Nacht. Ein Tagesrätsel hält sie am Leben.", playNow: "Jetzt spielen", notNow: "Später", accept: "Annehmen", decline: "Ablehnen", wearIt: "Anlegen", takeIt: "Annehmen", eventLine: "{event}: {days}. {prize} in {left} Tagen."},
+    inbox: {empty: "Herausforderungen, Belohnungen und Neues erscheinen hier.", tabs: ["Alle", "Freunde", "Belohnungen", "Neues"], markAll: "Alle als gelesen markieren", challenged: "{who} fordert dich zu {game} heraus.", took: "{who} hat deine Herausforderung in {game} angenommen.", posted: "{who} hat eine Herausforderung in {game} gestellt.", friendReq: "{who} möchte mit dir befreundet sein.", playedTogether: "Ihr habt zusammen {game} gespielt.", newReward: "Neue Belohnung: {name} gehört dir.", crown: ["Goldkrone", "Silberkrone", "Bronzekrone"], streakEnds: "Deine {n}-Tage-Serie endet heute Nacht. Ein Tagesrätsel hält sie am Leben.", playNow: "Jetzt spielen", notNow: "Später", accept: "Annehmen", decline: "Ablehnen", wearIt: "Anlegen", takeIt: "Annehmen", eventLine: "{event}: {days}. {prize} in {left} Tagen.", fresh: "Neu", earlier: "Früher", settings: "Wähle, worüber wir dich benachrichtigen", settingsShort: "Benachrichtigungs-Einstellungen", playToday: "Spiel das heutige {game}"},
     pushQuiet: "Auf diesem Gerät · Ruhe 23–8 Uhr",
+    rivalBeat: "{who} hat deinen Rekord in {game} geknackt: {score}.",
+    takeBack: "Hol ihn dir zurück",
+    setNav: { profile: "Profil", nameLook: "Name, Look und Titel", on: "An", off: "Aus" },
     pushKinds: { daily: ["Tagesrätsel", "Jeden Morgen um 9 Uhr"], streak: ["Serie läuft ab", "Um 20 Uhr, nur an Tagen ohne Spiel"], challenge: ["Herausforderungen und Revanchen", "Wenn ein Freund spielen will"], reward: ["Neue Belohnungen", "Eine Nachricht, wenn dir etwas Neues gehört"] },
   },
   pl: {
@@ -264,10 +290,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "gier",
     dayStreak: "dni serii",
     favourite: "ulubiona",
-    newBadges: "nowe odznaki",
+    newBadges: "nowe trofea",
     bestRank: "najlepsze miejsce w tygodniu",
-    inbox: {empty: "Tu pojawią się wyzwania, nagrody i nowości.", tabs: ["Wszystko", "Znajomi", "Nagrody", "Nowości"], markAll: "Oznacz wszystko jako przeczytane", challenged: "{who} wyzywa cię do gry {game}.", took: "{who} przyjmuje twoje wyzwanie w {game}.", posted: "{who} rzuca wyzwanie w {game}.", friendReq: "{who} chce dodać cię do znajomych.", playedTogether: "Graliście razem w {game}.", newReward: "Nowa nagroda: {name} jest twoja.", crown: ["złota korona", "srebrna korona", "brązowa korona"], streakEnds: "Twoja seria {n} dni kończy się dziś w nocy. Jedna dzienna ją utrzyma.", playNow: "Graj teraz", notNow: "Nie teraz", accept: "Akceptuj", decline: "Odrzuć", wearIt: "Załóż", takeIt: "Przyjmij", eventLine: "{event}: {days}. {prize} za {left} dni."},
+    inbox: {empty: "Tu pojawią się wyzwania, nagrody i nowości.", tabs: ["Wszystko", "Znajomi", "Nagrody", "Nowości"], markAll: "Oznacz wszystko jako przeczytane", challenged: "{who} wyzywa cię do gry {game}.", took: "{who} przyjmuje twoje wyzwanie w {game}.", posted: "{who} rzuca wyzwanie w {game}.", friendReq: "{who} chce dodać cię do znajomych.", playedTogether: "Graliście razem w {game}.", newReward: "Nowa nagroda: {name} jest twoja.", crown: ["złota korona", "srebrna korona", "brązowa korona"], streakEnds: "Twoja seria {n} dni kończy się dziś w nocy. Jedna dzienna ją utrzyma.", playNow: "Graj teraz", notNow: "Nie teraz", accept: "Akceptuj", decline: "Odrzuć", wearIt: "Załóż", takeIt: "Przyjmij", eventLine: "{event}: {days}. {prize} za {left} dni.", fresh: "Nowe", earlier: "Wcześniej", settings: "Wybierz, o czym cię powiadamiamy", settingsShort: "Ustawienia powiadomień", playToday: "Zagraj w dzisiejsze {game}"},
     pushQuiet: "Na tym urządzeniu · cisza 23:00–08:00",
+    rivalBeat: "{who} pobił(a) twój rekord w {game}: {score}.",
+    takeBack: "Odbierz go",
+    setNav: { profile: "Profil", nameLook: "Nazwa, wygląd i tytuł", on: "Wł.", off: "Wył." },
     pushKinds: { daily: ["Dzienne łamigłówki", "Codziennie rano o 9:00"], streak: ["Seria zaraz się skończy", "O 20:00, tylko w dni bez gry"], challenge: ["Wyzwania i rewanże", "Gdy znajomy chce zagrać"], reward: ["Odblokowane nagrody", "Wiadomość, gdy coś nowego jest twoje"] },
   },
   it: {
@@ -295,10 +324,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "partite",
     dayStreak: "giorni di serie",
     favourite: "preferito",
-    newBadges: "nuovi badge",
+    newBadges: "nuovi trofei",
     bestRank: "miglior posto settimanale",
-    inbox: {empty: "Qui compariranno sfide, ricompense e novità.", tabs: ["Tutto", "Amici", "Ricompense", "Novità"], markAll: "Segna tutto come letto", challenged: "{who} ti ha sfidato a {game}.", took: "{who} ha accettato la tua sfida a {game}.", posted: "{who} ha lanciato una sfida a {game}.", friendReq: "{who} vuole essere tuo amico.", playedTogether: "Avete giocato insieme a {game}.", newReward: "Nuova ricompensa: {name} è tua.", crown: ["corona d'oro", "corona d'argento", "corona di bronzo"], streakEnds: "La tua serie di {n} giorni finisce stanotte. Un giornaliero la tiene viva.", playNow: "Gioca ora", notNow: "Non ora", accept: "Accetta", decline: "Rifiuta", wearIt: "Indossala", takeIt: "Accetta", eventLine: "{event}: {days}. {prize} tra {left} giorni."},
+    inbox: {empty: "Qui compariranno sfide, ricompense e novità.", tabs: ["Tutto", "Amici", "Ricompense", "Novità"], markAll: "Segna tutto come letto", challenged: "{who} ti ha sfidato a {game}.", took: "{who} ha accettato la tua sfida a {game}.", posted: "{who} ha lanciato una sfida a {game}.", friendReq: "{who} vuole essere tuo amico.", playedTogether: "Avete giocato insieme a {game}.", newReward: "Nuova ricompensa: {name} è tua.", crown: ["corona d'oro", "corona d'argento", "corona di bronzo"], streakEnds: "La tua serie di {n} giorni finisce stanotte. Un giornaliero la tiene viva.", playNow: "Gioca ora", notNow: "Non ora", accept: "Accetta", decline: "Rifiuta", wearIt: "Indossala", takeIt: "Accetta", eventLine: "{event}: {days}. {prize} tra {left} giorni.", fresh: "Nuove", earlier: "Prima", settings: "Scegli di cosa avvisarti", settingsShort: "Impostazioni notifiche", playToday: "Gioca a {game} di oggi"},
     pushQuiet: "Su questo dispositivo · silenzio 23:00–08:00",
+    rivalBeat: "{who} ha battuto il tuo record a {game}: {score}.",
+    takeBack: "Riprenditelo",
+    setNav: { profile: "Profilo", nameLook: "Nome, look e titolo", on: "Attivo", off: "Spento" },
     pushKinds: { daily: ["Giochi del giorno", "Ogni mattina alle 9:00"], streak: ["Serie in scadenza", "Alle 20:00, solo nei giorni in cui non hai giocato"], challenge: ["Sfide e rivincite", "Quando un amico vuole giocare"], reward: ["Ricompense sbloccate", "Un avviso quando qualcosa di nuovo è tuo"] },
   },
   nl: {
@@ -326,10 +358,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "spellen",
     dayStreak: "dagen reeks",
     favourite: "favoriet",
-    newBadges: "nieuwe badges",
+    newBadges: "nieuwe trofeeën",
     bestRank: "beste weekplek",
-    inbox: {empty: "Uitdagingen, beloningen en nieuws verschijnen hier.", tabs: ["Alles", "Vrienden", "Beloningen", "Nieuws"], markAll: "Alles gelezen", challenged: "{who} daagt je uit voor {game}.", took: "{who} neemt je uitdaging in {game} aan.", posted: "{who} zette een uitdaging in {game} klaar.", friendReq: "{who} wil vrienden worden.", playedTogether: "Jullie speelden samen {game}.", newReward: "Nieuwe beloning: {name} is van jou.", crown: ["gouden kroon", "zilveren kroon", "bronzen kroon"], streakEnds: "Je reeks van {n} dagen eindigt vannacht. Eén dagelijkse puzzel houdt hem vast.", playNow: "Nu spelen", notNow: "Niet nu", accept: "Accepteren", decline: "Weigeren", wearIt: "Dragen", takeIt: "Aannemen", eventLine: "{event}: {days}. {prize} over {left} dagen."},
+    inbox: {empty: "Uitdagingen, beloningen en nieuws verschijnen hier.", tabs: ["Alles", "Vrienden", "Beloningen", "Nieuws"], markAll: "Alles gelezen", challenged: "{who} daagt je uit voor {game}.", took: "{who} neemt je uitdaging in {game} aan.", posted: "{who} zette een uitdaging in {game} klaar.", friendReq: "{who} wil vrienden worden.", playedTogether: "Jullie speelden samen {game}.", newReward: "Nieuwe beloning: {name} is van jou.", crown: ["gouden kroon", "zilveren kroon", "bronzen kroon"], streakEnds: "Je reeks van {n} dagen eindigt vannacht. Eén dagelijkse puzzel houdt hem vast.", playNow: "Nu spelen", notNow: "Niet nu", accept: "Accepteren", decline: "Weigeren", wearIt: "Dragen", takeIt: "Aannemen", eventLine: "{event}: {days}. {prize} over {left} dagen.", fresh: "Nieuw", earlier: "Eerder", settings: "Kies waarover we je laten weten", settingsShort: "Meldingsinstellingen", playToday: "Speel de {game} van vandaag"},
     pushQuiet: "Op dit apparaat · stil 23:00–08:00",
+    rivalBeat: "{who} heeft je record in {game} verbeterd: {score}.",
+    takeBack: "Pak het terug",
+    setNav: { profile: "Profiel", nameLook: "Naam, look en titel", on: "Aan", off: "Uit" },
     pushKinds: { daily: ["Dagelijkse puzzels", "Elke ochtend om 9:00"], streak: ["Reeks bijna voorbij", "Om 20:00, alleen op dagen zonder spel"], challenge: ["Uitdagingen en revanches", "Als een vriend wil spelen"], reward: ["Nieuwe beloningen", "Een berichtje als iets nieuws van jou is"] },
   },
   sv: {
@@ -357,10 +392,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "spel",
     dayStreak: "dagars svit",
     favourite: "favorit",
-    newBadges: "nya märken",
+    newBadges: "nya troféer",
     bestRank: "bästa veckoplacering",
-    inbox: {empty: "Utmaningar, belöningar och nyheter visas här.", tabs: ["Alla", "Vänner", "Belöningar", "Nyheter"], markAll: "Markera alla som lästa", challenged: "{who} utmanar dig i {game}.", took: "{who} antog din utmaning i {game}.", posted: "{who} lade upp en utmaning i {game}.", friendReq: "{who} vill bli vän med dig.", playedTogether: "Ni spelade {game} tillsammans.", newReward: "Ny belöning: {name} är din.", crown: ["guldkrona", "silverkrona", "bronskrona"], streakEnds: "Din svit på {n} dagar tar slut i natt. Ett dagligt pussel håller den vid liv.", playNow: "Spela nu", notNow: "Inte nu", accept: "Godkänn", decline: "Avböj", wearIt: "Bär den", takeIt: "Anta", eventLine: "{event}: {days}. {prize} om {left} dagar."},
+    inbox: {empty: "Utmaningar, belöningar och nyheter visas här.", tabs: ["Alla", "Vänner", "Belöningar", "Nyheter"], markAll: "Markera alla som lästa", challenged: "{who} utmanar dig i {game}.", took: "{who} antog din utmaning i {game}.", posted: "{who} lade upp en utmaning i {game}.", friendReq: "{who} vill bli vän med dig.", playedTogether: "Ni spelade {game} tillsammans.", newReward: "Ny belöning: {name} är din.", crown: ["guldkrona", "silverkrona", "bronskrona"], streakEnds: "Din svit på {n} dagar tar slut i natt. Ett dagligt pussel håller den vid liv.", playNow: "Spela nu", notNow: "Inte nu", accept: "Godkänn", decline: "Avböj", wearIt: "Bär den", takeIt: "Anta", eventLine: "{event}: {days}. {prize} om {left} dagar.", fresh: "Nya", earlier: "Tidigare", settings: "Välj vad vi meddelar dig om", settingsShort: "Aviseringsinställningar", playToday: "Spela dagens {game}"},
     pushQuiet: "På den här enheten · tyst 23–08",
+    rivalBeat: "{who} slog ditt rekord i {game}: {score}.",
+    takeBack: "Ta tillbaka det",
+    setNav: { profile: "Profil", nameLook: "Namn, utseende och titel", on: "På", off: "Av" },
     pushKinds: { daily: ["Dagliga pussel", "Varje morgon kl. 9"], streak: ["Sviten tar snart slut", "Kl. 20, bara dagar du inte spelat"], challenge: ["Utmaningar och returmatcher", "När en vän vill spela"], reward: ["Nya belöningar", "Ett meddelande när något nytt är ditt"] },
   },
   ja: {
@@ -388,10 +426,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "ゲーム",
     dayStreak: "日連続",
     favourite: "お気に入り",
-    newBadges: "新しいバッジ",
+    newBadges: "新しいトロフィー",
     bestRank: "週間最高順位",
-    inbox: {empty: "挑戦、ごほうび、お知らせがここに表示されます。", tabs: ["すべて", "フレンド", "ごほうび", "お知らせ"], markAll: "すべて既読にする", challenged: "{who}さんから{game}の挑戦状が届きました。", took: "{who}さんが{game}の挑戦を受けました。", posted: "{who}さんが{game}の挑戦を募集しています。", friendReq: "{who}さんがフレンドになりたがっています。", playedTogether: "一緒に{game}を遊びました。", newReward: "新しいごほうび: {name}を手に入れました。", crown: ["金の王冠", "銀の王冠", "銅の王冠"], streakEnds: "{n}日連続が今夜で途切れます。デイリーを1つ遊べば続きます。", playNow: "今すぐ遊ぶ", notNow: "あとで", accept: "承認", decline: "断る", wearIt: "つける", takeIt: "受ける", eventLine: "{event}: {days}。あと{left}日で{prize}。"},
+    inbox: {empty: "挑戦、ごほうび、お知らせがここに表示されます。", tabs: ["すべて", "フレンド", "ごほうび", "お知らせ"], markAll: "すべて既読にする", challenged: "{who}さんから{game}の挑戦状が届きました。", took: "{who}さんが{game}の挑戦を受けました。", posted: "{who}さんが{game}の挑戦を募集しています。", friendReq: "{who}さんがフレンドになりたがっています。", playedTogether: "一緒に{game}を遊びました。", newReward: "新しいごほうび: {name}を手に入れました。", crown: ["金の王冠", "銀の王冠", "銅の王冠"], streakEnds: "{n}日連続が今夜で途切れます。デイリーを1つ遊べば続きます。", playNow: "今すぐ遊ぶ", notNow: "あとで", accept: "承認", decline: "断る", wearIt: "つける", takeIt: "受ける", eventLine: "{event}: {days}。あと{left}日で{prize}。", fresh: "新着", earlier: "以前", settings: "通知する内容を選ぶ", settingsShort: "通知の設定", playToday: "今日の{game}をプレイ"},
     pushQuiet: "この端末 · 23:00〜8:00 は通知なし",
+    rivalBeat: "{who}さんが{game}であなたの記録を超えました：{score}。",
+    takeBack: "取り返す",
+    setNav: { profile: "プロフィール", nameLook: "名前・見た目・称号", on: "オン", off: "オフ" },
     pushKinds: { daily: ["デイリーパズル", "毎朝9:00"], streak: ["連続記録が途切れそう", "20:00、遊んでいない日だけ"], challenge: ["挑戦と再戦", "フレンドが対戦したいとき"], reward: ["ごほうびの解放", "新しいものが手に入ったとき"] },
   },
   ko: {
@@ -419,10 +460,13 @@ export const meMoreStrings: Record<Locale, MeMoreStrings> = {
     games: "게임",
     dayStreak: "일 연속",
     favourite: "최애",
-    newBadges: "새 배지",
+    newBadges: "새 트로피",
     bestRank: "주간 최고 순위",
-    inbox: {empty: "도전, 보상, 소식이 여기에 표시돼요.", tabs: ["전체", "친구", "보상", "소식"], markAll: "모두 읽음", challenged: "{who}님이 {game} 도전을 보냈어요.", took: "{who}님이 {game} 도전을 받았어요.", posted: "{who}님이 {game} 도전을 올렸어요.", friendReq: "{who}님이 친구가 되고 싶어 해요.", playedTogether: "함께 {game}을(를) 했어요.", newReward: "새 보상: {name}을(를) 얻었어요.", crown: ["금 왕관", "은 왕관", "동 왕관"], streakEnds: "{n}일 연속 기록이 오늘 밤 끝나요. 데일리 하나면 이어져요.", playNow: "지금 하기", notNow: "나중에", accept: "수락", decline: "거절", wearIt: "착용", takeIt: "받기", eventLine: "{event}: {days}. {left}일 더 하면 {prize}."},
+    inbox: {empty: "도전, 보상, 소식이 여기에 표시돼요.", tabs: ["전체", "친구", "보상", "소식"], markAll: "모두 읽음", challenged: "{who}님이 {game} 도전을 보냈어요.", took: "{who}님이 {game} 도전을 받았어요.", posted: "{who}님이 {game} 도전을 올렸어요.", friendReq: "{who}님이 친구가 되고 싶어 해요.", playedTogether: "함께 {game}을(를) 했어요.", newReward: "새 보상: {name}을(를) 얻었어요.", crown: ["금 왕관", "은 왕관", "동 왕관"], streakEnds: "{n}일 연속 기록이 오늘 밤 끝나요. 데일리 하나면 이어져요.", playNow: "지금 하기", notNow: "나중에", accept: "수락", decline: "거절", wearIt: "착용", takeIt: "받기", eventLine: "{event}: {days}. {left}일 더 하면 {prize}.", fresh: "새 알림", earlier: "이전", settings: "받을 알림 고르기", settingsShort: "알림 설정", playToday: "오늘의 {game} 하기"},
     pushQuiet: "이 기기 · 23:00~08:00 방해 금지",
+    rivalBeat: "{who} 님이 {game} 내 최고 기록을 넘었어요: {score}.",
+    takeBack: "되찾기",
+    setNav: { profile: "프로필", nameLook: "이름, 모습, 칭호", on: "켜짐", off: "꺼짐" },
     pushKinds: { daily: ["데일리 퍼즐", "매일 아침 9:00"], streak: ["연속 기록 종료 임박", "저녁 8시, 플레이하지 않은 날만"], challenge: ["도전과 재대결", "친구가 게임하고 싶을 때"], reward: ["보상 획득", "새로운 게 생기면 알려 드려요"] },
   },
 };

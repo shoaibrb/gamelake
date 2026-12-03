@@ -25,6 +25,13 @@ export function emblemFor(id: string): keyof typeof EMBLEM {
   return "star";
 }
 
+/** Each trophy's metal: legendary for the long hauls, epic for the hard ones, rare for steady play, common for firsts. */
+export const MEDAL_TIER: Record<string, "c" | "r" | "e" | "l"> = {
+  "streak-30": "l", "wins-50": "l", "games-all": "l",
+  "streak-7": "e", "win-streak-5": "e", "hard-win": "e", "level-10": "e", "perfect-day": "e",
+  "wins-10": "r", "streak-3": "r", "teach-10": "r", "daily-cats": "r", "hats-5": "r", "sol-fast": "r",
+};
+
 /** A badge as a 3D medal on a ribbon (Shoaib approved the "Rewards collection" canvas, 3 Dec 2026). Locked ones are grey. */
 export function Medal({ tier, emblem, locked, size = 72 }: { tier: "c" | "r" | "e" | "l"; emblem: keyof typeof EMBLEM; locked?: boolean; size?: number }) {
   const u = useId().replace(/[^a-zA-Z0-9_-]/g, "");

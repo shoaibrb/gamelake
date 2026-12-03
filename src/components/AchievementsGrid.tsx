@@ -2,12 +2,14 @@
 
 import { hreflang, type Locale } from "@/lib/i18n";
 import { retentionStrings } from "@/lib/retentionStrings";
+import { trophyStrings } from "@/lib/trophyStrings";
 import { ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { achCtx, type Profile } from "@/games/shared/profile";
+import { Medal, emblemFor, MEDAL_TIER } from "./Medal";
 import s from "./retention.module.css";
 
-/** Badge wall on My games: unlocked ones in colour with the day, locked ones with progress. */
-export function AchievementsGrid({ locale, profile }: { locale: Locale; profile: Profile | null }) {
+/** The trophy room (Leaderboard and Rewards): won ones as lit medals with the day and their title, the rest locked with progress. */
+export function AchievementsGrid({ locale, profile, bare }: { locale: Locale; profile: Profile | null; /** under a heading of its own (Leaderboard, Rewards): no second "Trophies" title */ bare?: boolean }) {
   const t = retentionStrings[locale].ach;
   const ctx = profile ? achCtx(profile) : null;
   const rows = ACHIEVEMENTS.map((a) => ({ a, pr: ctx ? progressOf(a, ctx) : null }));
@@ -19,9 +21,9 @@ export function AchievementsGrid({ locale, profile }: { locale: Locale; profile:
 
   return (
     <section className={s.achSection} aria-labelledby="ach-title">
-      <div className={s.achHead}>
+      <div className={s.achHead} hidden={bare}>
         <h2 id="ach-title" className={s.sectionTitle}>
-          🏅 {t.title}
+          {t.title}
         </h2>
         <span className={s.achCount}>{ctx ? t.count(got, ACHIEVEMENTS.length) : " "}</span>
       </div>
@@ -33,8 +35,7 @@ export function AchievementsGrid({ locale, profile }: { locale: Locale; profile:
           return (
             <li key={a.id} className={`${s.ach} ${done ? s.achOn : s.achOff}`}>
               <span className={s.achIcon} aria-hidden="true">
-                {a.icon}
-                {!done && <span className={s.achLock}>🔒</span>}
+                <Medal tier={MEDAL_TIER[a.id] ?? "c"} emblem={emblemFor(a.id)} locked={!done} size={56} />
               </span>
               <span className={s.achText}>
                 <b className={s.achName}>{name}</b>
@@ -46,7 +47,7 @@ export function AchievementsGrid({ locale, profile }: { locale: Locale; profile:
                   <span className={s.achMeta}>
                     {done ? (
                       <>
-                        <span className="sr-only">{t.unlocked}. </span>✓ {day ? fmt(day) : t.unlocked}
+                        <span className="sr-only">{t.unlocked}. </span>{day ? fmt(day) : t.unlocked} · {trophyStrings[locale].ready}
                       </>
                     ) : (
                       <>

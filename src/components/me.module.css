@@ -1165,3 +1165,42 @@ button.you {
   font-weight: 600;
   color: var(--ink-muted);
 }
+
+/* Settings, redone (approved board, 3 Dec 2026): a menu beside one section on a computer, a list that opens one
+   section at a time on a phone; calm grey sentence-case labels, Limint only for switches that are on. */
+.sheetAbyss .groupTitle { color: #a9b4c4; letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 700; }
+@media (min-width: 760px) {
+  .sheetWide { max-width: 900px; height: min(680px, calc(100dvh - 40px)); }
+  .sheetWide .sheetBody { padding: 0; overflow: hidden; display: flex; }
+}
+.setGrid { display: flex; flex-direction: column; gap: 14px; }
+.setGrid[data-wide] { flex-direction: row; gap: 0; flex: 1; min-height: 0; }
+.setNav { display: flex; flex-direction: column; gap: 12px; }
+.setGrid[data-wide] .setNav { width: 250px; flex: none; box-sizing: border-box; padding: 6px 12px 16px; border-right: 1px solid #14203a; background: #050810; overflow-y: auto; gap: 8px; }
+.setMe { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid #1c2944; border-radius: 18px; background: #0c1424; color: #eef2f8; font: inherit; text-align: left; cursor: pointer; }
+.setGrid[data-wide] .setMe { border: 0; background: transparent; padding: 10px; }
+.setGrid[data-wide] .setMe[aria-current] { background: #111b2e; }
+.setMeText { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.setMeText b { font: 800 16px Figtree, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.setMeText small { font: 600 13px Figtree, sans-serif; color: #a9b4c4; }
+.setList { list-style: none; margin: 0; padding: 0; border: 1px solid #1c2944; border-radius: 18px; background: #0c1424; overflow: hidden; }
+.setList li + li { border-top: 1px solid #16223c; }
+.setGrid[data-wide] .setList { border: 0; background: transparent; display: flex; flex-direction: column; gap: 2px; }
+.setGrid[data-wide] .setList li + li { border-top: 0; }
+.setItem { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: transparent; color: #eef2f8; font: 700 16px Figtree, sans-serif; text-align: left; cursor: pointer; }
+.setItem svg { flex: none; color: #8f9bb0; }
+.setItem:hover { background: #101b30; }
+.setGrid[data-wide] .setItem { min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 15px; color: #c4cdda; }
+.setGrid[data-wide] .setItem[aria-current] { background: #16213a; color: #eef2f8; box-shadow: inset 3px 0 0 #83ee80; }
+.setGrid[data-wide] .setItem[aria-current] svg { color: #83ee80; }
+.setItem:focus-visible, .setMe:focus-visible, .setBack:focus-visible { outline: none; box-shadow: 0 0 0 2px #83ee80; }
+.setLabel { flex: 1; min-width: 0; }
+.setValue { font: 600 14px Figtree, sans-serif; color: #a9b4c4; white-space: nowrap; }
+.setPane { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.setGrid[data-wide] .setPane { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 28px 24px; }
+.setPaneHead { display: flex; align-items: center; gap: 6px; }
+.setPaneHead h3 { margin: 0; font: 800 24px "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -0.01em; color: #eef2f8; }
+.setBack { width: 40px; height: 40px; flex: none; margin-left: -8px; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; color: #eef2f8; cursor: pointer; }
+.setBare > :first-child > h3:first-child, .setBare > section > h3:first-child { display: none; }
+.setPane .group { margin: 0; }
+.setPane .profileRow { margin: 0; }

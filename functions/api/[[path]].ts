@@ -419,6 +419,27 @@ const clearAdminCookie = { "set-cookie": "gl_admin=; Path=/admin; HttpOnly; Secu
 const bearer = (req: Request) => (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
 
 const now = () => Math.floor(Date.now() / 1000);
+/** The rival's newest best this week that tops yours in the same game and board ("Lina beat your Space Rocks best"):
+ * score boards only (higher is better), never vs, online or time boards. Two indexed queries on scores_user. */
+async function rivalBeat(db: D1Database, rival: string, me: string): Promise<{ game: string; score: number } | null> {
+  const theirs = ((await db
+    .prepare(`SELECT game, mode, MAX(score) AS s, MAX(created_at) AS at FROM scores WHERE user_id = ? AND created_at > ? GROUP BY game, mode ORDER BY at DESC LIMIT 12`)
+    .bind(rival, now() - 7 * 86_400)
+    .all()).results ?? []) as { game: string; mode: string; s: number }[];
+  const fit = theirs.filter((r) => SCORE_GAMES.has(r.game) && !VS_GAMES.has(r.game) && !TIME_GAMES.has(r.game) && r.mode !== "online" && r.mode !== "time" && r.mode !== "ms" && !serverBoards[r.game]?.includes(r.mode));
+  if (!fit.length) return null;
+  const games = [...new Set(fit.map((r) => r.game))].slice(0, 12);
+  const mine = ((await db
+    .prepare(`SELECT game, mode, MAX(score) AS s FROM scores WHERE user_id = ? AND game IN (${games.map(() => "?").join(",")}) GROUP BY game, mode`)
+    .bind(me, ...games)
+    .all()).results ?? []) as { game: string; mode: string; s: number }[];
+  for (const r of fit) {
+    const b = mine.find((x) => x.game === r.game && x.mode === r.mode);
+    if (b && r.s > b.s) return { game: r.game, score: r.s };
+  }
+  return null;
+}
+
 const utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
 /** Monday (UTC) of the week holding t: the site-wide leaderboard's week. */
 const weekKey = (t = Date.now()) => {
@@ -1009,7 +1030,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       }
       let top: Top[];
       let crown: string[];
-      let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number; hat: string; level: number; country: string | null } | null } | null = null;
+      let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number; hat: string; level: number; country: string | null; beat?: { game: string; score: number } } | null } | null = null;
       if (me?.username) {
         // one round trip: the board, the crowns, and where this player stands
         const myV = `(SELECT v FROM (${src}) WHERE id = ?)`;
@@ -1018,14 +1039,15 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           crownQ(),
           db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...wks(1), me.id),
           db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ${myV}`).bind(...wks(2), me.id),
-          db.prepare(`SELECT name, hat, level, country, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
+          db.prepare(`SELECT id, name, hat, level, country, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
         ]);
         top = (t.results ?? []) as Top[];
         crown = ((c.results ?? []) as { id: string }[]).map((r) => r.id);
         const m = (my.results?.[0] ?? null) as { v: number; level: number; country: string | null } | null;
         const a = (above.results?.[0] ?? null) as { n: number } | null;
-        const nx = (next.results?.[0] ?? null) as { name: string; hat: string; level: number; country: string | null; v: number } | null;
+        const nx = (next.results?.[0] ?? null) as { id: string; name: string; hat: string; level: number; country: string | null; v: number } | null;
         if (m) mine = { rank: (a?.n ?? 0) + 1, value: m.v, level: m.level, country: shownCountry(m.country), next: nx ? { name: nx.name, value: nx.v, hat: nx.hat, level: nx.level, country: shownCountry(nx.country) } : null };
+        if (mine?.next && nx) mine.next.beat = (await rivalBeat(db, nx.id, me.id)) ?? undefined;
       } else {
         ({ top, crown } = await pub);
       }

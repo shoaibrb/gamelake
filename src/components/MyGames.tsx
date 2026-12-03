@@ -1,6 +1,6 @@
 "use client";
 
-import { NoticeBell } from "./notices/NoticeBell";
+import { NoticeBell, OPEN_SETTINGS } from "./notices/NoticeBell";
 import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
@@ -29,7 +29,7 @@ import type { Reward } from "@/lib/rewards";
 import s from "./meStage.module.css";
 import { REWARDS, levelTrack, ownedCount } from "@/lib/rewards";
 import { rewardName, rewardsStrings, titleName } from "@/lib/rewardsStrings";
-import { Medal, emblemFor } from "./Medal";
+import { Medal, emblemFor, MEDAL_TIER } from "./Medal";
 import { FramedAvatar, RewardSwatch, nameClass, titleClass } from "./Flair";
 import { EventCard } from "./EventCard";
 import { AwayCard, RecapCard, RivalCard, recapDue } from "./MeMore";
@@ -37,7 +37,7 @@ import { noteMonthRank } from "@/games/shared/month";
 import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { PageTracker } from "./PageTracker";
-import { SettingsSheet } from "./SettingsSheet";
+import { SettingsSheet, type Section } from "./SettingsSheet";
 import { RewardsSheet } from "./Rewards";
 import { SignUpSheet } from "./SignUpSheet";
 import { SupporterBadge } from "./SupporterBadge";
@@ -50,11 +50,6 @@ const REWARD_TOTAL = REWARDS.filter((r) => !("start" in r.unlock)).length;
 const byId = (id: string) => games.find((g) => g.id === id);
 const isVs = (id: string) => (vsGames as readonly string[]).includes(id);
 /** A badge's medal metal: how hard it is to earn (Shoaib approved the trophy cabinet, 3 Dec 2026). */
-const MEDAL_TIER: Record<string, "c" | "r" | "e" | "l"> = {
-  "streak-30": "l", "wins-50": "l", "games-all": "l",
-  "streak-7": "e", "win-streak-5": "e", "hard-win": "e", "level-10": "e", "perfect-day": "e",
-  "wins-10": "r", "streak-3": "r", "teach-10": "r", "daily-cats": "r", "hats-5": "r", "sol-fast": "r",
-};
 const levelOf = (r: { unlock: object }) => ("level" in r.unlock ? (r.unlock as { level: number }).level : 0);
 /** Time to the visitor's next midnight as 7:12:40. */
 function clockTo(now: Date) {
@@ -145,10 +140,24 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   const prompt = useSignupPrompt(user, online);
   const support = useSupport();
   const [settings, setSettings] = useState(false);
+  const [setPart, setSetPart] = useState<Section | null>(null);
+  // the bell's cog opens Settings straight on its notifications part
+  useEffect(() => {
+    const on = (e: Event) => {
+      setSetPart(((e as CustomEvent).detail as Section) ?? null);
+      setSettings(true);
+    };
+    window.addEventListener(OPEN_SETTINGS, on);
+    return () => window.removeEventListener(OPEN_SETTINGS, on);
+  }, []);
   const [rewards, setRewardsOpen] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [hist, setHist] = useState<History | null>(null);
   const [board, setBoard] = useState<Ranks | null>(null);
+  const gameLink = (id: string) => {
+    const g = games.find((x) => x.id === id);
+    return g ? { href: gameHref(locale, g), name: g.name[locale] } : null;
+  };
   const recent = useRecent();
 
   // rewards unlocked since the sheet was last opened (the dot on the Rewards entries)
@@ -443,8 +452,14 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               <span className={m.frCount} aria-hidden="true" />
             </Link>
           )}
-          <NoticeBell locale={locale} className={s.toolBtn} ring />
-          <button type="button" className={s.toolBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
+          <NoticeBell locale={locale} className={s.toolBtn} ring next={!allDone && next ? { name: next.name, href: `${next.href}#daily` } : null}
+            beat={(() => {
+              const nb = board?.me?.next;
+              const gl = nb?.beat ? gameLink(nb.beat.game) : null;
+              return nb?.beat && gl ? { who: nb.name, hat: nb.hat ?? "", game: gl.name, score: nb.beat.score, href: gl.href, key: `${nb.name}:${nb.beat.game}:${nb.beat.score}` } : null;
+            })()}
+          />
+          <button type="button" className={s.toolBtn} onClick={() => (setSetPart(null), setSettings(true))} aria-label={t.settings} title={t.settings}>
             <GearIcon />
           </button>
         </div>
@@ -610,7 +625,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
             <h2 className={s.h2}>{l.road}</h2>
             <button type="button" className={s.headLink} onClick={() => setRewards(true)}>
               {q.allRewards(REWARD_TOTAL)}
-              {fresh > 0 && <span className={m.dot}>{fresh}</span>}
+              {fresh > 0 && <span className={m.dot}>{fresh > 9 ? "9+" : fresh}</span>}
             </button>
           </div>
           <ol className={s.road}>
@@ -855,6 +870,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               onlineGames={profile.counts?.on ?? 0}
               you={{ name, frame: eq.frame, avatar: eq.avatar }}
               play={mostPlayed ? { href: gameHref(locale, mostPlayed), name: mostPlayed.name[locale] } : null}
+              beatLink={gameLink}
               className={s.o3}
             />
           )}
@@ -966,6 +982,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
         onSignUp={() => (setSettings(false), prompt.show())}
         onAccountChange={() => (setSettings(false), void sync())}
         onLook={() => (setSettings(false), setRewards(true))}
+        section={setPart}
       />
       <RewardsSheet locale={locale} open={rewards} onClose={() => setRewards(false)} profile={profile} name={name} onProfile={setProfile} />
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />

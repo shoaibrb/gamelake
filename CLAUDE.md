@@ -5249,3 +5249,17 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   - Titles are enamel plates in the tier's metal with dark letters (`tt_c/r/e/l`, only gold shines), 32 px on Me.
   - The Abyss runs edge to edge (`.page::before`, aurora 100vw with a fading mask); the avatar bob and rings are on
     their own layer (`will-change`), with the platform rim, twinkles and pulsing Level badge from the board.
+- Round 2 (3 Dec 2026, Shoaib approved the canvas "GameLake Me: fixes round 2", https://claude.ai/artifact/4aB4tGBcLTgub6bmGZJFMH):
+  - Avatar jerk: React 19 writes `dangerouslySetInnerHTML` again whenever the object is new, so every re-render
+    (Me's 1 s clock) replaced the avatar SVG and restarted its float. FramedAvatar memoises `{ __html }` (keep it so,
+    and do the same for any animated injected SVG). The float/bob/shadow share one 3.6 s clock with `transform-box:
+    fill-box`; Me's stage has no bob of its own. Check: /home/claude/tests/me4/motion3.py (node swaps must be 1).
+  - Titles are "B · gradient tags" (rewards.module.css `.tt_c/r/e/l`, `--ta/--tb/--tx/--te`, a diamond in the
+    letters' colour); trophies have ONE name everywhere ("Trophies", 12 locales; trophy room = AchievementsGrid with
+    Medal, `bare` under a page's own heading; toast with Wear title; words that only those load: trophyStrings.ts).
+  - Notifications drop from the bell on a computer (≥ 720 px, `.pop`), a sheet on a phone; one picture per kind,
+    New / Earlier, the cog sends `gl-open-settings` (MyGames opens Settings on `notify`). Empty state names the next daily.
+  - Settings: menu + one section on a computer (`Sheet wide`, ≥ 760 px), list then one section on a phone (`Section`).
+  - Rival beat: ranks `me.next.beat` = the rival's newest best this week topping yours on a score board
+    (`rivalBeat` in functions/api); shown on the rival card and in the inbox (`gl-rival-seen`, privacy page 12 languages).
+  - Me's backdrop is clipped at the page's top (`clip-path` on `.page`): it covered the site header's search on phones.

@@ -44,11 +44,14 @@ export function RivalCard({
   onlineGames,
   you,
   play,
+  beatLink,
   className,
 }: {
   locale: Locale;
   board: Ranks | null;
   onlineGames: number;
+  /** The game the rival just beat your best in, by id (from the ranks answer). */
+  beatLink?: (id: string) => { href: string; name: string } | null;
   you: { name: string; frame: string; avatar: string };
   play: { href: string; name: string } | null;
   className?: string;
@@ -78,6 +81,7 @@ export function RivalCard({
     ) : null;
   const nx = me.next;
   const fl = parseFlair(nx.hat ?? "");
+  const beat = nx.beat && beatLink ? beatLink(nx.beat.game) : null;
   const gap = Math.max(1, nx.value - me.value);
   const share = Math.max(8, Math.min(92, (me.value / Math.max(1, me.value + nx.value)) * 100));
   return (
@@ -112,7 +116,14 @@ export function RivalCard({
         <i />
       </div>
       <p className={s.vsLine}>{t.rivalGap(fmt(gap), fmt(me.rank - 1))}</p>
-      {play && (
+      {beat ? (
+        <>
+          <p className={s.vsBeat}>{t.rivalBeat.replace("{who}", nx.name).replace("{game}", beat.name).replace("{score}", fmt(nx.beat!.score))}</p>
+          <Link href={beat.href} className={`${s.btn} ${s.btnO}`} style={{ marginTop: 12 }}>
+            {t.takeBack} ▸
+          </Link>
+        </>
+      ) : play && (
         <Link href={play.href} className={`${s.btn} ${s.btnO}`} style={{ marginTop: 14 }}>
           {t.rivalPlay(play.name)} ▸
         </Link>
