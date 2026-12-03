@@ -113,7 +113,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pill i,
-  .count i {
+  .count i,
+  .forYou::before {
     animation: none;
   }
 }
@@ -215,10 +216,11 @@
 
 /* ---- cards ---- */
 .card {
-  background: var(--card);
+  background: linear-gradient(180deg, #0b0f1d, #06080f);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 16px 18px;
+  padding: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 .cardHead {
   display: flex;
@@ -261,14 +263,10 @@
 }
 
 /* friend request */
-.req {
-  border-color: #3a2a10;
-  background: linear-gradient(135deg, #1c160a, var(--card) 60%);
-}
 .reqRow + .reqRow {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid #2a2414;
+  border-top: 1px solid var(--line);
 }
 .reqActs {
   display: flex;
@@ -503,17 +501,40 @@
   gap: 12px;
 }
 .forYou {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 18px;
   border-radius: 20px;
-  border: 1px solid #2c5a30;
-  background: linear-gradient(120deg, #10261a, var(--card) 70%);
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #0b0f1d, #06080f);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+/* the page's one featured card: the moving aurora edge, as on Me */
+.forYou::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #00d1c1, #1e6bff, #6a3cff, #1e6bff, #00d1c1);
+  background-size: 300% 100%;
+  animation: edge 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.75;
+}
+@keyframes edge {
+  to { background-position: 300% 0; }
 }
 .mine {
-  border-color: var(--line2);
-  background: var(--card);
+  border-color: var(--line);
+}
+.mine::before {
+  content: none;
 }
 .fyArt {
   flex: none;
@@ -603,10 +624,10 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--card);
+  background: #0f1626;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -617,8 +638,21 @@
 }
 .tileArt {
   position: relative;
-  aspect-ratio: 1.35;
+  aspect-ratio: 1.2;
   overflow: hidden;
+}
+.tileName {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px 12px;
+  background: linear-gradient(transparent, rgba(6, 8, 15, 0.92));
+  font-size: 16px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .count {
   position: absolute;
@@ -630,7 +664,7 @@
   height: 26px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(3, 5, 10, 0.86);
+  background: rgba(3, 5, 10, 0.82);
   color: #eef2f8;
   font-size: 12px;
   font-weight: 800;
@@ -639,42 +673,54 @@
   width: 7px;
   height: 7px;
 }
-.tileBody {
-  display: grid;
-  gap: 6px;
-  padding: 10px 12px 12px;
-}
-.tileBody b {
-  font-size: 16px;
-  font-weight: 800;
-}
 .tileRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  white-space: nowrap;
+  padding: 10px 10px 10px 12px;
 }
 .tileRow small {
+  min-width: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tileRow small[data-on] {
+  color: var(--lime);
 }
 .tileGo,
 .tileAct {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  color: var(--lime);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--lime-ink);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 .tileAct {
-  color: #c3cddc;
+  background: transparent;
+  color: #eef2f8;
+  border: 1px solid var(--line2);
+}
+.tile:hover .tileAct {
+  border-color: #415877;
+}
+.jump .secHead .h2 {
+  font-size: 18px;
 }
 .post {
   margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -970,5 +1016,16 @@
 @media (max-width: 420px) {
   .h1 {
     font-size: 30px;
+  }
+}
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+  .tileName {
+    font-size: 14px;
+  }
+  .tileRow {
+    padding: 8px;
   }
 }

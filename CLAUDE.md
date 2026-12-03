@@ -5289,3 +5289,9 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   - Rival beat: ranks `me.next.beat` = the rival's newest best this week topping yours on a score board
     (`rivalBeat` in functions/api); shown on the rival card and in the inbox (`gl-rival-seen`, privacy page 12 languages).
   - Me's backdrop is clipped at the page's top (`clip-path` on `.page`): it covered the site header's search on phones.
+- One card for Me and Friends (3 Dec 2026, Shoaib approved the canvas https://claude.ai/artifact/YCaCXYXXp3oWXbLxGLkNzB):
+  gradient #0b0f1d → #06080f, 1 px #1c2638 line, 20 px corners, padding 18 (16 on phones), shadow 0 20px 60px rgba(0,0,0,.45).
+  Only one card a page has the moving aurora edge (Me: Today's quests `.featured`; Friends: For you), plus Me's chest when ready
+  (gold). Friends' Jump into a game is one card: covers with the name on them, a waiting pill, Play / Post one capsules (nowrap),
+  "Nobody in your game?" under a line. The header's "Have a code?" pop-up and the friends games page use `DoorCode`
+  (JoinWithCode is gone).

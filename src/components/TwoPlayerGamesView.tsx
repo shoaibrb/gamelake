@@ -43,7 +43,7 @@ function DuoArt() {
       {/* pad right */}
       <rect x="1080" y="220" width="150" height="80" rx="40" fill="#1d2a44" stroke="#6fd3ff" strokeWidth="3" />
       <path d="M1120 248 v24 M1108 260 h24" stroke="#6fd3ff" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="1190" cy="252" r="7" fill="#c8f53b" />
+      <circle cx="1190" cy="252" r="7" fill="#83ee80" />
       <circle cx="1206" cy="270" r="7" fill="#7ad8ff" />
       </g>
       <path d="M0 420 V380 Q 300 350 600 372 T 1200 360 V420 Z" fill="#0d1420" />

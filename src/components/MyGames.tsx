@@ -719,7 +719,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
 
           {/* ---- today's quests ---- */}
           {dq && (
-            <section className={`${s.panel} ${s.o2}`}>
+            <section className={`${s.panel} ${s.o2} ${s.featured}`}>
               <div className={s.head}>
                 <h2 className={s.h2}>{q.quests}</h2>
                 <span className={s.headRight}>{clock ? q.freshIn(clockTo(clock)) : ""}</span>

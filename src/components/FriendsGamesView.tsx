@@ -7,7 +7,7 @@ import { friendsAlternates, friendsGameHref, friendsGroups, friendsPath, friends
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { GameArt } from "./GameArt";
-import { JoinWithCode } from "./JoinWithCode";
+import { DoorCode } from "./DoorCode";
 import { SiteShell } from "./SiteShell";
 import { PageTracker } from "./PageTracker";
 import x from "./friends.module.css";
@@ -47,9 +47,9 @@ function LinkArt() {
       <rect x="960" y="200" width="70" height="128" rx="14" fill="#1d2a44" stroke="#ffd36b" strokeWidth="3" />
       <rect x="970" y="214" width="50" height="98" rx="6" fill="#0d1420" />
       <path d="M982 240 h26 M982 256 h18" stroke="#7ad8ff" strokeWidth="5" strokeLinecap="round" />
-      <rect x="984" y="276" width="22" height="22" rx="4" fill="#c8f53b" />
+      <rect x="984" y="276" width="22" height="22" rx="4" fill="#83ee80" />
       {/* tablet */}
-      <rect x="1110" y="250" width="110" height="140" rx="14" fill="#1d2a44" stroke="#c8f53b" strokeWidth="3" />
+      <rect x="1110" y="250" width="110" height="140" rx="14" fill="#1d2a44" stroke="#83ee80" strokeWidth="3" />
       <rect x="1120" y="262" width="90" height="116" rx="6" fill="#0d1420" />
       <path d="M1135 330 l14 -22 l14 14 l20 -30" fill="none" stroke="#ff6b8a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       {/* pieces on the way */}
@@ -139,7 +139,7 @@ export function FriendsGamesView({ locale }: { locale: Locale }) {
                 </h1>
                 <p className={x.lead}>{w.intro(listed.length)}</p>
                 <div className={x.join}>
-                  <JoinWithCode locale={locale} />
+                  <DoorCode locale={locale} guest />
                 </div>
               </div>
             </div>

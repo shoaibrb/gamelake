@@ -664,7 +664,7 @@ export function Together({ locale }: { locale: Locale }) {
   );
 
   const jump = (
-    <section aria-labelledby="fr-jump">
+    <section className={`${f.card} ${f.jump}`} aria-labelledby="fr-jump">
       <div className={f.secHead}>
         <h2 id="fr-jump" className={f.h2}>
           {fp.jumpIn}
@@ -711,6 +711,7 @@ export function Together({ locale }: { locale: Locale }) {
             >
               <span className={f.tileArt}>
                 <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                <b className={f.tileName}>{g.name[locale]}</b>
                 {n > 0 && (
                   <span className={f.count}>
                     <i aria-hidden="true" />
@@ -718,21 +719,15 @@ export function Together({ locale }: { locale: Locale }) {
                   </span>
                 )}
               </span>
-              <span className={f.tileBody}>
-                <b>{g.name[locale]}</b>
-                <span className={f.tileRow}>
-                  <small>{n > 0 ? fp.startsNow : (note ?? "")}</small>
-                  <span className={n > 0 ? f.tileGo : f.tileAct}>
-                    {n > 0 ? fp.play : t.postOne}
-                    {chevron}
-                  </span>
-                </span>
+              <span className={f.tileRow}>
+                <small data-on={n > 0 || undefined}>{n > 0 ? fp.startsNow : (note ?? "")}</small>
+                <span className={n > 0 ? f.tileGo : f.tileAct}>{n > 0 ? fp.play : t.postOne}</span>
               </span>
             </button>
           );
         })}
       </div>
-      <div className={`${f.card} ${f.post}`}>
+      <div className={f.post}>
         <span className={f.whoText}>
           <b>{fp.nobody}</b>
           <small>{fp.nobodySub}</small>

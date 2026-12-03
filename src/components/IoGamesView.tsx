@@ -75,7 +75,7 @@ export function IoGamesView({ locale }: { locale: Locale }) {
   const guides = main.flatMap((e) => localizedArticlesForGame(locale, e.game.id));
   const ranked = byPopularity(main.map((e) => ({ id: e.game.id, e }))).map((r) => r.e);
   const words = (e: XEntry) => p.games[e.game.id as keyof IoPageWords["games"]];
-  const colour = (e: XEntry) => COLOUR[e.game.id as keyof IoPageWords["games"]] ?? ["#c8f53b", "#0d1420"];
+  const colour = (e: XEntry) => COLOUR[e.game.id as keyof IoPageWords["games"]] ?? ["#83ee80", "#0d1420"];
   const style = (e: XEntry) => ({ "--g": colour(e)[0], "--g-ink": colour(e)[1] }) as React.CSSProperties;
   const howTo = (e: XEntry) => {
     const arts = localizedArticlesForGame(locale, e.game.id);

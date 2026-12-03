@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useSwipeDown } from "@/lib/useSwipeDown";
-import { JoinWithCode } from "./JoinWithCode";
+import { DoorCode } from "./DoorCode";
 import s from "./headerCode.module.css";
 
 /** The header's join ticket (HeaderCode), loaded on the first press. */
@@ -20,7 +20,7 @@ export default function HeaderCodePop({ locale, label, close }: { locale: Locale
     <>
       <div className={s.scrim} onClick={close} aria-hidden="true" />
       <div ref={card} className={s.card} role="dialog" aria-label={label}>
-        <JoinWithCode locale={locale} stacked />
+        <DoorCode locale={locale} />
       </div>
     </>
   );

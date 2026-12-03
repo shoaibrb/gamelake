@@ -18,7 +18,7 @@ const THEME: Record<Category, { top: string; mid: string; accent: string }> = {
   board: { top: "#3a2a12", mid: "#6b4a1c", accent: "#ffc93c" },
   cards: { top: "#3a1530", mid: "#7a2a4f", accent: "#ff8fb1" },
   puzzle: { top: "#10304a", mid: "#1d5a72", accent: "#5fe3ff" },
-  word: { top: "#24205a", mid: "#3f3a8f", accent: "#c8f53b" },
+  word: { top: "#24205a", mid: "#3f3a8f", accent: "#83ee80" },
   arcade: { top: "#2a1050", mid: "#5a1f78", accent: "#ff5fa2" },
   io: { top: "#123a2c", mid: "#1d5a40", accent: "#7be0a8" },
   idle: { top: "#1a1b44", mid: "#241b3f", accent: "#ffb54a" },

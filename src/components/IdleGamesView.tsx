@@ -71,7 +71,7 @@ export function IdleGamesView({ locale }: { locale: Locale }) {
   const n = list.length;
   const gw = (gm: Game) => p.games[gm.id as IdleId];
   const style = (gm: Game) => {
-    const [c, ink] = COLOUR[gm.id as IdleId] ?? ["#c8f53b", "#0d1420"];
+    const [c, ink] = COLOUR[gm.id as IdleId] ?? ["#83ee80", "#0d1420"];
     return { "--g": c, "--g-ink": ink } as React.CSSProperties;
   };
   const howTo = (gm: Game) => {

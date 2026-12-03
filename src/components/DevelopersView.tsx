@@ -39,7 +39,7 @@ const STEP_ICONS = [
     <path d="M16 19l10-11" stroke="#0f1826" strokeWidth="2" strokeLinecap="round" />
   </g>,
   <g key="s2">
-    <rect x="5" y="10" width="22" height="13" rx="6.5" fill="#c8f53b" />
+    <rect x="5" y="10" width="22" height="13" rx="6.5" fill="#83ee80" />
     <path d="M11 14v5M8.5 16.5h5" stroke="#0f1826" strokeWidth="2.2" strokeLinecap="round" />
     <circle cx="21" cy="15" r="1.7" fill="#0f1826" />
     <circle cx="23.5" cy="18.5" r="1.7" fill="#0f1826" />
@@ -52,7 +52,7 @@ const STEP_ICONS = [
     <path d="M16 6l11 5.5-11 5.5L5 11.5z" fill="#ff8a5c" />
     <path d="M5 16.5l11 5.5 11-5.5M5 21l11 5.5L27 21" fill="none" stroke="#ff8a5c" strokeWidth="2.2" strokeLinejoin="round" />
   </g>,
-  <path key="s5" d="M16 5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L16 21.5l-6.5 3.4 1.3-7.2L5.5 12.6l7.3-1z" fill="#c8f53b" />,
+  <path key="s5" d="M16 5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L16 21.5l-6.5 3.4 1.3-7.2L5.5 12.6l7.3-1z" fill="#83ee80" />,
 ];
 
 /** "For developers": embed our games, and send us yours. Built to the approved mockup of 29 Nov 2026. */
@@ -155,12 +155,12 @@ export function DevelopersView({ locale }: { locale: Locale }) {
           <div className={d.choices}>
             <a href="#embed" className={d.choice}>
               <svg className={d.choiceIcon} width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-                <rect x="2" y="2" width="60" height="60" rx="16" fill="#c8f53b" />
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#83ee80" />
                 <rect x="12" y="15" width="40" height="30" rx="5" fill="#0f1826" />
                 <rect x="12" y="15" width="40" height="7" rx="3" fill="#294164" />
                 <circle cx="17" cy="18.5" r="1.6" fill="#ff6b2c" />
-                <circle cx="22" cy="18.5" r="1.6" fill="#c8f53b" />
-                <path d="M25 29l-5 4.5 5 4.5M39 29l5 4.5-5 4.5M34.5 27l-5 13" fill="none" stroke="#c8f53b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="22" cy="18.5" r="1.6" fill="#83ee80" />
+                <path d="M25 29l-5 4.5 5 4.5M39 29l5 4.5-5 4.5M34.5 27l-5 13" fill="none" stroke="#83ee80" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 <rect x="20" y="48" width="24" height="4" rx="2" fill="#0f1826" opacity=".35" />
               </svg>
               <span className={d.choiceHead}>
@@ -182,7 +182,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
                 <rect x="2" y="2" width="60" height="60" rx="16" fill="#1fd1c1" />
                 <path d="M14 30c0-6 4-10 10-10h16c6 0 10 4 10 10v8c0 4-3 7-6.5 7-2.5 0-4-1.5-5.5-3.5L36 39h-8l-2 2.5C24.5 43.5 23 45 20.5 45 17 45 14 42 14 38z" fill="#0f1826" />
                 <path d="M21 29v6M18 32h6" stroke="#1fd1c1" strokeWidth="2.6" strokeLinecap="round" />
-                <circle cx="41" cy="30" r="2.2" fill="#c8f53b" />
+                <circle cx="41" cy="30" r="2.2" fill="#83ee80" />
                 <circle cx="45" cy="34" r="2.2" fill="#ff6b2c" />
                 <path d="M44 9l1.6 3.4 3.7.5-2.7 2.6.7 3.7L44 17.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#0f1826" />
               </svg>

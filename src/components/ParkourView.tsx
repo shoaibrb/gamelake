@@ -36,11 +36,11 @@ function RoofArt() {
       <path d="M0 420 V330 h560 V420 Z M680 420 V310 h520 V420 Z" fill="#0d1420" />
       <path d="M0 330 h560 M680 310 h520" stroke="#ff7a3d" strokeWidth="3" opacity="0.7" />
       {/* the runner mid-leap over the gap, with a dotted arc */}
-      <path d="M520 326 Q 610 200 700 306" fill="none" stroke="#c8f53b" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" opacity="0.8" />
+      <path d="M520 326 Q 610 200 700 306" fill="none" stroke="#83ee80" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" opacity="0.8" />
       <g transform="translate(606 214) rotate(-12)">
         <circle cx="0" cy="-26" r="9" fill="#f2c9a0" />
-        <path d="M-10 -18 h20 l4 26 h-28 z" fill="#c8f53b" />
-        <path d="M-9 -14 L-26 -26 M9 -14 L24 -4" stroke="#c8f53b" strokeWidth="6" strokeLinecap="round" />
+        <path d="M-10 -18 h20 l4 26 h-28 z" fill="#83ee80" />
+        <path d="M-9 -14 L-26 -26 M9 -14 L24 -4" stroke="#83ee80" strokeWidth="6" strokeLinecap="round" />
         <path d="M-6 8 L-20 22 L-30 18 M6 8 L18 18 L30 10" stroke="#1d2a44" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </g>
     </svg>
