@@ -5,6 +5,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, deleteAccount, logout, rename, type AccountUser } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
 import { meStrings } from "@/lib/meStrings";
+import { meLookStrings } from "@/lib/meLookStrings";
+import { socialStrings } from "@/lib/socialStrings";
+import { equippedOf } from "@/games/shared/profile";
+import { FramedAvatar } from "./Flair";
 import { localeNames, localePath, locales, type Locale } from "@/lib/i18n";
 import { rememberAppLanguage, useAppMode } from "@/lib/appMode";
 import { AUDIO_EVENT, isMuted, isMusicOn, setMusic, setMuted } from "@/games/shared/sfx";
@@ -36,6 +40,7 @@ export function SettingsSheet({
   onProfile,
   onSignUp,
   onAccountChange,
+  onLook,
 }: {
   locale: Locale;
   open: boolean;
@@ -45,9 +50,13 @@ export function SettingsSheet({
   onProfile: (p: Profile) => void;
   onSignUp: () => void;
   onAccountChange: () => void;
+  /** "Change your look" on the profile row opens the Rewards sheet. */
+  onLook?: () => void;
 }) {
   const t = meStrings[locale];
   const a = accountStrings[locale];
+  const L = meLookStrings[locale];
+  const eq = profile ? equippedOf(profile) : null;
   const app = useAppMode();
   const [sound, setSound] = useState(false);
   const [music, setMusicOn] = useState(false);
@@ -73,35 +82,18 @@ export function SettingsSheet({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={t.settings} closeLabel={t.close}>
-      <div className={m.list}>
-        <div className={m.li}>
-          <span className={m.liText}>{t.sound}</span>
-          <Switch on={sound} label={t.sound} onChange={(v) => (setMuted(!v), setSound(v))} />
+    <Sheet open={open} onClose={onClose} title={t.settings} closeLabel={t.close} look="abyss">
+      {/* the profile row of the approved Settings board: who you are, your look, your nickname */}
+      <div className={m.profileRow}>
+        {eq ? <FramedAvatar name={user?.name || "★"} frame={eq.frame} avatar={eq.avatar} size="lg" /> : <span className={m.avatarBlank} />}
+        <div className={m.profileText}>
+          <b>{user?.name || t.guest}</b>
+          {onLook && (
+            <button type="button" className={m.btnGhost} onClick={onLook}>
+              {L.changeLook}
+            </button>
+          )}
         </div>
-        <div className={m.li}>
-          <span className={m.liText}>{t.music}</span>
-          <Switch on={music} label={t.music} onChange={(v) => (setMusic(v), setMusicOn(v))} />
-        </div>
-        <label className={m.li}>
-          <span className={m.liText}>{t.language}</span>
-          <select
-            className={m.select}
-            value={locale}
-            onChange={(e) => {
-              const l = e.target.value as Locale;
-              if (app) rememberAppLanguage(l);
-              window.location.href = localePath(l, "me/");
-            }}
-          >
-            {locales.map((l) => (
-              <option key={l} value={l}>
-                {localeNames[l]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <NotifySwitch locale={locale} />
       </div>
 
       {user && (
@@ -118,6 +110,50 @@ export function SettingsSheet({
           {nameMsg && <p className={m.muted}>{nameMsg}</p>}
         </form>
       )}
+
+      <div className={m.group}>
+        <h3 className={m.groupTitle}>{L.soundGroup}</h3>
+        <div className={m.list}>
+          <div className={m.li}>
+            <span className={m.liText}>{t.sound}</span>
+            <Switch on={sound} label={t.sound} onChange={(v) => (setMuted(!v), setSound(v))} />
+          </div>
+          <div className={m.li}>
+            <span className={m.liText}>{t.music}</span>
+            <Switch on={music} label={t.music} onChange={(v) => (setMusic(v), setMusicOn(v))} />
+          </div>
+        </div>
+      </div>
+
+      <div className={m.group}>
+        <div className={m.list}>
+          <label className={m.li}>
+            <span className={m.liText}>{t.language}</span>
+            <select
+              className={m.select}
+              value={locale}
+              onChange={(e) => {
+                const l = e.target.value as Locale;
+                if (app) rememberAppLanguage(l);
+                window.location.href = localePath(l, "me/");
+              }}
+            >
+              {locales.map((l) => (
+                <option key={l} value={l}>
+                  {localeNames[l]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div className={m.group}>
+        <h3 className={m.groupTitle}>{socialStrings[locale].notifTitle}</h3>
+        <div className={m.list}>
+          <NotifySwitch locale={locale} label={L.notifRow} />
+        </div>
+      </div>
 
       {user?.claimed && <PrivacySettings locale={locale} />}
 

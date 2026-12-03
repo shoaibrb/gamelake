@@ -14,7 +14,7 @@ import x from "./social.module.css";
  * One Notifications switch (Shoaib, 26 Nov 2026: not only the daily reminder): friends' challenges, a taken challenge
  * and the daily puzzles, even with GameLake closed.
  */
-export function NotifySwitch({ locale }: { locale: Locale }) {
+export function NotifySwitch({ locale, label }: { locale: Locale; label?: string }) {
   const t = socialStrings[locale];
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -44,7 +44,7 @@ export function NotifySwitch({ locale }: { locale: Locale }) {
   return (
     <div className={m.li} style={{ flexWrap: "wrap" }}>
       <span className={m.liText}>
-        {t.notifTitle}
+        {label ?? t.notifTitle}
         <small>{note || t.notifBody}</small>
       </span>
       {(state === "on" || state === "off") && (

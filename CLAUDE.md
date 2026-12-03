@@ -5202,3 +5202,12 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   sizes): the last level reward you got + the next 4, the next card fills from the bottom with its charge (`--charge`). Trophy cabinet:
   8 badges as `Medal`s (earned first, then the closest; metal from `MEDAL_TIER` in MyGames.tsx). Title plates are enamel with a metal
   rim by tier (`tt_*` in rewards.module.css; only Legendary shines). Me's bell takes `ring` (NoticeBell): red count, rings every 4 s.
+- Release 2 (3 Dec 2026): Me's sheets wear Abyss + Limint (`Sheet look="abyss"`: `.scrimAbyss`/`.sheetAbyss` in me.module.css, a
+  moving aurora edge, Limint switches, capsule buttons; Settings, Rewards and the bell's inbox pass it, other sheets unchanged).
+  Settings = profile row (avatar, name, "Change your look" → Rewards), Nickname, Sound, Language, Notifications, privacy, saved
+  games, supporter, sign-in, Account. Inbox: unread cards lit with a red dot, read ones faded, "You're all caught up" + Next daily.
+  Unlock moments by tier (RewardUnlock, `unlockSfx.ts` chimes + vibrate): common toast, rare teal ring + sparks, epic violet
+  flip-in, legendary full screen once a day (`gl-legend-day`; beam, flash, shake, spinning rise, two ray sets, embers, confetti,
+  molten gold name), later legendary unlocks that day the shorter gold one; event prizes keep `big_x`. Reduced motion = still.
+  Look at them without a site build: /tmp-free harness = esbuild@0.24 with `--loader:.module.css=local-css` and a tsconfig
+  with `"jsx": "react-jsx"` (the repo's says preserve) rendering `<RewardUnlock items=…>`.

@@ -206,6 +206,7 @@ export function RewardsSheet({
       title={t.title}
       aside={l.collected(owned, total)}
       closeLabel={meStrings[locale].close}
+      look="abyss"
       footer={
         (tab === "look" || tab === "event") && canWear && pick ? (
           <button type="button" className={r.wear} onClick={wear}>

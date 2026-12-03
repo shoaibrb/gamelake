@@ -151,3 +151,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ring .count, .ring svg { animation: none; }
 }
+
+/* the inbox in Abyss (approved Notifications board, 3 Dec 2026): unread cards lit with a red dot, read ones faded */
+.item[data-fresh] { background: #0c1424; border-color: #1c2944; box-shadow: inset 0 0 0 1px #1c2944, 0 0 24px rgba(30, 107, 255, 0.08); }
+.item[data-fresh] .dot { background: #e5304f; box-shadow: 0 0 8px rgba(229, 48, 79, 0.6); }
+.item[data-read] { opacity: 0.62; border-color: #14203a; }
+.item[data-read]:hover { opacity: 0.85; }
+.item .go { border-radius: 999px; }
+.caught { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px 0 8px; }
+.caught img { width: 56px; height: 56px; border-radius: 16px; margin-bottom: 6px; }
+.caught b { font: 800 18px var(--font-display); }
+.caught .empty { margin: 0 0 6px; }
+.caught .go { align-self: center; border-radius: 999px; }

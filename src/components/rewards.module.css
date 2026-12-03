@@ -1193,3 +1193,153 @@
   border-radius: 50%;
   transform: rotate(-8deg);
 }
+
+/* ---- Unlock moments by tier (Shoaib approved the Moments board, 3 Dec 2026) ----
+   common: a quiet toast on the end card; rare: a teal ring and sparks; epic: violet, the item flips in;
+   legendary: the whole screen once a day (beam, flash, shake, a spinning rise, two sets of rays, embers, confetti,
+   molten gold), on later legendary unlocks that day the gold version without the cinematic. */
+.unlock[data-tier="c"] { animation: moToast 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+.unlock[data-tier="c"] .unlockArt,
+.unlock[data-tier="r"] .unlockArt { animation: moPop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) 0.2s both; }
+@keyframes moToast { from { transform: translateY(22px); opacity: 0; } }
+@keyframes moPop { from { transform: scale(0.3); } 60% { transform: scale(1.18); } }
+.unlock[data-tier="r"] {
+  border-color: #38e0d0;
+  box-shadow: 0 0 0 1px rgba(56, 224, 208, 0.35), 0 0 26px rgba(56, 224, 208, 0.22);
+}
+.unlockArt { position: relative; }
+.moRing {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 2px solid #38e0d0;
+  pointer-events: none;
+  animation: moRing 0.9s ease-out 0.15s both;
+}
+.moRing i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: #b8fff6;
+  box-shadow: 0 0 8px #38e0d0;
+  transform: rotate(var(--a)) translateY(0);
+  animation: moSpark 0.9s ease-out 0.2s both;
+}
+@keyframes moRing { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes moSpark { from { transform: rotate(var(--a)) translateY(0); opacity: 1; } to { transform: rotate(var(--a)) translateY(-46px); opacity: 0; } }
+
+/* epic: violet, the item flips in like a card */
+.big_e { background: radial-gradient(circle at 50% 40%, #3b2380 0, #12082a 46%, #03050a 78%); }
+.big_e .bigRays { background: repeating-conic-gradient(rgba(150, 120, 255, 0.13) 0 9deg, transparent 9deg 18deg); animation-duration: 30s; }
+.big_e .bigKicker { color: #c9b8ff; }
+.big_e .moRing { border-color: #9b84ff; }
+.big_e .moRing i { background: #e4dcff; box-shadow: 0 0 10px #7a5cff; }
+.big_e .bigItem { animation: moFlip 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) 0.15s both; filter: drop-shadow(0 0 22px rgba(122, 92, 255, 0.7)); }
+.bigItem { display: grid; place-items: center; perspective: 600px; }
+@keyframes moFlip { from { transform: rotateY(-180deg) scale(0.4); opacity: 0; } 70% { opacity: 1; } }
+.big_e .bigUse, .big_l .bigUse, .big_lg .bigUse { border-radius: 999px; }
+.big_e .bigLater, .big_l .bigLater, .big_lg .bigLater { border-radius: 999px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; }
+.big_e .bigUse { background: #83ee80; color: #06140a; }
+
+/* legendary (shorter, and the base of the full moment) */
+.big_l, .big_lg { background: radial-gradient(circle at 50% 40%, #4a3208 0, #1a1003 48%, #03050a 80%); }
+.big_l .bigRays, .big_lg .bigRays { background: repeating-conic-gradient(rgba(255, 197, 51, 0.13) 0 8deg, transparent 8deg 16deg); animation-duration: 26s; }
+.bigRays2 { animation-direction: reverse !important; animation-duration: 40s !important; opacity: 0.6; }
+.big_l .bigKicker, .big_lg .bigKicker { color: #ffd76a; letter-spacing: 0.28em; }
+.big_l .bigName, .big_lg .bigName {
+  background: linear-gradient(100deg, #ffb000, #fff1b8 35%, #ffc533 50%, #ffefa8 65%, #ff9a00);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lgMolten 3s linear infinite;
+}
+@keyframes lgMolten { to { background-position: -250% 0; } }
+.big_l .moRing, .big_lg .moRing { border-color: #ffc533; }
+.big_l .moRing i, .big_lg .moRing i { background: #fff1b8; box-shadow: 0 0 10px #ffb000; }
+.big_l .bigItem { animation: moFlip 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) 0.15s both; filter: drop-shadow(0 0 26px rgba(255, 176, 0, 0.7)); }
+.big_l .bigUse, .big_lg .bigUse {
+  background: linear-gradient(180deg, #ffd85a, #ffb000);
+  color: #2a1700;
+  animation: lgBreathe 2.2s ease-in-out infinite;
+}
+@keyframes lgBreathe { 50% { box-shadow: 0 0 28px rgba(255, 197, 51, 0.65); transform: scale(1.02); } }
+
+/* the full legendary moment: dark, a gold beam drops, white flash and a shake, the item rises spinning twice then hovers */
+.big_lg { animation: lgShake 0.4s linear 1s both; }
+@keyframes lgShake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -4px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(3px, 3px); }
+}
+.big_lg .bigRays { animation: spin 26s linear infinite, lgFade 0.8s ease-out 1.3s both; }
+.big_lg .bigRays2 { animation: spin 40s linear infinite reverse, lgFade 0.8s ease-out 1.4s both !important; }
+@keyframes lgFade { from { opacity: 0; } }
+.lgFx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lgBeam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 120px;
+  height: 46%;
+  margin-left: -60px;
+  background: linear-gradient(180deg, rgba(255, 240, 190, 0), rgba(255, 210, 90, 0.95));
+  filter: blur(6px);
+  transform-origin: top;
+  animation: lgBeam 1.1s ease-in 0.15s both;
+}
+@keyframes lgBeam {
+  0% { transform: scaleY(0); opacity: 1; }
+  75% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1) scaleX(3); opacity: 0; }
+}
+.lgFlash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: lgFlash 0.6s ease-out 1s forwards; }
+@keyframes lgFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+.lgEmber {
+  position: absolute;
+  bottom: -10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffc533;
+  box-shadow: 0 0 8px #ff9a00;
+  animation: lgEmber 3.2s ease-in infinite both;
+}
+@keyframes lgEmber { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(20px, -90vh); opacity: 0; } }
+.lgBit {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 12px;
+  background: #ffc533;
+  animation: lgFall 3.4s linear both;
+}
+.lgBit[data-k="1"] { background: #fff1b8; width: 6px; }
+.lgBit[data-k="2"] { background: #83ee80; height: 8px; }
+@keyframes lgFall { from { transform: translateY(0) rotate(0); } to { transform: translateY(110vh) rotate(720deg); } }
+.big_lg .bigItem { animation: lgRise 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) 1.05s both, lgHover 3s ease-in-out 2.5s infinite; filter: drop-shadow(0 0 30px rgba(255, 176, 0, 0.8)); }
+@keyframes lgRise { from { transform: translateY(60px) rotateY(0) scale(0.3); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(0) rotateY(720deg) scale(1); } }
+@keyframes lgHover { 50% { transform: translateY(-8px); } }
+.big_lg .bigArt { animation: none; }
+.big_lg .moRing { animation-delay: 1.15s; }
+.big_lg .moRing i { animation-delay: 1.2s; }
+.big_lg .bigKicker { animation: lgPull 0.7s ease-out 2s both; }
+.big_lg .bigName { animation: lgFadeUp 0.6s ease-out 2.4s both, lgMolten 3s linear 3s infinite; }
+.big_lg .bigWhy { animation: lgFadeUp 0.6s ease-out 2.6s both; }
+.big_lg .bigActs { animation: lgFadeUp 0.5s ease-out 2.9s both; }
+@keyframes lgPull { from { opacity: 0; filter: blur(10px); letter-spacing: 0.8em; } }
+@keyframes lgFadeUp { from { opacity: 0; transform: translateY(14px); } }
+/* the bigBody's order puts the art last; the big moments read better with the art above the words */
+.big_e .bigArt, .big_l .bigArt, .big_lg .bigArt { order: -1; margin: 0 0 30px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .unlock[data-tier], .unlock[data-tier] .unlockArt, .moRing, .moRing i, .bigItem, .big_lg, .big_lg *, .lgFx { animation: none !important; }
+  .moRing, .lgFx { display: none; }
+  .big_l .bigName, .big_lg .bigName { background-position: 30% 0; }
+}

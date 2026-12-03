@@ -654,6 +654,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
         onProfile={setProfile}
         onSignUp={() => (setSettings(false), prompt.show())}
         onAccountChange={() => (setSettings(false), void sync())}
+        onLook={() => (setSettings(false), setRewards(true))}
       />
       <RewardsSheet locale={locale} open={rewards} onClose={() => setRewards(false)} profile={profile} name={name} onProfile={setProfile} />
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />

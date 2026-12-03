@@ -5,6 +5,8 @@ import type { Locale } from "@/lib/i18n";
 import { closeNotices, firstShown, markSeen, myNotices, NOTICE_EVENT, type ShownNotice } from "@/lib/noticeState";
 import { NOTICE_WORDS } from "@/lib/noticeStrings";
 import { visitNotice } from "@/lib/visit";
+import { meLookStrings } from "@/lib/meLookStrings";
+import { dailyHubPath } from "@/lib/dailyRoute";
 import { Sheet } from "../Sheet";
 import { NoticeItem } from "./NoticeItem";
 import s from "./notices.module.css";
@@ -42,17 +44,25 @@ export function NoticeBell({ locale, className, ring }: { locale: Locale; classN
         </svg>
         {fresh > 0 && <span className={s.count}>{fresh}</span>}
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={w.title} closeLabel={w.close} aside={list.length > 1 ? <button type="button" className={s.closeAll} onClick={() => close(list.map((x) => x.n.id))}>{w.closeAll}</button> : undefined}>
+      <Sheet look="abyss" open={open} onClose={() => setOpen(false)} title={w.title} closeLabel={w.close} aside={list.length > 1 ? <button type="button" className={s.closeAll} onClick={() => close(list.map((x) => x.n.id))}>{w.closeAll}</button> : undefined}>
         {list.length ? (
           <div className={s.list}>
             {list.map((it) => (
-              <article key={it.n.id} className={s.item} data-fresh={freshAtOpen.has(it.n.id) || undefined} onClick={(e) => (e.target as HTMLElement).closest("a") && closeNotices([it.n.id])}>
+              <article key={it.n.id} className={s.item} data-fresh={freshAtOpen.has(it.n.id) || undefined} data-read={!freshAtOpen.has(it.n.id) || undefined} onClick={(e) => (e.target as HTMLElement).closest("a") && closeNotices([it.n.id])}>
                 <NoticeItem it={it} locale={locale} fresh={freshAtOpen.has(it.n.id)} onClose={() => close([it.n.id])} />
               </article>
             ))}
           </div>
         ) : (
-          <p className={s.empty}>{w.empty}</p>
+          <div className={s.caught}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export; the logo */}
+            <img src="/icon.svg" alt="" width={56} height={56} />
+            <b>{meLookStrings[locale].caught}</b>
+            <p className={s.empty}>{w.empty}</p>
+            <a className={s.go} href={dailyHubPath(locale)}>
+              {meLookStrings[locale].nextDaily}
+            </a>
+          </div>
         )}
       </Sheet>
     </>

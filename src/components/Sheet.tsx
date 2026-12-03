@@ -15,6 +15,7 @@ export function Sheet({
   hideTitle,
   aside,
   footer,
+  look,
 }: {
   open: boolean;
   onClose: () => void;
@@ -27,6 +28,8 @@ export function Sheet({
   aside?: ReactNode;
   /** Stays under the scrolling body (Rewards: the Wear button). */
   footer?: ReactNode;
+  /** Me's sheets wear the Abyss + Limint look (approved 3 Dec 2026); every other sheet stays as it is. */
+  look?: "abyss";
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -53,8 +56,8 @@ export function Sheet({
   }, [open]);
   if (!mounted || !open) return null;
   return createPortal(
-    <div className={m.scrim} onClick={onClose}>
-      <div ref={box} className={m.sheet} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+    <div className={`${m.scrim} ${look ? m.scrimAbyss : ""}`} onClick={onClose}>
+      <div ref={box} className={`${m.sheet} ${look ? m.sheetAbyss : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <div className={m.handle} aria-hidden="true">
           <span />
         </div>
