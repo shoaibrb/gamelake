@@ -30,6 +30,8 @@ export type LeagueWords = {
   notJoined: string;
   playNow: string;
   howEarn: string;
+  /** The ? button by the title: opens the points and leagues rules. */
+  howItWorks: string;
   earn: [string, string][];
   fair: string;
   fairBody: string;
@@ -141,6 +143,7 @@ const en: LeagueWords = {
   notJoined: "Play any game to join a {league} group this week.",
   playNow: "Play now",
   howEarn: "How you earn points",
+  howItWorks: "How it works",
   earn: [
     ["Finish a round", "10 Easy · 15 Medium · 20 Hard"],
     ["Win it", "the same again"],
@@ -257,6 +260,7 @@ const es: LeagueWords = {
   notJoined: "Juega a cualquier juego para entrar en un grupo {league} esta semana.",
   playNow: "Jugar ya",
   howEarn: "Cómo se ganan puntos",
+  howItWorks: "Cómo funciona",
   earn: [
     ["Terminar una partida", "10 Fácil · 15 Medio · 20 Difícil"],
     ["Ganarla", "otro tanto"],
@@ -373,6 +377,7 @@ const pt: LeagueWords = {
   notJoined: "Jogue qualquer jogo para entrar num grupo {league} nesta semana.",
   playNow: "Jogar agora",
   howEarn: "Como ganhar pontos",
+  howItWorks: "Como funciona",
   earn: [
     ["Terminar uma partida", "10 Fácil · 15 Médio · 20 Difícil"],
     ["Vencer", "o mesmo de novo"],
@@ -489,6 +494,7 @@ const tr: LeagueWords = {
   notJoined: "Bu hafta bir {league} grubuna girmek için herhangi bir oyun oyna.",
   playNow: "Hemen oyna",
   howEarn: "Puan nasıl kazanılır",
+  howItWorks: "Nasıl çalışır",
   earn: [
     ["Bir eli bitir", "10 Kolay · 15 Orta · 20 Zor"],
     ["Kazan", "bir o kadar daha"],
@@ -605,6 +611,7 @@ const fr: LeagueWords = {
   notJoined: "Jouez à n'importe quel jeu pour entrer dans un groupe {league} cette semaine.",
   playNow: "Jouer",
   howEarn: "Comment gagner des points",
+  howItWorks: "Comment ça marche",
   earn: [
     ["Finir une partie", "10 Facile · 15 Moyen · 20 Difficile"],
     ["La gagner", "autant en plus"],
@@ -721,6 +728,7 @@ const de: LeagueWords = {
   notJoined: "Spiel ein beliebiges Spiel, um diese Woche einer {league}-Gruppe beizutreten.",
   playNow: "Jetzt spielen",
   howEarn: "So bekommst du Punkte",
+  howItWorks: "So funktioniert's",
   earn: [
     ["Eine Runde beenden", "10 Leicht · 15 Mittel · 20 Schwer"],
     ["Sie gewinnen", "noch einmal so viel"],
@@ -837,6 +845,7 @@ const pl: LeagueWords = {
   notJoined: "Zagraj w dowolną grę, by w tym tygodniu dołączyć do grupy {league}.",
   playNow: "Graj teraz",
   howEarn: "Jak zdobywać punkty",
+  howItWorks: "Jak to działa",
   earn: [
     ["Ukończ rundę", "10 Łatwy · 15 Średni · 20 Trudny"],
     ["Wygraj ją", "drugie tyle"],
@@ -953,6 +962,7 @@ const it: LeagueWords = {
   notJoined: "Gioca a qualsiasi gioco per entrare in un gruppo {league} questa settimana.",
   playNow: "Gioca ora",
   howEarn: "Come si fanno punti",
+  howItWorks: "Come funziona",
   earn: [
     ["Finisci una partita", "10 Facile · 15 Medio · 20 Difficile"],
     ["Vincila", "altrettanti"],
@@ -1069,6 +1079,7 @@ const nl: LeagueWords = {
   notJoined: "Speel een willekeurig spel om deze week in een {league}-groep te komen.",
   playNow: "Nu spelen",
   howEarn: "Zo verdien je punten",
+  howItWorks: "Zo werkt het",
   earn: [
     ["Een ronde uitspelen", "10 Makkelijk · 15 Gemiddeld · 20 Moeilijk"],
     ["Hem winnen", "nog eens zoveel"],
@@ -1185,6 +1196,7 @@ const sv: LeagueWords = {
   notJoined: "Spela vilket spel som helst för att komma med i en {league}grupp den här veckan.",
   playNow: "Spela nu",
   howEarn: "Så får du poäng",
+  howItWorks: "Så funkar det",
   earn: [
     ["Spela klart en runda", "10 Lätt · 15 Medel · 20 Svår"],
     ["Vinn den", "lika mycket till"],
@@ -1301,6 +1313,7 @@ const ja: LeagueWords = {
   notJoined: "どれかゲームを遊ぶと、今週の{league}グループに入ります。",
   playNow: "今すぐ遊ぶ",
   howEarn: "ポイントのもらい方",
+  howItWorks: "しくみ",
   earn: [
     ["1回遊びきる", "かんたん10 · ふつう15 · むずかしい20"],
     ["勝つ", "同じだけ追加"],
@@ -1417,6 +1430,7 @@ const ko: LeagueWords = {
   notJoined: "아무 게임이나 하면 이번 주 {league} 그룹에 들어가요.",
   playNow: "지금 플레이",
   howEarn: "포인트 얻는 법",
+  howItWorks: "이용 방법",
   earn: [
     ["한 판 끝내기", "쉬움 10 · 보통 15 · 어려움 20"],
     ["이기기", "같은 만큼 더"],

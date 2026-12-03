@@ -336,7 +336,9 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   const allDone = !!profile && !ctaDaily;
 
   // Reward Road (the approved board): the last rewards you got, then the next ones; the next one charges
-  const roadCards = [...earned.slice(-3), ...levelTrack(lv.level, 8 - Math.min(3, earned.length))].slice(0, 8);
+  // near the end of the road there are few rewards left: more of the earned ones fill the row, so it's always 8 cards
+  const ahead = levelTrack(lv.level, 7);
+  const roadCards = [...earned.slice(-Math.max(Math.min(3, earned.length), 8 - ahead.length)), ...ahead].slice(0, 8);
 
   // today's quests and the weekly chest
   const dq = profile && day ? questDay(profile, day) : null;

@@ -1518,3 +1518,62 @@
     font-size: 13.5px;
   }
 }
+
+/* the ? beside the title opens the points and leagues rules in a sheet */
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.help {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #2c3850;
+  background: #0b1120;
+  color: #c8d2e0;
+  font: 800 17px/1 "Bricolage Grotesque", Figtree, sans-serif;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.help:hover {
+  border-color: #83ee80;
+  color: #83ee80;
+}
+.help:focus-visible {
+  outline: 2px solid #83ee80;
+  outline-offset: 2px;
+}
+.rulesSheet {
+  /* the sheet sits outside the page, so it brings the page's colours */
+  --bg: #03050a;
+  --ink: #eef3fa;
+  --muted: #9aa7bb;
+  --dim: #6f7d93;
+  --line: #1c2638;
+  --well: #070a14;
+  --row: #0b1120;
+  --lime: #83ee80;
+  --gold: #ffd15a;
+  --red: #ff8f9c;
+  display: grid;
+  gap: 14px;
+  color: var(--ink);
+}
+.rulesSheet .card {
+  margin: 0;
+}
+.rulesSheet .card {
+  overflow-x: auto;
+}
+.rulesSheet .rules {
+  width: 100%;
+  min-width: 520px;
+}
+@media (max-width: 640px) {
+  .rulesSheet .earnGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -43,6 +43,7 @@ import { Leaderboard } from "./Leaderboard";
 import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
 import { SignUpSheet } from "./SignUpSheet";
+import { Sheet } from "./Sheet";
 import { LeagueBadge } from "./leaderboard/LeagueBadge";
 import { LEAGUE_INK } from "./leaderboard/leagueKeys";
 import { LeaguePodium, type PodiumPlace } from "./leaderboard/LeaguePodium";
@@ -269,12 +270,18 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
 
   const fx = (r: { name: string; hat: string; me: boolean }) => (r.me && myFlair ? myFlair : r.hat);
 
+  const [help, setHelp] = useState(false);
   const header = (
     <>
       <div className={s.head}>
         <div>
           <div className={`${s.cap} ${s.kicker}`}>{wl ? fill(t.week, { n: wl.n, range: wl.range }) : "\u00a0"}</div>
-          <h1 className={`${s.title} ${s.disp}`}>{t.title}</h1>
+          <div className={s.titleRow}>
+            <h1 className={`${s.title} ${s.disp}`}>{t.title}</h1>
+            <button type="button" className={s.help} onClick={() => setHelp(true)} aria-label={t.howItWorks} title={t.howItWorks}>
+              ?
+            </button>
+          </div>
         </div>
         <div className={s.count} role="timer" aria-label={t.endsIn} style={now ? undefined : { visibility: "hidden" }}>
           <span className={s.cap}>{t.endsIn}</span>
@@ -545,6 +552,9 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
       )}
 
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
+      <Sheet open={help} onClose={() => setHelp(false)} title={t.howItWorks} closeLabel={meStrings[locale].close} look="abyss" wide>
+        <RulesBody t={t} names={names} fmt={fmt} mine={leagueNow} />
+      </Sheet>
     </div>
   );
 }
@@ -727,6 +737,14 @@ function LeagueTab({
           </>
         )}
       </div>
+    </>
+  );
+}
+
+/** How points and leagues work: opened from the ? beside the title (it used to sit under the league table). */
+function RulesBody({ t, names, fmt, mine }: { t: LeagueWords; names: string[]; fmt: (n: number) => string; mine: number }) {
+  return (
+    <div className={s.rulesSheet}>
       <div className={s.card}>
         <div className={s.cap}>{t.howEarn}</div>
         <div className={s.earnGrid}>
@@ -753,7 +771,7 @@ function LeagueTab({
           </thead>
           <tbody>
             {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-              <tr key={i} className={i === lg.league ? s.mine : undefined}>
+              <tr key={i} className={i === mine ? s.mine : undefined}>
                 <td>
                   <span>
                     <LeagueBadge league={i} size={24} />
@@ -770,7 +788,7 @@ function LeagueTab({
         </table>
         <div className={s.rulesNote}>{t.rulesNote}</div>
       </div>
-    </>
+    </div>
   );
 }
 
