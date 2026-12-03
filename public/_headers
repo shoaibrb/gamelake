@@ -6,11 +6,10 @@
 # the browser only reports what the policy would block (errorLog sends those to Admin › Health as warnings). Once a
 # release shows no reports from real pages, it can become the enforcing Content-Security-Policy.
 # Google's ad and consent hosts (20 Nov 2026): AdSense units on guide pages and the consent banner (src/lib/adSettings.ts).
-# TEMPORARY (Nov 2026): LaunchBuff's tournament viewer may frame the site too. X-Frame-Options can't name another
-# site, so it's left out while this lasts (browsers use frame-ancestors when it's there). After the LaunchBuff
-# tournament ends, put back "X-Frame-Options: SAMEORIGIN" and "frame-ancestors 'self'" only.
+# LaunchBuff's tournament framing ended 4 Dec 2026: only GameLake may frame its pages again.
 /*
-  Content-Security-Policy: frame-ancestors 'self' https://launchbuff.com https://www.launchbuff.com
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000

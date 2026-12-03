@@ -1118,6 +1118,10 @@ clean code. Every chat follows this before anything reaches `main`:
    to `main` without it saying READY. Peak build memory is ~4.9 GB; kill leftover `jest-worker` processes before building again.
 4. **Then the browser tests**, by hand with Playwright: 390×844 phone and desktop, a full game to the end card, no console errors or
    failed requests on the pages you touched; online games with two browsers (or the latency sims). Look at the screenshots.
+4a. **Release pace (4 Dec 2026).** 27 releases on 3 Dec made the site feel slow for everyone: each release renames the
+   shared script files (every visitor downloads them again) and Cloudflare's copies of every page start cold (first
+   open 250–800 ms instead of ~50). Measured that day: the code itself was no slower. Aim for a few releases a day;
+   release-check WARNs at 6+ in 24 h.
 4b. **After the push, don't sit watching the deploy** (Shoaib, 18 Nov 2026: four chats were stuck on "checking deploy" at once).
    Cloudflare Pages builds ONE deploy at a time (~4–5 min each), so pushes from several chats queue behind each other. Push, tell
    Shoaib it's pushed, and hand back. Check the build at most once (`gh api repos/{owner}/{repo}/commits/<sha>/check-runs`), and
@@ -5412,6 +5416,12 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   (`.fxGarland`), avatars in avatarArt.ts (`gla3-moth`, `gla3-zap`), backs linen/glass/goldleaf.svg. "Chest-only" tag in the
   Rewards sheet and after the prize on Me; the chest overlay counts "n/12". Names in 12 languages (rewardsStrings).
 
+## Service worker re-checks (4 Dec 2026)
+Saved pictures, fonts and 3D files (fixed names) are shown from the worker's cache and re-checked at most every
+12 h (`RECHECK_MS` in public/sw.js; copies are saved with `x-gl-at`, Cloudflare's Date header is the edge's fetch time).
+Before, every visit re-fetched every one in the background (~80 covers per home visit). A changed cover can take
+up to 12 h to show for returning visitors.
+
 ## Security audit fixes (4 Dec 2026)
 From an audit of the code, git history, D1 and the Cloudflare account (nothing malicious found; no secrets ever committed).
 - Owner names are reserved: owner rights come from the username alone (`ADMIN_USERNAMES`), so `isOwnerName` (server/staff.ts)
@@ -5425,4 +5435,4 @@ From an audit of the code, git history, D1 and the Cloudflare account (nothing m
   name and rename it in the local D1 (`UPDATE users SET username = 'qaowner' …`), then sign in.
 - Player emails (list, search, account page) only for the `accounts` permission; moderators see sign-in kinds, not addresses.
 - Staff add / change / remove are written to `admin_log` (`staff:add|change|remove`).
-- Still open: X-Frame-Options / frame-ancestors are loosened for LaunchBuff (public/_headers): put them back when that ends.
+- Framing locked again (X-Frame-Options SAMEORIGIN + frame-ancestors 'self'; LaunchBuff's allowance ended). /embed/* detaches both.

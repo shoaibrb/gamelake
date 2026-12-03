@@ -70,6 +70,20 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   if (trailers) add("FAIL", "Commit trailers", trailers.join(" | "));
 }
 
+// ---- release pace (4 Dec 2026) ---------------------------------------------------------------
+// Every release renames the site's shared files, so every visitor downloads them again and Cloudflare's copies start
+// cold: 27 releases in a day (3 Dec 2026) made the site feel slow for everyone. Batch work into fewer releases.
+{
+  let n = 0;
+  try {
+    n = sh(`git log origin/main --since="24 hours ago" --format=%s`).split("\n").filter((l) => l && !l.includes("[skip ci]")).length;
+  } catch {
+    /* no origin/main here */
+  }
+  if (n >= 6) add("WARN", "Release pace", `${n} releases reached main in the last 24 h: each one makes every visitor download the site's files again. Batch this with other work unless it can't wait.`);
+  else add("PASS", "Release pace", `${n} in the last 24 h`);
+}
+
 // ---- types ----------------------------------------------------------------------------------------
 {
   const r = run("npx tsc --noEmit -p .");

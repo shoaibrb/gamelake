@@ -2,7 +2,7 @@
    playable offline.
    - Pages (navigations): network first, falling back to the last copy.
    - Pictures, fonts and 3D files with fixed names (logo, covers, Hops, game art): the saved copy at once, refreshed
-     in the background.
+     in the background when it is over 12 hours old.
    - Built files under /_next/static and the game text under /gl/: cache first. They are content-hashed and
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
@@ -15,6 +15,8 @@
 const PAGES = "gl-pages-v3";
 const ASSETS = "gl-assets";
 const OFFLINE = "gl-offline";
+/** How long a saved picture, font or 3D file is shown before it is checked for a new version again. */
+const RECHECK_MS = 12 * 3600 * 1000;
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 /** Look in every cache; saved copies are plain fetches, so ignore Vary. */
 const fromCache = (req, opts) => caches.match(req, { ignoreVary: true, ...opts });
@@ -57,20 +59,30 @@ self.addEventListener("fetch", (e) => {
       e.respondWith(fetch(req, { cache: "no-cache" }).catch(() => fromCache(req).then((hit) => hit || Response.error())));
       return;
     }
-    const fresh = fetch(req, { cache: "no-cache" }).then((res) => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(ASSETS).then((c) => c.put(req, copy));
-      }
-      return res;
-    });
+    const refresh = () =>
+      fetch(req, { cache: "no-cache" }).then((res) => {
+        if (res.ok) {
+          // saved with the time it was checked (the server's Date header is when Cloudflare's edge fetched it)
+          const head = new Headers(res.headers);
+          head.set("x-gl-at", String(Date.now()));
+          head.delete("content-encoding"); // the body below is already decoded
+          head.delete("content-length");
+          const copy = res.clone();
+          caches.open(ASSETS).then((c) => copy.blob().then((b) => c.put(req, new Response(b, { status: copy.status, statusText: copy.statusText, headers: head }))));
+        }
+        return res;
+      });
     e.respondWith(
       fromCache(req).then((hit) => {
         if (hit) {
-          e.waitUntil(fresh.catch(() => {}));
+          // re-check a saved picture at most every RECHECK_MS (4 Dec 2026: the home page fired ~80 cover checks on
+          // every visit, which on a phone competed with the game just tapped).
+          // Copies saved before this have no x-gl-at, so they are checked once and saved with it.
+          const at = Number(hit.headers.get("x-gl-at"));
+          if (!(at > Date.now() - RECHECK_MS)) e.waitUntil(refresh().catch(() => {}));
           return hit;
         }
-        return fresh.catch(() => Response.error());
+        return refresh().catch(() => Response.error());
       }),
     );
     return;
