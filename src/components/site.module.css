@@ -311,11 +311,11 @@ span.navIcon {
   min-height: 44px;
   padding: 0 18px;
   border-radius: 12px;
-  background: #c8f53b;
+  background: #83ee80;
   color: #0f1826;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 0 #7fa200;
+  box-shadow: none;
 }
 .couplesRow {
   display: grid;
@@ -606,7 +606,7 @@ span.navIcon {
 }
 .playButton:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--splash-press);
+  box-shadow: none;
 }
 .featured {
   position: relative;
@@ -1859,4 +1859,9 @@ span.navIcon {
   .footerLang .langCols {
     grid-auto-columns: minmax(140px, auto);
   }
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.couplesCta, .playButton, .installAdd {
+  border-radius: 999px;
 }

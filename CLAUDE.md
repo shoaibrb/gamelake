@@ -5203,6 +5203,13 @@ the Door (option C) for codes; version 2 (streaks, league, feed) was turned down
 - Leaderboard podium: no crown coin (it showed LAST week's place beside this board's rank); flags sit above the avatar
   (`FramedAvatar coin={false}`).
 
+## Site-wide Limint and capsule buttons (3 Dec 2026)
+The site's brand colour is Limint #83ee80 (`--splash`, `--splash-text`; `--splash-press` #4fb84c, `--on-splash` #06140a), was
+lime #c8f53b. Site pages' main and second buttons are capsules (border-radius 999px; overrides appended at the end of each
+component's module.css) and flat (the 4 px "pop" shadows are gone). Games with their own look keep their colours; guide
+diagrams that name a "lime" dot, the admin, reward art, avatar colours, kind colours, emails and embeds' own tokens were left.
+Friends page: Rematch only after losing a one-on-one game, every other row says Play again; the waiting dots blink.
+
 ## Me redesign, release 1a: rewards art (3 Dec 2026)
 Shoaib approved the canvas "GameLake: Me page in Limint" (https://claude.ai/artifact/JbSVwRgBEjxyMjTKw6HbEe; decisions in the project doc
 claude/gamelake-me-redesign.md). Shipping in releases, look first: 1a rewards art (this), 1b the Me page itself in Abyss + Limint (#83ee80,

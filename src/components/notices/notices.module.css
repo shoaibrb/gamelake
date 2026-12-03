@@ -11,7 +11,7 @@
   color: var(--kind);
   background: color-mix(in srgb, var(--kind) 16%, transparent);
 }
-.icon[data-kind="news"], .body[data-kind="news"] { --kind: #c8f53b; }
+.icon[data-kind="news"], .body[data-kind="news"] { --kind: #83ee80; }
 .icon[data-kind="game"], .body[data-kind="game"] { --kind: #1fd1c1; }
 .icon[data-kind="event"], .body[data-kind="event"] { --kind: #ff8a3d; }
 .icon[data-kind="fix"], .body[data-kind="fix"] { --kind: #ff7a7a; }
@@ -257,3 +257,8 @@
 .foot:hover { color: #fff; }
 .foot:focus-visible { outline: none; box-shadow: 0 0 0 2px #83ee80; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.go {
+  border-radius: 999px;
+}

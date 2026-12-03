@@ -893,3 +893,8 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.done {
+  border-radius: 999px;
+}

@@ -370,7 +370,7 @@
 }
 .btnPlay:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--splash-press);
+  box-shadow: none;
 }
 .btnGhost {
   background: var(--surface-sunken);
@@ -930,4 +930,9 @@
 .toastWear:focus-visible {
   outline: 2px solid #eef2f8;
   outline-offset: 2px;
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.btnPlay, .btnGhost {
+  border-radius: 999px;
 }

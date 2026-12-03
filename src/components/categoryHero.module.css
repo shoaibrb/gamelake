@@ -117,11 +117,11 @@
   gap: 8px;
   min-height: 52px;
   border-radius: 16px;
-  background: #c8f53b;
+  background: #83ee80;
   color: #0d1420;
   font: 800 17px var(--font-sans);
   text-decoration: none;
-  box-shadow: 0 4px 0 #8fb21f;
+  box-shadow: none;
 }
 .cta:hover {
   filter: brightness(1.05);
@@ -208,4 +208,9 @@
   font: 700 11px var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.cta {
+  border-radius: 999px;
 }

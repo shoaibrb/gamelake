@@ -96,7 +96,7 @@
   font: 800 16px/1 var(--font-sans);
 }
 .play {
-  background: var(--splash, #c8f53b);
+  background: var(--splash, #83ee80);
   color: #0f1826;
 }
 .play:hover {
@@ -119,7 +119,7 @@
 .game:focus-visible,
 .all:focus-visible,
 .guides a:focus-visible {
-  outline: 3px solid var(--splash, #c8f53b);
+  outline: 3px solid var(--splash, #83ee80);
   outline-offset: 2px;
 }
 .stats {
@@ -308,7 +308,7 @@
 }
 .all {
   margin-left: auto;
-  color: var(--splash, #c8f53b);
+  color: var(--splash, #83ee80);
   font: 700 14px var(--font-sans);
 }
 
@@ -357,7 +357,7 @@ a.dcard:hover {
   margin-top: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--splash, #c8f53b);
+  background: var(--splash, #83ee80);
   color: #0f1826;
   font: 800 12px/14px var(--font-sans);
   font-style: normal;
@@ -514,7 +514,7 @@ a.card:hover {
   display: inline-block;
   padding: 7px 14px;
   border-radius: 10px;
-  background: var(--splash, #c8f53b);
+  background: var(--splash, #83ee80);
   color: #0f1826;
   font: 800 13px var(--font-sans);
   text-decoration: none;
@@ -778,7 +778,7 @@ a.card:hover {
   font: 700 16px/1.35 var(--font-sans);
 }
 .faq summary:focus-visible {
-  outline: 3px solid var(--splash, #c8f53b);
+  outline: 3px solid var(--splash, #83ee80);
   outline-offset: 4px;
 }
 .faq p {
@@ -847,4 +847,9 @@ a.card:hover {
   .next {
     min-height: 0;
   }
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.play, .goBtn, .ghost {
+  border-radius: 999px;
 }

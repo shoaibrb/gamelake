@@ -23,7 +23,7 @@
   flex: 1;
 }
 .more {
-  color: #c8f53b;
+  color: #83ee80;
   text-decoration: underline;
 }
 .buttons {
@@ -45,12 +45,12 @@
   cursor: pointer;
 }
 .btn:hover {
-  border-color: #c8f53b;
+  border-color: #83ee80;
 }
 .btn:focus-visible,
 .more:focus-visible,
 .settingsLink:focus-visible {
-  outline: 2px solid #c8f53b;
+  outline: 2px solid #83ee80;
   outline-offset: 2px;
 }
 .settingsLink {
@@ -79,8 +79,8 @@
   color: #0d1420;
 }
 .accept {
-  background: #c8f53b;
-  border-color: #c8f53b;
+  background: #83ee80;
+  border-color: #83ee80;
   color: #0d1420;
 }
 .solid:hover,
@@ -105,7 +105,7 @@
 }
 .optLink:focus-visible,
 .sw:focus-visible {
-  outline: 2px solid #c8f53b;
+  outline: 2px solid #83ee80;
   outline-offset: 2px;
 }
 .panel {
@@ -165,7 +165,7 @@
   transition: left 0.15s;
 }
 .sw[aria-checked="true"] {
-  background: #c8f53b;
+  background: #83ee80;
 }
 .sw[aria-checked="true"]::after {
   left: 21px;
@@ -190,4 +190,9 @@
   .sw::after {
     transition: none;
   }
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.btn, .accept, .solid {
+  border-radius: 999px;
 }

@@ -860,3 +860,8 @@ div.fpage {
   color: #a0b0c3;
   font-size: 12.5px;
 }
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.go {
+  border-radius: 999px;
+}

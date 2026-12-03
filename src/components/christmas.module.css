@@ -202,9 +202,9 @@
   transition: transform 0.15s ease;
 }
 .cta {
-  background: #c8f53b;
+  background: #83ee80;
   color: #0f1826;
-  box-shadow: 0 6px 0 #7fa200;
+  box-shadow: none;
 }
 .ghost {
   border: 2px solid rgba(255, 255, 255, 0.4);
@@ -437,7 +437,7 @@
 .door.past {
   background: linear-gradient(#1f6b4a, #155238);
   box-shadow: 0 4px 0 #0c3a27;
-  color: #c8f53b;
+  color: #83ee80;
 }
 .door.past::after {
   content: "✓";
@@ -853,4 +853,9 @@
 .sponsor {
   align-self: flex-start;
   margin: 4px 0 12px;
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.cta, .ghost {
+  border-radius: 999px;
 }

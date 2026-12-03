@@ -101,7 +101,7 @@
   font: 800 16px/1 var(--font-sans);
 }
 .play {
-  background: var(--splash, #c8f53b);
+  background: var(--splash, #83ee80);
   color: #0f1826;
 }
 .play:hover {
@@ -120,7 +120,7 @@
 .chip:focus-visible,
 .tile:focus-visible,
 .card:focus-visible {
-  outline: 3px solid var(--splash, #c8f53b);
+  outline: 3px solid var(--splash, #83ee80);
   outline-offset: 2px;
 }
 
@@ -383,7 +383,7 @@ a.card:hover {
   color: #d6deea;
 }
 .table tbody th a {
-  color: var(--splash, #c8f53b);
+  color: var(--splash, #83ee80);
   font-weight: 700;
 }
 @media (max-width: 640px) {
@@ -486,4 +486,9 @@ a.card:hover {
   margin: 10px 0 0;
   color: #d6deea;
   font: 400 15px/1.65 var(--font-sans);
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.play, .ghost {
+  border-radius: 999px;
 }

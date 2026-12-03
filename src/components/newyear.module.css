@@ -171,15 +171,15 @@
   gap: 8px;
   min-height: 52px;
   border-radius: 14px;
-  background: var(--splash, #c8f53b);
+  background: var(--splash, #83ee80);
   color: #0a1f2b;
   font: 700 16px var(--font-sans);
   text-decoration: none;
-  box-shadow: 0 4px 0 #7fa200;
+  box-shadow: none;
 }
 .cta:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #7fa200;
+  box-shadow: none;
 }
 .sec {
   padding: 40px 0 8px;
@@ -304,4 +304,9 @@
 .sponsor {
   align-self: flex-start;
   margin: 4px 0 12px;
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.cta {
+  border-radius: 999px;
 }

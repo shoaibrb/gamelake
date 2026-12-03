@@ -232,12 +232,12 @@
   margin-top: 10px;
   padding: 9px 14px;
   border-radius: 12px;
-  background: var(--accent, #c8f53b);
+  background: var(--accent, #83ee80);
   color: #0d1420;
   font-size: 14px;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 4px 0 #6f9a12;
+  box-shadow: none;
 }
 .next {
   display: grid;

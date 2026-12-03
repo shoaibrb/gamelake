@@ -20,7 +20,7 @@
 }
 .btnPrimary:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--splash-press);
+  box-shadow: none;
 }
 .btnGhost {
   background: transparent;
@@ -199,4 +199,9 @@
   .btn {
     width: 100%;
   }
+}
+
+/* capsule buttons (site-wide Limint, 3 Dec 2026) */
+.btnPrimary, .btnGhost {
+  border-radius: 999px;
 }

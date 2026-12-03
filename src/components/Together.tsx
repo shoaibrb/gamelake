@@ -793,6 +793,8 @@ export function Together({ locale }: { locale: Locale }) {
                 ? tg.tied(r.you, r.them)
                 : "";
           const one = r.others.length === 1;
+          // Rematch only after losing a one-on-one game; every other table (co-op, couples, groups, wins) is Play again
+          const rematch = one && r.you < r.them;
           const stranger =
             one &&
             first.id &&
@@ -865,7 +867,7 @@ export function Together({ locale }: { locale: Locale }) {
                 }}
               >
                 {replay}
-                {one ? tg.rematch : tg.inviteAgain}
+                {rematch ? tg.rematch : fp.playAgain}
               </a>
               {away?.code === r.code && (
                 <small className={f.awayNote} role="status">

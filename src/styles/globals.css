@@ -1,6 +1,6 @@
 /* GameLake brand tokens — see the GameLake design system. Lake (dark) is the default theme. */
 :root {
-  /* navy night palette (Shoaib, 15 Nov 2026, from the rewards mockup): deep navy grounds, lime kept for the one main action */
+  /* navy night palette (Shoaib, 15 Nov 2026, from the rewards mockup): deep navy grounds, Limint #83ee80 for the one main action (3 Dec 2026, was lime #c8f53b) */
   --surface: #0d1420;
   --surface-raised: #152031;
   --surface-sunken: #0a0f19;
@@ -9,10 +9,10 @@
   --ink-muted: #8fa1b8;
   /* secondary text on the deep #294164 panels: #8fa1b8 is only 3.91:1 there (contrast audit, 26 Nov 2026) */
   --ink-muted-on-deep: #a0b0c3;
-  --splash: #c8f53b;
-  --on-splash: #0f1826;
-  --splash-text: #c8f53b;
-  --splash-press: #7fa200;
+  --splash: #83ee80;
+  --on-splash: #06140a;
+  --splash-text: #83ee80;
+  --splash-press: #4fb84c;
   --ripple: #1fd1c1;
   --on-ripple: #0f1826;
   --buoy: #ff6b2c;
