@@ -552,7 +552,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
       )}
 
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
-      <Sheet open={help} onClose={() => setHelp(false)} title={t.howItWorks} closeLabel={meStrings[locale].close} look="abyss" wide>
+      <Sheet open={help} onClose={() => setHelp(false)} title={t.howItWorks} closeLabel={meStrings[locale].close} look="abyss" size="medium">
         <RulesBody t={t} names={names} fmt={fmt} mine={leagueNow} />
       </Sheet>
     </div>

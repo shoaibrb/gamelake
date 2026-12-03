@@ -18,6 +18,7 @@ export function Sheet({
   look,
   wide,
   small,
+  size,
 }: {
   open: boolean;
   onClose: () => void;
@@ -34,6 +35,8 @@ export function Sheet({
   look?: "abyss";
   /** A wider card on a computer (Settings: menu beside the section). */
   wide?: boolean;
+  /** medium: a roomier card for tables (the leaderboard's rules); locker: Rewards, a big three-part window on a computer. */
+  size?: "medium" | "locker";
   /** A narrow card on a computer (Add friend). */
   small?: boolean;
 }) {
@@ -63,7 +66,7 @@ export function Sheet({
   if (!mounted || !open) return null;
   return createPortal(
     <div className={`${m.scrim} ${look ? m.scrimAbyss : ""}`} onClick={onClose}>
-      <div ref={box} className={`${m.sheet} ${look ? m.sheetAbyss : ""} ${wide ? m.sheetWide : ""} ${small ? m.sheetSmall : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} className={`${m.sheet} ${look ? m.sheetAbyss : ""} ${wide ? m.sheetWide : ""} ${small ? m.sheetSmall : ""} ${size === "medium" ? m.sheetMedium : size === "locker" ? m.sheetLocker : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <div className={m.handle} aria-hidden="true">
           <span />
         </div>

@@ -1207,3 +1207,15 @@ button.you {
 .setBare > :first-child > h3:first-child, .setBare > section > h3:first-child { display: none; }
 .setPane .group { margin: 0; }
 .setPane .profileRow { margin: 0; }
+
+/* roomier sheets: the leaderboard's rules, and Rewards ("Your locker", approved 3 Dec 2026) */
+@media (min-width: 720px) {
+  .sheetMedium { max-width: 820px; }
+}
+@media (min-width: 1000px) {
+  .sheetLocker { max-width: 1200px; height: min(800px, calc(100dvh - 40px)); }
+  .sheetLocker .sheetBody { padding: 0 22px; overflow: hidden; display: flex; flex-direction: column; }
+}
+@media (max-width: 999px) {
+  .sheetLocker { height: calc(100dvh - 34px); max-height: none; }
+}

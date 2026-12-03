@@ -39,7 +39,7 @@ import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { PageTracker } from "./PageTracker";
 import { SettingsSheet, type Section } from "./SettingsSheet";
-import { RewardsSheet } from "./Rewards";
+import { RewardsSheet, lockerKindOf, type LockerKind } from "./Rewards";
 import { SignUpSheet } from "./SignUpSheet";
 import { SupporterBadge } from "./SupporterBadge";
 import m from "./meNew.module.css";
@@ -154,6 +154,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
     return () => window.removeEventListener(OPEN_SETTINGS, on);
   }, []);
   const [rewards, setRewardsOpen] = useState(false);
+  const [rewardsKind, setRewardsKind] = useState<LockerKind | undefined>(undefined);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [hist, setHist] = useState<History | null>(null);
   const [board, setBoard] = useState<Ranks | null>(null);
@@ -681,7 +682,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                     data-state={state}
                     data-tier={r.tier}
                     style={{ "--pp": `${pct}%` } as CSSProperties}
-                    onClick={() => setRewards(true)}
+                    onClick={() => (setRewardsKind(lockerKindOf(r.kind)), setRewards(true))}
                     aria-label={`${rewardName(rw, r.kind, r.id, badgeNames)}, ${rw.level(at)}`}
                   >
                     <span className={s.rcin}>
@@ -1058,7 +1059,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
         onLook={() => (setSettings(false), setRewards(true))}
         section={setPart}
       />
-      <RewardsSheet locale={locale} open={rewards} onClose={() => setRewards(false)} profile={profile} name={name} onProfile={setProfile} />
+      <RewardsSheet locale={locale} open={rewards} initial={rewardsKind} onClose={() => (setRewards(false), setRewardsKind(undefined))} profile={profile} name={name} onProfile={setProfile} />
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
     </div>
   );

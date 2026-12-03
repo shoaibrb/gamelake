@@ -1563,10 +1563,18 @@
   color: var(--ink);
 }
 .rulesSheet .card {
+  /* the sheet is the card: its sections are plain blocks, not boxes inside a box */
   margin: 0;
-}
-.rulesSheet .card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   overflow-x: auto;
+}
+.rulesSheet .card + .card {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 .rulesSheet .rules {
   width: 100%;
