@@ -145,7 +145,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     bots: [null, null] as [Bot | null, Bot | null],
     flash: null as { seat: 0 | 1; t: number } | null,
     live: null as AhLiveClient | null,
-    liveRound: 0,
+    /** The table and round the live match belongs to ("CODE|round"): a new table starts at round 1 again. */
+    liveRound: "",
     liveSc: "0|0",
     acc: 0,
     last: 0,
@@ -301,6 +302,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     if (!embedded && table.available !== false) {
       if (table.view || table.phase !== "idle") table.leave();
       g.current.kind = "online";
+      g.current.live = null;
+      g.current.liveRound = "";
       setKind("online");
       // the rink waits, still, while it looks (the demo stops)
       reset(newGame("medium", 0, { to: g.current.to }));
@@ -335,6 +338,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     setEnd(null);
     setExtra(null);
     g.current.kind = "play";
+    g.current.live = null;
+    g.current.liveRound = "";
     setKind("play");
     startDemo();
     setAsk((n) => n + 1);
@@ -362,13 +367,15 @@ export function AirHockey({ locale }: { locale: Locale }) {
 
   // a round starts at the table: a fresh live match, seen from my seat (always at the bottom)
   useEffect(() => {
-    if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
+    if (!online || !view || view.status !== "playing") return;
+    const key = `${view.code}|${view.round}`;
+    if (key === g.current.liveRound) return;
     const gg = g.current;
-    gg.liveRound = view.round;
+    gg.liveRound = key;
     const seat = view.you === 1 ? 1 : 0;
     gg.live = null;
     void loadLive().then((m) => {
-      if (g.current.liveRound === view.round) g.current.live = new m.AhLiveClient(seat);
+      if (g.current.liveRound === key) g.current.live = new m.AhLiveClient(seat);
     });
     const n = goalsToWin(Number(view.options?.to ?? gg.to));
     gg.to = n;
@@ -385,7 +392,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     setExtra(null);
     unlock();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.round, view?.status]);
+  }, [online, view?.code, view?.round, view?.status]);
   useEffect(() => {
     if (online && view?.status === "over") {
       const lc = g.current.live;
@@ -643,7 +650,10 @@ export function AirHockey({ locale }: { locale: Locale }) {
         step(st);
         let goal = false;
         for (const ev of st.ev) {
-          if (ev.k === "hit" && ev.seat === 0) lc.report(now, st.puck, true);
+          if (ev.k === "hit" && ev.seat === 0) {
+            lc.mallet(now, st.m[0].x, st.m[0].y, true);
+            lc.report(now, st.puck, true);
+          }
           if (ev.k === "goal") goal = true;
         }
         st.ev = st.ev.filter((e) => e.k !== "goal" && e.k !== "over" && e.k !== "serve");
@@ -836,7 +846,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     if (!w.__GL_TEST__) return;
     w.__ah = () => {
       const gg = g.current;
-      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to, own: gg.live?.own, ph: gg.live?.snap?.ph, lag: gg.live?.lag };
+      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to, own: gg.live?.own, ph: gg.live?.snap?.ph, lag: gg.live?.lag, resyncs: gg.live?.resyncs };
     };
     w.__ahSet = (f) => f(g.current.st);
   }, []);

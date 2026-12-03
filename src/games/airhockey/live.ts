@@ -22,9 +22,9 @@ import { GOAL_W, H, MALLET_R, PUCK_CAP, PUCK_R, W, WIN_SCORE, goalsToWin, predic
 export const LIVE_HZ = 30;
 /** The online puck's top speed. */
 export const LIVE_CAP = PUCK_CAP.medium;
-export const SERVE_MS = 1600;
-export const FIRST_SERVE_MS = 2600;
-export const GOAL_MS = 1500;
+export const SERVE_MS = 1100;
+export const FIRST_SERVE_MS = 1600;
+export const GOAL_MS = 1100;
 /** After the table's own glide goes into a goal, it waits this long for the defender's last-moment save
  * (the defender sees the puck a little in the past, see `lag` below). */
 export const GRACE_MS = 900;
@@ -107,8 +107,9 @@ export function liveInit(now: number, round: number, to: unknown = WIN_SCORE): L
 function malletNear(m: LiveMatch, seat: 0 | 1, x: number, y: number, t: number): number {
   let best = Infinity;
   for (const p of m.hist[seat]) if (Math.abs(p.t - t) < 260) best = Math.min(best, Math.hypot(p.x - x, p.y - y));
-  if (best === Infinity) best = Math.hypot(m.mal[seat].x - x, m.mal[seat].y - y);
-  return best;
+  // the mallet sent with the hit counts too: a report's time is the puck's clock (behind by the page's lag),
+  // so the newest mallet could fall outside the window and a real hit was refused (4 Dec 2026)
+  return Math.min(best, Math.hypot(m.mal[seat].x - x, m.mal[seat].y - y));
 }
 
 /** Where the puck glides to from a report, `ms` later (rails, spin, drag; no mallets). Also reports a goal on the way. */
@@ -220,8 +221,10 @@ export function liveTick(m: LiveMatch, now: number): boolean {
     score(m, g.goal, now);
     return true;
   }
-  // a puck that has stopped dead on the centre line (no one can reach it) is served again
-  if (now - m.pk.t > 6000 && Math.hypot(g.vx, g.vy) < 10 && Math.abs(g.y - H / 2) < PUCK_R + 8) {
+  // a puck that has stopped dead with nobody reporting it for 6 s (on the centre line, or tucked against an
+  // end line where no mallet reaches) is served again, from the half it lies on
+  if (now - m.pk.t > 6000 && Math.hypot(g.vx, g.vy) < 10) {
+    if (Math.abs(g.y - H / 2) > PUCK_R + 8) m.sv = g.y > H / 2 ? 0 : 1;
     const sp = servePoint(m.sv);
     m.pk = { x: sp.x, y: sp.y, vx: 0, vy: 0, spin: 0, t: now, seq: m.pk.seq + 1, by: -1 };
     return true;
@@ -281,6 +284,14 @@ export class AhLiveClient {
   private corr = { x: 0, y: 0 };
   private lastShown: { x: number; y: number } | null = null;
   private lastFollow = 0;
+  /**
+   * My first report the table hasn't taken yet: when (page time) and the table's puck seq then. If the
+   * table never takes it (a hit it judged too far from my mallet, a glide that didn't match), its own
+   * puck is the truth: without this both sides waited for each other for good (4 Dec 2026).
+   */
+  private pending: { at: number; seq: number } | null = null;
+  /** How often that happened (tests read it). */
+  resyncs = 0;
 
   constructor(seat: 0 | 1) {
     this.seat = seat;
@@ -334,9 +345,27 @@ export class AhLiveClient {
     const prev = this.snap;
     this.snap = d;
     const pk = d.pk;
+    if (this.pending) {
+      if (pk.seq > this.pending.seq) this.pending = null;
+      else if (local - this.pending.at > Math.max(700, this.rtt * 2 + 350)) {
+        // the table didn't take what I sent: go back to its puck (on my half it's mine again)
+        this.pending = null;
+        this.resyncs++;
+        const p = turn(this.seat, pk);
+        this.base = { ...pk, ...p, ...turnV(this.seat, pk) };
+        this.lastShown = null;
+        this.corr = { x: 0, y: 0 };
+        this.touched = false;
+        this.own = d.ph === "play" && p.y > H / 2;
+        if (this.own) this.load = { ...this.base };
+        if (prev && prev.ph !== d.ph && d.ph !== "play") this.own = false;
+        return;
+      }
+    }
     if (!this.base || pk.seq > this.base.seq) {
       const mine = pk.by === this.seat;
       if (pk.by === -1) {
+        this.pending = null;
         // the table's serve or a goal resets everything
         const p = turn(this.seat, pk);
         this.base = { ...pk, ...p, ...turnV(this.seat, pk) };
@@ -410,6 +439,20 @@ export class AhLiveClient {
         y = om.y + ny * R;
       }
     }
+    // nor through mine: just after my hit at the line the puck's report runs a frame behind, and it was
+    // drawn back inside my mallet (it looked as if the mallet went through it)
+    if (me && !takeover) {
+      const dx = x - me.x;
+      const dy = y - me.y;
+      const d = Math.hypot(dx, dy);
+      const R = MALLET_R + PUCK_R;
+      if (d < R) {
+        const nx = d > 1e-3 ? dx / d : 0;
+        const ny = d > 1e-3 ? dy / d : -1;
+        x = me.x + nx * R;
+        y = me.y + ny * R;
+      }
+    }
     this.lastShown = { x, y };
     // taking over: hand the real position to the physics (the slide is only for drawing)
     if (takeover) {
@@ -420,9 +463,9 @@ export class AhLiveClient {
     return { x, y, vx: g.vx, vy: g.vy, spin: g.spin, takeover };
   }
 
-  /** My mallet, sent ~20 times a second. */
-  mallet(local: number, x: number, y: number) {
-    if (local - this.lastMal < 50) return;
+  /** My mallet, sent ~20 times a second (and always right before a hit, so the table sees it at the puck). */
+  mallet(local: number, x: number, y: number, now = false) {
+    if (!now && local - this.lastMal < 50) return;
     this.lastMal = local;
     const p = turn(this.seat, { x, y });
     this.out.push({ k: "m", x: p.x, y: p.y, t: this.serverNow(local) });
@@ -434,6 +477,7 @@ export class AhLiveClient {
     this.lastRep = local;
     const t = this.puckNow(local);
     if (hit) this.touched = true;
+    this.pending ??= { at: local, seq: this.snap?.pk.seq ?? 0 };
     const q = turn(this.seat, p);
     const v = turnV(this.seat, p);
     this.out.push({ k: "pk", x: q.x, y: q.y, vx: v.vx, vy: v.vy, spin: p.spin, t, hit: hit ? 1 : 0 });

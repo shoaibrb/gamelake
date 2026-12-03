@@ -258,9 +258,13 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           }
           // the sheet waits for a moment between rounds: shown over a new round it covered the game (29 Nov 2026,
           // Scribble Scuffle: a quick rematch opened it over the drawing time and every stroke went to its backdrop)
+          // (and only while that same table still shows its end: after New opponent or Play again the next table's
+          // match started under it, 4 Dec 2026 Air Hockey; it waits for the end of that one instead)
           if (signupDue.current && m.view.status === "over" && was?.status === "playing") {
+            const endedAt = m.view.code;
             setTimeout(() => {
-              if (!signupDue.current || viewRef.current?.status === "playing") return;
+              const now = viewRef.current;
+              if (!signupDue.current || !now || now.code !== endedAt || now.status !== "over") return;
               signupDue.current = false;
               window.dispatchEvent(new Event("gl-online-signup"));
             }, 2500);

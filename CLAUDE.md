@@ -3912,6 +3912,19 @@ airhockey.module.css); change them only from a new approved board.
   edge until their hit arrives), my browser takes the puck a moment early when it is about to meet my mallet at the line
   (`follow(now, me)`, handover only once it moves away), and a puck waiting for the serve is solid (`keepOff`, online and
   offline). Check with /home/claude/t/ah/phase.py (frames with the puck inside a mallet: ~300 before, under 20 after).
+- Back-to-back matches (4 Dec 2026, Shoaib's phone video: a second match after Menu / New opponent / a rink switch
+  froze; the puck "stuck" in the goal; slow to start): a new table starts at round 1 again, so anything keyed by the round
+  alone skipped the second table. Air Hockey's live match is keyed `CODE|round` (`liveRound`), and so is
+  useOnlineRound's recording (`recorded`: the second quick match of EVERY game got no end card, XP or board). Other games
+  still keep `raceRound`/`liveRound` by round only (most reset them on leaving online; WordTiles, Typing, Reaction and
+  LakeParty don't: check them). A report the table refuses no longer deadlocks both sides: the page goes back to the
+  table's puck after ~0.7 s (`pending`, `resyncs`). A hit sends the mallet first, and `malletNear` always counts the
+  newest mallet (hits were refused when the page's lag pushed the newest mallet outside the 260 ms window). A puck
+  dead anywhere for 6 s with nobody reporting is served again. Fillers say "goal" the moment the puck is in their goal
+  (the table's 900 ms grace left it sitting there), serves are quicker (`FIRST_SERVE_MS` 1600, `SERVE_MS` 1100,
+  `GOAL_MS` 1100), the drawn puck never shows inside my own mallet either, and the guest sign-up sheet only opens while
+  THAT table still shows its end (it opened over the next match). Tests: /home/claude/t/ah/endb2b_ws.py (3 matches,
+  New opponent / Rematch), rink.py [off] (Menu, rink switch, Play x4).
 
 ## io games: chat inside the frame (3 Dec 2026)
 Shoaib approved the canvas https://claude.ai/artifact/JoiLD5RfZt6ecqxw8gWcRR (after Chess's and Reversi's chat). The five io games

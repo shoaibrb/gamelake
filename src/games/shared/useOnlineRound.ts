@@ -58,7 +58,8 @@ const othersHere = (v: TableView) => v.seats.every((p, i) => i === v.you || (!!p
 export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, sounds, narrate = true, together = false, scoreOf = (n) => n }: Opts) {
   const o = onlineWords(locale, game);
   const v = active ? table.view : null;
-  const recorded = useRef(0);
+  /** "CODE|round" of the last round recorded: a new table starts at round 1 again (New opponent, Play again). */
+  const recorded = useRef("");
   const ended = useRef<{ round: number; card: EndData } | null>(null);
   const nameOf = (i: number | null | undefined) => {
     if (i === null || i === undefined || !v) return "";
@@ -83,8 +84,8 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
 
   // a round finished: record it once and show the end card
   useEffect(() => {
-    if (!v || v.status !== "over" || v.round === 0 || recorded.current === v.round) return;
-    recorded.current = v.round;
+    if (!v || v.status !== "over" || v.round === 0 || recorded.current === `${v.code}|${v.round}`) return;
+    recorded.current = `${v.code}|${v.round}`;
     const w = v.winner;
     const result: "won" | "lost" | "draw" = together || w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you, v.options) ? "won" : "lost";
     const r = finishVs(game, "online", result, profile);
@@ -135,7 +136,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     ended.current = { round: v.round, card };
     setTimeout(() => showEnd(card, v.reason === "left" && v.size === 2 && !othersHere(v)), v.reason === "win" ? 1500 : 900);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, v?.status, v?.round]);
+  }, [active, v?.code, v?.status, v?.round]);
 
   // someone who left came back with the table's link (or a dropped player reconnected): the card offers Rematch again
   const here = v ? v.seats.map((p) => (p && p.here && !p.bot ? 1 : 0)).join("") : "";
@@ -204,7 +205,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
 
   // leaving online mode resets what's been recorded, so a later table starts fresh
   useEffect(() => {
-    if (!active) recorded.current = 0;
+    if (!active) recorded.current = "";
   }, [active]);
 
   return {

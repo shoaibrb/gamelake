@@ -136,6 +136,12 @@ export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: 
     b.py = p.y;
     b.t = now;
     ahInput(m, seat, { k: "m", x: b.x, y: b.y, t: now }, now);
+    // over his own line inside the mouth: he says so at once, as a person's page does (the table's own wait
+    // for a last-moment save left the puck sitting in his goal for a second, 4 Dec 2026)
+    if (playing && m.ph === "play") {
+      const g = glide(m.pk, now - m.pk.t);
+      if (g.goal === (seat === 1 ? 0 : 1)) ahInput(m, seat, { k: "goal" }, now);
+    }
   }
 }
 
