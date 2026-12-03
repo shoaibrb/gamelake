@@ -633,6 +633,10 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   `--side-fix` (added inside every formula), so the frame ends exactly where the column ends. A new game sized from that formula
   adds `+ var(--side-fix, 0px)`. Floating bars (`floatBar`) sit under the notch in full screen (`top: env(safe-area-inset-top)`).
   Chinese Checkers' top and bottom seat cards are mirror images placed from the point's geometry (`--tip-x`/`--tip-y`), one width on phones.
+- A failed join on a friend-code start screen (4 Dec 2026): a link or typed code that can't seat the page (own table on a second
+  device with the same account = `self`, started, full, closed) used to drop the person back on their start screen silently, so
+  it looked like the code did nothing. `useFriendCode`'s first `make` now fires a `cant` note (`gl-table-note`, `problem`) and
+  TableNoticeCards shows the reason as a pill. Testing a code alone: use a second account or a private window.
 - Friend code on the start screen (30 Nov 2026, Shoaib: "like couple games"): `useFriendCode` (`src/games/shared/friendCode.ts`, words
   `FRIEND_WORDS` 12 locales) makes a private table as the start screen shows (not for crawlers, not when the page came from a
   `?table=`/`?play=` link), sends option changes to it, remakes it when the seat count changes, after 50 min or when it closes, and

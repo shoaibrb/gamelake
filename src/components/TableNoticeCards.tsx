@@ -24,7 +24,7 @@ export function TableNoticeCards({ locale, notes, onDone }: { locale: Locale; no
   const w = toastWords[locale];
   const close = togetherStrings[locale].close;
   const [copied, setCopied] = useState<number | null>(null);
-  const life = (x: Note) => (x.kind === "back" ? 5000 : 7000);
+  const life = (x: Note) => (x.kind === "back" ? 5000 : x.kind === "cant" ? 9000 : 7000);
   const invite = (x: Note) => x.kind === "left" && x.host && x.back;
   // a note with nothing to do goes away by itself; the host's "bring them back" card stays until closed
   useEffect(() => {
@@ -58,7 +58,7 @@ export function TableNoticeCards({ locale, notes, onDone }: { locale: Locale; no
       {shown.map((x) => {
         const fl = parseFlair(x.hat ?? "");
         const left = x.kind === "left";
-        const k = left ? AMB : LIM;
+        const k = left || x.kind === "cant" ? AMB : LIM;
         const game = x.game ? gameName(x.game, locale) : "";
         if (invite(x))
           return (
@@ -103,6 +103,20 @@ export function TableNoticeCards({ locale, notes, onDone }: { locale: Locale; no
                   </button>
                 </div>
               </div>
+            </div>
+          );
+        if (x.kind === "cant")
+          return (
+            <div key={x.at} className={p.pill} style={{ "--k": k } as React.CSSProperties} role="alert">
+              <span className={p.pillText}>
+                {x.problem === "self" ? t.selfJoin : x.problem === "started" ? t.tableStarted : x.problem === "full" ? t.tableFull : t.tableGone}
+              </span>
+              <button type="button" className={p.x} onClick={() => onDone(x.at)} aria-label={close}>
+                <Ico n="x" s={14} />
+              </button>
+              <span className={p.bar} style={{ "--life": `${life(x)}ms` } as React.CSSProperties}>
+                <i />
+              </span>
             </div>
           );
         return (

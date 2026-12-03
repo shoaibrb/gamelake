@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import type { TableApi } from "./useTable";
+import type { TableApi, TableNote } from "./useTable";
 import type { TableOptions } from "./tableProtocol";
 import { unlock } from "./sfx";
 
@@ -63,6 +63,13 @@ export function useFriendCode({ table, locale, on, seats = 2, options, name, onJ
   const joined = mine && view?.status === "playing";
 
   const make = () => {
+    // a link or typed code that just failed to seat this page (the game went back to this screen): say why before the
+    // problem is cleared, or the person sees their own start screen again and thinks the code did nothing
+    const why = table.problem;
+    if (why && why !== "unavailable") {
+      const note: TableNote = { kind: "cant", name: "", code: "", game: "", host: false, back: false, problem: why };
+      window.dispatchEvent(new CustomEvent("gl-table-note", { detail: note }));
+    }
     made.current = true;
     setMadeS(true);
     setAsked(true);

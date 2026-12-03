@@ -31,7 +31,9 @@ export type TablePhase = "idle" | "searching" | "waiting" | "joining" | "live";
 export type TableProblem = "full" | "started" | "gone" | "self" | "unavailable" | null;
 
 /** What `useTable` tells the page-wide notices (`TableNotices` in SiteShell) through the `gl-table-note` window event. */
-export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean; hat?: string; lv?: number; cc?: string };
+/** `cant`: a link or a typed code couldn't seat this page (`problem` says why); games whose start screen hides the online
+ * card (the friend-code start screens) would otherwise drop the person back on it without a word. */
+export type TableNote = { kind: "left" | "back" | "cant"; name: string; code: string; game: string; host: boolean; back: boolean; hat?: string; lv?: number; cc?: string; problem?: TableProblem };
 
 let devId: string | null = null;
 /** This page load's id (sent with every table connection): the same account opening its own invite elsewhere is told so. */
