@@ -33,12 +33,63 @@
   height: 100%;
 }
 /* a frame: a ring of its colour (or gradient) with a gap of the page colour */
+/* 3 Dec 2026: thin metal rings (about 5% of the picture) with a bevel, so the avatar stays the star */
 .favOn {
-  padding: calc(var(--fs) * 0.07);
+  padding: max(2px, calc(var(--fs) * 0.055));
   background: var(--ring);
 }
 .favOn .favIn {
-  box-shadow: 0 0 0 calc(var(--fs) * 0.05) var(--surface-raised);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 calc(var(--fs) * 0.03) calc(var(--fs) * 0.07) rgba(0, 0, 0, 0.55);
+}
+.bevel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.12) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5));
+}
+/* rare and epic rings that turn (Circuit, Crystal) */
+.fxSpin {
+  animation: breathe 2.2s ease-in-out infinite;
+}
+.fxSpin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--ring);
+  animation: spin 6s linear infinite;
+}
+/* legendary Galaxy: a starry band that turns and twinkles, a nebula haze drifting the other way, two planets in orbit */
+.fxCosmos {
+  background: none;
+  filter: drop-shadow(0 0 calc(var(--fs) * 0.08) rgba(155, 109, 255, 0.85));
+  padding: max(3px, calc(var(--fs) * 0.075));
+}
+.fxCosmos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--ring);
+  animation: spin 16s linear infinite, twinkleRing 2.6s ease-in-out infinite;
+}
+.fxCosmos::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--fs) * -0.07);
+  z-index: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, transparent, rgba(255, 122, 214, 0.35), transparent 30%, rgba(59, 139, 255, 0.35), transparent 60%, rgba(155, 109, 255, 0.4), transparent);
+  filter: blur(calc(var(--fs) * 0.03));
+  animation: spin 10s linear infinite reverse;
+  pointer-events: none;
+}
+@keyframes twinkleRing {
+  50% { filter: brightness(1.35) saturate(1.2); }
 }
 /* rare: the ring breathes a glow */
 .fxRare {
@@ -209,27 +260,26 @@
 }
 
 /* the avatars' own motion (src/lib/avatarArt.ts) */
-.favArt :global(.gla-blink) { animation: glaBlink 4s infinite; transform-origin: center 46%; transform-box: fill-box; }
-.favArt :global(.gla-bob) { animation: glaBob 2.4s ease-in-out infinite; }
-.favArt :global(.gla-squish) { animation: glaSquish 1.8s ease-in-out infinite; transform-origin: 50% 92%; }
-.favArt :global(.gla-ant) { animation: glaAnt 1s steps(2) infinite; }
-.favArt :global(.gla-float) { animation: glaFloat 3s ease-in-out infinite; }
-.favArt :global(.gla-wig) { animation: glaWig 1.4s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
-.favArt :global(.gla-wig2) { animation: glaWig 1.4s ease-in-out -0.7s infinite; transform-origin: 50% 0; transform-box: fill-box; }
-.favArt :global(.gla-glint) { animation: glaGlint 3s ease-in-out infinite; }
-.favArt :global(.gla-puff) { animation: glaPuff 2.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
-.favArt :global(.gla-ear) { animation: glaEar 3.5s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
-.favArt :global(.gla-look) { animation: glaLook 5s ease-in-out infinite; }
-@keyframes glaBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-@keyframes glaBob { 50% { transform: translateY(-2.5px); } }
-@keyframes glaSquish { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, 0.92); } }
-@keyframes glaAnt { 50% { fill: #ff5d73; } }
-@keyframes glaFloat { 50% { transform: translateY(-4px); } }
-@keyframes glaWig { 50% { transform: rotate(8deg); } }
-@keyframes glaGlint { 0%, 60% { transform: translateX(-30px); } 80%, 100% { transform: translateX(30px); } }
-@keyframes glaPuff { 0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.4); } 60% { opacity: 0.9; } 100% { opacity: 0; transform: translate(8px, -10px) scale(1.4); } }
-@keyframes glaEar { 0%, 85%, 100% { transform: rotate(0); } 90% { transform: rotate(-12deg); } }
-@keyframes glaLook { 0%, 30%, 100% { transform: translateX(0); } 40%, 60% { transform: translateX(3px); } 70%, 90% { transform: translateX(-3px); } }
+.favArt :global(.gla3-bob) { animation: gla3Bob 2.6s ease-in-out infinite; }
+.favArt :global(.gla3-float) { animation: gla3Float 3.2s ease-in-out infinite; }
+.favArt :global(.gla3-squish) { animation: gla3Squish 1.8s ease-in-out infinite; transform-origin: 60px 100px; }
+.favArt :global(.gla3-blink) { animation: gla3Blink 4.2s infinite; }
+.favArt :global(.gla3-flap) { animation: gla3Flap 0.18s linear infinite; }
+.favArt :global(.gla3-flick) { animation: gla3Flick 0.5s ease-in-out infinite; }
+.favArt :global(.gla3-tw) { animation: gla3Tw 1.6s ease-in-out infinite; }
+.favArt :global(.gla3-pulse) { animation: gla3Tw 1.4s ease-in-out infinite; }
+.favArt :global(.gla3-t0) { animation: gla3Tent 1.4s ease-in-out infinite; }
+.favArt :global(.gla3-t1) { animation: gla3Tent 1.4s ease-in-out -0.7s infinite; }
+.favArt :global(.gla3-wing) { animation: gla3Wing 1.2s ease-in-out infinite; transform-origin: 50% 60%; transform-box: fill-box; }
+@keyframes gla3Bob { 50% { transform: translateY(-4px); } }
+@keyframes gla3Float { 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes gla3Squish { 50% { transform: scale(1.06, 0.94) translateY(3px); } }
+@keyframes gla3Blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes gla3Flap { 50% { transform: scaleY(0.55); } }
+@keyframes gla3Flick { 50% { transform: scale(1.08, 1.14); } }
+@keyframes gla3Tw { 50% { opacity: 0.35; } }
+@keyframes gla3Tent { 50% { transform: rotate(7deg); } }
+@keyframes gla3Wing { 50% { transform: rotate(-6deg); } }
 
 /* rarity labels */
 .rar {

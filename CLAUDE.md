@@ -5183,3 +5183,16 @@ garage turntable: leaving it while `compileAsync` was still running freed the pa
 ("reading 'isReady'"); `dispose()` now waits for the compile (`compiling`). Other games that call `compileAsync` and free
 materials on leave should do the same. "Failed to load img/link" entries whose file loads fine are dropped connections or loads
 mid-deploy, not missing files: check the URL before chasing them.
+
+## Me redesign, release 1a: rewards art (3 Dec 2026)
+Shoaib approved the canvas "GameLake: Me page in Limint" (https://claude.ai/artifact/JbSVwRgBEjxyMjTKw6HbEe; decisions in the project doc
+claude/gamelake-me-redesign.md). Shipping in releases, look first: 1a rewards art (this), 1b the Me page itself in Abyss + Limint (#83ee80,
+Me only; site-wide lime later in its own release), 2 the sheets (settings, notifications inbox, rewards) and unlock moments, 3 the new
+features (streak shields, weekly chest, weekly rival, "while you were away", per-kind notifications, monthly recap, new title achievements).
+- Avatars (`src/lib/avatarArt.ts`) are soft 3D clay drawings in a 120×120 box (radial-gradient bodies, specular highlights, blinking
+  eyes, a contact shadow; edit the strings there); motion classes `gla3-*` in rewards.module.css. New: buzz (Lv 2), hoot (10, rare), bao (18, rare), comet (25, epic), blaze (30, legendary).
+- Frames are thin metal rings (`.favOn` padding ~5.5% + `.bevel`), metal conic rings in FRAME_LOOK. New: stone (start), copper (3),
+  circuit (11, rare, turns), crystal (17, epic, turns), cosmos = "Galaxy" (28, legendary: starry band, nebula haze, orbiting dots;
+  id cosmos because the ball "galaxy" shares the names map). The crown frame (last week's top 3) is unchanged.
+- Card backs carbon (9), scale "Dragon Scale" (wins-50), holo "Holo Foil" (26) in public/cards/backs/; balls chrome (14), lava (24).
+- Five title/badge names lost their lake words in all 12 languages: Regular, Legend, Daily starter, Hard mode hero, Double digits.

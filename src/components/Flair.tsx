@@ -14,7 +14,7 @@ export function frameOf(code: string | null | undefined, crown?: boolean): strin
 }
 
 /** How a frame behaves on screen: plain ring, breathing glow, fire, orbiting sparkles, rainbow, gold. */
-const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", cane: "fxCane" };
+const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", cane: "fxCane", circuit: "fxSpin", crystal: "fxSpin", cosmos: "fxCosmos" };
 
 /** The tier a frame gives the name and title next to it. */
 export const frameTier = (frame: string): Tier | "gold" => (frame === "crown" ? "gold" : tierOf(rewardOf("frame", frame)));
@@ -50,7 +50,8 @@ export function FramedAvatar({
           {name.slice(0, 1).toUpperCase() || "★"}
         </span>
       )}
-      {frame === "violet" && (
+      {look && <i className={m.bevel} />}
+      {(frame === "violet" || frame === "cosmos") && (
         <span className={m.orbit}>
           <i />
           <i />

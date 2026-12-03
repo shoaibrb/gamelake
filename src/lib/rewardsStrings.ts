@@ -44,6 +44,7 @@ const en: RewardsStrings = {
   lastWeek: "#1 last week",
   noTitle: "No title",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Comet", blaze: "Blaze", carbon: "Carbon", scale: "Dragon Scale", holo: "Holo Foil", chrome: "Chrome", lava: "Lava", stone: "Stone", copper: "Copper", circuit: "Circuit", crystal: "Crystal", cosmos: "Galaxy",
     walnut: "Walnut & brass", tournament: "Tournament black", navy: "Navy & gold", atelier: "Perfume Atelier", matcha: "Matcha Café", moonlit: "Moonlit Apothecary", zellige: "Zellige Tiles", cosmic: "Cosmic Postcards", island: "Island Explorer", ink: "Funny Pages", wash: "Watercolour Atelier", clay: "Clay Diorama", sticker: "Sticker Market", curio: "Curio Shop", pencil: "Pencil Pictures",
     cane: "Candy Cane", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Holiday Hero",
     letter: "Letter", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -75,6 +76,7 @@ const es: RewardsStrings = {
   lastWeek: "N.º 1 la semana pasada",
   noTitle: "Sin título",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Cometa", blaze: "Blaze", carbon: "Carbono", scale: "Escamas de dragón", holo: "Holográfico", chrome: "Cromo", lava: "Lava", stone: "Piedra", copper: "Cobre", circuit: "Circuito", crystal: "Cristal", cosmos: "Galaxia",
     walnut: "Nogal y latón", tournament: "Negro torneo", navy: "Azul marino y oro", atelier: "Taller de perfumes", matcha: "Café Matcha", moonlit: "Botica a la luz de la luna", zellige: "Azulejos zellige", cosmic: "Postales cósmicas", island: "Explorador de islas", ink: "Tiras cómicas", wash: "Taller de acuarela", clay: "Diorama de plastilina", sticker: "Mercado de pegatinas", curio: "Tienda de curiosidades", pencil: "Dibujos a lápiz",
     cane: "Bastón de caramelo", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héroe navideño",
     letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -106,6 +108,7 @@ const pt: RewardsStrings = {
   lastWeek: "Nº 1 na semana passada",
   noTitle: "Sem título",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Cometa", blaze: "Blaze", carbon: "Carbono", scale: "Escamas de dragão", holo: "Holográfico", chrome: "Cromo", lava: "Lava", stone: "Pedra", copper: "Cobre", circuit: "Circuito", crystal: "Cristal", cosmos: "Galáxia",
     walnut: "Nogueira e latão", tournament: "Preto torneio", navy: "Azul-marinho e ouro", atelier: "Ateliê de Perfumes", matcha: "Café Matcha", moonlit: "Botica ao Luar", zellige: "Azulejos zellige", cosmic: "Postais cósmicos", island: "Explorador de ilhas", ink: "Tirinhas", wash: "Ateliê de aquarela", clay: "Diorama de massinha", sticker: "Feira de adesivos", curio: "Loja de curiosidades", pencil: "Desenhos a lápis",
     cane: "Bengala doce", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Herói das festas",
     letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -137,6 +140,7 @@ const tr: RewardsStrings = {
   lastWeek: "Geçen hafta 1.",
   noTitle: "Unvan yok",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Kuyrukluyıldız", blaze: "Blaze", carbon: "Karbon", scale: "Ejderha Pulu", holo: "Hologram", chrome: "Krom", lava: "Lav", stone: "Taş", copper: "Bakır", circuit: "Devre", crystal: "Kristal", cosmos: "Galaksi",
     walnut: "Ceviz ve pirinç", tournament: "Turnuva siyahı", navy: "Lacivert ve altın", atelier: "Parfüm Atölyesi", matcha: "Matcha Kafe", moonlit: "Ay Işığında Eczane", zellige: "Zellige Çinileri", cosmic: "Kozmik Kartpostallar", island: "Ada Kâşifi", ink: "Gazete Karikatürü", wash: "Suluboya Atölyesi", clay: "Kil Diorama", sticker: "Çıkartma Pazarı", curio: "Antikacı Dükkânı", pencil: "Kurşun Kalem Çizimler",
     cane: "Şeker kamış", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Yılbaşı kahramanı",
     letter: "Harf", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -168,6 +172,7 @@ const fr: RewardsStrings = {
   lastWeek: "N° 1 la semaine dernière",
   noTitle: "Sans titre",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Comète", blaze: "Blaze", carbon: "Carbone", scale: "Écailles de dragon", holo: "Holographique", chrome: "Chrome", lava: "Lave", stone: "Pierre", copper: "Cuivre", circuit: "Circuit", crystal: "Cristal", cosmos: "Galaxie",
     walnut: "Noyer et laiton", tournament: "Noir tournoi", navy: "Marine et or", atelier: "Atelier de parfums", matcha: "Café Matcha", moonlit: "Apothicaire au clair de lune", zellige: "Zelliges", cosmic: "Cartes postales cosmiques", island: "Explorateur des îles", ink: "Pages de BD", wash: "Atelier aquarelle", clay: "Diorama en pâte à modeler", sticker: "Marché aux autocollants", curio: "Cabinet de curiosités", pencil: "Dessins au crayon",
     cane: "Sucre d'orge", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héros des fêtes",
     letter: "Lettre", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -199,6 +204,7 @@ const de: RewardsStrings = {
   lastWeek: "Platz 1 letzte Woche",
   noTitle: "Kein Titel",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Komet", blaze: "Blaze", carbon: "Carbon", scale: "Drachenschuppen", holo: "Holofolie", chrome: "Chrom", lava: "Lava", stone: "Stein", copper: "Kupfer", circuit: "Schaltkreis", crystal: "Kristall", cosmos: "Galaxie",
     walnut: "Nussbaum & Messing", tournament: "Turnierschwarz", navy: "Marineblau & Gold", atelier: "Parfüm-Atelier", matcha: "Matcha-Café", moonlit: "Mondschein-Apotheke", zellige: "Zellige-Fliesen", cosmic: "Kosmische Postkarten", island: "Inselentdecker", ink: "Comicseite", wash: "Aquarell-Atelier", clay: "Knete-Diorama", sticker: "Sticker-Markt", curio: "Kuriositätenladen", pencil: "Bleistiftbilder",
     cane: "Zuckerstange", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Feiertagsheld",
     letter: "Buchstabe", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -230,6 +236,7 @@ const pl: RewardsStrings = {
   lastWeek: "Nr 1 w zeszłym tygodniu",
   noTitle: "Bez tytułu",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Kometa", blaze: "Blaze", carbon: "Karbon", scale: "Smocza łuska", holo: "Hologram", chrome: "Chrom", lava: "Lawa", stone: "Kamień", copper: "Miedź", circuit: "Obwód", crystal: "Kryształ", cosmos: "Galaktyka",
     walnut: "Orzech i mosiądz", tournament: "Turniejowa czerń", navy: "Granat i złoto", atelier: "Pracownia perfum", matcha: "Kawiarnia Matcha", moonlit: "Apteka w blasku księżyca", zellige: "Kafle zellige", cosmic: "Kosmiczne pocztówki", island: "Odkrywca wysp", ink: "Komiks z gazety", wash: "Pracownia akwareli", clay: "Diorama z plasteliny", sticker: "Targ naklejek", curio: "Sklep z osobliwościami", pencil: "Rysunki ołówkiem",
     cane: "Laska cukrowa", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Świąteczny bohater",
     letter: "Litera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -261,6 +268,7 @@ const it: RewardsStrings = {
   lastWeek: "N. 1 la settimana scorsa",
   noTitle: "Nessun titolo",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Cometa", blaze: "Blaze", carbon: "Carbonio", scale: "Scaglie di drago", holo: "Olografico", chrome: "Cromo", lava: "Lava", stone: "Pietra", copper: "Rame", circuit: "Circuito", crystal: "Cristallo", cosmos: "Galassia",
     walnut: "Noce e ottone", tournament: "Nero torneo", navy: "Blu notte e oro", atelier: "Atelier dei profumi", matcha: "Caffè Matcha", moonlit: "Speziale al chiaro di luna", zellige: "Piastrelle zellige", cosmic: "Cartoline cosmiche", island: "Esploratore delle isole", ink: "Pagine a fumetti", wash: "Atelier di acquerello", clay: "Diorama di plastilina", sticker: "Mercato di adesivi", curio: "Bottega delle curiosità", pencil: "Disegni a matita",
     cane: "Bastoncino di zucchero", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Eroe delle feste",
     letter: "Lettera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -292,6 +300,7 @@ const ko: RewardsStrings = {
   lastWeek: "지난주 1위",
   noTitle: "칭호 없음",
   names: {
+    buzz: "버즈", hoot: "후트", bao: "바오", comet: "코멧", blaze: "블레이즈", carbon: "카본", scale: "드래곤 비늘", holo: "홀로그램", chrome: "크롬", lava: "용암", stone: "스톤", copper: "코퍼", circuit: "서킷", crystal: "크리스털", cosmos: "갤럭시",
     walnut: "호두나무 & 황동", tournament: "토너먼트 블랙", navy: "네이비 & 골드", atelier: "향수 아틀리에", matcha: "말차 카페", moonlit: "달빛 약방", zellige: "젤리주 타일", cosmic: "우주 엽서", island: "섬 탐험가", ink: "신문 만화", wash: "수채화 아틀리에", clay: "점토 디오라마", sticker: "스티커 시장", curio: "골동품 가게", pencil: "연필 그림",
     cane: "캔디 케인", flurry: "눈송이", ginger: "진저", "holiday-hero": "홀리데이 히어로",
     letter: "글자", blob: "말랑이", bot: "볼트", cat: "모찌", ghost: "부", astro: "노바", fox: "러스티", dragon: "스파키", octo: "잉키", alien: "지브",
@@ -323,6 +332,7 @@ const ja: RewardsStrings = {
   lastWeek: "先週1位",
   noTitle: "称号なし",
   names: {
+    buzz: "バズ", hoot: "フート", bao: "バオ", comet: "コメット", blaze: "ブレイズ", carbon: "カーボン", scale: "ドラゴンスケイル", holo: "ホログラム", chrome: "クローム", lava: "溶岩", stone: "ストーン", copper: "カッパー", circuit: "サーキット", crystal: "クリスタル", cosmos: "ギャラクシー",
     walnut: "ウォルナット＆ブラス", tournament: "トーナメントブラック", navy: "ネイビー＆ゴールド", atelier: "香水のアトリエ", matcha: "抹茶カフェ", moonlit: "月夜の薬屋", zellige: "ゼリージュのタイル", cosmic: "宇宙の絵はがき", island: "島の探検家", ink: "新聞マンガ", wash: "水彩のアトリエ", clay: "ねんどのジオラマ", sticker: "シールの市場", curio: "骨董屋", pencil: "えんぴつの絵",
     cane: "キャンディケーン", flurry: "粉雪", ginger: "ジンジャー", "holiday-hero": "ホリデーヒーロー",
     letter: "レター", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -354,6 +364,7 @@ const nl: RewardsStrings = {
   lastWeek: "#1 vorige week",
   noTitle: "Geen titel",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Komeet", blaze: "Blaze", carbon: "Carbon", scale: "Drakenschubben", holo: "Holofolie", chrome: "Chroom", lava: "Lava", stone: "Steen", copper: "Koper", circuit: "Circuit", crystal: "Kristal", cosmos: "Galaxy",
     walnut: "Notenhout & messing", tournament: "Toernooizwart", navy: "Marineblauw & goud", atelier: "Parfumatelier", matcha: "Matcha Café", moonlit: "Maanlicht-apotheek", zellige: "Zellige-tegels", cosmic: "Kosmische ansichtkaarten", island: "Eilandverkenner", ink: "Stripboek", wash: "Aquarelatelier", clay: "Kleidiorama", sticker: "Stickermarkt", curio: "Rariteitenwinkel", pencil: "Potloodtekeningen",
     cane: "Zuurstok", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Feestheld",
     letter: "Brief", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
@@ -385,6 +396,7 @@ const sv: RewardsStrings = {
   lastWeek: "#1 förra veckan",
   noTitle: "Ingen titel",
   names: {
+    buzz: "Buzz", hoot: "Hoot", bao: "Bao", comet: "Komet", blaze: "Blaze", carbon: "Kolfiber", scale: "Drakfjäll", holo: "Holofolie", chrome: "Krom", lava: "Lava", stone: "Sten", copper: "Koppar", circuit: "Krets", crystal: "Kristall", cosmos: "Galax",
     walnut: "Valnöt & mässing", tournament: "Turneringssvart", navy: "Marinblått & guld", atelier: "Parfymateljé", matcha: "Matchakafé", moonlit: "Månskensapotek", zellige: "Zelligekakel", cosmic: "Kosmiska vykort", island: "Öutforskaren", ink: "Seriesidan", wash: "Akvarellateljé", clay: "Leradiorama", sticker: "Klistermärkesmarknad", curio: "Kuriosabod", pencil: "Blyertsbilder",
     cane: "Polkagris", flurry: "Snöfall", ginger: "Pepparkaka", "holiday-hero": "Julhjälte",
     letter: "Brev", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",

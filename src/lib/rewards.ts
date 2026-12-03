@@ -136,6 +136,12 @@ export const REWARDS: Reward[] = [
   { id: "dragon", kind: "avatar", unlock: { level: 16 }, tier: "e" },
   { id: "octo", kind: "avatar", unlock: { level: 22 }, tier: "l" },
   { id: "alien", kind: "avatar", unlock: { ach: "streak-30" }, tier: "l" },
+  // added 3 Dec 2026 (Shoaib approved the "Rewards collection" canvas)
+  { id: "buzz", kind: "avatar", unlock: { level: 2 } },
+  { id: "hoot", kind: "avatar", unlock: { level: 10 }, tier: "r" },
+  { id: "bao", kind: "avatar", unlock: { level: 18 }, tier: "r" },
+  { id: "comet", kind: "avatar", unlock: { level: 25 }, tier: "e" },
+  { id: "blaze", kind: "avatar", unlock: { level: 30 }, tier: "l" },
   // Holiday Event 2026 (1–31 Dec): days with a daily played
   { id: "flurry", kind: "avatar", unlock: { event: "holiday2026", days: 12 }, tier: "e", limited: "holiday2026" },
   { id: "ginger", kind: "avatar", unlock: { event: "holiday2026", days: 20 }, tier: "l", limited: "holiday2026" },
@@ -146,6 +152,9 @@ export const REWARDS: Reward[] = [
   { id: "vinyl", kind: "back", unlock: { ach: "wins-10" }, tier: "r" },
   { id: "starry", kind: "back", unlock: { ach: "streak-7" }, tier: "e" },
   { id: "prism", kind: "back", unlock: { level: 15 }, tier: "l" },
+  { id: "carbon", kind: "back", unlock: { level: 9 }, tier: "r" },
+  { id: "scale", kind: "back", unlock: { ach: "wins-50" }, tier: "e" },
+  { id: "holo", kind: "back", unlock: { level: 26 }, tier: "l" },
 
   { id: "white", kind: "ball", unlock: { start: true } },
   { id: "sunny", kind: "ball", unlock: { level: 3 } },
@@ -153,14 +162,21 @@ export const REWARDS: Reward[] = [
   { id: "mint", kind: "ball", unlock: { ach: "perfect-day" }, tier: "r" },
   { id: "neon", kind: "ball", unlock: { level: 11 }, tier: "e" },
   { id: "galaxy", kind: "ball", unlock: { level: 18 }, tier: "l" },
+  { id: "chrome", kind: "ball", unlock: { level: 14 }, tier: "e" },
+  { id: "lava", kind: "ball", unlock: { level: 24 }, tier: "l" },
 
   { id: "none", kind: "frame", unlock: { start: true } },
+  { id: "stone", kind: "frame", unlock: { start: true } },
+  { id: "copper", kind: "frame", unlock: { level: 3 } },
   { id: "leaf", kind: "frame", unlock: { level: 4 } },
   { id: "rose", kind: "frame", unlock: { level: 6 } },
   { id: "ember", kind: "frame", unlock: { ach: "win-streak-5" }, tier: "e" },
   { id: "sky", kind: "frame", unlock: { level: 9 }, tier: "r" },
   { id: "violet", kind: "frame", unlock: { level: 13 }, tier: "e" },
+  { id: "circuit", kind: "frame", unlock: { level: 11 }, tier: "r" },
+  { id: "crystal", kind: "frame", unlock: { level: 17 }, tier: "e" },
   { id: "aurora", kind: "frame", unlock: { level: 20 }, tier: "l" },
+  { id: "cosmos", kind: "frame", unlock: { level: 28 }, tier: "l" },
   { id: "cane", kind: "frame", unlock: { event: "holiday2026", days: 3 }, tier: "e", limited: "holiday2026" },
 
   { id: "none", kind: "title", unlock: { start: true } },
@@ -178,14 +194,19 @@ export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
 
 /** How each frame looks: ring colour (or a gradient) and whether it glows. Names get the ring colour. */
 export const FRAME_LOOK: Record<string, { ring: string; name: string; glow?: boolean }> = {
-  leaf: { ring: "#c8f53b", name: "#c8f53b" },
-  rose: { ring: "#ff8fb1", name: "#ff9fbd" },
-  ember: { ring: "#ff8a3d", name: "#ffa264", glow: true },
-  sky: { ring: "#6cc8ff", name: "#7fd0ff", glow: true },
-  violet: { ring: "#b48cff", name: "#c3a3ff", glow: true },
-  aurora: { ring: "conic-gradient(#c8f53b, #6cc8ff, #b48cff, #ff8fb1, #ffcf4a, #c8f53b)", name: "#a8f0d8", glow: true },
+  leaf: { ring: "conic-gradient(from 200deg, #83ee80, #3fa85a, #b8f7b4, #3fa85a, #83ee80)", name: "#83ee80" },
+  rose: { ring: "conic-gradient(from 200deg, #ff9fbd, #d4537c, #ffd1e0, #d4537c, #ff9fbd)", name: "#ff9fbd" },
+  ember: { ring: "conic-gradient(from 200deg, #ffa264, #d43c0a, #ffd9a0, #d43c0a, #ffa264)", name: "#ffa264", glow: true },
+  sky: { ring: "conic-gradient(from 200deg, #7fd0ff, #2a7fd4, #d4f0ff, #2a7fd4, #7fd0ff)", name: "#7fd0ff", glow: true },
+  violet: { ring: "conic-gradient(from 200deg, #c3a3ff, #6a3cff, #ece2ff, #6a3cff, #c3a3ff)", name: "#c3a3ff", glow: true },
+  aurora: { ring: "conic-gradient(#83ee80, #6cc8ff, #b48cff, #ff8fb1, #ffcf4a, #83ee80)", name: "#a8f0d8", glow: true },
   cane: { ring: "repeating-conic-gradient(#e8343f 0 15deg, #ffffff 15deg 30deg)", name: "#ffd6db", glow: true },
-  crown: { ring: "#ffcf4a", name: "#ffcf4a", glow: true },
+  crown: { ring: "conic-gradient(from 200deg, #ffe48f, #c98a0c, #fff4c8, #c98a0c, #ffe48f)", name: "#ffcf4a", glow: true },
+  stone: { ring: "conic-gradient(from 200deg, #8e96a3, #5c6370, #a9b0bb, #6b7280, #8e96a3)", name: "#c3cad6" },
+  copper: { ring: "conic-gradient(from 200deg, #e08a52, #8a4520, #ffc49a, #9a5226, #e08a52)", name: "#f0a878" },
+  circuit: { ring: "repeating-conic-gradient(from 0deg, #00e0cf 0 8deg, #0a3a44 8deg 14deg, #3b8bff 14deg 22deg, #0a2040 22deg 30deg)", name: "#7ff3e8", glow: true },
+  crystal: { ring: "conic-gradient(#e8fbff, #8fd8ff, #ffffff, #a9b8ff, #e8fbff, #7fe8ff, #ffffff, #e8fbff)", name: "#cfeeff", glow: true },
+  cosmos: { ring: "radial-gradient(circle at 22% 28%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 76% 16%, #fff 0 1.2px, transparent 1.8px), radial-gradient(circle at 90% 62%, #ffe48f 0 1px, transparent 1.6px), radial-gradient(circle at 58% 92%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 10% 70%, #9fd8ff 0 1.2px, transparent 1.8px), conic-gradient(from 0deg, #140b3a, #5a2db8 9%, #ff7ad6 17%, #2a1d80 28%, #0b0830 40%, #3b8bff 54%, #9b6dff 66%, #1a0f4a 78%, #ff9de0 88%, #140b3a)", name: "#d8c4ff", glow: true },
 };
 
 /** Mini Golf balls: base colour, and an optional glow (emissive). */
@@ -196,6 +217,8 @@ export const BALL_LOOK: Record<string, { color: string; glow?: string }> = {
   mint: { color: "#7ff0c4" },
   neon: { color: "#3fd2ff", glow: "#0a6f99" },
   galaxy: { color: "#9b6dff", glow: "#3a1d80" },
+  chrome: { color: "#d4dbe6" },
+  lava: { color: "#ff5a1a", glow: "#8a1a00" },
 };
 
 /** Card backs are pictures in public/cards/backs/ ("classic" is the old back). */
