@@ -593,7 +593,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   as the start screen, the Finding screens): room `flat` + `hopInGame` (no Hops in the bar), own start screen `LudoStart.tsx` (the
   board IS the setup: your yard coloured, open seats with "?", a red PLAY die in the middle; "More ways to play": Play a friend,
   Same device = 2–4 on one device). NO difficulty levels (Shoaib: a dice game): Play = `table.quickMatch(false, 4)` (functions/rt
-  /match now takes `size`), a 4-seat quick table where real people sit first and fillers take the rest 5–9 s in; while it looks,
+  /match now takes `size`), a 4-seat quick table where real people sit first and fillers take the rest 2–4 s in; while it looks,
   the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (no internet, embeds)
   = Hops 1–3 at Easy on this device, straight away (practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
   left), the one playing holds the die and the line; phones stack them above/below the board (yours wide). Teach me only in Friends
@@ -5073,13 +5073,14 @@ three from the player's own country; never IL). A filler is a `Player` with `bot
 with the game's Hops brain and treats it as Hops everywhere that matters (no results written for it, no "played with", never chats,
 can't be made host), but `view()` shows it as a person (no `bot`, no `id`, a `cc`). Every person's seat shows a flag too (`x-cc` from
 functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
-- Where: quick match (functions/rt `/match` → table `/fill` 5–9 s in, takes the table off its queue; not with "real players only"),
-  a public open challenge (`/challenge` scope 0 → `/fill` 5–9 s, drops the listing), and fillers' own challenges: Lobby `/ch-list`
+- Wait (4 Dec 2026, Shoaib: "shorten it for all games"; was 5–9 s): fillers sit 2–4 s after the press (`ms` in functions/rt, the table's floor 1.5 s).
+- Where: quick match (functions/rt `/match` → table `/fill` 2–4 s in, takes the table off its queue; not with "real players only"),
+  a public open challenge (`/challenge` scope 0 → `/fill` 2–4 s, drops the listing), and fillers' own challenges: Lobby `/ch-list`
   shows a count for EVERY fillable game (`botBoard`: the 3 most played games 120–480, the rest of the top 8 24–110, the 6 most quit
   8–40, others 2–15; seeded per game and 10-minute slot), `/ch-take` takes a real person's challenge first, else answers `bot: true`
   and functions/rt opens a table with the filler seated (`/host-filler`) for the taker. `/info` names the filler as host.
 - A posted challenge has no code or link (that's Play a friend): the card offers Play Hops while you wait (`table.park()`) and Go back
-  (`table.park(false)` + close; accounts only). A host who parked is still filled at 5–9 s: the filler sits, the game waits
+  (`table.park(false)` + close; accounts only). A host who parked is still filled at 2–4 s: the filler sits, the game waits
   (`someoneAway`), and the host gets the "{name} took your challenge" pop-up (`tellTaken` → `inbox:<uid>` `/push`, else `notify`);
   Play now → /t/<code> seats them back and the game starts. Test `/home/claude/tests/fill/park.py`.
 - `fillable(game)`: never couples/partner games, friendsOnly, noHops, io rooms (they have named Hops blobs) or solo tables; the table also

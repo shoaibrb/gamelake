@@ -310,7 +310,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // a public challenge: fillers (tables/src/persona.ts) start taking it 5 s in if nobody else has
     if (res.ok && scope === 0 && fillable(t.game))
       await tableStub(code)
-        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, challenge: true }) })
+        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 2000 + Math.random() * 2000, challenge: true }) })
         .catch(() => null);
     // friends hear about it (accounts only, at most one such note an hour from the same person)
     if (res.ok && user.username && (await allowUser(lobby, user.id, "posted", 1, 3600))) {
@@ -500,7 +500,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // player asked for real people only (the longer wait)
     if (r.ok && out.host && out.code === fresh && !b.wait && fillable(game))
       await tableStub(fresh)
-        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, queue: lobbyName(game, locale, start, variant) }) })
+        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 2000 + Math.random() * 2000, queue: lobbyName(game, locale, start, variant) }) })
         .catch(() => null);
     return json(out, r.status);
   }

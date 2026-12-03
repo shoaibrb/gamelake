@@ -451,7 +451,7 @@ export class Table extends DurableObject<Env> {
       const s = await this.load();
       const b = (await req.json().catch(() => ({}))) as { ms?: number; queue?: string; challenge?: boolean };
       if (!s || s.status !== "waiting" || !this.canFill(s)) return json({ ok: false });
-      s.fillAt = Date.now() + Math.max(3000, Math.min(20_000, Number(b.ms) || 6000));
+      s.fillAt = Date.now() + Math.max(1500, Math.min(20_000, Number(b.ms) || 3000));
       s.fillUntil = Date.now() + FILL_TRY_MS;
       if (typeof b.queue === "string" && b.queue.length < 80) s.fillQueue = b.queue;
       if (b.challenge) s.fillCh = true;
