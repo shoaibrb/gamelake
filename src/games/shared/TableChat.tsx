@@ -21,7 +21,8 @@ const REASONS = ["rude", "sexual", "personal", "young", "spam", "other"] as cons
 const BAN_S = 50 * 365 * 86400;
 /** Games where talking is the game: on a wide screen their chat docks open beside the game, above Trending. */
 const TALK_GAMES = new Set<string>(["hopsketch", "twotruths"]);
-const docks = (g: TableGame) => TALK_GAMES.has(g) || !!metaOf(g).friendsOnly;
+// io games (party rooms) keep their chat inside their own frame (2 Dec 2026)
+const docks = (g: TableGame) => TALK_GAMES.has(g) || (!!metaOf(g).friendsOnly && !metaOf(g).dropIn);
 
 /** The page's dock (GameView's side column) when it sits beside the game and the page isn't in full screen. */
 function useDock(on: boolean): HTMLElement | null {
@@ -78,6 +79,8 @@ export function TableChat({
   inline,
   slot,
   bar,
+  quick,
+  short,
 }: {
   table: TableApi;
   locale: Locale;
@@ -87,6 +90,10 @@ export function TableChat({
   slot?: HTMLElement | null;
   /** The button sits in a frame's bar: an icon with this class, the unread count on its corner, no bubble over it. */
   bar?: string;
+  /** io games: the game's quick lines (fixed phrases, `QUICK_LINES`), as chips over the box; quick lines in the list read in them. */
+  quick?: readonly string[];
+  /** io games: the phone sheet takes half the screen, so the field keeps playing above it. */
+  short?: boolean;
 }) {
   const t = chatStrings[locale];
   const v = table.view;
@@ -115,7 +122,13 @@ export function TableChat({
   const [aging, setAging] = useState(false);
   const [card, setCard] = useState<number | null>(null);
   const list = useRef<HTMLDivElement>(null);
-  const items = table.chat;
+  const [squadTab, setSquadTab] = useState(false);
+  const sq = v ? metaOf(v.game).squads : undefined;
+  /** Squad games: the partner seats (people only) of my squad; the Squad tab shows only with one. */
+  const mates = v && sq ? v.seats.map((p, i) => (p && !p.bot && i !== v.you && Math.floor(i / sq) === Math.floor(v.you / sq) ? i : -1)).filter((i) => i >= 0) : [];
+  const squadOn = squadTab && mates.length > 0;
+  const all = table.chat;
+  const items = squadOn ? all.filter((m) => m.team !== undefined) : all;
   /** Docked, the chat is open unless you shut it. */
   const shown = inline || (dock ? !closedDock : open);
   /** A frame's slot beside the table, used instead of a panel over the corner on a computer. */
@@ -169,7 +182,7 @@ export function TableChat({
     e.preventDefault();
     const s = text.trim();
     if (!s) return;
-    table.sendChat(s.slice(0, CHAT_MAX));
+    table.sendChat(s.slice(0, CHAT_MAX), squadOn);
     setText("");
   };
 
@@ -288,7 +301,7 @@ export function TableChat({
       const cs = getComputedStyle(slot ?? e.currentTarget);
       const btn = slot ? getComputedStyle(e.currentTarget) : cs;
       const look: Record<string, string> = {};
-      for (const k of ["--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans", "--chat-line-bg", "--chat-line-ink", "--chat-mine-bg", "--chat-mine-ink", "--chat-input-bg", "--chat-input-ink"]) {
+      for (const k of ["--chat-bg", "--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans", "--chat-line-bg", "--chat-line-ink", "--chat-mine-bg", "--chat-mine-ink", "--chat-input-bg", "--chat-input-ink"]) {
         const val = cs.getPropertyValue(k).trim() || btn.getPropertyValue(k).trim();
         if (val) look[k] = val;
       }
@@ -309,7 +322,7 @@ export function TableChat({
     .filter(Boolean)
     .join(", ");
   const box = (
-    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""} ${side ? c.slotted : ""} ${bar && !side && !dock ? c.drop : ""} ${inline ? c.inline : ""}`} aria-label={t.title} role={dock || inline ? undefined : "dialog"}>
+    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""} ${side ? c.slotted : ""} ${bar && !side && !dock ? c.drop : ""} ${inline ? c.inline : ""} ${short ? c.short : ""}`} aria-label={t.title} role={dock || inline ? undefined : "dialog"}>
       {phone && !dock && !inline && !side && <span className={c.grab} aria-hidden="true" />}
       {!inline && (
       <div className={c.head}>
@@ -321,6 +334,16 @@ export function TableChat({
           </svg>
         </button>
       </div>
+      )}
+      {mates.length > 0 && (
+        <div className={c.tabs} role="tablist" aria-label={t.whoSees}>
+          <button type="button" role="tab" aria-selected={!squadOn} className={c.tab} onClick={() => setSquadTab(false)}>
+            {t.room}
+          </button>
+          <button type="button" role="tab" aria-selected={squadOn} className={c.tab} onClick={() => setSquadTab(true)}>
+            {t.squad} · {mates.map((i) => v.seats[i]?.name).join(", ")}
+          </button>
+        </div>
       )}
           <div className={c.list} ref={list} role="log" aria-live="polite">
             {items.length === 0 && <p className={c.empty}>{t.empty}</p>}
@@ -336,7 +359,8 @@ export function TableChat({
                       {m.name}
                     </button>
                   )}
-                  <span className={hide ? c.hiddenText : undefined}>{hide ? t.hidden : m.text}</span>
+                  {m.team !== undefined && !squadOn && <i className={c.teamTag}>{t.squad}</i>}
+                  <span className={hide ? c.hiddenText : m.q !== undefined ? c.quickText : undefined}>{hide ? t.hidden : m.q !== undefined ? (quick?.[m.q] ?? "") : m.text}</span>
                 </p>
               );
             })}
@@ -415,6 +439,15 @@ export function TableChat({
             <p className={c.note} role="status">
               {n}
             </p>
+          )}
+          {quick && quick.length > 0 && (
+            <div className={c.quick} role="group" aria-label={t.quickLines}>
+              {quick.map((q, i) => (
+                <button key={i} type="button" className={c.chip} onClick={() => table.send({ t: "quick", q: i })}>
+                  {q}
+                </button>
+              ))}
+            </div>
           )}
           {foot}
           <p className={c.rules}>{t.rules}</p>

@@ -6,6 +6,7 @@
  * the choir sings), song rings, fireflies changing sides, names and pop-ups; then the moon haze, drifting bokeh and the
  * vignette in screen space. Glows are pre-drawn sprites added with "lighter", so a big swarm costs one drawImage a firefly.
  */
+import { drawSay } from "../shared/ioSay";
 import { BEAT_S, R, W_BASE, W_MAX, WINDOW } from "./engine";
 import { paintGardenTile } from "./art/garden";
 
@@ -265,7 +266,7 @@ export class Renderer {
     return s;
   }
 
-  draw(leads: VLead[], wx: Float64Array, wy: Float64Array, o: { T: number; dt: number; follow: VLead | null; play: boolean; n: number; beat: number }) {
+  draw(leads: VLead[], wx: Float64Array, wy: Float64Array, o: { T: number; dt: number; follow: VLead | null; play: boolean; n: number; beat: number; say?: (id: number) => string | undefined }) {
     const c = this.c;
     const { dt } = o;
     this.T = o.T;
@@ -545,6 +546,8 @@ export class Renderer {
       c.stroke();
       c.fillStyle = k.you ? "#fff1d0" : "#e6e9ff";
       c.fillText(label, X, Y + 0.5);
+      const said = o.say?.(k.id);
+      if (said) drawSay(c, X, Y - 12, said, { bg: "rgba(17,26,49,0.94)", ink: "#f3ead2", line: "#f2c46b", font: "600 13px Figtree, system-ui, sans-serif", radius: 14 });
     }
 
     // pop-ups

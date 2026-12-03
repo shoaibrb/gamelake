@@ -8,6 +8,7 @@
  * line flows out of the land like Paper.io's, no outline or separate layer; Shoaib, 24 Nov 2026), a little lower and paler
  * than the land. Over another squad's land a line is shaded on top of it, so your line always shows. The desk and mat are baked once into one texture. Blobs and their shadows are pre-drawn once per squad.
  */
+import { drawSay } from "../shared/ioSay";
 import { CS, N, WW } from "./engine";
 
 export const TEAMS = [
@@ -623,7 +624,7 @@ export class Renderer {
   }
 
   /** One frame. `follow` = the blob the camera follows; `me` = your blob (preview, crown), or -1. */
-  draw(b: VBlob[], o: { T: number; dt: number; follow: VBlob | undefined; me: VBlob | undefined; play: boolean; touch: { ox: number; oy: number; x: number; y: number } | null; noRevive: string; revive: (s: number) => string }) {
+  draw(b: VBlob[], o: { T: number; dt: number; follow: VBlob | undefined; me: VBlob | undefined; play: boolean; touch: { ox: number; oy: number; x: number; y: number } | null; noRevive: string; revive: (s: number) => string; say?: (id: number) => string | undefined }) {
     if (this.lost) return;
     const { gl, fx, T } = { gl: this.gl, fx: this.fx, T: o.T };
     if (T < this.animUntil && this.animR) this.mark(...this.animR);
@@ -720,6 +721,12 @@ export class Renderer {
         this.blob(p.x, p.y, p.ang, p, T, this.squash[p.id] ?? 0);
       }
     for (const p of b) if (p.alive && on(p.x, p.y)) this.pill(p.x, p.y + 33, p.label, p.you ? "#fff" : "rgba(255,255,255,.9)", p.you ? "#c21f6e" : TEAMS[p.team].css);
+    // what each one just said (chat and quick lines): a paper slip over the blob
+    if (o.say)
+      for (const p of b) {
+        const t = p.alive && on(p.x, p.y) ? o.say(p.id) : undefined;
+        if (t) drawSay(this.fx, p.x, p.y - 26, t, { bg: "#fffaf2", ink: "#22302a", line: "#1e4d3a", font: `700 13px ${FONT}`, radius: 8 });
+      }
     for (const q of this.pops) {
       q.t += o.dt;
       fx.save();

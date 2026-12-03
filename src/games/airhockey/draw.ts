@@ -376,24 +376,45 @@ export type DrawOpts = {
 };
 
 /** One frame: the rink, the score in the ice, the goal glow, effects, mallets and puck. */
+/* The rink with the score painted big and faint in each half, drawn once per score: two glyphs a few hundred
+   pixels tall, filled and stroked every frame, were most of a frame's raster time on phones and big screens. */
+let scoreCache: { key: string; cv: HTMLCanvasElement } | null = null;
+function scoreLayer(v: View, pw: number, ph: number, score: [number, number]) {
+  const base = rinkLayer(v, pw, ph);
+  const ready = typeof document !== "undefined" && document.fonts?.check?.(`900 40px ${TH.digit.font}`) ? 1 : 0;
+  const key = `${cache?.key}|${score[0]}|${score[1]}|${ready}`;
+  if (scoreCache?.key === key) return scoreCache.cv;
+  const cv = scoreCache?.cv.width === pw && scoreCache.cv.height === ph ? scoreCache.cv : document.createElement("canvas");
+  cv.width = pw;
+  cv.height = ph;
+  const ctx = cv.getContext("2d")!;
+  ctx.drawImage(base, 0, 0);
+  worldTransform(ctx, v);
+  PXW = v.px / v.k;
+  const land = v.landscape;
+  /* the score, big and faint in each half */
+  const size = W * (land ? 0.38 : 0.42);
+  for (const seat of [0, 1] as const) {
+    const c = TH.seat[seat].c;
+    const y = seat === 0 ? H * (land ? 0.73 : 0.744) : H * (land ? 0.27 : 0.256);
+    uprightText(ctx, String(score[seat]), W / 2, y, land, `900 ${size}px ${TH.digit.font}, system-ui, sans-serif`, alpha(c, TH.digit.fill), alpha(c, TH.digit.stroke), px(2), "alphabetic", size * 0.342);
+  }
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  scoreCache = { key, cv };
+  return cv;
+}
+
 export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const cv = ctx.canvas;
   const v = o.view;
   PXW = v.px / v.k;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(rinkLayer(v, cv.width, cv.height), 0, 0);
+  ctx.drawImage(scoreLayer(v, cv.width, cv.height, o.score), 0, 0);
   worldTransform(ctx, v);
   const st = o.st;
   const land = v.landscape;
-
-  /* the score, big and faint in each half */
-  const size = W * (land ? 0.38 : 0.42);
-  for (const seat of [0, 1] as const) {
-    const c = TH.seat[seat].c;
-    const y = seat === 0 ? H * (land ? 0.73 : 0.744) : H * (land ? 0.27 : 0.256);
-    uprightText(ctx, String(o.score[seat]), W / 2, y, land, `900 ${size}px ${TH.digit.font}, system-ui, sans-serif`, alpha(c, TH.digit.fill), alpha(c, TH.digit.stroke), px(2), "alphabetic", size * 0.342);
-  }
 
   /* rally heat: the centre line warms with every hit */
   if (o.heat > 0.05) {

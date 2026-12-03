@@ -29,6 +29,7 @@ import { useEmbed } from "../shared/EmbedContext";
 import { OnlineOverlay } from "../shared/Online";
 import { EMOTE_LEVELS } from "../shared/tableProtocol";
 import { toggleFull, useFull } from "../shared/edgeFrame";
+import { useSideHeight } from "../shared/useSideHeight";
 import { addFontCss } from "../shared/fontLink";
 import { isMuted, setMuted } from "../shared/sfx";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -854,6 +855,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
 
   /* ---------- the HUD ---------- */
   const full = useFull();
+  // on a computer's page the rink ends where the covers column beside it ends (the 8:5 rink is drawn centred inside)
+  const sideH = useSideHeight(rootRef, full);
   useEffect(() => addFontCss("/fonts/airhockey.css"), []);
   const myName = kind === "2p" ? t.p1 : online ? round.nameOf(youSeat) || t.you : t.you;
   const me: Tag = { name: myName, lv: profile ? levelFromXp(profile.xp).level : undefined, cc: online ? view?.seats[youSeat]?.cc : undefined };
@@ -1074,7 +1077,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       overlay={online && !end && !finding && table.phase !== "live" && !table.isQuick ? <OnlineOverlay table={table} locale={locale} game="airhockey" /> : undefined}
       below={undefined}
     >
-      <div ref={rootRef} className={s.rink} data-rink={rink} data-land={land || undefined} data-dim={dim || undefined}>
+      <div ref={rootRef} className={s.rink} style={sideH ? { aspectRatio: "auto", height: sideH, maxHeight: "none" } : undefined} data-rink={rink} data-land={land || undefined} data-dim={dim || undefined}>
         <div className={s.field} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onContextMenu={(e) => e.preventDefault()}>
           <canvas ref={canvas} className={s.canvas} aria-label={title} />
         </div>

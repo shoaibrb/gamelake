@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useRoomSlots } from "./roomSlots";
 import type { Locale } from "@/lib/i18n";
@@ -1097,12 +1097,36 @@ function TableMenu({ table, locale, people, startNext }: { table: TableApi; loca
 }
 
 /** The quick emotes: one smiley button that opens them as a small grid over the game (like chess.com). */
-export function EmotePicker({ table, locale, className, down }: { table: TableApi; locale: Locale; className?: string; down?: boolean }) {
+export function EmotePicker({
+  table,
+  locale,
+  className,
+  down,
+  quick,
+}: {
+  table: TableApi;
+  locale: Locale;
+  className?: string;
+  down?: boolean;
+  /** io games: the game's quick lines above the emotes (fixed phrases, every room). */
+  quick?: readonly string[];
+}) {
   const t = onlineStrings[locale];
   const rw = useRewardsWords(locale);
   const v = table.view;
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  // keep the card on the screen (in a bar the button can sit anywhere: a phone's io bar put it off the left edge)
+  useLayoutEffect(() => {
+    const g = grid.current;
+    if (!open || !g) return;
+    g.style.translate = "";
+    const r = g.getBoundingClientRect();
+    const w = document.documentElement.clientWidth;
+    const dx = r.left < 8 ? 8 - r.left : r.right > w - 8 ? w - 8 - r.right : 0;
+    if (dx) g.style.translate = `${Math.round(dx)}px 0`;
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const off = (e: PointerEvent) => {
@@ -1128,7 +1152,20 @@ export function EmotePicker({ table, locale, className, down }: { table: TableAp
         </svg>
       </button>
       {open && (
-        <div className={`${o.emoteGrid} ${down ? o.emoteDown : ""}`} role="group" aria-label={t.quickChat}>
+        <div ref={grid} className={`${o.emoteGrid} ${down ? o.emoteDown : ""} ${quick ? o.emoteWide : ""}`} role="group" aria-label={t.quickChat}>
+          {quick?.map((q, i) => (
+            <button
+              key={`q${i}`}
+              type="button"
+              className={o.quickLine}
+              onClick={() => {
+                table.send({ t: "quick", q: i });
+                setOpen(false);
+              }}
+            >
+              {q}
+            </button>
+          ))}
           {t.emotes.map((e, i) => {
             // the last few unlock with levels (Me → Rewards); the table checks the level too
             const need = EMOTE_LEVELS[i] ?? 0;

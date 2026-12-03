@@ -101,6 +101,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [asked, setAsked] = useState<{ name: string; hat: string }[] | null>(null);
   /** Private tables: the chat lines so far, and the last note about your own message (stopped, muted, reported). */
   const [chat, setChat] = useState<ChatItem[]>([]);
+  const quickN = useRef(0);
   const [chatNote, setChatNote] = useState<{ n: ChatNote; at: number } | null>(null);
   /** Next connect asks the server not to use its 30 s cache of who you are (just signed up, to chat). */
   const fresh = useRef(false);
@@ -276,6 +277,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
             const v = viewRef.current;
             showEmoteBubble(m.id, v?.seats[m.seat]?.name ?? "", !!v && m.seat === v.you);
           }
+        }
+        else if (m.t === "quick") {
+          // a quick line (io games): into the chat list as a local line; each page shows it in its own language
+          const v = viewRef.current;
+          const item: ChatItem = { id: -(quickN.current += 1), seat: m.seat, name: v?.seats[m.seat]?.name ?? "", text: "", at: Date.now(), q: m.q };
+          setChat((x) => [...x, item].slice(-60));
         }
         else if (m.t === "reply") cb.current.onReply?.(m.d);
         else if (m.t === "chat") setChat((x) => (x.some((y) => y.id === m.m.id) ? x : [...x, m.m].slice(-60)));
@@ -678,7 +685,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     chat,
     chatNote,
     clearChatNote: () => setChatNote(null),
-    sendChat: (text: string) => send({ t: "chat", text }),
+    sendChat: (text: string, team?: boolean) => send(team ? { t: "chat", text, team: true } : { t: "chat", text }),
     report: (seat: number, reason: string) => send({ t: "report", seat, reason }),
     rejoin,
   };

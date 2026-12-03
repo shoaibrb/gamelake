@@ -1,0 +1,21 @@
+/* io games: the chat column inside the frame, beside the field (computers only; phones get the sheet) */
+.side {
+  position: relative;
+  flex: none;
+  display: flex;
+  width: 340px;
+  min-height: 0;
+  align-self: stretch;
+}
+.side:empty {
+  display: none;
+}
+.side > * {
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 640px) {
+  .side {
+    display: none;
+  }
+}

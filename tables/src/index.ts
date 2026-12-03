@@ -15,6 +15,7 @@ import {
   defaultOptions,
   EMOTES,
   EMOTE_LEVELS,
+  QUICK_LINES,
   isTableGame,
   metaOf,
   TURN_S,
@@ -198,6 +199,12 @@ const rand = () => Math.random();
 
 
 /** Typed chat: private tables, and the quick tables of games whose approved design has it (Ludo: Play is a 4-seat quick table). */
+/** The chat lines this seat may read: every room line, and its own squad's lines in squad games. */
+function seesLines(s: State, seat: number): ChatItem[] {
+  const sq = metaOf(s.game).squads;
+  return (s.chat ?? []).filter((c) => c.team === undefined || (!!sq && Math.floor(seat / sq) === c.team));
+}
+
 function talks(s: Pick<State, "invite" | "game">) {
   if (metaOf(s.game).noChat) return false;
   return !!s.invite || !!metaOf(s.game).quickChat;
@@ -569,7 +576,7 @@ export class Table extends DurableObject<Env> {
     else if (s.status === "waiting" && s.room) this.start(s);
     await this.save();
     this.broadcast();
-    if (talks(s) && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
+    if (talks(s) && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: seesLines(s, seat) } satisfies ServerMsg));
     return ok();
   }
 
@@ -1078,8 +1085,18 @@ export class Table extends DurableObject<Env> {
         this.fillerReply(s, id);
         return;
       }
+      case "quick": {
+        // io games: a fixed phrase, every room (public ones too: nothing typed, like emotes); one rate limit with emotes
+        const q = Math.floor(Number(m.q));
+        if (!isPartyRoom(s.game) || !(q >= 0 && q < QUICK_LINES)) return;
+        const uid = this.ctx.getTags(ws)[0];
+        if (Date.now() - (this.lastEmote.get(uid) ?? 0) < 1500) return;
+        this.lastEmote.set(uid, Date.now());
+        this.notice({ t: "quick", seat, q });
+        return;
+      }
       case "chat": {
-        await this.chat(s, seat, ws, String(m.text ?? ""));
+        await this.chat(s, seat, ws, String(m.text ?? ""), !!m.team);
         return;
       }
       case "report": {
@@ -1305,7 +1322,7 @@ export class Table extends DurableObject<Env> {
   }
 
   /** A typed line: rate limit, the strict filter, then everyone at the table. Every line (stopped ones too) is logged 30 days. */
-  private async chat(s: State, seat: number, ws: WebSocket, raw: string) {
+  private async chat(s: State, seat: number, ws: WebSocket, raw: string, team = false) {
     const note = (n: ChatNote) => ws.send(JSON.stringify({ t: "chatnote", n } satisfies ServerMsg));
     const p = s.seats[seat];
     const db = this.env.DB;
@@ -1356,9 +1373,21 @@ export class Table extends DurableObject<Env> {
       }
       return;
     }
-    const item: ChatItem = { id: (s.chatN = (s.chatN ?? 0) + 1), seat, name: p.name, text, at: now };
+    // squad games: a line for your squad only goes to the seats of that squad
+    const sq = metaOf(s.game).squads;
+    const item: ChatItem = { id: (s.chatN = (s.chatN ?? 0) + 1), seat, name: p.name, text, at: now, ...(team && sq ? { team: Math.floor(seat / sq) } : {}) };
     s.chat = [...(s.chat ?? []), item].slice(-CHAT_KEEP);
-    this.notice({ t: "chat", m: item });
+    if (item.team === undefined) this.notice({ t: "chat", m: item });
+    else
+      for (const w of this.ctx.getWebSockets()) {
+        const at = s.seats.findIndex((x) => x?.uid === this.ctx.getTags(w)[0]);
+        if (at < 0 || Math.floor(at / sq!) !== item.team) continue;
+        try {
+          w.send(JSON.stringify({ t: "chat", m: item } satisfies ServerMsg));
+        } catch {
+          /* socket went away */
+        }
+      }
     // shown lines are logged after they go out (no wait for the table); a failed write is retried once and then reported
     // a line where someone says they're under 13 is marked for the team (Admin › Players › Age signs); nothing else changes
     const flag = ageMention(text) !== null ? "age" : "";
@@ -1390,7 +1419,8 @@ export class Table extends DurableObject<Env> {
     if ((r?.hour ?? 0) >= 5) return note({ k: "limit" });
     const snapshot = JSON.stringify({
       seats: s.seats.map((p) => (p ? { name: p.name, ...(p.bot ? { bot: true } : { id: p.uid }) } : null)),
-      lines: (s.chat ?? []).map((c) => ({ ...c, uid: s.seats[c.seat]?.uid ?? "" })),
+      // only the lines the reporter could see (a squad's own lines stay with that squad)
+      lines: seesLines(s, seat).map((c) => ({ ...c, uid: s.seats[c.seat]?.uid ?? "" })),
     });
     await db
       .prepare("INSERT INTO chat_reports (at, tbl, game, by_uid, by_name, uid, name, reason, snapshot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")

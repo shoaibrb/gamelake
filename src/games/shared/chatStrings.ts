@@ -49,6 +49,11 @@ export type ChatStrings = {
   hidden: string;
   cancel: string;
   you: string;
+  /** io games: the Room / Squad tabs (squad games) and the quick lines' group label. */
+  room: string;
+  squad: string;
+  whoSees: string;
+  quickLines: string;
 };
 
 const en: ChatStrings = {
@@ -96,6 +101,10 @@ const en: ChatStrings = {
   hidden: "Hidden",
   cancel: "Cancel",
   you: "You",
+  room: "Room",
+  squad: "Squad",
+  whoSees: "Who sees it",
+  quickLines: "Quick lines",
 };
 
 export const chatStrings: Record<Locale, ChatStrings> = {
@@ -145,6 +154,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Oculto",
     cancel: "Cancelar",
     you: "Tú",
+    room: "Sala",
+    squad: "Equipo",
+    whoSees: "Quién lo ve",
+    quickLines: "Frases rápidas",
   },
   pt: {
     title: "Chat",
@@ -191,6 +204,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Oculto",
     cancel: "Cancelar",
     you: "Você",
+    room: "Sala",
+    squad: "Equipe",
+    whoSees: "Quem vê",
+    quickLines: "Frases rápidas",
   },
   tr: {
     title: "Sohbet",
@@ -237,6 +254,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Gizli",
     cancel: "Vazgeç",
     you: "Sen",
+    room: "Oda",
+    squad: "Takım",
+    whoSees: "Kim görür",
+    quickLines: "Hızlı sözler",
   },
   fr: {
     title: "Chat",
@@ -283,6 +304,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Masqué",
     cancel: "Annuler",
     you: "Vous",
+    room: "Salle",
+    squad: "Équipe",
+    whoSees: "Qui le voit",
+    quickLines: "Phrases rapides",
   },
   de: {
     title: "Chat",
@@ -329,6 +354,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Ausgeblendet",
     cancel: "Abbrechen",
     you: "Du",
+    room: "Raum",
+    squad: "Team",
+    whoSees: "Wer es sieht",
+    quickLines: "Schnelle Sätze",
   },
   pl: {
     title: "Czat",
@@ -375,6 +404,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Ukryte",
     cancel: "Anuluj",
     you: "Ty",
+    room: "Pokój",
+    squad: "Drużyna",
+    whoSees: "Kto to widzi",
+    quickLines: "Szybkie teksty",
   },
   it: {
     title: "Chat",
@@ -421,6 +454,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Nascosto",
     cancel: "Annulla",
     you: "Tu",
+    room: "Stanza",
+    squad: "Squadra",
+    whoSees: "Chi lo vede",
+    quickLines: "Frasi rapide",
   },
   nl: {
     title: "Chat",
@@ -467,6 +504,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Verborgen",
     cancel: "Annuleren",
     you: "Jij",
+    room: "Kamer",
+    squad: "Team",
+    whoSees: "Wie het ziet",
+    quickLines: "Snelle zinnen",
   },
   sv: {
     title: "Chatt",
@@ -513,6 +554,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "Dolt",
     cancel: "Avbryt",
     you: "Du",
+    room: "Rummet",
+    squad: "Laget",
+    whoSees: "Vem ser det",
+    quickLines: "Snabbfraser",
   },
   ja: {
     title: "チャット",
@@ -559,6 +604,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "非表示",
     cancel: "やめる",
     you: "あなた",
+    room: "ルーム",
+    squad: "チーム",
+    whoSees: "見える人",
+    quickLines: "クイック",
   },
   ko: {
     title: "채팅",
@@ -605,6 +654,10 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     hidden: "숨김",
     cancel: "취소",
     you: "나",
+    room: "방",
+    squad: "팀",
+    whoSees: "보는 사람",
+    quickLines: "빠른 말",
   },
 };
 

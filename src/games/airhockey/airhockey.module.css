@@ -306,9 +306,15 @@
   left: 16px;
   bottom: 16px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+}
+/* the smile button sits in the box's flow, first, with the row beside it (as .rb[data-at] it was absolute and covered 👋) */
+.emoteBox > .rb[data-at] {
+  position: relative;
+  left: auto;
+  top: auto;
+  order: -1;
 }
 .emoteRow {
   display: flex;
@@ -1038,7 +1044,10 @@
     left: auto;
     right: 14px;
     bottom: 76px;
-    align-items: flex-end;
+    flex-direction: row-reverse;
+  }
+  .emoteBox > .rb[data-at] {
+    order: 0;
   }
   .finding b {
     font-size: 20px;

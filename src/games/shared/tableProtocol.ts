@@ -586,12 +586,28 @@ export type ClientMsg =
   /** Party tables, host, before a round: shuffle who sits where (and so the teams). */
   | { t: "shuffle" }
   /** Private tables: a typed message (signed-up players with 3 online games; see TableView.chat). */
-  | { t: "chat"; text: string }
+  | { t: "chat"; text: string; team?: boolean }
+  /** io games: a quick line (a fixed phrase, `QUICK_LINES` per game, shown in each reader's own language). Every room,
+   *  public ones too: like emotes, nothing typed. */
+  | { t: "quick"; q: number }
   /** Report a person at the table to the moderators (a copy of the chat goes with it). */
   | { t: "report"; seat: number; reason: string };
 
 /** One chat line at a private table. */
-export type ChatItem = { id: number; seat: number; name: string; text: string; at: number };
+export type ChatItem = {
+  id: number;
+  seat: number;
+  name: string;
+  text: string;
+  at: number;
+  /** Squad games (`squads`): a line only that squad sees (its index, seat / squads). */
+  team?: number;
+  /** A quick line (io games): its index; `text` is empty, each page shows it in its own language. Local only. */
+  q?: number;
+};
+
+/** Quick lines per io game (Shoaib approved the "io games: players and chat inside the frame" canvas, 2 Dec 2026). */
+export const QUICK_LINES = 4;
 
 /** Longest chat message (characters). */
 export const CHAT_MAX = 200;
@@ -612,6 +628,7 @@ export type ChatNote =
 export type ServerMsg =
   | { t: "state"; view: TableView }
   | { t: "emote"; seat: number; id: number }
+  | { t: "quick"; seat: number; q: number }
   /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
   | { t: "reply"; d: unknown }
   /** `self`: the same account is already at this waiting table on another device or tab (the code is for a friend). */

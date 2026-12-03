@@ -13,8 +13,12 @@ import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx"
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
-import { TableChat } from "../shared/TableChat";
+import { OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { IoTalk } from "../shared/IoTalk";
+import { ioQuick } from "../shared/ioQuick";
+import { useIoSay } from "../shared/ioSay";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
+import io from "../shared/ioTalk.module.css";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -208,7 +212,10 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   const isNet = mode !== "solo";
   const onSnap = useRef<(d: ChoirSnap) => void>(() => undefined);
   const onEmote = useRef<(seat: number, id: number) => void>(() => undefined);
+  const { slots, setTools, setChat } = useSlotEls();
+  const quick = ioQuick.fireflychoir[locale];
   const table = useTable({ game: "fireflychoir", locale, onLive: (d) => onSnap.current(d as ChoirSnap), onEmote: (seat, id) => onEmote.current(seat, id) });
+  const said = useIoSay(table, quick);
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
   const round = useOnlineRound({
@@ -1068,7 +1075,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
         fol = vis[follow.current];
       }
       const meV = meId >= 0 ? vis[meId] : undefined;
-      r.draw(vis, wx, wy, { T: now / 1000, dt, follow: fol, play, n: meV?.n ?? fol.n, beat: gNow - lastBeat * BEAT_S });
+      r.draw(vis, wx, wy, { T: now / 1000, say: said, dt, follow: fol, play, n: meV?.n ?? fol.n, beat: gNow - lastBeat * BEAT_S });
       if (play && now - hudAt > 220) {
         hudAt = now;
         const up = vis.filter((v) => v.alive);
@@ -1213,6 +1220,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
 
   const playing = phase === "play" && (mode === "solo" || live);
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="fireflychoir"
@@ -1251,6 +1259,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         <CozyBar
           locale={locale}
+          slot={isNet && table.phase === "live" && tview ? setTools : undefined}
           title={x.title}
           mode={playing && online ? x.party : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
@@ -1310,13 +1319,6 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
                     <span>{x.blink}</span>
                   </button>
                 )}
-                {isNet && table.phase === "live" && tview && (
-                  <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
-                    <EmotePicker table={table} locale={locale} />
-                    <RoomInvite table={table} locale={locale} />
-                    {tview.chat && <TableChat table={table} locale={locale} colors={GLOWS.flatMap((c) => [c, c])} />}
-                  </div>
-                )}
                 <p className={s.tip}>{coarse ? x.touchTip : x.keysTip}</p>
               </>
             )}
@@ -1329,8 +1331,11 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
             )}
             {phase === "finding" && <div className={s.over}>{findingCard}</div>}
           </div>
+          {isNet && table.phase === "live" && <aside ref={setChat} className={`${io.side} ${s.chatSide}`} />}
         </div>
       </div>
+      {isNet && table.phase === "live" && tview && <IoTalk table={table} locale={locale} quick={quick} colors={GLOWS.flatMap((c) => [c, c])} bg="#111a31" />}
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

@@ -31,8 +31,8 @@ type AhBot = { t: number; x: number; y: number; px: number; py: number; cool: nu
 type AhWithBot = AhMatch & { hb?: (AhBot | null)[] };
 
 /** Hops' mallet speed (px/s) and the shot speed range. */
-const AH_SPEED = 1250;
-const AH_SHOT: [number, number] = [650, 1150];
+const AH_SPEED = 1400;
+const AH_SHOT: [number, number] = [820, 1350];
 
 export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: Rand, band?: number[]) {
   if (!bots[0] && !bots[1]) return;
@@ -120,7 +120,7 @@ export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: 
         let vy = 0.45 * (ny / nd) + 0.55 * ay;
         if (vy * s > -0.25) vy = -s * 0.6; // always away from his own goal
         const vd = Math.hypot(vx, vy) || 1;
-        const sp = Math.min(LIVE_CAP, AH_SHOT[0] + rand() * (AH_SHOT[1] - AH_SHOT[0]));
+        const sp = Math.min(LIVE_CAP, (AH_SHOT[0] + rand() * (AH_SHOT[1] - AH_SHOT[0])) * (0.92 + 0.08 * AH_PACE[bandAt(band, seat)]));
         vx = (vx / vd) * sp;
         vy = (vy / vd) * sp;
         const t = b.t + (now - b.t) * f;

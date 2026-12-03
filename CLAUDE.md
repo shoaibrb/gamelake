@@ -3895,6 +3895,23 @@ airhockey.module.css); change them only from a new approved board.
   ask for (rewards kind `rink`, Arena Ice at Level 8). End card via `endSkin`: no League pts tile (the page can't know them).
 - Tests (outside the repo): /tmp/ah/look2.py pc|ph (out/ on 8791), net.py (wrangler dev 8788 + pages dev 8790; a normal user agent,
   headless ones get no friend code).
+- Fixes (3 Dec 2026, Shoaib: "frame doesn't align with the side cards, quick emojis are hidden, game is too slow"): on a computer's
+  page the rink's height = the covers column's (`useSideHeight`; the 8:5 drawing sits centred in it); the reactions button was an
+  `.rb[data-at]` (absolute) and covered the first emoji: it is in the box's flow now, the row beside it; the score digits are drawn
+  once per score into a cached layer (`scoreLayer` in draw.ts), not filled and stroked every frame; fillers hit harder and move
+  quicker online (`AH_SHOT` 820–1350, `AH_SPEED` 1400 in tables/src/plugins/liveBots.ts; the old 650–1150 made the game feel slow).
+
+## io games: chat inside the frame (3 Dec 2026)
+Shoaib approved the canvas https://claude.ai/artifact/JoiLD5RfZt6ecqxw8gWcRR (after Chess's and Reversi's chat). The five io games
+(Goo Squad, Kite Fight, Firefly Choir, Shadow Tag, Domino Rush) give `CozyBar slot` and a chat aside (`RoomSlotsContext`, the game's
+`.chatSide` class sets the chat's colours) and render `<IoTalk>` (src/games/shared/IoTalk.tsx): reactions with four quick lines per
+game (`ioQuick.ts`, 12 locales; sent as `{t:"quick", i}` and shown in each reader's language, also in public rooms, same rate as
+emotes), the table chat (party rooms only; computer = the column beside the field, phone = a sheet) and Invite. Squad games (Goo
+Squad, Kite Fight: `squads`) have a Squad tab: `{t:"chat", team: true}` goes only to the seat's squad (`seesLines` filters the
+chat log and report copies). Lines show as bubbles over the sender on the field (`useIoSay` + `drawSay` in ioSay.ts; typed lines
+only while the chat is shut, quick lines always). The old `.talk` dock is gone. A dark bar's reactions card needs a dark `--cz-end`
+(Domino Rush). Test `/home/claude/t/chat/io2.py <slug>` (host desktop + friend phone; accounts host.json / friend.json, both 13+
+with 3 online games in the tables Worker's local D1).
 
 ## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026, replaced by the revamp above)
 Shoaib wanted the table kept as it is and a frame round it; he picked B of the canvas "Air Hockey: own frame"

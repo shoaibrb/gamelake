@@ -13,8 +13,12 @@ import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
-import { TableChat } from "../shared/TableChat";
+import { OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { IoTalk } from "../shared/IoTalk";
+import { ioQuick } from "../shared/ioQuick";
+import { useIoSay } from "../shared/ioSay";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
+import io from "../shared/ioTalk.module.css";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -182,7 +186,10 @@ export function GooSquad({ locale }: { locale: Locale }) {
   /** Blob positions on the mat as last drawn (emotes float over the sender's blob). */
   const visRef = useRef<VBlob[]>([]);
   const onEmote = useRef<(seat: number, id: number) => void>(() => undefined);
+  const { slots, setTools, setChat } = useSlotEls();
+  const quick = ioQuick.goosquad[locale];
   const table = useTable({ game: "goosquad", locale, onLive: (d) => onSnap.current(d as GooSnap), onEmote: (seat, id) => onEmote.current(seat, id) });
+  const said = useIoSay(table, quick);
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
   const round = useOnlineRound({
@@ -1073,7 +1080,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
         fol = vis[follow.current];
       }
       const meV = ME.current >= 0 ? vis[ME.current] : undefined;
-      r.draw(vis, { T: now / 1000, dt, follow: fol, me: meV, play, touch: touch.current, noRevive: x.noRevive, revive: x.revive });
+      r.draw(vis, { T: now / 1000, say: said, dt, follow: fol, me: meV, play, touch: touch.current, noRevive: x.noRevive, revive: x.revive });
       if (play && now - hudAt > 200) {
         hudAt = now;
         const owner = isOnline ? netOwner.current : game.current.owner;
@@ -1177,6 +1184,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
   }, []);
   const playing = phase === "play" && (mode === "solo" || live);
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="goosquad"
@@ -1215,6 +1223,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         <CozyBar
           locale={locale}
+          slot={isNet && table.phase === "live" && tview ? setTools : undefined}
           title={x.title}
           mode={playing ? (online ? `${x.party} · ${squad}` : squad) : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
@@ -1264,13 +1273,6 @@ export function GooSquad({ locale }: { locale: Locale }) {
                     <small>{hud.deadSub}</small>
                   </div>
                 )}
-                {isNet && table.phase === "live" && tview && (
-                  <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
-                    <EmotePicker table={table} locale={locale} />
-                    <RoomInvite table={table} locale={locale} />
-                    {tview.chat && <TableChat table={table} locale={locale} colors={TEAMS.flatMap((t) => [t.css, t.css])} />}
-                  </div>
-                )}
                 <p className={s.tip}>{coarse ? x.touchTip : x.keysTip}</p>
               </>
             )}
@@ -1283,8 +1285,11 @@ export function GooSquad({ locale }: { locale: Locale }) {
             )}
             {phase === "finding" && <div className={s.over}>{findingCard}</div>}
           </div>
+          {isNet && table.phase === "live" && <aside ref={setChat} className={`${io.side} ${s.chatSide}`} />}
         </div>
       </div>
+      {isNet && table.phase === "live" && tview && <IoTalk table={table} locale={locale} quick={quick} colors={TEAMS.flatMap((t) => [t.css, t.css])} bg="#2e6b55" />}
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

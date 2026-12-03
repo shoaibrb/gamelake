@@ -6,6 +6,7 @@
  * brim the way they run), tree canopies over them, the tag ring filling on whoever is being held, glow flowing out of a drained
  * player, names and pop-ups, and the light of the hour (warm at sunrise and sunset, blue at night) in screen space.
  */
+import { drawSay } from "../shared/ioSay";
 import { A as FULL_A, inShade, radiusOf, segDist, shadowLen, shadowW, sunAt, TREES, type Sun } from "./engine";
 import { paintAsphalt } from "./art/asphalt";
 
@@ -261,7 +262,7 @@ export class Renderer {
     return (y - this.cy) * this.zoom + this.h / 2;
   }
 
-  draw(kids: VKid[], mx: Float64Array, my: Float64Array, o: { T: number; dt: number; t: number; follow: VKid | null; play: boolean; glow: number }) {
+  draw(kids: VKid[], mx: Float64Array, my: Float64Array, o: { T: number; dt: number; t: number; follow: VKid | null; play: boolean; glow: number; say?: (id: number) => string | undefined }) {
     const c = this.c;
     const { dt } = o;
     this.T = o.T;
@@ -495,6 +496,8 @@ export class Renderer {
       c.fill();
       c.fillStyle = k.you ? "#141420" : "#ffffff";
       c.fillText(k.label, x, y + 0.5);
+      const said = o.say?.(k.id);
+      if (said) drawSay(c, x, y - 12, said, { bg: "#1f2a24", ink: "#f4f1e6", line: "#f3d34a", font: "500 14px Rubik, system-ui, sans-serif", radius: 10 });
     }
     c.font = "800 22px Rubik, system-ui, sans-serif";
     this.pops = this.pops.filter((p) => {

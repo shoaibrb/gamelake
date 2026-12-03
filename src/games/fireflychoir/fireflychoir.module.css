@@ -506,20 +506,6 @@
 }
 
 /* quick emotes (and typed chat in party rooms) above the minimap */
-.talk {
-  position: absolute;
-  left: max(12px, env(safe-area-inset-left));
-  bottom: 144px;
-  z-index: 6;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  --surface-raised: rgba(18, 22, 50, 0.96);
-  --surface: rgba(220, 228, 255, 0.08);
-  --ink: #eef0ff;
-  --ink-muted: #a9b0d6;
-  --line: rgba(220, 228, 255, 0.16);
-}
 
 @container (max-width: 640px) {
   .board {
@@ -560,9 +546,6 @@
     max-width: 82%;
     text-align: center;
   }
-  .talk {
-    bottom: 140px;
-  }
 }
 
 /* Phones held sideways (23 Nov 2026, Shoaib: the HUD ran off the bottom). The yard never asks for more height than the screen
@@ -591,9 +574,6 @@
     width: 84px;
     height: 84px;
     bottom: max(8px, env(safe-area-inset-bottom));
-  }
-  .talk {
-    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px);
   }
   .dash,
   .pull,
@@ -651,9 +631,6 @@
   top: 146px;
   bottom: auto;
 }
-.talk {
-  bottom: max(12px, env(safe-area-inset-bottom));
-}
 @container (max-width: 640px) {
   .mini {
     top: 8px;
@@ -674,9 +651,6 @@
   .feed {
     top: 100px;
   }
-  .talk {
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
 }
 
 /* A start card taller than the yard scrolls, and Play stays pinned to its bottom edge, so it is always on screen (23 Nov 2026,
@@ -688,4 +662,24 @@
   position: sticky;
   bottom: 8px;
   z-index: 2;
+}
+
+/* the chat column inside the frame (2 Dec 2026, the approved io chat canvas): the game's own material */
+.chatSide {
+  --chat-bg: #111a31;
+  --ink: #f3ead2;
+  --ink-muted: #b9b4a6;
+  --line: rgba(242, 196, 107, 0.3);
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-raised: #111a31;
+  --chat-line-bg: rgba(255, 255, 255, 0.08);
+  --chat-line-ink: #f3ead2;
+  --chat-mine-bg: #f2c46b;
+  --chat-mine-ink: #1d1606;
+  --chat-input-bg: rgba(255, 255, 255, 0.06);
+  --chat-input-ink: #f3ead2;
+  --accent: #f2c46b;
+  --splash: #f2c46b;
+  --on-splash: #1d1606;
+  border-left: 1px solid rgba(242, 196, 107, 0.35);
 }

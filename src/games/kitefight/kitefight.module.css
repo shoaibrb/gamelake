@@ -395,20 +395,6 @@
 }
 
 /* quick emotes (and typed chat in party rooms) at the bottom left, above the feed */
-.talk {
-  position: absolute;
-  left: max(12px, env(safe-area-inset-left));
-  bottom: 144px;
-  z-index: 6;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  --surface-raised: rgba(255, 248, 240, 0.95);
-  --surface: rgba(74, 46, 58, 0.06);
-  --ink: #4a2e3a;
-  --ink-muted: #8a6470;
-  --line: rgba(74, 46, 58, 0.16);
-}
 
 @container (max-width: 640px) {
   .board {
@@ -428,9 +414,6 @@
     width: max-content;
     max-width: 80%;
     text-align: center;
-  }
-  .talk {
-    bottom: 110px;
   }
 }
 
@@ -460,9 +443,6 @@
     width: 84px;
     height: 84px;
     bottom: max(8px, env(safe-area-inset-bottom));
-  }
-  .talk {
-    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px);
   }
   .dash,
   .pull,
@@ -520,9 +500,6 @@
   top: 146px;
   bottom: auto;
 }
-.talk {
-  bottom: max(12px, env(safe-area-inset-bottom));
-}
 @container (max-width: 640px) {
   .mini {
     top: 8px;
@@ -543,9 +520,6 @@
   .feed {
     top: 100px;
   }
-  .talk {
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
 }
 
 /* A start card taller than the yard scrolls, and Play stays pinned to its bottom edge, so it is always on screen (23 Nov 2026,
@@ -557,4 +531,26 @@
   position: sticky;
   bottom: 8px;
   z-index: 2;
+}
+
+/* the chat column inside the frame (2 Dec 2026, the approved io chat canvas): the game's own material */
+.chatSide {
+  --chat-bg: #fff8ee;
+  --ink: #4a2516;
+  --ink-muted: #7a4a36;
+  --line: #e9c9ab;
+  --surface: rgba(74, 37, 22, 0.06);
+  --surface-raised: #fff8ee;
+  --chat-line-bg: #fdebd8;
+  --chat-line-ink: #4a2516;
+  --chat-mine-bg: #b83d1a;
+  --chat-mine-ink: #ffffff;
+  --chat-input-bg: #ffffff;
+  --chat-input-ink: #4a2516;
+  --accent: #b83d1a;
+  --splash: #b83d1a;
+  --on-splash: #ffffff;
+  /* airmail edge */
+  border-left: 10px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #c8352b 0 10px, #fff8ee 10px 16px, #2b5fb5 16px 26px, #fff8ee 26px 32px) 10;
 }

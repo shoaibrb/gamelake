@@ -327,20 +327,6 @@
   }
 }
 /* quick emotes (and typed chat in party rooms) above the minimap, in the mat's colours */
-.talk {
-  position: absolute;
-  left: 10px;
-  bottom: 142px;
-  z-index: 6;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  --surface-raised: rgba(18, 40, 34, 0.86);
-  --surface: rgba(255, 255, 255, 0.12);
-  --ink: #fff;
-  --ink-muted: rgba(255, 255, 255, 0.75);
-  --line: rgba(255, 255, 255, 0.2);
-}
 
 /* Phones held sideways (23 Nov 2026, Shoaib: the HUD ran off the bottom). The yard never asks for more height than the screen
    has (its 420 px floor pushed Pull/Dash and the minimap below the screen), and the HUD tightens so the field stays playable. */
@@ -368,9 +354,6 @@
     width: 84px;
     height: 84px;
     bottom: max(8px, env(safe-area-inset-bottom));
-  }
-  .talk {
-    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px);
   }
   .dash,
   .pull,
@@ -428,9 +411,6 @@
   top: 146px;
   bottom: auto;
 }
-.talk {
-  bottom: max(12px, env(safe-area-inset-bottom));
-}
 @container (max-width: 640px) {
   .mini {
     top: 8px;
@@ -451,9 +431,6 @@
   .feed {
     top: 100px;
   }
-  .talk {
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
 }
 
 /* A start card taller than the yard scrolls, and Play stays pinned to its bottom edge, so it is always on screen (23 Nov 2026,
@@ -465,4 +442,24 @@
   position: sticky;
   bottom: 8px;
   z-index: 2;
+}
+
+/* the chat column inside the frame (2 Dec 2026, the approved io chat canvas): the game's own material */
+.chatSide {
+  --chat-bg: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, #2e6b55;
+  --ink: #f5fbf7;
+  --ink-muted: #cfe6dc;
+  --line: rgba(255, 250, 242, 0.22);
+  --surface: rgba(255, 250, 242, 0.12);
+  --surface-raised: #2e6b55;
+  --chat-line-bg: #fffaf2;
+  --chat-line-ink: #22302a;
+  --chat-mine-bg: #f06aa5;
+  --chat-mine-ink: #3b0d22;
+  --chat-input-bg: #fffaf2;
+  --chat-input-ink: #22302a;
+  --accent: #f06aa5;
+  --splash: #f06aa5;
+  --on-splash: #3b0d22;
+  border-left: 3px solid #f06aa5;
 }

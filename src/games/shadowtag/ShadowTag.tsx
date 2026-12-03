@@ -13,8 +13,12 @@ import { haptic, setMusicIntensity, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmotePicker, RoomInvite, OnlineOverlay, useOnlineClose } from "../shared/Online";
-import { TableChat } from "../shared/TableChat";
+import { OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { IoTalk } from "../shared/IoTalk";
+import { ioQuick } from "../shared/ioQuick";
+import { useIoSay } from "../shared/ioSay";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
+import io from "../shared/ioTalk.module.css";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -198,7 +202,10 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   const isNet = mode !== "solo";
   const onSnap = useRef<(d: TagSnap) => void>(() => undefined);
   const onEmote = useRef<(seat: number, id: number) => void>(() => undefined);
+  const { slots, setTools, setChat } = useSlotEls();
+  const quick = ioQuick.shadowtag[locale];
   const table = useTable({ game: "shadowtag", locale, onLive: (d) => onSnap.current(d as TagSnap), onEmote: (seat, id) => onEmote.current(seat, id) });
+  const said = useIoSay(table, quick);
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
   const round = useOnlineRound({
@@ -958,7 +965,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
         fol = vis[follow.current];
       }
       const meV = meId >= 0 ? vis[meId] : undefined;
-      r.draw(vis, mx, my, { T: now / 1000, dt, t: yT, follow: fol, play, glow: meV?.glow ?? fol.glow });
+      r.draw(vis, mx, my, { T: now / 1000, say: said, dt, t: yT, follow: fol, play, glow: meV?.glow ?? fol.glow });
       if (play && meV?.alive) {
         // sounds for what's happening to you: a drain, a hold, night and morning
         if (wasNight !== null && wasNight !== sun.night) {
@@ -1136,6 +1143,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
   const sy = 36 - Math.sin(hud.sunPos * Math.PI) * 26;
   const playing = phase === "play" && (mode === "solo" || live);
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="shadowtag"
@@ -1174,6 +1182,7 @@ export function ShadowTag({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         <CozyBar
           locale={locale}
+          slot={isNet && table.phase === "live" && tview ? setTools : undefined}
           title={x.title}
           mode={playing && online ? x.party : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
@@ -1253,13 +1262,6 @@ export function ShadowTag({ locale }: { locale: Locale }) {
                     <span>{x.dash}</span>
                   </button>
                 )}
-                {isNet && table.phase === "live" && tview && (
-                  <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
-                    <EmotePicker table={table} locale={locale} />
-                    <RoomInvite table={table} locale={locale} />
-                    {tview.chat && <TableChat table={table} locale={locale} colors={LOOKS.flatMap((c) => [c, c])} />}
-                  </div>
-                )}
                 <p className={s.tip}>{coarse ? x.touchTip : x.keysTip}</p>
               </>
             )}
@@ -1272,8 +1274,11 @@ export function ShadowTag({ locale }: { locale: Locale }) {
             )}
             {phase === "finding" && <div className={s.over}>{findingCard}</div>}
           </div>
+          {isNet && table.phase === "live" && <aside ref={setChat} className={`${io.side} ${s.chatSide}`} />}
         </div>
       </div>
+      {isNet && table.phase === "live" && tview && <IoTalk table={table} locale={locale} quick={quick} colors={LOOKS.flatMap((c) => [c, c])} bg="#1f2a24" />}
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

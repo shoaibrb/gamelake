@@ -5,6 +5,7 @@
  * glass-coated part that is deadly to touch and drawn in glittering gold), tails, kites (pre-drawn sprites from art/kite.ts),
  * names, sparks and pop-ups. The minimap goes on its own small canvas.
  */
+import { drawSay } from "../shared/ioSay";
 import { playSprite, warmSprite, drawKite, drawShadow, drawTail, PAINTS, mix, type Shape } from "./art/kite";
 import { paintCloudTile } from "./art/sky";
 import { NECK, R, SP_BASE, SP_MAX, TUMBLE_S } from "./engine";
@@ -215,7 +216,7 @@ export class Renderer {
     }
   }
 
-  draw(kites: VKite[], sx: Float64Array, sy: Float64Array, o: { T: number; dt: number; follow: VKite | null; play: boolean; len: number; pointer: { x: number; y: number } | null }) {
+  draw(kites: VKite[], sx: Float64Array, sy: Float64Array, o: { T: number; dt: number; follow: VKite | null; play: boolean; len: number; pointer: { x: number; y: number } | null; say?: (id: number) => string | undefined }) {
     const c = this.c;
     const { dt } = o;
     const dpr = this.dpr;
@@ -445,6 +446,8 @@ export class Renderer {
       }
       c.fillStyle = k.you ? "#fff4e0" : "#4a2e3a";
       c.fillText(k.label, X, Y + 0.5);
+      const said = o.say?.(k.id);
+      if (said) drawSay(c, X, Y - 12, said, { bg: "#fff8ee", ink: "#4a2516", line: "#b83d1a", font: "700 13px Gabarito, system-ui, sans-serif" });
     }
 
     // sparks and pop-ups

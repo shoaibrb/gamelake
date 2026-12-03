@@ -1058,7 +1058,7 @@
   display: contents;
   --accent: var(--cz-accent);
 }
-.olTools button:not([data-on]) {
+.olTools button:not([data-on]):not([role="group"] button) {
   background: var(--cz-tool);
   box-shadow: inset 0 0 0 1px var(--cz-line);
   border-color: transparent;

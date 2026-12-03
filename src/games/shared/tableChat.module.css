@@ -68,7 +68,8 @@
   padding: 0 14px 12px;
   border: 1px solid var(--line, #26364d);
   border-radius: 20px;
-  background: var(--surface-raised);
+  /* a frame's own material for its chat (io games: a cutting mat, a chalkboard …), else its colour */
+  background: var(--chat-bg, var(--surface-raised));
   color: var(--ink);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
@@ -115,6 +116,10 @@
     padding-bottom: max(12px, env(safe-area-inset-bottom));
     border-width: 1px 0 0;
     border-radius: 22px 22px 0 0;
+  }
+  /* io games: half the screen, the field keeps playing above it */
+  .panel.short:not(.docked):not(.inline) {
+    height: min(56dvh, 470px);
   }
 }
 .grab {
@@ -411,4 +416,71 @@
     top: calc(100% + 8px);
     bottom: auto;
   }
+}
+
+/* io games (2 Dec 2026): Room / Squad tabs, quick lines */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--accent, var(--splash));
+  color: var(--on-splash, #0f1826);
+}
+.quick {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.quick::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+  font: 600 13px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--accent, var(--splash));
+  outline-offset: 2px;
+}
+.teamTag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  font: 700 10px/18px var(--font-sans);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.quickText {
+  font-style: italic;
 }

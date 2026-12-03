@@ -60,6 +60,8 @@
   --cz-tool: rgba(241, 236, 225, 0.1);
   --cz-line: rgba(241, 236, 225, 0.3);
   --cz-card: #262420;
+  /* the reactions card opens from this dark bar: dark card, cream words (cream on cream hid the quick lines) */
+  --cz-end: #262420;
   color: #f1ece1;
 }
 .field {
@@ -361,20 +363,6 @@
   color: #111111;
 }
 /* quick emotes (and typed chat in party rooms) above the minimap */
-.talk {
-  position: absolute;
-  left: max(12px, env(safe-area-inset-left));
-  bottom: 144px;
-  z-index: 6;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  --surface-raised: rgba(20, 20, 32, 0.97);
-  --surface: rgba(255, 255, 255, 0.08);
-  --ink: #f1ece1;
-  --ink-muted: #b9b2a3;
-  --line: rgba(241, 236, 225, 0.3);
-}
 
 @container (max-width: 640px) {
   .board {
@@ -403,9 +391,6 @@
     width: max-content;
     max-width: 82%;
     text-align: center;
-  }
-  .talk {
-    bottom: 140px;
   }
 }
 
@@ -604,9 +589,6 @@
     height: 84px;
     bottom: max(8px, env(safe-area-inset-bottom));
   }
-  .talk {
-    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px);
-  }
   .dash,
   .pull,
   .blink,
@@ -663,9 +645,6 @@
   top: 146px;
   bottom: auto;
 }
-.talk {
-  bottom: max(12px, env(safe-area-inset-bottom));
-}
 @container (max-width: 640px) {
   .mini {
     top: 8px;
@@ -686,9 +665,6 @@
   .feed {
     top: 100px;
   }
-  .talk {
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
 }
 
 /* A start card taller than the yard scrolls, and Play stays pinned to its bottom edge, so it is always on screen (23 Nov 2026,
@@ -700,4 +676,24 @@
   position: sticky;
   bottom: 8px;
   z-index: 2;
+}
+
+/* the chat column inside the frame (2 Dec 2026, the approved io chat canvas): the game's own material */
+.chatSide {
+  --chat-bg: #f4efe3;
+  --ink: #111111;
+  --ink-muted: #444444;
+  --line: #111111;
+  --surface: rgba(17, 17, 17, 0.06);
+  --surface-raised: #f4efe3;
+  --chat-line-bg: #ffffff;
+  --chat-line-ink: #111111;
+  --chat-mine-bg: #c8102e;
+  --chat-mine-ink: #ffffff;
+  --chat-input-bg: #ffffff;
+  --chat-input-ink: #111111;
+  --accent: #ffd400;
+  --splash: #ffd400;
+  --on-splash: #111111;
+  border-left: 3px solid #111111;
 }

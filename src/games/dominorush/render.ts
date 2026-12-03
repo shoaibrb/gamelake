@@ -5,6 +5,7 @@
  * of standing dominoes in its runner's colour, waves as dominoes tipping over and lying flat with their pips up (edged in the colour
  * of whoever knocked them over), the runners, names and pop-ups.
  */
+import { drawSay } from "../shared/ioSay";
 import { A as FULL_A, SPACING } from "./engine";
 
 /** The eight colours (start card picker, runners, minimap). Red first: the poster's own red is yours by default. */
@@ -107,7 +108,7 @@ export class Renderer {
     return (y - this.cy) * this.zoom + this.h / 2;
   }
 
-  draw(runs: VRun[], f: Floor, px: Float64Array, py: Float64Array, o: { T: number; dt: number; follow: VRun | null; line: number }) {
+  draw(runs: VRun[], f: Floor, px: Float64Array, py: Float64Array, o: { T: number; dt: number; follow: VRun | null; line: number; say?: (id: number) => string | undefined }) {
     const c = this.c;
     const { dt } = o;
     this.T = o.T;
@@ -234,6 +235,8 @@ export class Renderer {
       c.fillRect(x - tw / 2, y - 10, tw, 20);
       c.fillStyle = "#ffffff";
       c.fillText(r.label, x, y + 0.5);
+      const said = o.say?.(r.id);
+      if (said) drawSay(c, x, y - 12, said, { bg: "#ffffff", ink: "#111111", line: "#111111", font: "700 13px Figtree, system-ui, sans-serif", radius: 0, shadow: "#111111" });
     }
     c.font = "400 24px 'Archivo Black', Figtree, system-ui, sans-serif";
     this.pops = this.pops.filter((p) => {
