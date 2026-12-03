@@ -3,6 +3,8 @@
  * clack, cushion, cue and pocket, picked at random among the takes with a little pitch wobble so repeats never
  * sound copied; loudness follows the impact speed. Until the files have loaded the synthesized sounds below stand in.
  */
+import { channel } from "../shared/channel";
+
 const TAKES: Record<string, string[]> = {
   ball: ["ball1", "ball2", "ball3", "ball4", "ball5", "ball6"],
   cush: ["cush1", "cush2", "cush3"],
@@ -69,7 +71,7 @@ export function unlockAudio() {
 
 function noise(c: AudioContext, dur: number): AudioBufferSourceNode {
   const b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * dur)), c.sampleRate);
-  const d = b.getChannelData(0);
+  const d = channel(b, 0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const s = c.createBufferSource();
   s.buffer = b;

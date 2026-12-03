@@ -6,6 +6,8 @@
  * from a pointer/touch handler before anything can play. It resumes the
  * context and plays a silent buffer, which is what iOS needs to open the gate.
  */
+import { channel } from "./channel";
+
 let ctx: AudioContext | null = null;
 /** The sound effects' output: its gain is the effects switch. Music has its own path (see startMusic). */
 let master: GainNode | null = null;
@@ -211,7 +213,7 @@ export function noise(dur: number, opts: { from?: number; to?: number; vol?: num
   const t = a.currentTime + (opts.delay ?? 0);
   const len = Math.floor(a.sampleRate * dur);
   const buf = a.createBuffer(1, len, a.sampleRate);
-  const data = buf.getChannelData(0);
+  const data = channel(buf, 0);
   for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
   const src = a.createBufferSource();
   src.buffer = buf;

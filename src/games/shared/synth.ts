@@ -3,6 +3,7 @@
  * oscillator note and a filtered noise burst. Both go to the shared output and respect mute
  * (see sfx.ts `sfxOut`). Used by Pinball and Air Hockey.
  */
+import { channel } from "./channel";
 import { sfxOut } from "./sfx";
 
 
@@ -53,7 +54,7 @@ export function noiseBuffer(a: AudioContext) {
   if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
   const len = a.sampleRate * 2;
   noiseBuf = a.createBuffer(1, len, a.sampleRate);
-  const d = noiseBuf.getChannelData(0);
+  const d = channel(noiseBuf, 0);
   for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   return noiseBuf;
 }

@@ -25,6 +25,8 @@ export class Turntable {
   private drag: { x: number; t: number } | null = null;
   private idleAt = 0;
   private dead = false;
+  /** The car's shaders compiling in the background; dispose waits for it (three.js checks the materials until then). */
+  private compiling: Promise<unknown> | null = null;
   private shown = true;
   private io: IntersectionObserver;
   private ro: ResizeObserver;
@@ -81,7 +83,13 @@ export class Turntable {
         this.car = buildCar(look);
         this.spin.add(this.car.root);
         // compile behind the first frame, so the first turn doesn't stall
-        void this.r.compileAsync(this.sc, this.cam).finally(() => this.kick());
+        this.compiling = this.r
+          .compileAsync(this.sc, this.cam)
+          .catch(() => {})
+          .finally(() => {
+            this.compiling = null;
+            this.kick();
+          });
       }
       this.onReady(ok);
     });
@@ -104,10 +112,16 @@ export class Turntable {
     window.removeEventListener("pointercancel", this.up);
     this.env.dispose();
     // this car's own paint and brake lamps; its geometry and other materials are shared with the race's cars
-    this.car?.paint.dispose();
-    this.car?.brake.dispose();
-    // geometry and materials of the car are shared with the race's cars (one model, one kit): leave them
-    releaseGL(this.r);
+    const car = this.car;
+    const free = () => {
+      car?.paint.dispose();
+      car?.brake.dispose();
+      // geometry and materials of the car are shared with the race's cars (one model, one kit): leave them
+      releaseGL(this.r);
+    };
+    // freeing them mid-compile made three.js read a program that was gone ("reading 'isReady'")
+    if (this.compiling) void this.compiling.then(free);
+    else free();
   }
 
   private size() {

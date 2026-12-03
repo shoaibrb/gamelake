@@ -7,6 +7,7 @@
  * Instruments: ep (electric piano), piano, harp, box (music box), nylon (fingerpicked guitar), bell (vibes),
  * pad (velvet strings), strings; leads: flute, sax, hum, whistle. Grooves: brush, heart, rim, bossa, shaker.
  */
+import { channel } from "../channel";
 import type { MusicTrack } from "../sfx";
 
 export type Comp = "ep" | "piano" | "harp" | "box" | "nylon" | "bell";
@@ -60,7 +61,7 @@ function room(a: AudioContext, out: AudioNode) {
   const len = Math.floor(a.sampleRate * 3.2);
   const ir = a.createBuffer(2, len, a.sampleRate);
   for (let ch = 0; ch < 2; ch++) {
-    const d = ir.getChannelData(ch);
+    const d = channel(ir, ch);
     let seed = 1234567 + ch * 7919;
     for (let i = 0; i < len; i++) {
       seed = (seed * 1103515245 + 12345) >>> 0;
@@ -164,7 +165,7 @@ let nbuf: AudioBuffer | null = null;
 function noiseOf(a: AudioContext) {
   if (nbuf && nbuf.sampleRate === a.sampleRate) return nbuf;
   nbuf = a.createBuffer(1, a.sampleRate, a.sampleRate);
-  const d = nbuf.getChannelData(0);
+  const d = channel(nbuf, 0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   return nbuf;
 }

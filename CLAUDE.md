@@ -5174,3 +5174,12 @@ looks and screens" (https://claude.ai/artifact/B8W2YG71rb9WUnMFiMUoUu): off-whit
   guide in its 9 languages; Google takes only a handful of manual requests a day. (The "daily general knowledge quiz" description is done.)
 - Tools backup (bank builder, guides, cover, question guide gen.py, tests): `Documents\GameLake\backups\tools\gk-tools-2026-11-30.zip`
   on Shoaib's PC; unzip into /home/claude (the workspace's tools/ and tests/ folders don't survive sessions).
+
+## Health check fixes (3 Dec 2026)
+From D1 `site_errors` (Admin › Errors). Sound: some privacy add-ons make `AudioBuffer.getChannelData` not a function (an
+Android tablet crashed Fruit Merge, Duet and Color by Number on their first sound). Never call `buf.getChannelData(c)` directly:
+use `channel(buf, c)` from `src/games/shared/channel.ts` (blank array then, that sound stays silent, the game goes on). Drift's
+garage turntable: leaving it while `compileAsync` was still running freed the paint/brake materials three.js was checking
+("reading 'isReady'"); `dispose()` now waits for the compile (`compiling`). Other games that call `compileAsync` and free
+materials on leave should do the same. "Failed to load img/link" entries whose file loads fine are dropped connections or loads
+mid-deploy, not missing files: check the URL before chasing them.

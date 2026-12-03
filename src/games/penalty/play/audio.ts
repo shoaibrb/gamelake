@@ -1,6 +1,7 @@
 // Stadium sound, synthesized (no files): crowd bed that swells on the run-up, the strike, the net, a roar or a groan.
 // Played through the site's shared sound output (sfx.ts), so it follows the one Sound switch every game uses (off until the
 // player turns it on, remembered for every game) and is unlocked by the first tap like every other game's sound.
+import { channel } from "../../shared/channel";
 import { isMuted, setMuted, sfxOut, unlock } from "../../shared/sfx";
 
 let ctx: AudioContext | null = null;
@@ -10,7 +11,7 @@ let on = !isMuted();
 
 function noise(c: AudioContext, sec: number, brown = false) {
   const b = c.createBuffer(1, Math.floor(c.sampleRate * sec), c.sampleRate);
-  const d = b.getChannelData(0);
+  const d = channel(b, 0);
   let last = 0;
   for (let i = 0; i < d.length; i++) {
     const w = Math.random() * 2 - 1;

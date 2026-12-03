@@ -12,6 +12,7 @@
  * synthesized kit with toms and a crash for the fills. The mix: bass in the middle, keys and pad spread wide, hats a little
  * right, an echo on the lead for the synth styles, one room reverb, and a level per style so every song plays as loud.
  */
+import { channel } from "../shared/channel";
 import { audioCtx } from "../shared/sfx";
 import { noiseBuffer } from "../shared/synth";
 import { songEvents, type Ev, type Note, type SongSpec, type Style } from "./songs";
@@ -120,7 +121,7 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
   const len = Math.floor(ctx.sampleRate * 1.6);
   const ir = ctx.createBuffer(2, len, ctx.sampleRate);
   for (let c = 0; c < 2; c++) {
-    const d = ir.getChannelData(c);
+    const d = channel(ir, c);
     let lp = 0;
     for (let i = 0; i < len; i++) {
       lp += ((Math.random() * 2 - 1) - lp) * (0.5 - (0.4 * i) / len); // darker as it fades
@@ -499,7 +500,7 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
     const songLen = (ev[ev.length - 1]?.b ?? 0) * spb + 4;
     const sr = ctx.sampleRate;
     const buf = ctx.createBuffer(1, Math.floor(sr * 2), sr);
-    const d = buf.getChannelData(0);
+    const d = channel(buf, 0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.004 + (Math.random() < 0.0006 ? (Math.random() * 2 - 1) * 0.5 : 0);
     const s = ctx.createBufferSource();
     s.buffer = buf;

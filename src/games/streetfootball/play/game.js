@@ -4,6 +4,7 @@
 // Online 1v1 (tables/src/plugins/streetfootball.ts): seat 0 hosts. Its page runs the match and sends the whole state 30 times a
 // second; seat 1 runs the same simulation for its own player straight from the keys (no wait), gets the other player's presses
 // replayed from the host's state, and is pulled onto the host's ball and players. Goals, cards and the clock are the host's.
+import { channel } from "../../shared/channel";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -1032,7 +1033,7 @@ export function mountStreet(root, host) {
       master.gain.value = 0.8;
       master.connect(o.out);
       nbuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-      const c = nbuf.getChannelData(0);
+      const c = channel(nbuf, 0);
       for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1;
       // the warehouse's room tone: a low, quiet hum under everything
       const s = ac.createBufferSource(); s.buffer = nbuf; s.loop = true;

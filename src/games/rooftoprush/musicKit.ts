@@ -3,6 +3,7 @@
  * Harbour Bounce for Harbour Docks). Synthesized, scheduled at absolute times: drums, basses, chords, leads, an FM voice
  * (electric piano, marimba, steel pan), and per output a mix bus with an echo, a small room and a sidechain "pump".
  */
+import { channel } from "../shared/channel";
 
 export type Bus = { dry: AudioNode; pump: GainNode; echo: AudioNode; room: AudioNode };
 const buses = new WeakMap<BaseAudioContext, WeakMap<AudioNode, Bus>>();
@@ -10,7 +11,7 @@ const buses = new WeakMap<BaseAudioContext, WeakMap<AudioNode, Bus>>();
 function makeIR(a: BaseAudioContext, secs: number, decay: number) {
   const n = Math.floor(a.sampleRate * secs), b = a.createBuffer(2, n, a.sampleRate);
   for (let c = 0; c < 2; c++) {
-    const d = b.getChannelData(c);
+    const d = channel(b, c);
     let lp = 0;
     for (let i = 0; i < n; i++) { lp += ((Math.random() * 2 - 1) - lp) * 0.35; d[i] = lp * Math.pow(1 - i / n, decay); }
   }
@@ -52,7 +53,7 @@ let noise: AudioBuffer | null = null;
 const noiseBuf = (a: BaseAudioContext) => {
   if (noise && noise.sampleRate === a.sampleRate) return noise;
   noise = a.createBuffer(1, a.sampleRate * 2, a.sampleRate);
-  const d = noise.getChannelData(0);
+  const d = channel(noise, 0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   return noise;
 };
