@@ -621,7 +621,7 @@ export class Table extends DurableObject<Env> {
     // the host parked their seat (Play Hops while you wait / Go back): the filler waits at the table and the host hears
     // "{name} took your challenge" on any open tab (or as a notification); the game starts when they're back
     const filler = s.seats.find((p) => p?.fill);
-    for (const p of people.filter((x) => x.awaySince && x.acct)) this.tellTaken(s, p.uid, filler!);
+    for (const p of people.filter((x) => x.awaySince && x.acct)) this.tellTaken(s, p.uid, filler!, p.awaySince! + WAIT_AWAY_MS);
     // the quick-match queue and the challenge list let go of this table, so nobody else is sent to a full one
     if (s.fillQueue)
       this.ctx.waitUntil(
@@ -635,8 +635,9 @@ export class Table extends DurableObject<Env> {
   }
 
   /** "{name} took your challenge": a pop-up on the person's open tabs, else a notification (like functions/rt's take). */
-  private tellTaken(s: State, uid: string, by: Player) {
-    const d = { t: "taken", code: s.code, game: s.game, from: { name: by.name, hat: by.hat }, at: Date.now() };
+  private tellTaken(s: State, uid: string, by: Player, until: number) {
+    // until: when the parked seat stops being held (the pop-up counts it down); lv and cc: the taker's badge
+    const d = { t: "taken", code: s.code, game: s.game, from: { name: by.name, hat: by.hat, lv: by.level, cc: by.cc ?? null }, at: Date.now(), until };
     const work = this.env.LOBBY.get(this.env.LOBBY.idFromName(`inbox:${uid}`))
       .fetch("https://lobby/push", { method: "POST", body: JSON.stringify({ d, from: by.uid, key: `taken:${s.code}`, ttl: 5 * 60_000 }) })
       .then((r) => r.json() as Promise<{ live?: boolean }>)

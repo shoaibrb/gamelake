@@ -12,8 +12,10 @@ export type InboxNote = {
   code: string;
   game?: string;
   many?: boolean;
-  from: { id: string; name: string; hat: string };
+  from: { id?: string; name: string; hat: string; lv?: number; cc?: string | null };
   at: number;
+  /** A parked seat is held until then (taken challenges). */
+  until?: number;
 };
 
 const RematchPopup = dynamic(() => import("./RematchPopup").then((m) => m.RematchPopup), { ssr: false });

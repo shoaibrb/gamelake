@@ -31,7 +31,7 @@ export type TablePhase = "idle" | "searching" | "waiting" | "joining" | "live";
 export type TableProblem = "full" | "started" | "gone" | "self" | "unavailable" | null;
 
 /** What `useTable` tells the page-wide notices (`TableNotices` in SiteShell) through the `gl-table-note` window event. */
-export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean };
+export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean; hat?: string; lv?: number; cc?: string };
 
 let devId: string | null = null;
 /** This page load's id (sent with every table connection): the same account opening its own invite elsewhere is told so. */
@@ -286,9 +286,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         else if (m.t === "chatnote") setChatNote({ n: m.n, at: Date.now() });
         else if (m.t === "left" || m.t === "back") {
           const v = viewRef.current;
+          // their seat, for the avatar, flag and level on the pop-up
+          const seat = v?.seats.find((x) => x?.name === m.name) ?? undefined;
           const note: TableNote = {
             kind: m.t,
             name: m.name,
+            hat: seat?.hat,
+            lv: seat?.level,
+            cc: seat?.cc,
             code: c,
             game,
             host: !!v && hostOf(v) === v.you,
