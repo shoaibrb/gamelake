@@ -5308,3 +5308,12 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   XP when nothing is left. Prizes are catalogue rewards given early (`gift:` in ach), never random, never sold. Each chest
   shows its prize as a peek and an "Inside:" line; opening plays `ChestOpen.tsx` (shake, lid, rays in the tier's colour,
   Collect / Use). New chest-only art needs a mockup first. Me's friends count is the bell's red badge.
+  The header's and tab bar's friends count are that red too (#e5304f, `.frBadge`).
+- Game pages' first scripts (3 Dec 2026, Lantern Night and Yut Nori went over the budget after the Me releases): the rewards'
+  words in 12 languages and the unlock moment no longer load with every game. GameShell lazy-loads `RewardUnlock` (only when
+  a round unlocked something; the list is `newRewards.ts`) and reads names/"Level n" through `useRewardsWords(locale)`
+  (`src/lib/rewardsWordsLazy.ts`, null until loaded; `nextHatGoal(profile, words)`); Online's seat titles and locked emotes
+  do the same. Shared game code must not import `rewardsStrings` statically (median game page 417 → 402 KB).
+- Chest-only rewards mockup (canvas https://claude.ai/artifact/YCaCXYXXp3oWXbLxGLkNzB, boards ChestRewards / ChestRewardsPhone):
+  12 looks, 3 a tier (frame, avatar, game skin); the legendary frame is Rose Garland (Shoaib: something feminine instead of
+  Phoenix). Waiting for approval: build nothing from it before.

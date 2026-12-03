@@ -1678,8 +1678,9 @@ span.navIcon {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--buoy);
-  color: var(--on-buoy);
+  /* the same red as the notification count (Shoaib, 3 Dec 2026) */
+  background: #e5304f;
+  color: #fff;
   border: 2px solid var(--surface);
   font: 800 11px/14px var(--font-sans);
   text-align: center;

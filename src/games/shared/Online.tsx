@@ -34,7 +34,7 @@ import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
 import { SupporterBadge } from "@/components/SupporterBadge";
 import { FramedAvatar, nameClass } from "@/components/Flair";
-import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
+import { useRewardsWords } from "@/lib/rewardsWordsLazy";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
@@ -842,6 +842,7 @@ export function OnlineBar({
   ownChat?: boolean;
 }) {
   const slots = useRoomSlots();
+  const rw = useRewardsWords(locale);
   const t = onlineStrings[locale];
   const achNames = retentionStrings[locale].ach.items;
   const v = table.view;
@@ -886,7 +887,7 @@ export function OnlineBar({
     const fl = p && !p.bot ? parseFlair(p.hat) : null;
     const look = fl ? FRAME_LOOK[fl.frame] : undefined;
     const ring = look ? { boxShadow: `0 0 0 2px var(--surface-raised), 0 0 0 4px ${look.name}` } : undefined;
-    const title = fl && fl.title !== "none" ? titleName(locale, fl.title, achNames) : "";
+    const title = fl && fl.title !== "none" ? (achNames[fl.title]?.[0] ?? rw?.names[fl.title] ?? fl.title) : "";
     const active = showTurn && v.status === "playing" && v.turn === i;
     const right = two && i !== v.you;
     const gone = p && !p.here && !p.bot ? o.gone : "";
@@ -1098,6 +1099,7 @@ function TableMenu({ table, locale, people, startNext }: { table: TableApi; loca
 /** The quick emotes: one smiley button that opens them as a small grid over the game (like chess.com). */
 export function EmotePicker({ table, locale, className, down }: { table: TableApi; locale: Locale; className?: string; down?: boolean }) {
   const t = onlineStrings[locale];
+  const rw = useRewardsWords(locale);
   const v = table.view;
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -1137,8 +1139,8 @@ export function EmotePicker({ table, locale, className, down }: { table: TableAp
                 type="button"
                 className={`${o.emote} ${locked ? o.emoteLocked : ""}`}
                 disabled={locked}
-                title={locked ? rewardsStrings[locale].level(need) : undefined}
-                aria-label={locked ? `${e} · ${rewardsStrings[locale].level(need)}` : undefined}
+                title={locked && rw ? rw.level(need) : undefined}
+                aria-label={locked ? `${e}${rw ? ` · ${rw.level(need)}` : ""}` : undefined}
                 onClick={() => {
                   table.send({ t: "emote", id: i });
                   setOpen(false);

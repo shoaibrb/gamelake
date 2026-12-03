@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { REWARDS, tierOf, unlockedBetween, type Reward } from "@/lib/rewards";
+import { tierOf, type Reward } from "@/lib/rewards";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
 import { eventStrings } from "@/lib/eventStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { localePath, type Locale } from "@/lib/i18n";
 import { RewardSwatch } from "@/components/Flair";
-import { equip, equippedOf, levelFromXp, loadProfile, markEventSeen, recentEventUnlocks } from "./profile";
+import { equip, equippedOf, loadProfile, markEventSeen } from "./profile";
 import { unlockSound } from "./unlockSfx";
 import r from "@/components/rewards.module.css";
 
@@ -29,14 +29,7 @@ function legendToday(): boolean {
 const SPARKS = Array.from({ length: 12 }, (_, i) => i * 30);
 const BITS = Array.from({ length: 18 }, (_, i) => ({ x: (i * 37) % 100, d: ((i * 53) % 30) / 10, k: i % 3 }));
 
-/** Rewards a finished game just unlocked: by the level it reached, or by the badges it earned. Wearables first. */
-export function newRewards(xpNow: number, xpGained: number, badges: string[]): Reward[] {
-  const before = levelFromXp(Math.max(0, xpNow - xpGained)).level;
-  const now = levelFromXp(xpNow).level;
-  const got = [...recentEventUnlocks(), ...unlockedBetween(before, now), ...REWARDS.filter((x) => "ach" in x.unlock && badges.includes(x.unlock.ach))];
-  // limited (event) prizes first, then wearables, titles last
-  return got.sort((a, b) => Number(!a.limited) - Number(!b.limited) || Number(a.kind === "title") - Number(b.kind === "title"));
-}
+export { newRewards } from "./newRewards";
 
 /** The end card's unlock: the new reward big, with "Use it now" (and a link to all rewards when there are more). */
 export function RewardUnlock({ locale, items, name }: { locale: Locale; items: Reward[]; name?: string }) {

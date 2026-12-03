@@ -10,7 +10,6 @@ import { levelFromXp, xpForLevel } from "./level";
 import { mergeEventDays, type EventDays } from "@/lib/events";
 import { visitSponsor } from "@/lib/visit";
 import { REWARDS, applyCardBack, cleanEquip, cleanSponsored, type SponsoredReward, levelTrack, owns, type Equipped, type Reward, type RewardKind } from "@/lib/rewards";
-import { rewardsStrings } from "@/lib/rewardsStrings";
 import type { Locale } from "@/lib/i18n";
 import { bumpQuest, bumpWeek, mergeQuests, mergeWeek, noteBest, type DayQuests, type Week } from "./chest";
 import { bumpMonth, mergeMonth, type Month } from "./month";
@@ -320,13 +319,12 @@ const togetherText: Record<string, (n: number, of: number) => string> = {
 
 /**
  * The end cards' "next" line (was the next hat; since 15 Nov 2026 the next reward that comes with a level):
- * "Ruby Crest (Level 5)". The `together` flag is kept for old callers.
+ * "Ruby Crest (Level 5)". `t` = the rewards' words (useRewardsWords), null until they've loaded.
  */
-export function nextHatGoal(p: Profile, locale = "en", together = false): string | null {
-  void together;
+export function nextHatGoal(p: Profile, t: { names: Record<string, string>; level: (n: number) => string } | null): string | null {
+  if (!t) return null;
   const r = levelTrack(levelFromXp(p.xp).level, 1)[0];
   if (!r || !("level" in r.unlock)) return null;
-  const t = rewardsStrings[(locale in rewardsStrings ? locale : "en") as Locale];
   return `${t.names[r.id] ?? r.id} (${t.level(r.unlock.level)})`;
 }
 

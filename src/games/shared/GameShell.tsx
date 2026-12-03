@@ -50,7 +50,8 @@ import { useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
 import { LogoMark } from "@/components/LogoMark";
-import { RewardUnlock, newRewards } from "./RewardUnlock";
+import { newRewards } from "./newRewards";
+import { useRewardsWords } from "@/lib/rewardsWordsLazy";
 import dynamic from "next/dynamic";
 import { HopChipContext, NO_HELP } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
@@ -58,6 +59,8 @@ import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/Velv
 import { cz } from "./cozy/Cozy";
 import { useRoomData, type RoomData } from "./scenePack";
 // only on end cards: its words, the push code and the game names load when a card first shows
+// the unlock moment loads only when a round unlocked something
+const RewardUnlock = dynamic(() => import("./RewardUnlock").then((m) => m.RewardUnlock), { ssr: false });
 const ComeBack = dynamic(() => import("./ComeBack").then((m) => m.ComeBack), { ssr: false });
 // phones: the start card's Play pinned above the tab bar while it waits below the screen (loads after the page)
 const PlayDock = dynamic(() => import("./ComeBack").then((m) => m.PlayDock), { ssr: false });
@@ -525,7 +528,9 @@ export function GameShell(props: Props) {
     }),
     [p.mood, hat, p.quip, p.teach, t.teachBtn, t.level, lvl.level, p.mode, p.locale],
   );
-  const goal = p.profile ? nextHatGoal(p.profile, p.locale, p.together) : null;
+  const rWords = useRewardsWords(p.locale);
+  const goal = p.profile ? nextHatGoal(p.profile, rWords) : null;
+  const unlocked = p.end ? newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch) : [];
 
   // sound and music: under the game, and in full screen on wider screens in the top bar
   const audio = (
@@ -660,7 +665,7 @@ export function GameShell(props: Props) {
               ),
               rewards: (
                 <>
-                  <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+                  {unlocked.length > 0 && <RewardUnlock key={p.end.title} locale={p.locale} items={unlocked} />}
                   <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
                 </>
               ),
@@ -732,7 +737,7 @@ export function GameShell(props: Props) {
                   </span>
                 ))}
               </div>
-              <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+              {unlocked.length > 0 && <RewardUnlock key={p.end.title} locale={p.locale} items={unlocked} />}
               <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
