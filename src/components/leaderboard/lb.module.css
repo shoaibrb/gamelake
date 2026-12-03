@@ -800,13 +800,25 @@
 .select {
   height: 40px;
   border-radius: 999px;
-  background: var(--well);
+  /* the browser's own arrow sat on the edge (and Windows drew a white ring): draw our own chevron */
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa7bb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   border: 1px solid #2c3850;
   color: var(--ink);
-  padding: 0 14px;
+  padding: 0 40px 0 16px;
   font: inherit;
   font-weight: 700;
   max-width: 100%;
+  cursor: pointer;
+}
+.select:focus-visible {
+  outline: 2px solid #83ee80;
+  outline-offset: 2px;
+}
+.select option {
+  background: #0b0f1d;
+  color: #eef3fa;
 }
 .boardWrap {
   margin-top: 14px;
@@ -1485,7 +1497,8 @@
     position: fixed;
     left: 10px;
     right: 10px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    /* the tab bar is 78 px tall: keep a gap above it */
+    bottom: calc(90px + env(safe-area-inset-bottom));
     z-index: 30;
     padding: 10px 10px 10px 12px;
     border-radius: 18px;
