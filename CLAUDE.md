@@ -5397,3 +5397,18 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   chest-only of that tier; then the level road as before (`nextChestOnly` in chest.ts). Garland's roses = public/rewards/garland.svg
   (`.fxGarland`), avatars in avatarArt.ts (`gla3-moth`, `gla3-zap`), backs linen/glass/goldleaf.svg. "Chest-only" tag in the
   Rewards sheet and after the prize on Me; the chest overlay counts "n/12". Names in 12 languages (rewardsStrings).
+
+## Security audit fixes (4 Dec 2026)
+From an audit of the code, git history, D1 and the Cloudflare account (nothing malicious found; no secrets ever committed).
+- Owner names are reserved: owner rights come from the username alone (`ADMIN_USERNAMES`), so `isOwnerName` (server/staff.ts)
+  is checked on register, the "Pick your player name" change, the name-free check and Google/Discord's auto usernames
+  (`freeUsername(db, raw, owners)`). Any new way of setting a username must check it too.
+- Sessions expire: an account's sign-in lasts `ACCOUNT_SESSION_S` (180 days) in every session lookup (functions/api
+  `currentUser`, functions/rt `me`, functions/admin middleware: `AND (u.username IS NULL OR s.created_at > ?)` with
+  `sessionCutoff()`); guests keep theirs (their session is their progress). Team rights need a session younger than
+  `STAFF_SESSION_S` (30 days): `staffFor` takes the asking session's `sess_at`. Register restarts the session's clock.
+- Local tests that need an owner (`--binding ADMIN_USERNAMES=qaowner`): register can't take that name now; register another
+  name and rename it in the local D1 (`UPDATE users SET username = 'qaowner' …`), then sign in.
+- Player emails (list, search, account page) only for the `accounts` permission; moderators see sign-in kinds, not addresses.
+- Staff add / change / remove are written to `admin_log` (`staff:add|change|remove`).
+- Still open: X-Frame-Options / frame-ancestors are loosened for LaunchBuff (public/_headers): put them back when that ends.

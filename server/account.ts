@@ -302,9 +302,11 @@ export async function accountRoutes(db: D1Database, path: string, method: string
     for (const s of steps.results ?? []) ev.push({ at: s.at, k: "step", text: `${s.kind} · ${s.reason} · by ${s.by}` });
     for (const l of logs.results ?? []) ev.push({ at: l.at, k: "admin", text: `${l.action}${l.detail ? ` · ${l.detail}` : ""} · by ${l.actor}` });
     ev.sort((a, b) => b.at - a.at);
+    // emails only for the "accounts" permission (4 Dec 2026): moderators see the sign-in kinds, not the addresses
+    const emails = perms.includes("accounts");
     return json({
-      user,
-      logins,
+      user: emails ? user : { ...user, email: null, email_ok: 0 },
+      logins: emails ? logins : logins.map((l) => ({ ...l, email: null })),
       tz,
       devices,
       mute,

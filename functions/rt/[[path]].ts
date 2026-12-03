@@ -20,6 +20,7 @@
 import type { Lobby, Table } from "../../tables/src/index";
 import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
 import { tableHint, type CfPlace } from "../../server/placement";
+import { sessionCutoff } from "../../server/staff";
 import { canChallenge, friendIds, notify } from "../../server/social";
 import { fillable } from "../../tables/src/persona";
 
@@ -105,11 +106,14 @@ async function me(db: D1Database, token: string | null, fresh = false): Promise<
   if (hit && !fresh && now - hit.at < ME_TTL) return hit.me;
   // the nearest read-only copy first (every online press and table join looks this up); a sign-in from the last few
   // seconds may not have reached that copy yet, so a miss asks the main database before saying "no session"
-  const sql = "SELECT u.id, u.name, u.hat, u.level, u.banned, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?";
+  // an account's sign-in lasts ACCOUNT_SESSION_S (server/staff.ts); a guest's session is their progress and stays
+  const sql =
+    "SELECT u.id, u.name, u.hat, u.level, u.banned, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND (u.username IS NULL OR s.created_at > ?)";
+  const cut = sessionCutoff();
   const near = (db as D1Database & { withSession?: (c: string) => D1Database }).withSession?.("first-unconstrained");
   const found =
-    (near ? await near.prepare(sql).bind(key).first<Me>().catch(() => null) : null) ??
-    (await db.prepare(sql).bind(key).first<Me>()) ??
+    (near ? await near.prepare(sql).bind(key, cut).first<Me>().catch(() => null) : null) ??
+    (await db.prepare(sql).bind(key, cut).first<Me>()) ??
     null;
   if (meCache.size > 20_000) meCache.clear();
   meCache.set(key, { at: now, me: found });

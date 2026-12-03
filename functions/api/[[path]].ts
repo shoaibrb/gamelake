@@ -40,7 +40,7 @@ import { indexingRoutes, releasedForBuild } from "../../server/indexWatch";
 import { authorRoutes, photoKey, readAuthors } from "../../server/authors";
 import { guideDateRoutes, readGuideDates } from "../../server/guideDates";
 import { isAuthorId } from "../../src/lib/authorsData";
-import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
+import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, isOwnerName, ownerNames, permFor, sessionCutoff, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 import { MAX_CENTS, MIN_CENTS, SUPPORT_PIECES, cleanSupport, publicSupport } from "../../src/lib/supportSettings";
 import {
@@ -89,6 +89,8 @@ type User = {
   level: number;
   created_at: number;
   country?: string | null;
+  /** when this request's session signed in (team rights need a recent one: staffFor) */
+  sess_at?: number;
 };
 
 /** Two-letter country from Cloudflare for a player's profile (never the IP or a city); null when unknown. */
@@ -105,12 +107,16 @@ const GDPR_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT
 /** Guests with no games and not seen for this long can be cleaned up from the admin Players tab. */
 const EMPTY_GUEST_DAYS = 30;
 /** The WHERE of Admin › Accounts' list for one filter chip (and an optional search). Fixed fragments only; values are bound. */
-async function playersWhere(db: D1Database, filter: string, q: string): Promise<{ where: string; args: (string | number)[] }> {
+async function playersWhere(db: D1Database, filter: string, q: string, emails = true): Promise<{ where: string; args: (string | number)[] }> {
   let where = "1 = 1";
   const args: (string | number)[] = [];
-  if (q) {
+  if (q && emails) {
     where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.email LIKE ? OR u.id = ? OR u.id IN (SELECT user_id FROM user_logins WHERE email LIKE ?))";
     args.push(`%${q}%`, `%${q}%`, `%${q}%`, q, `%${q}%`);
+  } else if (q) {
+    // without the "accounts" permission emails are neither shown nor searchable (a search would tell whether one is ours)
+    where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
+    args.push(`%${q}%`, `%${q}%`, q);
   }
   // Guests who never finished a game (a new device, cleared storage, a bot) are clutter, not players:
   // they are kept out of "All" and "Guests" and listed under "Empty guests" instead.
@@ -599,9 +605,9 @@ async function currentUser(db: D1Database, req: Request): Promise<User | null> {
   if (!m) return null;
   const row = await db
     .prepare(
-      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at, u.country FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at, u.country, s.created_at AS sess_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND (u.username IS NULL OR s.created_at > ?)",
     )
-    .bind(await sha256(m[1]))
+    .bind(await sha256(m[1]), sessionCutoff())
     .first<User>();
   return row ?? null;
 }
@@ -1601,6 +1607,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const b = await body<{ username: string; password: string }>(req);
       const username = cleanUsername(b.username);
       if (!username) return fail(400, "bad_username");
+      if (isOwnerName(env.ADMIN_USERNAMES, username)) return fail(409, "username_taken");
       if (
         typeof b.password !== "string" ||
         b.password.length < 8 ||
@@ -1623,6 +1630,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         )
         .bind(username, name, await hashPassword(b.password, salt), salt, user.id)
         .run();
+      // a guest's session may be months old: it becomes an account's session now, so its time starts now
+      const tok = /^Bearer ([A-Za-z0-9_-]{20,100})$/.exec(req.headers.get("authorization") ?? "")?.[1];
+      if (tok) await db.prepare("UPDATE sessions SET created_at = ? WHERE token_hash = ?").bind(now(), await sha256(tok)).run();
       return json({ user: publicUser({ ...user, username, name }) });
     }
 
@@ -1664,6 +1674,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const username = cleanUsername(b.username);
       if (!username) return fail(400, "bad_username");
       if (username.toLowerCase() !== user.username.toLowerCase()) {
+        if (isOwnerName(env.ADMIN_USERNAMES, username)) return fail(409, "username_taken");
         if (!(await allow(db, `uname:${user.id}`, 20, 3600))) return fail(429, "slow_down");
         const taken = await db.prepare("SELECT 1 FROM users WHERE username = ? AND id != ?").bind(username, user.id).first();
         if (taken) return fail(409, "username_taken");
@@ -1680,7 +1691,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const username = cleanUsername(url.searchParams.get("u"));
       if (!username) return json({ free: false, bad: true });
       if (!(await allow(db, `ufree:${user.id}`, 120, 3600))) return fail(429, "slow_down");
-      const taken = await db.prepare("SELECT 1 FROM users WHERE username = ? AND id != ?").bind(username, user.id).first();
+      const taken = isOwnerName(env.ADMIN_USERNAMES, username) || (await db.prepare("SELECT 1 FROM users WHERE username = ? AND id != ?").bind(username, user.id).first());
       return json({ free: !taken });
     }
     if (path === "auth/password" && method === "POST") {
@@ -2045,7 +2056,9 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const q = (url.searchParams.get("q") ?? "").trim().slice(0, 40);
     const filter = url.searchParams.get("filter") ?? "all";
     const page = Math.max(0, Math.min(2000, Number(url.searchParams.get("page") ?? 0) | 0));
-    const { where, args } = await playersWhere(db, filter, q);
+    // players' emails are for people with the "accounts" permission (owners, or staff an owner ticked), 4 Dec 2026
+    const emails = staff.perms.includes("accounts");
+    const { where, args } = await playersWhere(db, filter, q, emails);
     const rows = await db
       .prepare(
         `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at, u.age, u.email, u.email_ok,
@@ -2068,7 +2081,12 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
         .catch(() => null);
       for (const l of got?.results ?? []) logins.set(l.user_id, [...(logins.get(l.user_id) ?? []), { provider: l.provider, email: l.email }]);
     }
-    return json({ rows: list.map((r) => ({ ...r, status: status.get(r.id) ?? "fine", logins: logins.get(r.id) ?? [] })), total, emptyIdle });
+    const hide = <T extends object>(r: T) => (emails ? r : { ...r, email: null, email_ok: 0 });
+    return json({
+      rows: list.map((r) => ({ ...hide(r), status: status.get(r.id) ?? "fine", logins: (logins.get(r.id) ?? []).map(hide) })),
+      total,
+      emptyIdle,
+    });
   }
 
   // how many players each filter holds (Admin › Accounts' chips); asked once when the page opens, not per keystroke
@@ -2543,6 +2561,9 @@ async function staffRoutes(db: D1Database, path: string, method: string, req: Re
   const owners = (env.ADMIN_USERNAMES ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   const mine = new Set(staff.perms);
   const within = (perms: string[]) => staff.role === "owner" || perms.every((p) => mine.has(p as (typeof PERMS)[number]));
+  // every change to the team goes in admin_log (shown on that person's account page), 4 Dec 2026 security audit
+  const logStaff = (uid: string, action: string, detail: string) =>
+    db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, ?, ?)").bind(now(), me.username ?? me.id, uid, action, detail.slice(0, 300));
 
   if (path === "staff" && method === "GET") {
     const rows = await db
@@ -2584,7 +2605,10 @@ async function staffRoutes(db: D1Database, path: string, method: string, req: Re
     }
     if (userId === me.id) return fail(400, "not_yourself");
     if (await db.prepare("SELECT 1 FROM staff WHERE user_id = ?").bind(userId).first()) return fail(409, "already_staff");
-    await db.prepare("INSERT INTO staff (user_id, role, perms, created_by, created_at) VALUES (?, ?, ?, ?, ?)").bind(userId, role, JSON.stringify(perms), me.id, now()).run();
+    await db.batch([
+      db.prepare("INSERT INTO staff (user_id, role, perms, created_by, created_at) VALUES (?, ?, ?, ?, ?)").bind(userId, role, JSON.stringify(perms), me.id, now()),
+      logStaff(userId, "staff:add", `${role}: ${perms.join(", ")}`),
+    ]);
     return json({ ok: true, id: userId });
   }
 
@@ -2602,11 +2626,14 @@ async function staffRoutes(db: D1Database, path: string, method: string, req: Re
       const perms = cleanPerms(b.perms);
       if (!role) return fail(400, "bad_role");
       if (!within(perms)) return fail(403, "perm_not_yours");
-      await db.prepare("UPDATE staff SET role = ?, perms = ? WHERE user_id = ?").bind(role, JSON.stringify(perms), id).run();
+      await db.batch([
+        db.prepare("UPDATE staff SET role = ?, perms = ? WHERE user_id = ?").bind(role, JSON.stringify(perms), id),
+        logStaff(id, "staff:change", `${row.role} → ${role}: ${perms.join(", ")}`),
+      ]);
       return json({ ok: true });
     }
     if (method === "DELETE") {
-      await db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id).run();
+      await db.batch([db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id), logStaff(id, "staff:remove", row.role)]);
       return json({ ok: true });
     }
   }

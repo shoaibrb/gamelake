@@ -21,6 +21,7 @@
  */
 import { nameAllowed } from "./names";
 import { readTemplate } from "./mail";
+import { isOwnerName } from "./staff";
 import { renderMail } from "../src/lib/mailTemplate";
 import { authMailWords } from "./authMail";
 import type { Locale } from "../src/lib/i18n";
@@ -60,6 +61,8 @@ export type AuthEnv = {
   GOOGLE_CLIENT_SECRET?: string;
   DISCORD_CLIENT_ID?: string;
   DISCORD_CLIENT_SECRET?: string;
+  /** owner usernames (server/staff.ts): never handed out to a new account */
+  ADMIN_USERNAMES?: string;
 };
 export const providerReady = (env: AuthEnv, p: Provider) =>
   p === "google" ? !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) : !!(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET);
@@ -180,7 +183,7 @@ function usernameBase(raw: string): string {
   return s.length >= 3 && nameAllowed(s) ? s : "player";
 }
 /** A free username from the base: the base itself, else with numbers on the end (one query for a batch of tries). */
-export async function freeUsername(db: D1Database, raw: string): Promise<string> {
+export async function freeUsername(db: D1Database, raw: string, owners?: string): Promise<string> {
   const base = usernameBase(raw);
   for (let round = 0; round < 4; round++) {
     const tries = round === 0 && base !== "player" ? [base] : [];
@@ -190,7 +193,7 @@ export async function freeUsername(db: D1Database, raw: string): Promise<string>
       .bind(...tries)
       .all<{ username: string }>();
     const used = new Set((taken.results ?? []).map((r) => r.username.toLowerCase()));
-    const free = tries.find((t) => !used.has(t.toLowerCase()));
+    const free = tries.find((t) => !used.has(t.toLowerCase()) && !isOwnerName(owners, t));
     if (free) return free;
   }
   return `player${Date.now().toString(36)}`.slice(0, 20);
@@ -272,7 +275,7 @@ export async function finishAuth(db: D1Database, env: AuthEnv, url: URL, p: Prov
   } else {
     // a new player: the guest who asked becomes the account (their progress stays), else a new row
     fresh = true;
-    const username = await freeUsername(db, who.name || (email ? email.split("@")[0] : "") || "player");
+    const username = await freeUsername(db, who.name || (email ? email.split("@")[0] : "") || "player", env.ADMIN_USERNAMES);
     const name = displayName(who.name) ?? username;
     const id = guest?.id ?? crypto.randomUUID();
     const stmts = [

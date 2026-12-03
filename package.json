@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "clipper-lib": "^6.4.2",
-    "next": "15.5.28",
+    "next": "15.5.29",
     "postal-mime": "^4.2.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -27,7 +27,7 @@
     "d3-geo": "^3.1.2",
     "esbuild": "0.17.19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.29",
     "flag-icons": "^7.6.0",
     "i18n-iso-countries": "^7.14.0",
     "topojson-client": "^3.1.0",

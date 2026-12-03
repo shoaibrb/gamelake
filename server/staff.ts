@@ -35,6 +35,24 @@ export function ownerNames(setting: string | undefined): string[] {
     .filter(Boolean);
 }
 
+/**
+ * Owner names can't be taken by anyone else (4 Dec 2026 security audit): owner rights come from the username alone,
+ * so a name listed in ADMIN_USERNAMES that nobody had registered yet (a second owner, a typo, a renamed account)
+ * would have made whoever signed up with it an owner. Every way of getting a username checks this.
+ */
+export const isOwnerName = (setting: string | undefined, name: string) => ownerNames(setting).includes(name.toLowerCase());
+
+/**
+ * How long a sign-in lasts (4 Dec 2026 security audit: sessions never expired, so a token copied once worked for good).
+ * An account's session ends after `ACCOUNT_SESSION_S`; guests keep theirs (a guest's session IS their progress and they
+ * have no password to sign back in with). Team rights need a sign-in from the last `STAFF_SESSION_S`: an older session
+ * still plays, but the admin and its API treat it as an ordinary player until they sign in again.
+ */
+export const ACCOUNT_SESSION_S = 180 * 86400;
+export const STAFF_SESSION_S = 30 * 86400;
+/** The oldest session start an account may still use (seconds). */
+export const sessionCutoff = () => Math.floor(Date.now() / 1000) - ACCOUNT_SESSION_S;
+
 export function cleanPerms(raw: unknown): Perm[] {
   if (!Array.isArray(raw)) return [];
   return PERMS.filter((p) => raw.includes(p));
@@ -46,9 +64,11 @@ export const cleanRole = (raw: unknown): "admin" | "moderator" | null => (raw ==
 export async function staffFor(
   db: D1Database,
   ownersSetting: string | undefined,
-  user: { id: string; username: string | null; banned?: number },
+  user: { id: string; username: string | null; banned?: number; sess_at?: number },
 ): Promise<Staff | null> {
   if (!user.username || user.banned) return null;
+  // `sess_at` = when the asking session signed in (left out when checking someone else, or right after a sign-in)
+  if (typeof user.sess_at === "number" && user.sess_at < Math.floor(Date.now() / 1000) - STAFF_SESSION_S) return null;
   if (ownerNames(ownersSetting).includes(user.username.toLowerCase())) return { role: "owner", perms: [...PERMS] };
   const row = await db
     .prepare("SELECT role, perms FROM staff WHERE user_id = ?")

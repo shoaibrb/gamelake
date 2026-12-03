@@ -4,7 +4,7 @@
  * cookie the API sets for owners and staff, checked against the database (owners in the
  * ADMIN_USERNAMES setting, admins and moderators in the staff table) on every request.
  */
-import { staffFor } from "../../server/staff";
+import { sessionCutoff, staffFor } from "../../server/staff";
 interface Env {
   DB?: D1Database;
   ADMIN_USERNAMES?: string;
@@ -30,9 +30,11 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
   const token = /(?:^|;\s*)gl_admin=([A-Za-z0-9_-]{20,100})/.exec(request.headers.get("cookie") ?? "")?.[1];
   if (!token || !env.DB) return notFound(env, url);
-  const row = await env.DB.prepare("SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND u.banned = 0")
-    .bind(await sha256(token))
-    .first<{ id: string; username: string | null }>()
+  const row = await env.DB.prepare(
+    "SELECT u.id, u.username, s.created_at AS sess_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND u.banned = 0 AND (u.username IS NULL OR s.created_at > ?)",
+  )
+    .bind(await sha256(token), sessionCutoff())
+    .first<{ id: string; username: string | null; sess_at: number }>()
     .catch(() => null);
   if (!row || !(await staffFor(env.DB, env.ADMIN_USERNAMES, row))) return notFound(env, url);
   const res = await next();
