@@ -1029,9 +1029,10 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       } else {
         ({ top, crown } = await pub);
       }
-      const crowned = new Set(crown);
+      // last week's place (1–3): gold, silver or bronze crown
+      const crowned = new Map(crown.map((id, i) => [id, i + 1]));
       return json({
-        rows: top.map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
+        rows: top.map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.get(r.id) ?? 0, level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
         me: mine,
         claimed: !!me?.username,
         reset: week ? reset : null,

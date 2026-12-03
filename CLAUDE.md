@@ -5211,3 +5211,23 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   molten gold name), later legendary unlocks that day the shorter gold one; event prizes keep `big_x`. Reduced motion = still.
   Look at them without a site build: /tmp-free harness = esbuild@0.24 with `--loader:.module.css=local-css` and a tsconfig
   with `"jsx": "react-jsx"` (the repo's says preserve) rendering `<RewardUnlock items=…>`.
+- Release 3a (3 Dec 2026): Me now follows the approved boards' LAYOUT, not just their colours (1b kept the old side-column
+  layout; Shoaib caught it). `MyGames.tsx` + `meStage.module.css` (meNew.module.css still holds shared bits): a stage (big
+  avatar on a platform with a dashed orbit and a level ring, title, giant name, XP bar to the next road reward, streak /
+  weekly rank / trophies chips, the big Play + 8 daily dots), Reward Road as 8 tall cards (tier, lit / charging / locked,
+  pills, flowing segments), then two columns: Today's quests + Weekly chest (+ Starter quests for new players) | Today
+  (week strip, streak shields) + trophy shelf + Your bests; then the compact event card, Jump back in, Try something new.
+  Phones stack in one column (CSS `order`: starter, Today, quests, chest, trophies, bests). Words `src/lib/meQuestStrings.ts`.
+  - Logic `src/games/shared/chest.ts`: today's quests (`QUESTS` play 3 dailies 60 XP, win online 80, beat a best 100;
+    `QUEST_BONUS` 150 for all three; profile `dq`), the weekly chest (`CHEST_GOALS` 5 online wins, 2 new games, 20 dailies;
+    `CHEST_XP` 250, every 4th chest gifts the next card back or frame on the road via `ach["gift:…"]`; profile `wk`, `ch`),
+    personal bests (`pb`: key → [day set, last score]; close = last within 10%). Streak shields in dailies.ts: a perfect day
+    earns one (max `SHIELD_MAX` 2, `she` = day earned), `markDaily` spends one per missed day (`shd` = saved days),
+    `currentStreak` keeps a streak alive while shields can still cover the gap. All merged across devices in absorbProgress.
+  - Day masks are 52-bit numbers now (`orMask`, `andMask`, `hasBits`; never `|`/`&` on them): until this release `bitOf`
+    dropped bits past 30, so River Crossing (DAILY_BITS index 37) never counted and no perfect day was possible.
+  - Crown frame B: last week's place travels as `crown: 1|2|3` from `ranks`; `frameOf` gives crown / crown2 / crown3,
+    drawn as an SVG crown + rank coin in gold, silver or bronze (Flair.tsx `CrownArt`, `.fxCrown[data-place]`).
+  - States: guest card with Google / Discord / username buttons, offline card listing saved games, all-done Today
+    (Clean sweep + countdown; the hero Play switches to your most played game).
+  - Still to come (3b): weekly rival, "While you were away", monthly recap, notifications by kind.

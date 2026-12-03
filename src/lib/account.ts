@@ -499,8 +499,8 @@ export type RankRow = {
   name: string;
   /** What they wear on the boards: "frame~title" (src/lib/rewards.ts parseFlair). */
   hat: string;
-  /** Top 3 last week: gold frame and crown this week. */
-  crown?: boolean;
+  /** Last week's place when it was in the top 3 (1 gold, 2 silver, 3 bronze crown this week), else 0. */
+  crown?: number | boolean;
   level: number;
   country: string | null;
   value: number;

@@ -8,16 +8,20 @@ import m from "./rewards.module.css";
 
 const AV_COLOURS = ["#ffd65a", "#1fd1c1", "#ffb8c9", "#a7c4ff", "#ff9f7a", "#c8f53b", "#d6b4ff"];
 
-/** The frame someone wears: last week's top 3 get the gold crown frame instead. */
-export function frameOf(code: string | null | undefined, crown?: boolean): string {
-  return crown ? "crown" : parseFlair(code).frame;
+/**
+ * The frame someone wears: last week's top 3 get the crown frame instead, in gold, silver or bronze by place
+ * ("crown", "crown2", "crown3"; Shoaib picked option B of the canvas "Crown frame: four upgrades", 3 Dec 2026).
+ */
+export function frameOf(code: string | null | undefined, crown?: boolean | number): string {
+  if (!crown) return parseFlair(code).frame;
+  return crown === 2 ? "crown2" : crown === 3 ? "crown3" : "crown";
 }
-
+const crownPlace = (frame: string) => (frame === "crown" ? 1 : frame === "crown2" ? 2 : frame === "crown3" ? 3 : 0);
 /** How a frame behaves on screen: plain ring, breathing glow, fire, orbiting sparkles, rainbow, gold. */
-const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", cane: "fxCane", circuit: "fxSpin", crystal: "fxSpin", cosmos: "fxCosmos" };
+const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", crown2: "fxCrown", crown3: "fxCrown", cane: "fxCane", circuit: "fxSpin", crystal: "fxSpin", cosmos: "fxCosmos" };
 
 /** The tier a frame gives the name and title next to it. */
-export const frameTier = (frame: string): Tier | "gold" => (frame === "crown" ? "gold" : tierOf(rewardOf("frame", frame)));
+export const frameTier = (frame: string): Tier | "gold" => (crownPlace(frame) ? "gold" : tierOf(rewardOf("frame", frame)));
 
 /** A player's picture (animated avatar or their letter) inside the frame they wear. */
 export function FramedAvatar({
@@ -36,10 +40,11 @@ export function FramedAvatar({
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) | 0;
   const look = FRAME_LOOK[frame];
   const fx = FRAME_FX[frame];
+  const place = crownPlace(frame);
   const style = (look ? { "--ring": look.ring } : undefined) as CSSProperties | undefined;
   const svg = avatarSvg(avatar, uid);
   return (
-    <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${fx ? m[fx] : ""}`} style={style} aria-hidden="true">
+    <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${fx ? m[fx] : ""}`} style={style} data-place={place || undefined} aria-hidden="true">
       {avatar === "hops" ? (
         // eslint-disable-next-line @next/next/no-img-element -- static export; Hops as an offline opponent
         <img className={m.favIn} src="/hop/face-happy.svg" alt="" style={{ objectFit: "cover" }} />
@@ -65,7 +70,13 @@ export function FramedAvatar({
           <span className={m.twinkle} style={{ top: "30%", right: "-16%", animationDelay: "1.2s", fontSize: "0.7em" }}>✦</span>
         </>
       )}
-      {frame === "crown" && <span className={m.favCrown}>👑</span>}
+      {place > 0 && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export; the drawn crown (public/rewards/crown-<place>.svg) */}
+          <img className={m.favCrown} src={`/rewards/crown-${place}.svg`} alt="" />
+          {size !== "sm" && <span className={m.crownCoin}>{place}</span>}
+        </>
+      )}
       {frame === "cane" && <span className={m.favTree}>🎄</span>}
     </span>
   );

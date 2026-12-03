@@ -11,6 +11,8 @@ import { Mascot, type Mood } from "@/games/shared/Mascot";
 import { loadProfileForDailies, type Hat } from "@/games/shared/profile";
 import {
   ALL_DAILIES,
+  andMask,
+  hasBits,
   DAILY_IDS,
   bitOf,
   countBits,
@@ -85,7 +87,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
   }, []);
 
   const of = DAILY_IDS.length;
-  const done = v ? countBits(v.mask & ALL_DAILIES) : null;
+  const done = v ? countBits(andMask(v.mask, ALL_DAILIES)) : null;
   const all = done === of;
   const mood: Mood = !v ? "idle" : all ? "win" : done ? "happy" : "idle";
   const line = !v
@@ -109,7 +111,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
     return new Intl.DateTimeFormat(hreflang[locale], { weekday: "long", month: "short", day: "numeric" }).format(new Date(y, m - 1, dd));
   };
   // unfinished first would reorder the list after load; keep it stable and point at the next one instead
-  const nextId = v ? items.find((it) => !(v.mask & bitOf(it.id)))?.id : undefined;
+  const nextId = v ? items.find((it) => !hasBits(v.mask, bitOf(it.id)))?.id : undefined;
 
   return (
     <div className={s.hub}>
@@ -167,7 +169,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
           <h3 className={s.weekTitle}>{t.week}</h3>
           <ol className={s.week}>
             {(v?.week ?? Array.from({ length: 7 }, (_, i) => ({ day: `x${i}`, mask: 0 }))).map((d, i) => {
-              const perfect = (d.mask & ALL_DAILIES) === ALL_DAILIES;
+              const perfect = hasBits(d.mask, ALL_DAILIES);
               const any = d.mask > 0;
               const isToday = i === 6;
               return (
@@ -204,7 +206,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
         </h2>
         <ul className={s.list}>
           {items.map((it) => {
-            const isDone = v ? !!(v.mask & bitOf(it.id)) : null;
+            const isDone = v ? !!hasBits(v.mask, bitOf(it.id)) : null;
             return (
               <li key={it.id} className={`${s.item} ${isDone ? s.itemDone : ""} ${it.id === nextId ? s.itemNext : ""}`}>
                 <div className={s.itemCover} aria-hidden="true">

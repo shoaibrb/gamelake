@@ -12,7 +12,8 @@ import { visitSponsor } from "@/lib/visit";
 import { REWARDS, applyCardBack, cleanEquip, cleanSponsored, type SponsoredReward, levelTrack, owns, type Equipped, type Reward, type RewardKind } from "@/lib/rewards";
 import { rewardsStrings } from "@/lib/rewardsStrings";
 import type { Locale } from "@/lib/i18n";
-import { DAILY_IDS, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
+import { bumpQuest, bumpWeek, mergeQuests, mergeWeek, noteBest, type DayQuests, type Week } from "./chest";
+import { DAILY_IDS, orMask, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
 
 export { levelFromXp, xpForLevel };
 
@@ -57,6 +58,17 @@ export type Profile = {
   spr?: Record<string, SponsoredReward>;
   /** Site notifications this player closed (ids), so they stay closed on every device (src/lib/noticeState.ts). */
   nc?: number[];
+  /** Streak shields held (0–2), the days they saved, and the day the last one was earned (dailies.ts). */
+  sh?: number;
+  shd?: string[];
+  she?: string;
+  /** This week's chest (chest.ts) and how many chests were opened in all. */
+  wk?: Week;
+  ch?: number;
+  /** Today's quests (chest.ts). */
+  dq?: DayQuests;
+  /** Personal bests: difficulty key → [day the best was set ("" unknown), last score] (chest.ts noteBest). */
+  pb?: Record<string, [string, number]>;
 };
 
 const KEY = "gl-profile";
@@ -121,7 +133,7 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   p.counts = { ...(p.counts ?? {}) };
   for (const [k, v] of Object.entries(o.counts ?? {})) p.counts[k] = Math.max(p.counts[k] ?? 0, Number(v) || 0);
   p.dailyDays = { ...(p.dailyDays ?? {}) };
-  for (const [k, v] of Object.entries(o.dailyDays ?? {})) p.dailyDays[k] = (p.dailyDays[k] ?? 0) | (Number(v) || 0);
+  for (const [k, v] of Object.entries(o.dailyDays ?? {})) p.dailyDays[k] = orMask(p.dailyDays[k] ?? 0, Math.max(0, Number(v) || 0));
   p.played = Array.from(new Set([...(p.played ?? []), ...(o.played ?? [])]));
   p.dailyCats = Array.from(new Set([...(p.dailyCats ?? []), ...(o.dailyCats ?? [])]));
   p.perfectDays = Math.max(p.perfectDays ?? 0, Number(o.perfectDays) || 0);
@@ -136,6 +148,18 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
     p.dailyLast = o.dailyLast ?? null;
     p.dailyStreak = Number(o.dailyStreak) || 0;
+    // shields go with the newer streak (a shield spent on one device is spent everywhere)
+    if (typeof o.sh === "number") p.sh = Math.max(0, Math.min(2, o.sh));
+  } else if (o.dailyLast === p.dailyLast && typeof o.sh === "number") p.sh = Math.max(p.sh ?? 0, Math.min(2, o.sh));
+  if (o.shd || p.shd) p.shd = Array.from(new Set([...(p.shd ?? []), ...(Array.isArray(o.shd) ? o.shd.filter((x) => typeof x === "string") : [])])).sort().slice(-12);
+  if (typeof o.she === "string" && o.she > (p.she ?? "")) p.she = o.she;
+  p.wk = mergeWeek(p.wk, o.wk);
+  p.dq = mergeQuests(p.dq, o.dq);
+  if (o.ch || p.ch) p.ch = Math.max(p.ch ?? 0, Number(o.ch) || 0);
+  if (o.pb && typeof o.pb === "object") {
+    const pb = { ...(p.pb ?? {}) };
+    for (const [k, v] of Object.entries(o.pb)) if (Array.isArray(v) && (!pb[k] || String(v[0]) > pb[k][0])) pb[k] = [String(v[0]), Number(v[1]) || 0];
+    p.pb = pb;
   }
   p.dailyBestStreak = Math.max(p.dailyBestStreak ?? 0, Number(o.dailyBestStreak) || 0);
 }
@@ -338,6 +362,15 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   p.perfectDays ??= 0;
   const before = levelFromXp(p.xp).level;
   const [game, mode] = splitDifficulty(r.difficulty);
+  // the weekly chest: a game never played before, an online win, online games for the first rival
+  if (!p.played.includes(game)) bumpWeek(p, "n");
+  if (mode === "online") {
+    p.counts = { ...p.counts, on: (p.counts.on ?? 0) + 1 };
+    if (r.won) {
+      bumpWeek(p, "o");
+      bumpQuest(p, "o");
+    }
+  }
   if (!p.played.includes(game)) p.played = [...p.played, game];
   noteRecent(game);
   const xpGained = r.won ? Math.max(20, Math.round(r.score / 10)) : 5;
@@ -348,9 +381,12 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
     p.streak++;
     p.bestStreak = Math.max(p.bestStreak, p.streak);
     if (!r.practice && r.score > (p.bestScore[r.difficulty] ?? 0)) {
+      // beating a best you already had counts for today's quest
+      if (p.bestScore[r.difficulty]) bumpQuest(p, "b");
       p.bestScore[r.difficulty] = r.score;
       newBestScore = true;
     }
+    if (!r.practice && r.score > 0 && mode !== "online" && mode !== "2p") noteBest(p, r.difficulty, r.score, newBestScore);
     const bump = (k: string) => (p.counts = { ...p.counts, [k]: (p.counts[k] ?? 0) + 1 });
     if (mode === "hard" || mode === "expert") bump("hard");
     if (VS.has(game) && mode !== "2p" && mode !== "online" && !r.practice) bump("vs");
@@ -361,7 +397,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   }
   // the shared daily record and streak (one-attempt dailies count even when lost)
   const evBefore = eventRewardsOwned(p);
-  if (r.daily && countsAsDaily(game, r.won)) markDaily(p, game, r.daily, categoryOf(game));
+  if (r.daily && countsAsDaily(game, r.won) && markDaily(p, game, r.daily, categoryOf(game))) bumpWeek(p, "d");
   const evNew = eventRewardsOwned(p).filter((id) => !evBefore.includes(id));
   if (evNew.length) lastEventUnlocks = { at: Date.now(), ids: evNew };
   // hats aren't earned any more (15 Nov 2026, rewards instead): the end cards' hat news stays empty
