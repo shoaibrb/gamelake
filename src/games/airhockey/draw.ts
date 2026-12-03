@@ -270,8 +270,34 @@ function goalSlots(ctx: CanvasRenderingContext2D, v: View, st: State | null, lit
   }
 }
 
+/* Mallets and the puck are drawn once into small canvases and stamped each frame: their neon glows
+   (shadowBlur) blurred every frame were most of a frame's raster time on Neon Arcade, and slow machines
+   dropped so many frames that the mallet seemed not to follow the mouse. */
+const sprites = new Map<string, HTMLCanvasElement>();
+function stamp(ctx: CanvasRenderingContext2D, v: View, key: string, r: number, x: number, y: number, scale: number, paint: (c: CanvasRenderingContext2D) => void) {
+  const half = r + px(34);
+  const k = `${rinkId}|${key}|${v.k.toFixed(4)}|${v.px}`;
+  let cv = sprites.get(k);
+  if (!cv) {
+    if (sprites.size > 24) sprites.clear();
+    cv = document.createElement("canvas");
+    const n = Math.ceil(half * 2 * v.k);
+    cv.width = n;
+    cv.height = n;
+    const c = cv.getContext("2d")!;
+    c.setTransform(v.k, 0, 0, v.k, (n / 2), (n / 2));
+    paint(c);
+    sprites.set(k, cv);
+  }
+  const s = half * scale;
+  ctx.drawImage(cv, x - s, y - s, s * 2, s * 2);
+}
+
 /** A mallet: a neon ring on Neon Arcade, a plastic striker on Arena Ice. */
 function mallet(ctx: CanvasRenderingContext2D, v: View, x: number, y: number, R: number, seat: 0 | 1) {
+  stamp(ctx, v, `m${seat}`, MALLET_R, x, y, R / MALLET_R, (c) => malletAt(c, v, 0, 0, MALLET_R, seat));
+}
+function malletAt(ctx: CanvasRenderingContext2D, v: View, x: number, y: number, R: number, seat: 0 | 1) {
   const c = TH.seat[seat].c;
   ctx.save();
   glow(ctx, "rgba(0,0,0,0.6)", 6, v);
@@ -336,6 +362,11 @@ function puck(ctx: CanvasRenderingContext2D, v: View, p: Puck, sq: { t: number; 
     ctx.scale(1 - 0.22 * sq.t, 1 + 0.12 * sq.t);
     ctx.rotate(-a);
   }
+  stamp(ctx, v, "p", PUCK_R, 0, 0, 1, (c) => puckAt(c, v));
+  ctx.restore();
+}
+function puckAt(ctx: CanvasRenderingContext2D, v: View) {
+  ctx.save();
   if (TH.light) {
     ctx.fillStyle = "#111111";
     ctx.beginPath();
@@ -424,8 +455,12 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
       ctx.strokeStyle = "#c8102e";
       ctx.lineWidth = px(14);
     } else {
+      // the glow is a wide faint stroke under the line (a blurred shadow across the whole rink cost a lot every frame)
+      ctx.globalAlpha = (0.25 + 0.5 * o.heat) * 0.22;
+      ctx.strokeStyle = "#ffe27a";
+      ctx.lineWidth = px(10 + 22 * o.heat);
+      across(ctx, H / 2);
       ctx.globalAlpha = 0.25 + 0.5 * o.heat;
-      glow(ctx, "#ffe27a", 8 + 18 * o.heat, v);
       ctx.strokeStyle = o.heat > 0.6 ? "#ffe27a" : "#bfe0ff";
       ctx.lineWidth = px(3 + 2 * o.heat);
     }
@@ -466,7 +501,6 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const trail = (tr: { x: number; y: number }[] | undefined) => {
     if (!tr || tr.length < 2) return;
     ctx.save();
-    if (!TH.light) glow(ctx, "#ffffff", 6, v);
     const hot = !TH.light && o.heat > 0.6;
     ctx.strokeStyle = TH.light ? "rgba(17,17,17,0.25)" : hot ? "rgba(255,226,122,0.4)" : "rgba(255,255,255,0.35)";
     ctx.lineWidth = px(18) * (1 + 0.4 * o.heat);
@@ -475,6 +509,17 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
     ctx.beginPath();
     ctx.moveTo(tr[0].x, tr[0].y);
     for (let i = 1; i < tr.length; i++) ctx.lineTo(tr[i].x, tr[i].y);
+    if (!TH.light) {
+      // a soft halo round the trail: a wider, fainter stroke (no blurred shadow)
+      const w = ctx.lineWidth;
+      const st0 = ctx.strokeStyle;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = w + px(10);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = w;
+      ctx.strokeStyle = st0;
+    }
     ctx.stroke();
     ctx.restore();
   };

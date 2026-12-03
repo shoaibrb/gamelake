@@ -3901,6 +3901,14 @@ airhockey.module.css); change them only from a new approved board.
   once per score into a cached layer (`scoreLayer` in draw.ts), not filled and stroked every frame; fillers hit harder and move
   quicker online (`AH_SHOT` 820–1350, `AH_SPEED` 1400 in tables/src/plugins/liveBots.ts; the old 650–1150 made the game feel slow).
 
+- Fixes (4 Dec 2026, Shoaib: "can't move on neon, the puck phases through the hitters"): mallets and the puck are drawn
+  once into small canvases and stamped (`stamp` in draw.ts; the per-frame shadowBlur glows were the slow part of Neon
+  Arcade), the heat line and trail glow with a wider faint stroke instead of a blur; online the puck clock's lag is only
+  made up while my browser runs the puck (`pace`), the drawn puck never goes through their mallet (`follow` holds it at the
+  edge until their hit arrives), my browser takes the puck a moment early when it is about to meet my mallet at the line
+  (`follow(now, me)`, handover only once it moves away), and a puck waiting for the serve is solid (`keepOff`, online and
+  offline). Check with /home/claude/t/ah/phase.py (frames with the puck inside a mallet: ~300 before, under 20 after).
+
 ## io games: chat inside the frame (3 Dec 2026)
 Shoaib approved the canvas https://claude.ai/artifact/JoiLD5RfZt6ecqxw8gWcRR (after Chess's and Reversi's chat). The five io games
 (Goo Squad, Kite Fight, Firefly Choir, Shadow Tag, Domino Rush) give `CozyBar slot` and a chat aside (`RoomSlotsContext`, the game's

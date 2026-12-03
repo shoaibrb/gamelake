@@ -308,7 +308,9 @@ export class AhLiveClient {
       this.lag += add;
       return 1;
     }
-    if (this.lag > 0) {
+    // the lag is only made up while my browser runs the puck: on the other half it stays, so their hit
+    // reaches me before the puck I draw gets to their mallet (without it the puck slid through it)
+    if (this.lag > 0 && this.own) {
       const cut = Math.min(this.lag, dt * 0.2);
       this.lag -= cut;
       return 1.2;
@@ -367,14 +369,17 @@ export class AhLiveClient {
   }
 
   /** Where the puck is now when I don't own it: gliding on from the last report. Takes over when it reaches my half. */
-  follow(local: number): { x: number; y: number; vx: number; vy: number; spin: number; takeover: boolean } | null {
+  follow(local: number, me?: { x: number; y: number }): { x: number; y: number; vx: number; vy: number; spin: number; takeover: boolean } | null {
     const b = this.base;
     if (!b || !this.snap) return null;
     const now = this.puckNow(local);
     if (this.snap.ph !== "play") return { x: b.x, y: b.y, vx: 0, vy: 0, spin: 0, takeover: false };
     const g = glide(b, now - b.t);
     // it has come over to my side: from here my browser runs it
-    const takeover = g.goal === null && g.y > H / 2 + 2;
+    // (or it is about to meet my mallet standing at the line: my browser takes it a moment early, so
+    // the mallet strikes it instead of the puck gliding through it)
+    const meets = !!me && g.vy > 0 && g.y > H / 2 - 60 && Math.hypot(g.x - me.x, g.y - me.y) < MALLET_R + PUCK_R + 6;
+    const takeover = g.goal === null && (g.y > H / 2 + 2 || meets);
     // a jump from the path I was showing (a newer report): slide over in about a tenth of a second
     if (this.lastShown) {
       const jx = this.lastShown.x - (g.x + this.corr.x);
@@ -389,8 +394,22 @@ export class AhLiveClient {
     this.corr.x *= k;
     this.corr.y *= k;
     this.lastFollow = local;
-    const x = g.x + this.corr.x;
-    const y = g.y + this.corr.y;
+    let x = g.x + this.corr.x;
+    let y = g.y + this.corr.y;
+    // never draw it through their mallet: until their hit arrives it rests against the mallet's edge
+    const om = y < H / 2 ? this.oppMallet() : null;
+    if (om) {
+      const dx = x - om.x;
+      const dy = y - om.y;
+      const d = Math.hypot(dx, dy);
+      const R = MALLET_R + PUCK_R;
+      if (d < R) {
+        const nx = d > 1e-3 ? dx / d : 0;
+        const ny = d > 1e-3 ? dy / d : 1;
+        x = om.x + nx * R;
+        y = om.y + ny * R;
+      }
+    }
     this.lastShown = { x, y };
     // taking over: hand the real position to the physics (the slide is only for drawing)
     if (takeover) {

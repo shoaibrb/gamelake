@@ -20,7 +20,7 @@ import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx"
 import { ahSfx, airMusic } from "./audio";
 import { finishVs } from "../shared/vs";
 import { BOT, botTarget, newBot, type Bot } from "./ai";
-import { aim, goalsToWin, H, HAND_SPEED, HZ, KEY_SPEED, KMH, newGame, PUCK_CAP, step, stepMallets, W, type State } from "./engine";
+import { aim, goalsToWin, H, HAND_SPEED, HZ, KEY_SPEED, KMH, MALLET_R, malletBounds, newGame, PUCK_CAP, PUCK_R, step, stepMallets, W, type State } from "./engine";
 import { drawFrame, fitView, goalFx, hitFx, setRink, stepFx, toWorld, type Fx } from "./draw";
 import { airHockeyStrings } from "./strings";
 import { ahUi } from "./ui";
@@ -50,6 +50,24 @@ type Kind = "play" | "2p" | "online";
 type Tag = { name: string; lv?: number; cc?: string };
 
 const STEP_MS = 1000 / HZ;
+/** A resting puck (waiting for the serve) is solid: a mallet that would sit on it stops at its edge. */
+function keepOff(st: State) {
+  const p = st.puck;
+  for (const seat of [0, 1] as const) {
+    const m = st.m[seat];
+    const dx = m.x - p.x;
+    const dy = m.y - p.y;
+    const d = Math.hypot(dx, dy);
+    const R = MALLET_R + PUCK_R;
+    if (d >= R) continue;
+    const nx = d > 1e-3 ? dx / d : 0;
+    const ny = d > 1e-3 ? dy / d : m.y > p.y ? 1 : -1;
+    const b = malletBounds(seat);
+    m.x = Math.min(b.x1, Math.max(b.x0, p.x + nx * R));
+    m.y = Math.min(b.y1, Math.max(b.y0, p.y + ny * R));
+  }
+}
+
 /** A finger steers the mallet from just behind it, so the mallet sits above the fingertip, never under it. */
 const TOUCH_LIFT = 48;
 /** Hits in a rally that make the rink as hot as it gets. */
@@ -635,15 +653,17 @@ export function AirHockey({ locale }: { locale: Locale }) {
           st.score = before;
           st.winner = null;
           st.rest = 0;
-        } else if (st.puck.y < H / 2) lc.handover(now, st.puck);
+        } else if (st.puck.y < H / 2 && (st.puck.vy < 0 || st.puck.y < H / 2 - 60)) lc.handover(now, st.puck);
         else lc.report(now, st.puck, false);
       } else {
         stepMallets(st);
-        const f = lc.follow(now);
+        const f = lc.follow(now, st.m[0]);
         if (f) {
           st.puck = { x: f.x, y: f.y, vx: f.vx, vy: f.vy, spin: f.spin, power: 0 };
           if (f.takeover && snap?.ph === "play") lc.own = true;
         }
+        // waiting for the serve, the puck stands still and solid: my mallet stops at its edge
+        if (snap?.ph !== "play") keepOff(st);
       }
     }
     if (n >= 12) gg.acc = 0;
@@ -716,6 +736,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           n++;
           steerRef.current(st);
           step(st);
+          if (st.rest > 0) keepOff(st);
           if (st.ev.length) reactRef.current(st);
           if (st.winner !== null) break;
         }
@@ -815,7 +836,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     if (!w.__GL_TEST__) return;
     w.__ah = () => {
       const gg = g.current;
-      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to };
+      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to, own: gg.live?.own, ph: gg.live?.snap?.ph, lag: gg.live?.lag };
     };
     w.__ahSet = (f) => f(g.current.st);
   }, []);
