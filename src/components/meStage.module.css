@@ -6,6 +6,11 @@
   isolation: isolate;
   display: grid;
   gap: 24px;
+  /* the same width as Friends (Shoaib, 3 Dec 2026), so the cards line up switching between the two */
+  max-width: 1180px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  width: 100%;
   --c1: #00d1c1;
   --c2: #1e6bff;
   --c1a: rgba(0, 209, 193, 0.5);

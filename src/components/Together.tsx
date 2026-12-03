@@ -53,6 +53,9 @@ import x from "./social.module.css";
 import f from "./friendsPage.module.css";
 import { friendsPageStrings } from "@/lib/friendsPageStrings";
 
+/** The server's username rule (functions/api `cleanUsername`). */
+const NAME_OK = /^[A-Za-z0-9_]{3,20}$/;
+
 /**
  * Friends (was "Play together"; Shoaib approved the canvas, 26 Nov 2026): your friends with who's online and a
  * Challenge button, requests, open challenges anyone can take (they replaced Quick match, which left people waiting
@@ -134,6 +137,9 @@ export function Together({ locale }: { locale: Locale }) {
   const [msg, setMsg] = useState("");
   const [name, setName] = useState("");
   const [sentNote, setSentNote] = useState(false);
+  // the Add friend sheet's "Request sent" screen (who it went to) and its Copy of your own username
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   // the game picker: posting an open challenge, or challenging one friend
   const [pick, setPick] = useState<null | {
     to?: { id: string; name: string };
@@ -227,13 +233,13 @@ export function Together({ locale }: { locale: Locale }) {
 
   const addByName = (e: FormEvent) => {
     e.preventDefault();
-    const n = name.trim();
-    if (!n) return;
+    const n = name.trim().replace(/^@/, "");
+    if (!NAME_OK.test(n)) return;
     needAge(
       () =>
         void requestByName(n)
           .catch(() => null)
-          .then(() => (setName(""), setSentNote(true))),
+          .then(() => (setName(""), setSentNote(true), setSentTo(n))),
     );
   };
 
@@ -414,6 +420,10 @@ export function Together({ locale }: { locale: Locale }) {
     (p) => !social?.outgoing.includes(p.id),
   );
   const usual = (favs.length ? favs : list).slice(0, 4);
+  // only the format is checked while typing (the server's own rule); empty or too short just keeps Send off
+  const typed = name.trim().replace(/^@/, "");
+  const nameBad = typed !== "" && /[^A-Za-z0-9_]/.test(typed);
+  const myName = signed ? (getAccount()?.user.username ?? "") : "";
 
   const friendRow = (fr: Social["friends"][number]) => {
     const isOn = online.has(fr.id);
@@ -892,7 +902,7 @@ export function Together({ locale }: { locale: Locale }) {
             type="button"
             className={`${f.btn} ${f.addBtn}`}
             onClick={() =>
-              needAge(() => (setSentNote(false), setAddOpen(true)))
+              needAge(() => (setSentNote(false), setSentTo(null), setAddOpen(true)))
             }
             aria-label={t.addFriend}
           >
@@ -912,7 +922,7 @@ export function Together({ locale }: { locale: Locale }) {
                 type="button"
                 className={f.face}
                 onClick={() =>
-                  needAge(() => (setSentNote(false), setAddOpen(true)))
+                  needAge(() => (setSentNote(false), setSentTo(null), setAddOpen(true)))
                 }
               >
                 <span className={f.faceAdd}>{addIcon}</span>
@@ -993,7 +1003,7 @@ export function Together({ locale }: { locale: Locale }) {
                         className={f.iconBtn}
                         aria-label={t.addFriend}
                         onClick={() =>
-                          needAge(() => (setSentNote(false), setAddOpen(true)))
+                          needAge(() => (setSentNote(false), setSentTo(null), setAddOpen(true)))
                         }
                       >
                         {addIcon}
@@ -1032,32 +1042,122 @@ export function Together({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* add a friend by username */}
+      {/* add a friend by username (approved mockup "Add friend pop-up", 3 Dec 2026): one capsule field with @ and
+          Send inside, quick add for people you played with, your own username to give out, a "Request sent" screen.
+          Only the format is checked here: whether a username exists is never shown. */}
       <Sheet
         open={addOpen}
         onClose={() => setAddOpen(false)}
         title={t.addFriend}
         closeLabel={tg.close}
+        look="abyss"
+        small
+        hideTitle
       >
-        <form className={x.add} onSubmit={addByName}>
-          <input
-            className={x.input}
-            value={name}
-            maxLength={20}
-            autoComplete="off"
-            autoCapitalize="none"
-            placeholder={t.addByName}
-            aria-label={t.addFriend}
-            onChange={(e) => (setName(e.target.value), setSentNote(false))}
-          />
-          <button type="submit" className={x.go} disabled={!name.trim()}>
-            {t.send}
-          </button>
-        </form>
-        {sentNote && (
-          <p className={x.addNote} role="status">
-            {t.sentNote}
-          </p>
+        {sentTo ? (
+          <div className={f.addDone} role="status">
+            <span className={f.addTick} aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2.5 7.5l3 3 6-7" />
+              </svg>
+            </span>
+            <h2 className={f.addTitle}>{fp.sentTitle}</h2>
+            <p>{fp.sentBody(sentTo)}</p>
+            <div className={f.addDoneActs}>
+              <button type="button" className={f.btn} onClick={() => setSentTo(null)}>
+                {fp.addAnother}
+              </button>
+              <button type="button" className={f.btnGo} onClick={() => setAddOpen(false)}>
+                {fp.done}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className={f.addBox}>
+            <div className={f.addHead}>
+              <span className={f.addIc} aria-hidden="true">{addIcon}</span>
+              <div>
+                <h2 className={f.addTitle}>{t.addFriend}</h2>
+                <p>{fp.addSub}</p>
+              </div>
+            </div>
+            <form className={f.addField} data-bad={nameBad ? "" : undefined} onSubmit={addByName}>
+              <span aria-hidden="true">@</span>
+              <input
+                value={name}
+                maxLength={21}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="send"
+                placeholder={t.addByName}
+                aria-label={t.addFriend}
+                aria-invalid={nameBad || undefined}
+                aria-describedby={nameBad ? "fr-addbad" : undefined}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <button type="submit" className={f.btnGo} disabled={!NAME_OK.test(name.trim().replace(/^@/, ""))}>
+                {t.send}
+              </button>
+            </form>
+            {nameBad && (
+              <p id="fr-addbad" className={f.addBad}>
+                {fp.badName}
+              </p>
+            )}
+            {met.length > 0 && (
+              <>
+                <h3 className={f.addSec}>{fp.played}</h3>
+                <ul className={f.addList}>
+                  {met.slice(0, 3).map((p) => (
+                    <li key={p.id}>
+                      {avatar(p)}
+                      <span className={f.whoText}>
+                        <b>{p.name}</b>
+                        <small>{gameOf(p.game)?.name[locale] ?? ""}</small>
+                      </span>
+                      {sent.has(p.id) ? (
+                        <span className={f.addSent}>{fp.added}</span>
+                      ) : (
+                        <button
+                          type="button"
+                          className={f.btnSm}
+                          onClick={() =>
+                            needAge(
+                              () => (
+                                setSent((x) => new Set(x).add(p.id)),
+                                void requestFriend(p.id).catch(() => null)
+                              ),
+                            )
+                          }
+                        >
+                          {fp.add}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {myName && (
+              <div className={f.addMe}>
+                <span>{fp.yours}</span>
+                <b>@{myName}</b>
+                <button
+                  type="button"
+                  className={f.btnSm}
+                  onClick={() =>
+                    void navigator.clipboard
+                      ?.writeText(myName)
+                      .then(() => (setCopied(true), setTimeout(() => setCopied(false), 1800)))
+                      .catch(() => null)
+                  }
+                >
+                  {copied ? fp.copied : fp.copy}
+                </button>
+              </div>
+            )}
+          </div>
         )}
       </Sheet>
 

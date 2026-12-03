@@ -5294,4 +5294,7 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   Only one card a page has the moving aurora edge (Me: Today's quests `.featured`; Friends: For you), plus Me's chest when ready
   (gold). Friends' Jump into a game is one card: covers with the name on them, a waiting pill, Play / Post one capsules (nowrap),
   "Nobody in your game?" under a line. The header's "Have a code?" pop-up and the friends games page use `DoorCode`
-  (JoinWithCode is gone).
+  (JoinWithCode is gone). Me and Friends are both 1180 px wide. Sheets with `look="abyss"` wear the plain shared card
+  (no glowing edge). Add friend (approved mockup on the same canvas): Sheet `small` (× floats in the corner), one capsule
+  field with @ and Send inside, only the format checked (never whether a name exists), quick add from `met`, your own
+  username with Copy, a "Request sent" screen.

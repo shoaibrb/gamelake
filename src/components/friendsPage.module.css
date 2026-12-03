@@ -1029,3 +1029,184 @@
     padding: 8px;
   }
 }
+
+/* ---- Add friend sheet (approved mockup "Add friend pop-up", 3 Dec 2026). The sheet is portalled out of .page, so
+   it brings its own colours. ---- */
+.addBox,
+.addDone {
+  --lime: #83ee80;
+  --lime-ink: #06140a;
+  --line: #1c2638;
+  --line2: #2c3850;
+  --muted: #9aa7bb;
+  color: #eef2f8;
+  font-family: Figtree, var(--font-sans), sans-serif;
+}
+.addHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-right: 56px;
+}
+.addHead p,
+.addDone p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.addIc {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(131, 238, 128, 0.12);
+  color: var(--lime);
+}
+.addTitle {
+  margin: 0;
+  font: 800 22px/1.15 var(--font-display);
+}
+.addField {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  margin-top: 18px;
+  padding: 0 5px 0 18px;
+  border-radius: 999px;
+  background: #03050a;
+  border: 1.5px solid var(--line2);
+  box-sizing: border-box;
+}
+.addField:focus-within {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 4px rgba(131, 238, 128, 0.14);
+}
+.addField[data-bad] {
+  border-color: #ff8f8f;
+  box-shadow: 0 0 0 4px rgba(255, 143, 143, 0.12);
+}
+.addField > span {
+  color: #8796ac;
+  font-size: 17px;
+  font-weight: 700;
+}
+.addField input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #eef2f8;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.addField input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.addField input::placeholder {
+  color: #8796ac;
+  opacity: 1;
+}
+.addField .btnGo {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+.addField .btnGo:disabled {
+  opacity: 1;
+  background: #1c2638;
+  border-color: #1c2638;
+  color: #8796ac;
+}
+.addBad {
+  margin: 8px 0 0 18px;
+  color: #ff9d9d;
+  font-size: 13px;
+}
+.addSec {
+  margin: 22px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.addList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.addList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #141c2b;
+}
+.addList li:first-child {
+  border-top: 0;
+}
+.addList .whoText {
+  flex: 1;
+}
+.addList .whoText b {
+  font-size: 15px;
+}
+.addSent {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(131, 238, 128, 0.1);
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 13px;
+}
+.addMe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.addMe b {
+  color: #eef2f8;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.addMe button {
+  margin-left: auto;
+}
+.addDone {
+  text-align: center;
+  padding: 0 0 6px;
+}
+.addTick {
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(131, 238, 128, 0.14);
+  color: var(--lime);
+}
+.addDone p {
+  margin: 6px 12px 20px;
+}
+.addDoneActs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
