@@ -380,13 +380,17 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   const xpGained = r.won ? Math.max(20, Math.round(r.score / 10)) : 5;
   p.xp += xpGained;
   let newBestScore = false;
+  let beatBest = false;
   if (r.won) {
     p.wins++;
     p.streak++;
     p.bestStreak = Math.max(p.bestStreak, p.streak);
     if (!r.practice && r.score > (p.bestScore[r.difficulty] ?? 0)) {
       // beating a best you already had counts for today's quest
-      if (p.bestScore[r.difficulty]) bumpQuest(p, "b");
+      if (p.bestScore[r.difficulty]) {
+        bumpQuest(p, "b");
+        beatBest = true;
+      }
       p.bestScore[r.difficulty] = r.score;
       newBestScore = true;
     }
@@ -409,7 +413,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   const newAchievements = checkAchievements(p);
   bumpMonth(p, game, p.dailyStreak ?? 0);
   saveProfile(p);
-  afterGame(r.difficulty, r);
+  afterGame(r.difficulty, r, { best: beatBest });
   return { xpGained, newHats, leveledUp: levelFromXp(p.xp).level > before, newBestScore, newAchievements };
 }
 

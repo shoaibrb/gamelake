@@ -963,6 +963,30 @@ functions/api (all on the D1 primary: d1session `PRIMARY_ONLY`):
   Discord's #4752C4 are their brand rules). Privacy page section "Signing in with Google, Discord or an email" in 12 languages
   (`/home/claude/tools/auth/legal.py`).
 
+## Leagues and the Leaderboard (3 Dec 2026)
+Shoaib approved the leaderboard canvas (https://claude.ai/artifact/YCaCXYXXp3oWXbLxGLkNzB: Main, LeaderboardPhone, LeaguePodiums) and said
+"Go live". Weekly points were XP gained (a win = game score ÷ 10, browser-decided: one Drift race was worth 16,700, the week's #1 had
+145,172 while half the board had under 100). Leagues and every site-wide board now use **league points** (`server/league.ts`):
+- A finished round 10 Easy · 15 Medium · 20 Hard, a win the same again (2p / browser rivals count as Medium, no win bonus); an online game
+  against a person 60 / 30 / 15 (added by the tables Worker in `record`, accounts only, never fillers); a daily 50 + 25 solved (once a
+  game a day); a beaten best +25 (once a game a day; `beatBest` in recordGame); a game never earned in +30. Teach me practice 0; a
+  browser round under `MIN_GAP_S` 20 s after the last one 0; solo rounds ≤ `GAME_CAP` 200 a game a day; ≤ `DAY_CAP` 1,500 a day (UTC).
+  The browser sends rounds through `queueLeague`/`flushLeague` (account.ts, `gl-league-q`, accounts only) to POST `league/earn`.
+- Seven leagues Bronze … Legend (`LEAGUES`, names in `src/lib/leagueNames.ts`), groups of `GROUP` 30 filled in the order people score
+  their first point of the week (`league_fill`, atomic upsert). Monday (tables cron job "league" → `leagueRollover`, settings
+  `league_rolled`): top `UP` [10,7,6,5,4,3,0] go up if they have `NEED` [100,300,600,1000,1500,2200] points, bottom `DOWN`
+  [0,5,5,5,6,7,10] go down (scaled to the group's size by `moves`; groups under 5 drop nobody), `league_hist` keeps the week, top 3
+  get `PRIZES` XP (`league_prizes`, added to the saved profile on the next GET `league` via `grantXp`), notes "league" (moved up) and
+  "prize" (server/social.ts kinds; the bell renders them). Missing a whole week = one league lower on return (`earn`). Crown notes and
+  the Everyone board's crowns come from league points too.
+- API (`leagueRoutes`): GET `league` (your group, claims prizes), `league/friends` (friends' points + head to head), `league/hall`,
+  POST `league/earn`, `league/nudge` (friends only, one a pair a day, note kind "nudge"). `ranks` reads `league_weeks` / `league_players.total`.
+- Page `LeaderboardPage.tsx` + `components/leaderboard/` (LeagueBadge from `badgeArt.ts` (generated from the canvas art), LeaguePodium
+  with each league's material and motion, `lb.module.css`), words `src/lib/leagueStrings.ts` (12 locales). Tabs My league / Everyone /
+  Friends / Countries / Game crowns / Hall of fame (`#hash`); phones one row with ‹ › and dots, a dock above the tab bar. Shoaib's
+  podium picks: no dots, no vines on Emerald, no flames on Legend, no laurel on Silver. Movement arrows compare with `gl-lb-seen`.
+- Privacy page paragraph "Leagues" in 12 languages. Test data tools: /tmp-free notes in the project doc `claude/gamelake-leagues.md`.
+
 ## Pages Functions routes (1 Dec 2026)
 `public/_routes.json` lists the ONLY paths that run Pages Functions (/api, /rt, /t, /embed, /admin, /advertise, /support and
 /<lang>/support). Without it, the dynamic folder `functions/[lang]/` made Pages route `/*` through the 1.1 MB Functions bundle,

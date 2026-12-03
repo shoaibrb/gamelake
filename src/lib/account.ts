@@ -209,6 +209,7 @@ export async function ensureSession(): Promise<Stored | null> {
 export function afterGame(
   difficulty: string,
   r: { won: boolean; score: number; daily?: string | null; practice?: boolean; board?: number },
+  extra: { best?: boolean } = {},
 ) {
   if (typeof window === "undefined") return;
   // minesweeper predates the "game-mode" naming
@@ -223,6 +224,8 @@ export function afterGame(
     // one more round towards this game's sponsored reward, when it has one running
     void import("@/games/shared/sponsoredRewards").then((m) => m.countSponsoredRound(game)).catch(() => {});
   }
+  // league points for every finished round (server/league.ts decides how many); the table server adds online games itself
+  if (!embedded && !(mode === "online" && !BROWSER_ONLINE.has(game))) queueLeague({ game, mode, won: r.won, practice: !!r.practice, daily: !!r.daily, best: !!extra.best });
   // online results are decided by the table server; they get their own board later
   // (a game whose rivals play in the browser posts its own: `browserOnline`)
   if (embedded || !boardGames.has(game) || mode === "2p" || (mode === "online" && !BROWSER_ONLINE.has(game))) return;
@@ -239,6 +242,38 @@ export function afterGame(
   q.push(item);
   write(QUEUE, q.slice(-50));
   void flushScores();
+}
+
+/** A finished round waiting to be sent for league points (accounts only; guests' rounds are dropped). */
+type LeagueRound = { game: string; mode: string; won: boolean; practice: boolean; daily: boolean; best: boolean };
+const LEAGUE_Q = "gl-league-q";
+function queueLeague(x: LeagueRound) {
+  if (!getAccount()?.user.username) return;
+  const q = read<LeagueRound[]>(LEAGUE_Q) ?? [];
+  q.push(x);
+  write(LEAGUE_Q, q.slice(-20));
+  void flushLeague();
+}
+let leagueBusy = false;
+export async function flushLeague() {
+  if (leagueBusy) return;
+  leagueBusy = true;
+  try {
+    let q = read<LeagueRound[]>(LEAGUE_Q) ?? [];
+    while (q.length) {
+      try {
+        await api("league/earn", { method: "POST", body: q[0] });
+      } catch (e) {
+        // network trouble keeps the round for later; anything the server refused is dropped
+        if (!(e instanceof ApiError) || e.status >= 500 || e.status === 429 || e.status === 401) break;
+      }
+      q = q.slice(1);
+      write(LEAGUE_Q, q);
+    }
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(SCORE_EVENT));
+  } finally {
+    leagueBusy = false;
+  }
 }
 
 let flushing = false;
@@ -520,6 +555,39 @@ export type CountryRanks = {
   reset: number | null;
 };
 export const ranks = (period: "week" | "all") => api<Ranks>(`ranks?board=players&period=${period}`);
+
+/** Leagues (server/league.ts): your group this week, friends' points, the Hall of fame. */
+export type LeagueRow = { rank: number; name: string; hat: string; level: number; country: string | null; pts: number; days: number; crown: number; me: boolean; key: string };
+export type League = {
+  guest?: boolean;
+  week: string;
+  ends: number;
+  league: number;
+  best: number;
+  grp: number;
+  up: number;
+  down: number;
+  size: number;
+  need: number;
+  prizes: number[];
+  rows: LeagueRow[];
+  last: { league: number; place: number; pts: number; move: number } | null;
+  won: { league: number; place: number; xp: number }[];
+};
+export type LeagueFriend = { rank: number; id: string; name: string; hat: string; level: number; country: string | null; pts: number; days: number; at: number; seen: number; w: number; l: number; me: boolean; nudged: boolean };
+export type HallPerson = { name: string; hat: string; country: string | null };
+export type Hall = {
+  champions: (HallPerson & { week: string; league: number; pts: number })[];
+  most: (HallPerson & { week: string; pts: number }) | null;
+  legend: (HallPerson & { n: number }) | null;
+  wins: (HallPerson & { n: number }) | null;
+  first: (HallPerson & { week: string }) | null;
+  mine: { weeks: number; best: number; place: number; per: number[]; top: number };
+};
+export const league = () => api<League>("league");
+export const leagueFriends = () => api<{ week: string; rows: LeagueFriend[] }>("league/friends");
+export const leagueHall = () => api<Hall>("league/hall");
+export const nudgeFriend = (to: string) => api<{ ok: boolean; again?: boolean }>("league/nudge", { method: "POST", body: { to } });
 export const countryRanks = (period: "week" | "all") => api<CountryRanks>(`ranks?board=countries&period=${period}`);
 
 /** Supporter program: Patreon's page for this amount ("join") or Patreon's sign-in for someone already supporting ("link"). */

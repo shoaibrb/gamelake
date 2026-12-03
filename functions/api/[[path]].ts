@@ -19,6 +19,8 @@ import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLa
 import { repoOf } from "../../src/lib/repoUrl";
 import { REPORT_KINDS, REPORT_SCHEMA, REPORT_STATUSES, deviceSummary } from "../../server/contributions";
 import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRoutes } from "../../server/social";
+import { LEAGUE_SCHEMA, deleteLeagueRows, leagueRoutes } from "../../server/league";
+import { categoryOf as gameCategory } from "../../src/lib/gameNames";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, pageDetail, pagesList, people, person, recordVisit, sourceList, tablesInsights } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
@@ -393,7 +395,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...REPORT_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA, ...AUTH_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...REPORT_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA, ...AUTH_SCHEMA, ...LEAGUE_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -678,6 +680,7 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM visits WHERE uid = ?").bind(id),
     ...deleteSupportRows(db, id),
     ...deleteSocialRows(db, id),
+    ...deleteLeagueRows(db, id),
     ...deleteAuthRows(db, id),
     db.prepare("DELETE FROM users WHERE id = ?").bind(id),
   ];
@@ -742,6 +745,25 @@ function profileColumns(
   const ev = p.ev && typeof p.ev === "object" ? (p.ev as Record<string, string[]>) : null;
   const hat = flairCode(cleanEquip(eq, { level, ach, ev }));
   return { hat, level, xp: total, text };
+}
+
+/** League prize XP into the saved profile (like an owner's gift: the week's XP base moves with it). */
+async function grantXp(db: D1Database, id: string, xp: number) {
+  const target = await db.prepare("SELECT profile FROM users WHERE id = ?").bind(id).first<{ profile: string | null }>();
+  if (!target) return;
+  let p: Record<string, unknown> = {};
+  try {
+    p = target.profile ? (JSON.parse(target.profile) as Record<string, unknown>) : {};
+  } catch {
+    p = {};
+  }
+  p.xp = Math.max(0, Number(p.xp) || 0) + xp;
+  const cols = profileColumns(p);
+  if (!cols) return;
+  await db.batch([
+    db.prepare("UPDATE users SET profile = ?, profile_at = ?, hat = ? || CASE WHEN sup = 1 THEN '~s' ELSE '' END, level = ?, xp = ? WHERE id = ?").bind(cols.text, now(), cols.hat, cols.level, cols.xp, id),
+    db.prepare("UPDATE xp_weeks SET base = base + ?, xp = xp + ? WHERE user_id = ? AND week = ?").bind(xp, xp, id, weekKey()),
+  ]);
 }
 
 export const onRequest: PagesFunction<Env> = async (ctx) => {
@@ -986,15 +1008,15 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       );
     }
 
-    // ---- site-wide leaderboards: points (XP) by player or by country --------
+    // ---- site-wide leaderboards: league points (server/league.ts) by player or by country --------
     if (path === "ranks" && method === "GET") {
       const board = url.searchParams.get("board") === "countries" ? "countries" : "players";
       const week = url.searchParams.get("period") !== "all";
       const wk = weekKey();
       // value per player: points this week, or total XP
       const src = week
-        ? `SELECT u.id, u.name, u.hat, u.level, u.country, (w.xp - w.base) AS v FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base`
-        : `SELECT u.id, u.name, u.hat, u.level, u.country, u.xp AS v FROM users u WHERE ${ON_BOARDS_U} AND u.xp > 0`;
+        ? `SELECT u.id, u.name, u.hat, u.level, u.country, w.pts AS v FROM league_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.pts > 0`
+        : `SELECT u.id, u.name, u.hat, u.level, u.country, p.total AS v FROM league_players p JOIN users u ON u.id = p.user_id WHERE ${ON_BOARDS_U} AND p.total > 0`;
       // the week's key once per copy of `src` in a statement
       const wks = (n: number) => (week ? Array<string>(n).fill(wk) : []);
       const reset = Date.parse(`${wk}T00:00:00Z`) + 7 * 86_400_000;
@@ -1004,7 +1026,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       // last week's top 3 wear the crown (gold frame) this week
       const crownQ = () =>
         db
-          .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
+          .prepare(`SELECT w.user_id AS id FROM league_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.pts > 0 ORDER BY w.pts DESC, w.at ASC LIMIT 3`)
           .bind(lastWk);
       const countriesQ = () =>
         db
@@ -1523,6 +1545,10 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
 
     // ---- the supporter program: to Patreon and back (only while it is switched on, accounts only) ----
     // friends, the chat age check, privacy choices and blocks (server/social.ts); writes go to the primary
+    if (path === "league" || path.startsWith("league/")) {
+      if (path === "league/earn" && !(await allow(db, `league:${user.id}`, 240, 3600))) return fail(429, "slow_down");
+      return await leagueRoutes(db, env.DB!, path, method, req, user, json, (id, xp) => grantXp(env.DB!, id, xp), (g) => !!gameCategory(g));
+    }
     if (path === "social" || path.startsWith("social/")) return await socialRoutes((path === "social" || path === "social/count") && method === "GET" ? db : env.DB!, path, method, req, user, json);
 
     if (path === "support/start" && method === "POST") {

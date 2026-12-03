@@ -6,7 +6,7 @@
 import { api, getAccount } from "./account";
 import { REWARDS, owns, type Earned } from "./rewards";
 
-export type InboxNote = { id: number; kind: "challenge" | "taken" | "posted" | "streak" | "reward"; who: string; game: string; url: string; at: number };
+export type InboxNote = { id: number; kind: "challenge" | "taken" | "posted" | "streak" | "reward" | "nudge" | "league" | "prize"; who: string; game: string; url: string; at: number };
 
 const READ = "gl-inbox-read";
 const HIDE = "gl-inbox-hide";

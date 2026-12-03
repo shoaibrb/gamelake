@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { hreflang, type Locale } from "@/lib/i18n";
+import { hreflang, localePath, type Locale } from "@/lib/i18n";
+import { LEAGUE_NAMES, PLACE } from "@/lib/leagueNames";
 import { firstShown, markSeen, myNotices, NOTICE_EVENT, type ShownNotice } from "@/lib/noticeState";
 import { noticeHref } from "@/lib/noticeTypes";
 import { NOTICE_WORDS } from "@/lib/noticeStrings";
@@ -148,6 +149,24 @@ export function NoticeBell({ locale, className, ring, next, beat }: { locale: Lo
       const key = `n${n.id}`;
       if (n.kind === "streak")
         out.push({ key, tab: "news", at: n.at, art: <Tile kind="streak" />, text: rich(ib.streakEnds, { n: n.who }), btns: [{ label: meLookStrings[locale].nextDaily, href: dailyHubPath(locale), kind: "p" }] });
+      else if (n.kind === "league" || n.kind === "prize") {
+        const lg = Math.max(0, Math.min(6, Number(n.game) || 0));
+        const place = Math.max(1, Math.min(3, Number(n.who) || 1));
+        const text = n.kind === "league" ? rich(ib.movedUp, { league: LEAGUE_NAMES[locale][lg] }) : rich(ib.prize, { place: PLACE[locale][place - 1], league: LEAGUE_NAMES[locale][lg] });
+        out.push({ key, tab: "rewards", at: n.at, art: <Tile kind="crown" />, text, btns: [{ label: ib.seeBoard, href: localePath(locale, "leaderboard/"), kind: "p" }] });
+      } else if (n.kind === "nudge")
+        out.push({
+          key,
+          tab: "friends",
+          at: n.at,
+          art: (
+            <Person badge="challenge">
+              <FramedAvatar name={n.who} frame="none" size="md" />
+            </Person>
+          ),
+          text: rich(ib.nudged, { who: n.who }),
+          btns: [{ label: ib.seeBoard, href: localePath(locale, "leaderboard/"), kind: "p" }],
+        });
       else if (n.kind === "reward") {
         const place = Math.max(1, Math.min(3, Number(n.who) || 1));
         out.push({ key, tab: "rewards", at: n.at, art: <Tile kind="crown" />, text: rich(ib.newReward, { name: ib.crown[place - 1] }), btns: [{ label: ib.wearIt, href: "#rewards", kind: "p" }] });

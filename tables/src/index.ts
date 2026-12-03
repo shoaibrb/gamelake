@@ -43,6 +43,8 @@ import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
 import { cleanSocial, crownNotes, notify, sendStreakNotes } from "../../server/social";
+import { cleanLeague, earn, leagueRollover } from "../../server/league";
+import { LEAGUE_NAMES, PLACE } from "../../src/lib/leagueNames";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
@@ -821,7 +823,18 @@ export class Table extends DurableObject<Env> {
         rows.push(db.prepare(up).bind(y.p!.uid, x.p!.uid, s.game, yw ? 1 : 0, yw ? 0 : 1, at));
       }
     }
-    this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
+    // league points (server/league.ts): 60 a win, 30 a draw, 15 a loss, for accounts (never fillers or Hops)
+    const leagueAdds = people
+      .filter(({ p }) => p!.acct && !p!.fill)
+      .map(({ p, i }) => () => earn(db, p!.uid, { kind: "online", game: s.game, result: winner === "draw" ? "draw" : wonBy(s.game, winner, i, s.options) ? "win" : "loss" }));
+    this.ctx.waitUntil(
+      db.batch(rows).then(
+        async () => {
+          for (const add of leagueAdds) await add();
+        },
+        () => undefined,
+      ),
+    );
   }
 
   /**
@@ -1942,6 +1955,14 @@ export default {
         await job("social", () => cleanSocial(db));
         // Me's notifications (3 Dec 2026): a streak about to end at 8 pm, and last week's crowns on the week's first run
         await job("streak", () => sendStreakNotes(db));
+        // Monday: last week's league groups settle (moves, Hall of fame, prizes), then the crowns (server/league.ts)
+        await job("league", () =>
+          leagueRollover(db, async (uid, kind, league, place) => {
+            if (kind === "up") await notify(db, uid, "league", String(league), String(league), "/leaderboard/", (l) => LEAGUE_NAMES[l][league]);
+            else if (place <= 3) await notify(db, uid, "prize", String(place), String(league), "/leaderboard/", (l) => `${PLACE[l][place - 1]} · ${LEAGUE_NAMES[l][league]}`);
+          }),
+        );
+        await job("leagueclean", () => cleanLeague(db));
         await job("crowns", () => {
           const wk = (t: number) => {
             const d = new Date(t);
