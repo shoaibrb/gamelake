@@ -120,12 +120,14 @@
   margin-top: 6px;
 }
 .titlePill {
+  position: relative;
   display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background: rgba(10, 15, 25, 0.35);
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
+  border-radius: 6px;
 }
 .level {
   margin-top: 20px;
@@ -686,3 +688,152 @@
 :global(html[data-fr]) .frCount {
   display: block;
 }
+
+/* ---- Abyss + Limint (Shoaib approved the Me mockups on the canvas "GameLake: Me page in Limint", 3 Dec 2026) ----
+   Only Me wears Limint for now; the site-wide lime changes in its own release. */
+.page {
+  --splash: #83ee80;
+  --on-splash: #06140a;
+  --surface-raised: #0a111d;
+  --line: rgba(131, 238, 128, 0.12);
+  --deep: #03050a;
+  --ink-on-deep: #eef3f8;
+  --ink-muted-on-deep: #a8b4c4;
+  --edge: linear-gradient(135deg, rgba(0, 209, 193, 0.55), rgba(30, 107, 255, 0.3) 45%, rgba(106, 60, 255, 0.55));
+}
+.card {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box, var(--edge) border-box;
+}
+.hero {
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(0, 209, 193, 0.22), transparent 60%) padding-box,
+    radial-gradient(90% 60% at 100% 20%, rgba(106, 60, 255, 0.28), transparent 65%) padding-box,
+    radial-gradient(80% 60% at 50% 110%, rgba(30, 107, 255, 0.22), transparent 70%) padding-box,
+    linear-gradient(#03050a, #03050a) padding-box,
+    linear-gradient(120deg, #00d1c1, #1e6bff, #6a3cff, #00d1c1) border-box;
+  background-size: auto, auto, auto, auto, 300% 300%;
+  animation: edgeFlow 9s linear infinite;
+}
+@keyframes edgeFlow {
+  to { background-position: 0 0, 0 0, 0 0, 0 0, 300% 0; }
+}
+.cta {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9cf599, #6fdc6c);
+  color: #06140a;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(131, 238, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(131, 238, 128, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.cta:focus-visible { outline: none; box-shadow: 0 0 0 3px #03050a, 0 0 0 5px #83ee80; }
+.cta[data-risk] { background: linear-gradient(180deg, #ffd166, #ffa62b); color: #1f1200; box-shadow: 0 8px 24px rgba(255, 166, 43, 0.3); }
+.ctaDone { background: rgba(131, 238, 128, 0.1); color: #c9f7c7; box-shadow: inset 0 0 0 1px rgba(131, 238, 128, 0.35); font-weight: 700; }
+.ctaDone:hover { box-shadow: inset 0 0 0 1px rgba(131, 238, 128, 0.6); }
+.bar i { background: linear-gradient(90deg, #00d1c1, #83ee80); }
+.heroRewards { border-radius: 999px; }
+.save, .more { border-radius: 999px; }
+
+/* Reward Road: earned cards are lit, the next one fills with charge as you level, later ones wait in the dark */
+.roadSub {
+  margin: -6px 0 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.road {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(112px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.road::-webkit-scrollbar { display: none; }
+.roadCard {
+  --metal: #8e98a8;
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 8px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070c16;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+.roadCard[data-tier="r"] { --metal: #1fb3a6; }
+.roadCard[data-tier="e"] { --metal: #7a5cff; }
+.roadCard[data-tier="l"] { --metal: #ffb000; }
+.roadCard b { font-size: 13px; line-height: 16px; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roadCard small { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+.roadArt { height: 64px; display: grid; place-items: center; }
+.roadCard[data-state="lit"] {
+  border-color: var(--metal);
+  background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--metal) 28%, transparent), transparent 70%), #0a111d;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--metal) 30%, transparent);
+}
+.roadCard[data-state="lit"] small { color: #83ee80; }
+.roadCard[data-state="next"] {
+  border-color: color-mix(in srgb, var(--metal) 60%, transparent);
+}
+/* the charge fills from the bottom as a soft glow, never a line through the card */
+.roadCard[data-state="next"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--charge, 0%);
+  z-index: -1;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--metal) 38%, transparent), color-mix(in srgb, var(--metal) 8%, transparent));
+  transition: height 0.6s ease;
+}
+.roadCard[data-state="next"] small { color: var(--ink); }
+.roadCard[data-state="locked"] .roadArt { filter: grayscale(1) brightness(0.45); }
+.roadCard[data-state="locked"] b { color: var(--ink-muted); }
+.roadCard:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.roadCount { margin: 8px 0 0; font-size: 13px; color: var(--ink-muted); }
+
+/* the trophy cabinet: medals on a dark shelf */
+.cabinet {
+  list-style: none;
+  margin: 0;
+  padding: 16px 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 14px 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #070c16, #0a111d 85%, #121c2d);
+  box-shadow: inset 0 -3px 0 #1a2638, inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.cabinet li { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.cabinet b { font-size: 12px; line-height: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cabinet .thinBar { width: 56px; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .cta, .roadCard[data-state="next"]::before { transition: none; }
+}
+/* the road scrolls inside its own box: it must never widen the column (phones) */
+@media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.mainCol > * { min-width: 0; }
+.cabinet { align-items: start; }

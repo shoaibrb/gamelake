@@ -5196,3 +5196,9 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   id cosmos because the ball "galaxy" shares the names map). The crown frame (last week's top 3) is unchanged.
 - Card backs carbon (9), scale "Dragon Scale" (wins-50), holo "Holo Foil" (26) in public/cards/backs/; balls chrome (14), lava (24).
 - Five title/badge names lost their lake words in all 12 languages: Regular, Legend, Daily starter, Hard mode hero, Double digits.
+- Release 1b (3 Dec 2026): Me wears Abyss + Limint (tokens set on `.page` in meNew.module.css, so only Me changes). The hero has the big
+  Play button: your most recent daily not done today, else a daily you've never played, else the first not done; "Keep your n-day
+  streak" in amber when the streak is 2+ and nothing is done today; all done = "New dailies in 5h 12m" to the hub. Reward Road (all
+  sizes): the last level reward you got + the next 4, the next card fills from the bottom with its charge (`--charge`). Trophy cabinet:
+  8 badges as `Medal`s (earned first, then the closest; metal from `MEDAL_TIER` in MyGames.tsx). Title plates are enamel with a metal
+  rim by tier (`tt_*` in rewards.module.css; only Legendary shines). Me's bell takes `ring` (NoticeBell): red count, rings every 4 s.

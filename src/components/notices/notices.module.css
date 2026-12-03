@@ -123,3 +123,31 @@
 }
 .item[data-fresh] { background: #1a283d; border-color: #2e4362; }
 .empty { margin: 8px 0; color: var(--ink-muted); }
+
+/* Me's bell (Shoaib approved the Abyss mockup, 3 Dec 2026): a red count that pops in, and the bell rings every 4 s while news waits */
+.ring .count {
+  background: #e5304f;
+  color: #fff;
+  box-shadow: 0 0 0 2px #03050a;
+  animation: countPop 4s ease-out infinite;
+}
+.ring svg {
+  transform-origin: 50% 8%;
+  animation: bellRing 4s ease-in-out infinite;
+}
+@keyframes bellRing {
+  0%, 82%, 100% { transform: rotate(0); }
+  85% { transform: rotate(14deg); }
+  88% { transform: rotate(-12deg); }
+  91% { transform: rotate(8deg); }
+  94% { transform: rotate(-5deg); }
+  97% { transform: rotate(2deg); }
+}
+@keyframes countPop {
+  0%, 84%, 100% { transform: scale(1); }
+  88% { transform: scale(1.25); }
+  92% { transform: scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring .count, .ring svg { animation: none; }
+}

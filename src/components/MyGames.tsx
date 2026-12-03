@@ -2,7 +2,7 @@
 
 import { NoticeBell } from "./notices/NoticeBell";
 import { IntentLink as Link } from "@/components/IntentLink";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
 import { meStrings } from "@/lib/meStrings";
 import { meLookStrings } from "@/lib/meLookStrings";
@@ -19,7 +19,8 @@ import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements
 import { ALL_DAILIES, DAILY_IDS, bitOf, countBits, currentStreak, lastDays, legacyDone, todayKey } from "@/games/shared/dailies";
 import { REWARDS_EVENT, achCtx, equippedOf, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
 import { REWARDS, levelTrack, ownedCount } from "@/lib/rewards";
-import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
+import { rewardName, rewardsStrings, titleName } from "@/lib/rewardsStrings";
+import { Medal, emblemFor } from "./Medal";
 import { FramedAvatar, RewardSwatch, nameClass, nameColour, titleClass } from "./Flair";
 import { EventCard } from "./EventCard";
 import { gameHref } from "@/lib/gameRoute";
@@ -37,6 +38,19 @@ const STARTERS = ["solitaire", "2048", "wordguess", "chess", "minigolf", "sudoku
 const REWARD_TOTAL = REWARDS.filter((r) => !("start" in r.unlock)).length;
 const byId = (id: string) => games.find((g) => g.id === id);
 const isVs = (id: string) => (vsGames as readonly string[]).includes(id);
+/** A badge's medal metal: how hard it is to earn (Shoaib approved the trophy cabinet, 3 Dec 2026). */
+const MEDAL_TIER: Record<string, "c" | "r" | "e" | "l"> = {
+  "streak-30": "l", "wins-50": "l", "games-all": "l",
+  "streak-7": "e", "win-streak-5": "e", "hard-win": "e", "level-10": "e", "perfect-day": "e",
+  "wins-10": "r", "streak-3": "r", "teach-10": "r", "daily-cats": "r", "hats-5": "r", "sol-fast": "r",
+};
+const levelOf = (r: { unlock: object }) => ("level" in r.unlock ? (r.unlock as { level: number }).level : 0);
+/** Time to the visitor's next midnight, as "5h 12m". */
+function untilMidnight(now: Date) {
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const mins = Math.max(1, Math.round((end.getTime() - now.getTime()) / 60000));
+  return mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+}
 
 export function GearIcon() {
   return (
@@ -215,6 +229,21 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   const done = countBits(mask & ALL_DAILIES);
   const next = profile ? (dailies.find((it) => !(mask & bitOf(it.id))) ?? null) : null;
   const streak = profile && day ? currentStreak(profile, day) : 0;
+  // the big Play button: your favourite daily not done yet, else one you've never tried, else the first not done
+  const [clock, setClock] = useState<Date | null>(null);
+  useEffect(() => {
+    setClock(new Date());
+    const id = window.setInterval(() => setClock(new Date()), 60000);
+    return () => window.clearInterval(id);
+  }, []);
+  const undone = profile ? dailies.filter((it) => !(mask & bitOf(it.id))) : [];
+  const fav = undone.filter((it) => recent.includes(it.id)).sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
+  const ctaDaily =
+    fav[0] ??
+    undone.find((it) => !(profile?.played ?? []).includes(it.id)) ??
+    undone[0] ??
+    null;
+  const atRisk = streak >= 2 && done === 0;
 
   const lv = levelFromXp(profile?.xp ?? 0);
   const eq = profile ? equippedOf(profile) : null;
@@ -244,10 +273,16 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   const untried = games.filter((g) => !played.has(g.id) && (!topCat || g.category === topCat)).slice(0, 5);
   const fresh5 = untried.length >= 5 ? untried : [...untried, ...games.filter((g) => !played.has(g.id) && !untried.includes(g))].slice(0, 5);
 
-  // the next reward that comes with a level
-  const nextReward = levelTrack(lv.level, 1)[0];
-  const nextAt = nextReward && "level" in nextReward.unlock ? nextReward.unlock.level : 0;
-  const nextPct = nextAt ? Math.min(100, Math.round(((lv.level - 1 + lv.into / lv.need) / Math.max(1, nextAt - 1)) * 100)) : 100;
+  // Reward Road: the last level reward you got, then the next ones; the next one charges as you level
+  const earned = REWARDS.filter((r) => levelOf(r) > 0 && levelOf(r) <= lv.level).sort((a, b) => levelOf(a) - levelOf(b));
+  const road = [...earned.slice(-1), ...levelTrack(lv.level, 4)];
+  const charge = (at: number, prev: number) => Math.max(0, Math.min(100, Math.round(((lv.level - prev + lv.into / lv.need) / Math.max(1, at - prev)) * 100)));
+  // the trophy cabinet: earned badges first, then the closest to earning
+  const medals = profile
+    ? ACHIEVEMENTS.map((a) => ({ a, p: progressOf(a, achCtx(profile)) }))
+        .sort((x, y) => Number(y.p.done) - Number(x.p.done) || y.p.n / y.p.of - x.p.n / x.p.of)
+        .slice(0, 8)
+    : [];
 
   const guest = online && user && !user.claimed;
   const meCard = !!support.pieces?.me && !!support.pieces.page;
@@ -324,7 +359,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                   <span className={m.frCount} aria-hidden="true" />
                 </Link>
               )}
-              <NoticeBell locale={locale} className={m.iconBtn} />
+              <NoticeBell locale={locale} className={m.iconBtn} ring />
               <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
                 <GearIcon />
               </button>
@@ -344,6 +379,19 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               </div>
             </div>
             {levelBar}
+            {profile &&
+              (ctaDaily ? (
+                <Link href={`${ctaDaily.href}#daily`} className={m.cta} data-risk={atRisk || undefined}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <span>{atRisk ? l.keepStreak(streak) : l.playToday(ctaDaily.name)}</span>
+                </Link>
+              ) : (
+                <Link href={hubHref} className={`${m.cta} ${m.ctaDone}`}>
+                  <span>{clock ? l.newIn(untilMidnight(clock)) : l.allDone}</span>
+                </Link>
+              ))}
             <button type="button" className={m.heroRewards} onClick={() => setRewards(true)}>
               <GiftIcon />
               {rw.title} · {l.collected(owned, REWARD_TOTAL)}
@@ -487,28 +535,61 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
             </div>
           </section>
 
-          {profile && (
-            <section className={`${m.phoneOnly} ${m.late}`}>
+          {profile && road.length > 0 && (
+            <section className={m.late}>
               <div className={m.shRow}>
-                <h2 className={m.sh}>{rw.title}</h2>
+                <h2 className={m.sh}>{l.road}</h2>
                 <button type="button" className={m.more} onClick={() => setRewards(true)}>
                   {rw.open}
                   {fresh > 0 && <span className={m.dot}>{fresh}</span>}
                 </button>
               </div>
-              <button type="button" className={`${m.card} ${m.unlock}`} onClick={() => setRewards(true)}>
-                <span className={m.unlockArt} aria-hidden="true">
-                  {nextReward ? <RewardSwatch r={nextReward} name={name} avatar={eq?.avatar} size={0.9} /> : <GiftIcon />}
-                </span>
-                <span className={m.unlockText}>
-                  <span className={m.cap}>{l.nextUnlock}</span>
-                  <b>{nextReward ? rw.level(nextAt) : rw.title}</b>
-                  <span className={m.thinBar}>
-                    <i style={{ width: `${nextPct}%` }} />
-                  </span>
-                  <small>{l.collected(owned, REWARD_TOTAL)}</small>
-                </span>
-              </button>
+              <p className={m.roadSub}>{l.roadSub}</p>
+              <ol className={m.road}>
+                {road.map((r, i) => {
+                  const at = levelOf(r);
+                  const lit = at <= lv.level;
+                  const prev = i === 0 ? 1 : levelOf(road[i - 1]);
+                  const isNext = !lit && (i === 0 || levelOf(road[i - 1]) <= lv.level);
+                  const pct = isNext ? charge(at, Math.min(prev, lv.level)) : 0;
+                  return (
+                    <li key={r.id}>
+                      <button type="button" className={m.roadCard} data-tier={r.tier} data-state={lit ? "lit" : isNext ? "next" : "locked"} style={isNext ? ({ "--charge": `${pct}%` } as CSSProperties) : undefined} onClick={() => setRewards(true)}>
+                        <span className={m.roadArt} aria-hidden="true">
+                          <RewardSwatch r={r} name={name} avatar={eq?.avatar} size={0.8} />
+                        </span>
+                        <b>{rewardName(rw, r.kind, r.id, badgeNames)}</b>
+                        <small>{lit ? "✓ " + rw.level(at) : isNext ? l.charged(pct) : rw.level(at)}</small>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className={m.roadCount}>{l.collected(owned, REWARD_TOTAL)}</p>
+            </section>
+          )}
+
+          {medals.length > 0 && (
+            <section className={m.late}>
+              <div className={m.shRow}>
+                <h2 className={m.sh}>{l.trophies}</h2>
+                <Link href={`${localePath(locale, "leaderboard/")}#badges`} className={m.more}>
+                  {achDone}/{ACHIEVEMENTS.length}
+                </Link>
+              </div>
+              <ul className={m.cabinet}>
+                {medals.map(({ a, p }) => (
+                  <li key={a.id} title={badgeNames[a.id]?.[1]}>
+                    <Medal tier={MEDAL_TIER[a.id] ?? "c"} emblem={emblemFor(a.id)} locked={!p.done} size={64} />
+                    <b>{badgeNames[a.id]?.[0] ?? a.id}</b>
+                    {!p.done && (
+                      <span className={m.thinBar}>
+                        <i style={{ width: `${Math.round((p.n / Math.max(1, p.of)) * 100)}%` }} />
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 

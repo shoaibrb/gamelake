@@ -10,7 +10,7 @@ import { NoticeItem } from "./NoticeItem";
 import s from "./notices.module.css";
 
 /** Me B: a bell beside the settings gear, with how many are new; it opens the list as a sheet. */
-export function NoticeBell({ locale, className }: { locale: Locale; className: string }) {
+export function NoticeBell({ locale, className, ring }: { locale: Locale; className: string; ring?: boolean }) {
   const w = NOTICE_WORDS[locale];
   const [list, setList] = useState<ShownNotice[]>([]);
   const [open, setOpen] = useState(false);
@@ -35,7 +35,7 @@ export function NoticeBell({ locale, className }: { locale: Locale; className: s
   };
   return (
     <>
-      <button type="button" className={className} style={{ position: "relative" }} onClick={show} aria-label={fresh ? `${w.title}, ${w.fresh.replace("{n}", String(fresh))}` : w.title} title={w.title}>
+      <button type="button" className={`${className ?? ""} ${ring && fresh > 0 ? s.ring : ""}`} style={{ position: "relative" }} onClick={show} aria-label={fresh ? `${w.title}, ${w.fresh.replace("{n}", String(fresh))}` : w.title} title={w.title}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />
           <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
