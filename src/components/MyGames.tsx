@@ -47,6 +47,8 @@ import m from "./meNew.module.css";
 /** Shown to someone who hasn't played anything yet. */
 const STARTERS = ["solitaire", "2048", "wordguess", "chess", "minigolf", "sudoku"];
 /** Rewards that can be earned (not the starters): the "40 of 55". */
+/** The chest-only rewards (the chest overlay counts how many you have). */
+const CHEST_ONLY = REWARDS.filter((r) => "chest" in r.unlock);
 const REWARD_TOTAL = REWARDS.filter((r) => !("start" in r.unlock)).length;
 const byId = (id: string) => games.find((g) => g.id === id);
 const isVs = (id: string) => (vsGames as readonly string[]).includes(id);
@@ -368,9 +370,10 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   };
   // how a prize looks before and after opening: its picture, name and tier
   const TIER_INK: Record<Tier, string> = { c: "#c3cad6", r: "#5ad1ff", e: "#b48cff", l: "#ffcf4a" };
-  const prizeView = (pz: Prize | undefined, size: number): { art: ReactNode; label: string; tier: Tier } => {
+  const prizeView = (pz: Prize | undefined, size: number): { art: ReactNode; label: string; tier: Tier; chest?: boolean } => {
     const r = prizeReward(pz);
-    if (r) return { art: <RewardSwatch r={r} name={name} avatar={eq?.avatar} size={size} />, label: rewardName(rw, r.kind, r.id, badgeNames), tier: tierOf(r) };
+    if (r)
+      return { art: <RewardSwatch r={r} name={name} avatar={eq?.avatar} size={size} />, label: rewardName(rw, r.kind, r.id, badgeNames), tier: tierOf(r), chest: "chest" in r.unlock };
     if (pz === "s")
       return {
         art: (
@@ -770,6 +773,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                         <p>{i === 0 ? q.q[0](x.of) : (q.q[i] as string)}</p>
                         <span className={s.qPrize} style={{ ["--tc" as string]: TIER_INK[pv.tier] }}>
                           {q.inside} <b>{pv.label}</b>
+                          {pv.chest && <em className={s.qOnly}> · {rw.chestOnly}</em>}
                         </span>
                         <div className={s.qBar}>
                           <span>
@@ -826,6 +830,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                     <span className={s.wkPrizeArt} aria-hidden="true">{pv.art}</span>
                     <span>
                       {q.inside} <b>{pv.label}</b>
+                      {pv.chest && <em className={s.qOnly}> · {rw.chestOnly}</em>}
                       <small>+{CHEST_XP} XP</small>
                     </span>
                   </p>
@@ -1029,7 +1034,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               chest={(st) => chestArt(opening.kind, st)}
               prize={pv.art}
               label={pv.label}
-              sub={`+${g.xp} XP`}
+              sub={pv.chest ? `${rw.chestOnly} ${CHEST_ONLY.filter((r) => profile?.ach?.[`gift:${r.kind}:${r.id}`]).length}/${CHEST_ONLY.length} · +${g.xp} XP` : `+${g.xp} XP`}
               tier={pv.tier}
               youGot={q.youGot}
               collect={q.collect}

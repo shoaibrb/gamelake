@@ -95,7 +95,7 @@ export type Tier = "c" | "r" | "e" | "l";
 
 import { eventDays, type EventDays } from "./events";
 
-export type Unlock = { level: number } | { ach: string } | { start: true } | { event: string; days: number };
+export type Unlock = { level: number } | { ach: string } | { start: true } | { event: string; days: number } | { chest: true };
 
 export type Reward = {
   id: string;
@@ -179,6 +179,21 @@ export const REWARDS: Reward[] = [
   { id: "cosmos", kind: "frame", unlock: { level: 28 }, tier: "l" },
   { id: "cane", kind: "frame", unlock: { event: "holiday2026", days: 3 }, tier: "e", limited: "holiday2026" },
 
+  // chest-only (3 Dec 2026, Shoaib approved the "Chest-only rewards" mockup): only Me's quest and weekly chests give these,
+  // in this order per tier (src/games/shared/chest.ts); never sold, never random
+  { id: "ribbon", kind: "frame", unlock: { chest: true } },
+  { id: "sprout", kind: "avatar", unlock: { chest: true } },
+  { id: "linen", kind: "back", unlock: { chest: true } },
+  { id: "tide", kind: "frame", unlock: { chest: true }, tier: "r" },
+  { id: "moth", kind: "avatar", unlock: { chest: true }, tier: "r" },
+  { id: "marble", kind: "ball", unlock: { chest: true }, tier: "r" },
+  { id: "spectrum", kind: "frame", unlock: { chest: true }, tier: "e" },
+  { id: "nimbus", kind: "avatar", unlock: { chest: true }, tier: "e" },
+  { id: "glass", kind: "back", unlock: { chest: true }, tier: "e" },
+  { id: "garland", kind: "frame", unlock: { chest: true }, tier: "l" },
+  { id: "lumen", kind: "avatar", unlock: { chest: true }, tier: "l" },
+  { id: "goldleaf", kind: "back", unlock: { chest: true }, tier: "l" },
+
   { id: "none", kind: "title", unlock: { start: true } },
   ...TITLE_ACH.map((a): Reward => ({ id: a, kind: "title", unlock: { ach: a }, tier: TITLE_TIER[a] ?? "c" })),
   { id: "holiday-hero", kind: "title", unlock: { event: "holiday2026", days: 7 }, tier: "e", limited: "holiday2026" },
@@ -206,6 +221,10 @@ export const FRAME_LOOK: Record<string, { ring: string; name: string; glow?: boo
   copper: { ring: "conic-gradient(from 200deg, #e08a52, #8a4520, #ffc49a, #9a5226, #e08a52)", name: "#f0a878" },
   circuit: { ring: "repeating-conic-gradient(from 0deg, #00e0cf 0 8deg, #0a3a44 8deg 14deg, #3b8bff 14deg 22deg, #0a2040 22deg 30deg)", name: "#7ff3e8", glow: true },
   crystal: { ring: "conic-gradient(#e8fbff, #8fd8ff, #ffffff, #a9b8ff, #e8fbff, #7fe8ff, #ffffff, #e8fbff)", name: "#cfeeff", glow: true },
+  ribbon: { ring: "repeating-conic-gradient(from 0deg, #83ee80 0 14deg, #e9fbe8 14deg 28deg)", name: "#a8f4a6" },
+  tide: { ring: "conic-gradient(from 0deg, #0b4f63, #2fd3c4, #bff7f0, #2fd3c4, #0b4f63, #2fd3c4, #bff7f0, #2fd3c4, #0b4f63)", name: "#7fe8dc", glow: true },
+  spectrum: { ring: "conic-gradient(from 0deg, #ff6ad5, #a78bff, #5ad1ff, #6dffb0, #ffe86a, #ff9a5a, #ff6ad5)", name: "#d4b8ff", glow: true },
+  garland: { ring: "conic-gradient(from 0deg, #f7c6a0, #fff1d6, #e8a07a, #fff1d6, #f7c6a0, #fff1d6, #e8a07a, #fff1d6, #f7c6a0)", name: "#ffb3cb", glow: true },
   cosmos: { ring: "radial-gradient(circle at 22% 28%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 76% 16%, #fff 0 1.2px, transparent 1.8px), radial-gradient(circle at 90% 62%, #ffe48f 0 1px, transparent 1.6px), radial-gradient(circle at 58% 92%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 10% 70%, #9fd8ff 0 1.2px, transparent 1.8px), conic-gradient(from 0deg, #140b3a, #5a2db8 9%, #ff7ad6 17%, #2a1d80 28%, #0b0830 40%, #3b8bff 54%, #9b6dff 66%, #1a0f4a 78%, #ff9de0 88%, #140b3a)", name: "#d8c4ff", glow: true },
 };
 
@@ -219,6 +238,7 @@ export const BALL_LOOK: Record<string, { color: string; glow?: string }> = {
   galaxy: { color: "#9b6dff", glow: "#3a1d80" },
   chrome: { color: "#d4dbe6" },
   lava: { color: "#ff5a1a", glow: "#8a1a00" },
+  marble: { color: "#bfeef0", glow: "#0d4a55" },
 };
 
 /** Card backs are pictures in public/cards/backs/ ("classic" is the old back). */
@@ -261,6 +281,8 @@ export function owns(r: Reward, e: Earned): boolean {
   if ("start" in u) return true;
   if ("level" in u) return e.level >= u.level;
   if ("event" in u) return eventDays(e.ev, u.event) >= u.days;
+  // chest-only: given by opening a chest (the gift above)
+  if ("chest" in u) return false;
   return !!e.ach?.[u.ach];
 }
 

@@ -24,6 +24,9 @@ export type RewardsStrings = {
   seenAs: string;
   unlockedAt: (n: number) => string;
   later: string;
+  /** How a chest-only reward is got (3 Dec 2026). */
+  fromChest: string;
+  chestOnly: string;
 };
 
 const en: RewardsStrings = {
@@ -51,11 +54,14 @@ const en: RewardsStrings = {
     classic: "Classic", felt: "Felt Green", ruby: "Ruby Crest", vinyl: "Vinyl", starry: "Starry Night", prism: "Prism",
     white: "Classic white", sunny: "Sunny", candy: "Candy", mint: "Mint", neon: "Neon", galaxy: "Galaxy",
     none: "No frame", leaf: "Leaf", rose: "Rose", ember: "Ember", sky: "Sky", violet: "Violet", aurora: "Aurora",
+    ribbon: "Mint Ribbon", tide: "Tide", spectrum: "Spectrum", garland: "Rose Garland", sprout: "Sprout", moth: "Lantern Moth", nimbus: "Nimbus", lumen: "Lumen", linen: "Linen", glass: "Stained Glass", goldleaf: "Gold Leaf", marble: "Sea Marble",
   },
   tiers: { c: "Common", r: "Rare", e: "Epic", l: "Legendary" },
   seenAs: "This is how others see you",
   unlockedAt: (n) => `Unlocked at level ${n}`,
   later: "Later",
+  fromChest: "From a chest",
+  chestOnly: "Chest-only",
 };
 
 const es: RewardsStrings = {
@@ -83,11 +89,14 @@ const es: RewardsStrings = {
     classic: "Clásico", felt: "Tapete verde", ruby: "Escudo rubí", vinyl: "Vinilo", starry: "Noche estrellada", prism: "Prisma",
     white: "Blanca clásica", sunny: "Sol", candy: "Caramelo", mint: "Menta", neon: "Neón", galaxy: "Galaxia",
     none: "Sin marco", leaf: "Hoja", rose: "Rosa", ember: "Brasa", sky: "Cielo", violet: "Violeta", aurora: "Aurora",
+    ribbon: "Cinta menta", tide: "Marea", spectrum: "Espectro", garland: "Guirnalda de rosas", sprout: "Brote", moth: "Polilla farol", nimbus: "Nimbo", lumen: "Lumen", linen: "Lino", glass: "Vidriera", goldleaf: "Pan de oro", marble: "Canica marina",
   },
   tiers: { c: "Común", r: "Raro", e: "Épico", l: "Legendario" },
   seenAs: "Así te ven los demás",
   unlockedAt: (n) => `Desbloqueado en el nivel ${n}`,
   later: "Luego",
+  fromChest: "En un cofre",
+  chestOnly: "Solo en cofres",
 };
 
 const pt: RewardsStrings = {
@@ -115,11 +124,14 @@ const pt: RewardsStrings = {
     classic: "Clássico", felt: "Feltro verde", ruby: "Brasão rubi", vinyl: "Vinil", starry: "Noite estrelada", prism: "Prisma",
     white: "Branca clássica", sunny: "Sol", candy: "Doce", mint: "Menta", neon: "Neon", galaxy: "Galáxia",
     none: "Sem moldura", leaf: "Folha", rose: "Rosa", ember: "Brasa", sky: "Céu", violet: "Violeta", aurora: "Aurora",
+    ribbon: "Fita menta", tide: "Maré", spectrum: "Espectro", garland: "Guirlanda de rosas", sprout: "Broto", moth: "Mariposa-lanterna", nimbus: "Nimbo", lumen: "Lúmen", linen: "Linho", glass: "Vitral", goldleaf: "Folha de ouro", marble: "Bola de gude do mar",
   },
   tiers: { c: "Comum", r: "Raro", e: "Épico", l: "Lendário" },
   seenAs: "É assim que os outros te veem",
   unlockedAt: (n) => `Desbloqueado no nível ${n}`,
   later: "Depois",
+  fromChest: "Num baú",
+  chestOnly: "Só em baús",
 };
 
 const tr: RewardsStrings = {
@@ -147,11 +159,14 @@ const tr: RewardsStrings = {
     classic: "Klasik", felt: "Yeşil çuha", ruby: "Yakut arma", vinyl: "Plak", starry: "Yıldızlı gece", prism: "Prizma",
     white: "Klasik beyaz", sunny: "Güneş", candy: "Şeker", mint: "Nane", neon: "Neon", galaxy: "Galaksi",
     none: "Çerçeve yok", leaf: "Yaprak", rose: "Gül", ember: "Kor", sky: "Gökyüzü", violet: "Menekşe", aurora: "Kutup ışığı",
+    ribbon: "Nane kurdele", tide: "Gelgit", spectrum: "Tayf", garland: "Gül çelengi", sprout: "Filiz", moth: "Fener güvesi", nimbus: "Bulutçuk", lumen: "Lümen", linen: "Keten", glass: "Vitray", goldleaf: "Altın varak", marble: "Deniz bilyesi",
   },
   tiers: { c: "Sıradan", r: "Nadir", e: "Epik", l: "Efsanevi" },
   seenAs: "Diğerleri seni böyle görüyor",
   unlockedAt: (n) => `${n}. seviyede açıldı`,
   later: "Sonra",
+  fromChest: "Sandıktan çıkar",
+  chestOnly: "Sadece sandıkta",
 };
 
 const fr: RewardsStrings = {
@@ -179,11 +194,14 @@ const fr: RewardsStrings = {
     classic: "Classique", felt: "Tapis vert", ruby: "Blason rubis", vinyl: "Vinyle", starry: "Nuit étoilée", prism: "Prisme",
     white: "Blanche classique", sunny: "Soleil", candy: "Bonbon", mint: "Menthe", neon: "Néon", galaxy: "Galaxie",
     none: "Sans cadre", leaf: "Feuille", rose: "Rose", ember: "Braise", sky: "Ciel", violet: "Violet", aurora: "Aurore",
+    ribbon: "Ruban menthe", tide: "Marée", spectrum: "Spectre", garland: "Guirlande de roses", sprout: "Pousse", moth: "Papillon lanterne", nimbus: "Nimbus", lumen: "Lumen", linen: "Lin", glass: "Vitrail", goldleaf: "Feuille d'or", marble: "Bille marine",
   },
   tiers: { c: "Commun", r: "Rare", e: "Épique", l: "Légendaire" },
   seenAs: "C'est ainsi que les autres vous voient",
   unlockedAt: (n) => `Débloqué au niveau ${n}`,
   later: "Plus tard",
+  fromChest: "Dans un coffre",
+  chestOnly: "Exclusif coffre",
 };
 
 const de: RewardsStrings = {
@@ -211,11 +229,14 @@ const de: RewardsStrings = {
     classic: "Klassisch", felt: "Grüner Filz", ruby: "Rubinwappen", vinyl: "Vinyl", starry: "Sternennacht", prism: "Prisma",
     white: "Klassisch weiß", sunny: "Sonne", candy: "Bonbon", mint: "Minze", neon: "Neon", galaxy: "Galaxie",
     none: "Kein Rahmen", leaf: "Blatt", rose: "Rose", ember: "Glut", sky: "Himmel", violet: "Violett", aurora: "Polarlicht",
+    ribbon: "Minzband", tide: "Gezeiten", spectrum: "Spektrum", garland: "Rosengirlande", sprout: "Spross", moth: "Laternenfalter", nimbus: "Nimbus", lumen: "Lumen", linen: "Leinen", glass: "Buntglas", goldleaf: "Blattgold", marble: "Meeresmurmel",
   },
   tiers: { c: "Gewöhnlich", r: "Selten", e: "Episch", l: "Legendär" },
   seenAs: "So sehen dich die anderen",
   unlockedAt: (n) => `Freigeschaltet auf Level ${n}`,
   later: "Später",
+  fromChest: "Aus einer Truhe",
+  chestOnly: "Nur in Truhen",
 };
 
 const pl: RewardsStrings = {
@@ -243,11 +264,14 @@ const pl: RewardsStrings = {
     classic: "Klasyczny", felt: "Zielone sukno", ruby: "Rubinowy herb", vinyl: "Winyl", starry: "Gwiaździsta noc", prism: "Pryzmat",
     white: "Klasyczna biała", sunny: "Słoneczna", candy: "Cukierek", mint: "Miętowa", neon: "Neon", galaxy: "Galaktyka",
     none: "Bez ramki", leaf: "Liść", rose: "Róża", ember: "Żar", sky: "Niebo", violet: "Fiolet", aurora: "Zorza",
+    ribbon: "Miętowa wstążka", tide: "Przypływ", spectrum: "Widmo", garland: "Girlanda róż", sprout: "Kiełek", moth: "Ćma latarenka", nimbus: "Nimbus", lumen: "Lumen", linen: "Len", glass: "Witraż", goldleaf: "Płatek złota", marble: "Morska kulka",
   },
   tiers: { c: "Zwykły", r: "Rzadki", e: "Epicki", l: "Legendarny" },
   seenAs: "Tak widzą cię inni",
   unlockedAt: (n) => `Odblokowano na poziomie ${n}`,
   later: "Później",
+  fromChest: "Ze skrzyni",
+  chestOnly: "Tylko w skrzyniach",
 };
 
 const it: RewardsStrings = {
@@ -275,11 +299,14 @@ const it: RewardsStrings = {
     classic: "Classico", felt: "Panno verde", ruby: "Stemma rubino", vinyl: "Vinile", starry: "Notte stellata", prism: "Prisma",
     white: "Bianca classica", sunny: "Sole", candy: "Caramella", mint: "Menta", neon: "Neon", galaxy: "Galassia",
     none: "Nessuna cornice", leaf: "Foglia", rose: "Rosa", ember: "Brace", sky: "Cielo", violet: "Viola", aurora: "Aurora",
+    ribbon: "Nastro menta", tide: "Marea", spectrum: "Spettro", garland: "Ghirlanda di rose", sprout: "Germoglio", moth: "Falena lanterna", nimbus: "Nembo", lumen: "Lumen", linen: "Lino", glass: "Vetrata", goldleaf: "Foglia d'oro", marble: "Biglia marina",
   },
   tiers: { c: "Comune", r: "Raro", e: "Epico", l: "Leggendario" },
   seenAs: "Così ti vedono gli altri",
   unlockedAt: (n) => `Sbloccato al livello ${n}`,
   later: "Dopo",
+  fromChest: "In un forziere",
+  chestOnly: "Solo nei forzieri",
 };
 
 const ko: RewardsStrings = {
@@ -307,11 +334,14 @@ const ko: RewardsStrings = {
     classic: "클래식", felt: "펠트 그린", ruby: "루비 크레스트", vinyl: "바이닐", starry: "별이 빛나는 밤", prism: "프리즘",
     white: "클래식 화이트", sunny: "써니", candy: "캔디", mint: "민트", neon: "네온", galaxy: "갤럭시",
     none: "프레임 없음", leaf: "나뭇잎", rose: "장미", ember: "불씨", sky: "하늘", violet: "바이올렛", aurora: "오로라",
+    ribbon: "민트 리본", tide: "물결", spectrum: "스펙트럼", garland: "장미 화환", sprout: "새싹", moth: "등불 나방", nimbus: "님버스", lumen: "루멘", linen: "리넨", glass: "스테인드글라스", goldleaf: "금박", marble: "바다 구슬",
   },
   tiers: { c: "일반", r: "레어", e: "에픽", l: "전설" },
   seenAs: "다른 사람에게는 이렇게 보여요",
   unlockedAt: (n) => `레벨 ${n}에서 잠금 해제`,
   later: "나중에",
+  fromChest: "상자에서",
+  chestOnly: "상자 전용",
 };
 
 const ja: RewardsStrings = {
@@ -339,11 +369,14 @@ const ja: RewardsStrings = {
     classic: "クラシック", felt: "フェルトグリーン", ruby: "ルビークレスト", vinyl: "ビニール", starry: "星月夜", prism: "プリズム",
     white: "クラシックホワイト", sunny: "サニー", candy: "キャンディ", mint: "ミント", neon: "ネオン", galaxy: "ギャラクシー",
     none: "フレームなし", leaf: "リーフ", rose: "ローズ", ember: "エンバー", sky: "スカイ", violet: "バイオレット", aurora: "オーロラ",
+    ribbon: "ミントリボン", tide: "潮", spectrum: "スペクトル", garland: "バラのガーランド", sprout: "新芽", moth: "ランタン蛾", nimbus: "ニンバス", lumen: "ルーメン", linen: "リネン", glass: "ステンドグラス", goldleaf: "金箔", marble: "海のビー玉",
   },
   tiers: { c: "コモン", r: "レア", e: "エピック", l: "レジェンド" },
   seenAs: "ほかの人にはこう見えます",
   unlockedAt: (n) => `レベル${n}で解放`,
   later: "あとで",
+  fromChest: "宝箱から",
+  chestOnly: "宝箱限定",
 };
 
 const nl: RewardsStrings = {
@@ -371,11 +404,14 @@ const nl: RewardsStrings = {
     classic: "Klassiek", felt: "Speelkleed groen", ruby: "Robijnwapen", vinyl: "Vinyl", starry: "Sterrennacht", prism: "Prisma",
     white: "Klassiek wit", sunny: "Zonnig", candy: "Snoep", mint: "Munt", neon: "Neon", galaxy: "Galaxy",
     none: "Geen kader", leaf: "Blad", rose: "Roos", ember: "Gloed", sky: "Lucht", violet: "Violet", aurora: "Aurora",
+    ribbon: "Mintlint", tide: "Getij", spectrum: "Spectrum", garland: "Rozenslinger", sprout: "Spruit", moth: "Lantaarnmot", nimbus: "Nimbus", lumen: "Lumen", linen: "Linnen", glass: "Glas-in-lood", goldleaf: "Bladgoud", marble: "Zeeknikker",
   },
   tiers: { c: "Gewoon", r: "Zeldzaam", e: "Episch", l: "Legendarisch" },
   seenAs: "Zo zien anderen je",
   unlockedAt: (n) => `Ontgrendeld op level ${n}`,
   later: "Later",
+  fromChest: "Uit een kist",
+  chestOnly: "Alleen in kisten",
 };
 
 const sv: RewardsStrings = {
@@ -403,11 +439,14 @@ const sv: RewardsStrings = {
     classic: "Klassisk", felt: "Spelbordsgrön", ruby: "Rubinvapen", vinyl: "Vinyl", starry: "Stjärnnatt", prism: "Prisma",
     white: "Klassisk vit", sunny: "Solig", candy: "Godis", mint: "Mint", neon: "Neon", galaxy: "Galax",
     none: "Ingen ram", leaf: "Löv", rose: "Ros", ember: "Glöd", sky: "Himmel", violet: "Violett", aurora: "Aurora",
+    ribbon: "Mintband", tide: "Tidvatten", spectrum: "Spektrum", garland: "Rosengirlang", sprout: "Grodd", moth: "Lyktmal", nimbus: "Nimbus", lumen: "Lumen", linen: "Linne", glass: "Blyglas", goldleaf: "Bladguld", marble: "Havskula",
   },
   tiers: { c: "Vanlig", r: "Sällsynt", e: "Episk", l: "Legendarisk" },
   seenAs: "Så ser andra dig",
   unlockedAt: (n) => `Upplåst på nivå ${n}`,
   later: "Senare",
+  fromChest: "Ur en kista",
+  chestOnly: "Bara i kistor",
 };
 
 export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

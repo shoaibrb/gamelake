@@ -960,3 +960,10 @@
   box-shadow: 0 0 0 1.5px var(--tc);
 }
 @media (prefers-reduced-motion: reduce) { .qPeek { animation: none !important; } }
+
+/* "· Chest-only" after a chest-only prize's name (3 Dec 2026) */
+.qOnly {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tc, #cfd8e6);
+}

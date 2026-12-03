@@ -33,13 +33,18 @@ function nextOnRoad(e: Earned, tiers: string, not: string[]): Reward | null {
     ).sort((a, b) => (a.unlock as { level: number }).level - (b.unlock as { level: number }).level)[0] ?? null
   );
 }
+/** The next chest-only reward of a tier you don't have yet (catalogue order, src/lib/rewards.ts). */
+function nextChestOnly(e: Earned, tiers: string, not: string[]): Reward | null {
+  return REWARDS.find((r) => "chest" in r.unlock && tiers.includes(r.tier ?? "c") && !owns(r, e as never) && !not.includes(prizeKey(r))) ?? null;
+}
 /** Today's three quest prizes: a streak shield, a common reward, a rare-or-better one (each XP when nothing is left). */
 export function planQuestPrizes(p: Profile): Prize[] {
   const e = earnedOf(p);
   const a = (p.sh ?? 0) < SHIELD_MAX ? "s" : "x";
-  const b = nextOnRoad(e, "c", []);
+  // chest-only looks first (commons, then rares), then the level road's next ones
+  const b = nextChestOnly(e, "c", []) ?? nextOnRoad(e, "c", []);
   const bk = b ? prizeKey(b) : "x";
-  const c = nextOnRoad(e, "re", [bk]) ?? nextOnRoad(e, "l", [bk]);
+  const c = nextChestOnly(e, "r", [bk]) ?? nextOnRoad(e, "re", [bk]) ?? nextOnRoad(e, "l", [bk]);
   return [a, bk, c ? prizeKey(c) : "x"];
 }
 /** This week's prize: the running event's next prize, else rare, epic every 2nd week, legendary every 4th. */
@@ -52,7 +57,8 @@ export function planWeekPrize(p: Profile, day = todayKey()): Prize {
   }
   const n = (p.ch ?? 0) + 1;
   const want = n % 4 === 0 ? "l" : n % 2 === 0 ? "e" : "r";
-  const r = nextOnRoad(e, want, []) ?? nextOnRoad(e, "rel", []);
+  // epic and legendary weeks give the next chest-only look of that tier first
+  const r = (want === "r" ? null : nextChestOnly(e, want, [])) ?? nextOnRoad(e, want, []) ?? nextChestOnly(e, "rel", []) ?? nextOnRoad(e, "rel", []);
   return r ? prizeKey(r) : "x";
 }
 /** The reward a prize names, if it is one. */

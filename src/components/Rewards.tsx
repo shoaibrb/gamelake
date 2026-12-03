@@ -80,7 +80,9 @@ export function RewardsSheet({
         ? t.earn(badges[x.unlock.ach]?.[0] ?? x.unlock.ach)
         : "event" in x.unlock && es
           ? `${es.days(x.unlock.days)} · ${es.toGo(Math.max(0, x.unlock.days - evDays))}`
-          : "";
+          : "chest" in x.unlock
+            ? t.fromChest
+            : "";
   // how far along a locked one is (level or event days), 0–1; null when there's nothing to measure
   const progress = (x: Reward): number | null =>
     "level" in x.unlock
@@ -153,6 +155,7 @@ export function RewardsSheet({
         >
           {on && <span className={r.wearing}>{l.wearing}</span>}
           {x.limited && es && <span className={r.limited}>{es.limited}</span>}
+          {"chest" in x.unlock && <span className={`${r.limited} ${r.chestTag}`}>{t.chestOnly}</span>}
           <span className={r.art} aria-hidden="true">
             {x.kind === "title" ? (
               <span className={`${r.titleArt} ${titleClass(x.id)}`}>{label}</span>

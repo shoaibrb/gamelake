@@ -18,7 +18,7 @@ export function frameOf(code: string | null | undefined, crown?: boolean | numbe
 }
 const crownPlace = (frame: string) => (frame === "crown" ? 1 : frame === "crown2" ? 2 : frame === "crown3" ? 3 : 0);
 /** How a frame behaves on screen: plain ring, breathing glow, fire, orbiting sparkles, rainbow, gold. */
-const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", crown2: "fxCrown", crown3: "fxCrown", cane: "fxCane", circuit: "fxSpin", crystal: "fxSpin", cosmos: "fxCosmos" };
+const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", crown2: "fxCrown", crown3: "fxCrown", cane: "fxCane", circuit: "fxSpin", crystal: "fxSpin", cosmos: "fxCosmos", tide: "fxSpin", spectrum: "fxSpin", garland: "fxGarland" };
 
 /** The tier a frame gives the name and title next to it. */
 export const frameTier = (frame: string): Tier | "gold" => (crownPlace(frame) ? "gold" : tierOf(rewardOf("frame", frame)));

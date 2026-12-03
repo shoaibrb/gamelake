@@ -72,7 +72,9 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
         ? t.earn(badges[first.unlock.ach]?.[0] ?? "")
         : "event" in first.unlock && es
           ? `${es.name} · ${es.days(first.unlock.days)}`
-          : "";
+          : "chest" in first.unlock
+            ? t.chestOnly
+            : "";
   const overlay =
     show && typeof document !== "undefined"
       ? createPortal(

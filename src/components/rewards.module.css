@@ -62,6 +62,19 @@
   background: var(--ring);
   animation: spin 6s linear infinite;
 }
+/* chest-only legendary Rose Garland: a pale gold ring with roses and pearls round it, turning slowly */
+.fxGarland {
+  filter: drop-shadow(0 0 calc(var(--fs) * 0.09) rgba(255, 143, 180, 0.55));
+}
+.fxGarland::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  z-index: 3;
+  pointer-events: none;
+  background: url("/rewards/garland.svg") center / 100% 100% no-repeat;
+  animation: spin 40s linear infinite;
+}
 /* legendary Galaxy: a starry band that turns and twinkles, a nebula haze drifting the other way, two planets in orbit */
 .fxCosmos {
   background: none;
@@ -338,6 +351,8 @@
 .favArt :global(.gla3-pulse) { animation: gla3Tw 1.4s ease-in-out infinite; }
 .favArt :global(.gla3-t0) { animation: gla3Tent 1.4s ease-in-out infinite; }
 .favArt :global(.gla3-t1) { animation: gla3Tent 1.4s ease-in-out -0.7s infinite; }
+.favArt :global(.gla3-moth) { animation: gla3Moth 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.favArt :global(.gla3-zap) { animation: gla3Zap 2.4s steps(1) infinite; }
 .favArt :global(.gla3-wing) { animation: gla3Wing 1.2s ease-in-out infinite; transform-origin: 50% 60%; transform-box: fill-box; }
 @keyframes gla3Bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes gla3Float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
@@ -348,6 +363,8 @@
 @keyframes gla3Flick { 50% { transform: scale(1.08, 1.14); } }
 @keyframes gla3Tw { 50% { opacity: 0.35; } }
 @keyframes gla3Tent { 50% { transform: rotate(7deg); } }
+@keyframes gla3Moth { 50% { transform: scaleX(0.88); } }
+@keyframes gla3Zap { 0%, 70% { opacity: 0; } 72%, 80% { opacity: 1; } 82% { opacity: 0; } 86%, 92% { opacity: 1; } 94%, 100% { opacity: 0; } }
 @keyframes gla3Wing { 50% { transform: rotate(-6deg); } }
 
 /* rarity labels */

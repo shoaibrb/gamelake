@@ -5316,4 +5316,10 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   do the same. Shared game code must not import `rewardsStrings` statically (median game page 417 → 402 KB).
 - Chest-only rewards mockup (canvas https://claude.ai/artifact/YCaCXYXXp3oWXbLxGLkNzB, boards ChestRewards / ChestRewardsPhone):
   12 looks, 3 a tier (frame, avatar, game skin); the legendary frame is Rose Garland (Shoaib: something feminine instead of
-  Phoenix). Waiting for approval: build nothing from it before.
+  Phoenix). Built 3 Dec 2026 (approved): `unlock: { chest: true }` in rewards.ts (owned only through the chest's `gift:`), ids
+  ribbon/sprout/linen (c), tide/moth/marble (r), spectrum/nimbus/glass (e), garland/lumen/goldleaf (l). The mockup's "Prism"
+  frame is Spectrum (a Prism card back already existed); its "Rose Garland" id is `garland` (`rose` is the level-6 frame).
+  Quest chest 2 = next chest-only common, quest 3 = next chest-only rare, the weekly chest's epic/legendary weeks the next
+  chest-only of that tier; then the level road as before (`nextChestOnly` in chest.ts). Garland's roses = public/rewards/garland.svg
+  (`.fxGarland`), avatars in avatarArt.ts (`gla3-moth`, `gla3-zap`), backs linen/glass/goldleaf.svg. "Chest-only" tag in the
+  Rewards sheet and after the prize on Me; the chest overlay counts "n/12". Names in 12 languages (rewardsStrings).
