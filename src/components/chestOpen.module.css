@@ -1,0 +1,142 @@
+/* Opening a chest on Me (approved 3 Dec 2026). Tier colours: common silver, rare blue, epic violet, legendary gold. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(60% 50% at 50% 42%, rgba(20, 28, 52, 0.92), rgba(2, 3, 7, 0.94));
+  font-family: Figtree, var(--font-sans), sans-serif;
+  color: #eef2f8;
+  --tc: #c3cad6;
+  animation: fade 0.25s ease-out;
+}
+.scrim[data-tier="r"] { --tc: #5ad1ff; }
+.scrim[data-tier="e"] { --tc: #b48cff; }
+.scrim[data-tier="l"] { --tc: #ffcf4a; }
+@keyframes fade { from { opacity: 0; } }
+.stage {
+  position: relative;
+  width: min(360px, 100%);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.rays {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -110px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--tc) 55%, transparent) 0 18%, transparent 55%),
+    repeating-conic-gradient(color-mix(in srgb, var(--tc) 30%, transparent) 0 8deg, transparent 8deg 22deg);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+[data-phase="1"] .rays {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  animation: spin 14s linear infinite;
+}
+@keyframes spin { to { rotate: 360deg; } }
+.chest {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 70px;
+  transform: scale(2.6);
+  transform-origin: 50% 80%;
+}
+[data-phase="0"] .chest { animation: shake 0.75s ease-in-out; }
+@keyframes shake {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -9deg; }
+  30% { rotate: 9deg; }
+  45% { rotate: -7deg; }
+  60% { rotate: 7deg; }
+  75% { rotate: -3deg; translate: 0 -4px; }
+}
+.chest :global(svg) { animation: none !important; }
+.prize {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-top: -205px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tc) 30%, #0b0f1d), #06080f);
+  box-shadow: 0 0 0 2px var(--tc), 0 0 40px color-mix(in srgb, var(--tc) 60%, transparent);
+  opacity: 0;
+  transform: translateY(70px) scale(0.3);
+}
+[data-phase="1"] .prize {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.2s, transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.text,
+.acts {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+}
+[data-phase="1"] .text,
+[data-phase="1"] .acts {
+  opacity: 1;
+  transition: opacity 0.3s 0.3s;
+}
+.text {
+  margin-top: 112px;
+  display: grid;
+  gap: 4px;
+}
+.text small {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a3b1c6;
+}
+.text b {
+  font: 800 26px/1.15 var(--font-display);
+  color: var(--tc);
+}
+.text span {
+  color: #c9d3e1;
+  font-size: 15px;
+}
+.acts {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.go,
+.ghost {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.go { border: 0; background: #83ee80; color: #06140a; }
+.go:hover { background: #9ff59c; }
+.ghost { border: 1px solid #2c3850; background: transparent; color: #eef2f8; }
+.go:focus-visible,
+.ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px #03050a, 0 0 0 5px #83ee80; }
+@media (prefers-reduced-motion: reduce) {
+  .scrim, .rays, .chest, .prize, .text, .acts { animation: none !important; transition: none !important; }
+  [data-phase="1"] .rays { animation: none; }
+}

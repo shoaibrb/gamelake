@@ -2,7 +2,7 @@
 
 import { NoticeBell, OPEN_SETTINGS } from "./notices/NoticeBell";
 import { IntentLink as Link } from "@/components/IntentLink";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
 import { meStrings } from "@/lib/meStrings";
 import { meLookStrings } from "@/lib/meLookStrings";
@@ -18,14 +18,15 @@ import type { DailyItem } from "@/lib/dailyItems";
 import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { ALL_DAILIES, DAILY_IDS, andMask, bitOf, countBits, hasBits, orMask, currentStreak, lastDays, legacyDone, todayKey } from "@/games/shared/dailies";
 import { REWARDS_EVENT, achCtx, equippedOf, levelFromXp, loadProfile, loadProfileForDailies, saveProfile, xpForLevel, type Profile } from "@/games/shared/profile";
-import { CHEST_GOALS, CHEST_XP, QUESTS, QUEST_BONUS, chestReady, chestShare, claimQuest, openChest, questDay, questProgress, weekOf } from "@/games/shared/chest";
+import { CHEST_GOALS, CHEST_XP, QUESTS, QUEST_BONUS, chestReady, chestShare, claimQuest, fixPrizes, openChest, prizeReward, questDay, questProgress, weekOf, type Prize } from "@/games/shared/chest";
+import { ChestOpen } from "./ChestOpen";
+import { equip } from "@/games/shared/profile";
 import { SHIELD_MAX, shieldsAtWork } from "@/games/shared/dailies";
 import { meQuestStrings } from "@/lib/meQuestStrings";
 import { accountStrings } from "@/lib/accountStrings";
 import { authStart } from "@/lib/account";
 import { useOfflineState, useOnline } from "@/lib/offline";
-import { RewardUnlock } from "@/games/shared/RewardUnlock";
-import type { Reward } from "@/lib/rewards";
+import { tierOf, type Reward, type Tier } from "@/lib/rewards";
 import s from "./meStage.module.css";
 import { REWARDS, levelTrack, ownedCount } from "@/lib/rewards";
 import { rewardName, rewardsStrings, titleName } from "@/lib/rewardsStrings";
@@ -339,24 +340,53 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
   const dq = profile && day ? questDay(profile, day) : null;
   const wk = profile && day ? weekOf(profile, day) : null;
   const [paid, setPaid] = useState<{ at: string; text: string } | null>(null);
-  const [gift, setGift] = useState<Reward[]>([]);
+  // the chest being opened (its moment over the page): which chest and what came out
+  const [opening, setOpening] = useState<{ kind: "wood" | "blue" | "red" | "gold"; got: { xp: number; gift: Reward | null; shield: boolean } } | null>(null);
+  // each chest's prize is fixed the first time it is shown (kept on the profile, so it never changes that day or week)
+  useEffect(() => {
+    if (!day || !profile) return;
+    const p = loadProfile();
+    if (fixPrizes(p, day)) (saveProfile(p), setProfile(p));
+  }, [day, profile]);
   const claim = (i: number) => {
     const p = loadProfile();
-    const xp = claimQuest(p, i, done, day);
-    if (!xp) return;
+    const got = claimQuest(p, i, done, day);
+    if (!got) return;
     saveProfile(p);
     setProfile(p);
-    setPaid({ at: `q${i}`, text: q.chestGot(xp) });
+    setOpening({ kind: (["wood", "blue", "red"] as const)[i], got });
   };
   const openWeek = () => {
     const p = loadProfile();
-    const r = openChest(p, day);
-    if (!r) return;
+    const got = openChest(p, day);
+    if (!got) return;
     saveProfile(p);
     setProfile(p);
-    const gname = r.gift ? rewardName(rw, r.gift.kind, r.gift.id, badgeNames) : undefined;
-    setPaid({ at: "wk", text: q.chestGot(r.xp, gname) });
-    if (r.gift) setGift([r.gift]);
+    setOpening({ kind: "gold", got });
+    const gname = got.gift ? rewardName(rw, got.gift.kind, got.gift.id, badgeNames) : undefined;
+    setPaid({ at: "wk", text: q.chestGot(got.xp, gname) });
+  };
+  // how a prize looks before and after opening: its picture, name and tier
+  const TIER_INK: Record<Tier, string> = { c: "#c3cad6", r: "#5ad1ff", e: "#b48cff", l: "#ffcf4a" };
+  const prizeView = (pz: Prize | undefined, size: number): { art: ReactNode; label: string; tier: Tier } => {
+    const r = prizeReward(pz);
+    if (r) return { art: <RewardSwatch r={r} name={name} avatar={eq?.avatar} size={size} />, label: rewardName(rw, r.kind, r.id, badgeNames), tier: tierOf(r) };
+    if (pz === "s")
+      return {
+        art: (
+          <svg width={40 * size} height={40 * size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6l8-3z" fill="#5ad1ff" fillOpacity=".25" stroke="#5ad1ff" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M12.6 7l-3.4 5.4h3l-1 4.6 3.6-6h-3z" fill="#ffb35a" />
+          </svg>
+        ),
+        label: q.shieldPrize,
+        tier: "r",
+      };
+    return {
+      art: <b style={{ font: `800 ${Math.round(20 * size)}px Figtree, sans-serif`, color: "#83ee80" }}>2×</b>,
+      label: q.doubleXp,
+      tier: "c",
+    };
   };
 
   // streak shields
@@ -730,6 +760,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                   const ok = n >= x.of;
                   const got = !!(dq.c & (1 << i));
                   const kind = (["wood", "blue", "red"] as const)[i];
+                  const pv = prizeView(dq.p?.[i], 0.48);
                   return (
                     <div key={x.id} className={s.quest} data-ready={(ok && !got) || undefined} data-got={got || undefined}>
                       <span className={s.qIcon} data-k={x.id} aria-hidden="true">
@@ -737,6 +768,9 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                       </span>
                       <div className={s.qBody}>
                         <p>{i === 0 ? q.q[0](x.of) : (q.q[i] as string)}</p>
+                        <span className={s.qPrize} style={{ ["--tc" as string]: TIER_INK[pv.tier] }}>
+                          {q.inside} <b>{pv.label}</b>
+                        </span>
                         <div className={s.qBar}>
                           <span>
                             <i style={{ width: `${Math.max(4, Math.round((n / x.of) * 100))}%` }} data-k={x.id} />
@@ -746,9 +780,12 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                           </b>
                         </div>
                       </div>
-                      <button type="button" className={s.qChest} disabled={!ok || got} onClick={() => claim(i)} aria-label={`${q.open}: +${x.xp} XP`}>
+                      <button type="button" className={s.qChest} disabled={!ok || got} onClick={() => claim(i)} aria-label={`${q.open}: ${pv.label}, +${x.xp} XP`}>
+                        <span className={s.qPeek} data-t={pv.tier} style={{ ["--tc" as string]: TIER_INK[pv.tier] }} aria-hidden="true">
+                          {pv.art}
+                        </span>
                         {chestArt(kind, got ? "open" : ok ? "ready" : "wait")}
-                        <small>{paid?.at === `q${i}` ? paid.text : `+${x.xp} XP`}</small>
+                        <small>+{x.xp} XP</small>
                       </button>
                     </div>
                   );
@@ -782,6 +819,18 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                 <i style={{ width: `${Math.round(chestShare(wk) * 100)}%` }} />
                 <span>{q.chestPct(Math.round(chestShare(wk) * 100))}</span>
               </div>
+              {!wk.c && wk.p && (() => {
+                const pv = prizeView(wk.p, 0.62);
+                return (
+                  <p className={s.wkPrize} style={{ ["--tc" as string]: TIER_INK[pv.tier] }}>
+                    <span className={s.wkPrizeArt} aria-hidden="true">{pv.art}</span>
+                    <span>
+                      {q.inside} <b>{pv.label}</b>
+                      <small>+{CHEST_XP} XP</small>
+                    </span>
+                  </p>
+                );
+              })()}
               {chestReady(wk) && !wk.c ? (
                 <button type="button" className={`${s.btn} ${s.btnGold}`} onClick={openWeek}>
                   {chestArt("gold", "ready")}
@@ -970,7 +1019,25 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
 
       {supportCard && <div className={s.full}>{supportCard}</div>}
 
-      {gift.length > 0 && <RewardUnlock key={gift[0].id} locale={locale} items={gift} name={name} />}
+      {opening &&
+        (() => {
+          const g = opening.got;
+          const pv = g.gift ? prizeView(`${g.gift.kind}:${g.gift.id}`, 1) : g.shield ? prizeView("s", 1.6) : prizeView("x", 1.6);
+          const wearable = g.gift;
+          return (
+            <ChestOpen
+              chest={(st) => chestArt(opening.kind, st)}
+              prize={pv.art}
+              label={pv.label}
+              sub={`+${g.xp} XP`}
+              tier={pv.tier}
+              youGot={q.youGot}
+              collect={q.collect}
+              wear={wearable ? { label: rw.use, on: () => setProfile(equip(wearable.kind, wearable.id)) } : undefined}
+              onClose={() => setOpening(null)}
+            />
+          );
+        })()}
 
       <SettingsSheet
         locale={locale}

@@ -5298,3 +5298,10 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   (no glowing edge). Add friend (approved mockup on the same canvas): Sheet `small` (× floats in the corner), one capsule
   field with @ and Send inside, only the format checked (never whether a name exists), quick add from `met`, your own
   username with Copy, a "Request sent" screen.
+- Chest prizes (3 Dec 2026, Shoaib approved: show the prize, open it as an event, real prizes, any tier by progress):
+  `chest.ts` fixes each chest's prize the first time Me shows it (`fixPrizes`; `dq.p` 3 prizes, `wk.p` 1; merged across
+  devices): quest 1 a streak shield, quest 2 the next common reward on the level road, quest 3 the next rare/epic (then
+  legendary); the weekly chest the running event's next prize, else rare / epic every 2nd / legendary every 4th; "x" = double
+  XP when nothing is left. Prizes are catalogue rewards given early (`gift:` in ach), never random, never sold. Each chest
+  shows its prize as a peek and an "Inside:" line; opening plays `ChestOpen.tsx` (shake, lid, rays in the tier's colour,
+  Collect / Use). New chest-only art needs a mockup first. Me's friends count is the bell's red badge.

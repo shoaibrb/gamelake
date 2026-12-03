@@ -667,18 +667,21 @@
 .frBtn {
   position: relative;
 }
+/* the same red count, size and corner as the bell's beside it */
 .frCount {
   display: none;
   position: absolute;
-  top: 2px;
-  right: 0;
-  min-width: 18px;
-  height: 18px;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
+  box-sizing: border-box;
   border-radius: 999px;
-  background: var(--buoy);
-  color: var(--on-buoy);
-  font: 800 11px/18px var(--font-sans);
+  background: #e5304f;
+  color: #fff;
+  box-shadow: 0 0 0 2px #03050a;
+  font: 800 12px/20px var(--font-sans);
   text-align: center;
 }
 .frCount::after {

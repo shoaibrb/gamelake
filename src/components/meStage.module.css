@@ -905,3 +905,58 @@
 }
 @media (prefers-reduced-motion: reduce) { .vsMid svg { animation: none; } }
 .vsBeat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 178, 58, 0.1); color: #ffd9a0; font: 700 14px/1.4 Figtree, sans-serif; }
+
+/* chest prizes (Shoaib approved 3 Dec 2026): each chest shows what's inside before you open it */
+.qChest { position: relative; }
+.qPeek {
+  position: absolute;
+  top: -8px;
+  right: -2px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0b1120;
+  box-shadow: 0 0 0 1.5px var(--tc), 0 0 10px color-mix(in srgb, var(--tc) 55%, transparent);
+}
+.qPeek[data-t="l"] { animation: peekShine 2.4s ease-in-out infinite; }
+@keyframes peekShine { 50% { box-shadow: 0 0 0 1.5px var(--tc), 0 0 18px var(--tc); } }
+.qPrize {
+  display: block;
+  margin: 2px 0 6px;
+  font: 600 13px Figtree, sans-serif;
+  color: #9aa7bb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qPrize b { color: var(--tc); font-weight: 800; }
+.wkPrize {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #0b1120;
+  border: 1px solid color-mix(in srgb, var(--tc) 45%, #1c2638);
+  font: 600 14px Figtree, sans-serif;
+  color: #9aa7bb;
+}
+.wkPrize b { color: var(--tc); font-weight: 800; }
+.wkPrize small { display: block; color: #ffd166; font-weight: 800; font-size: 12px; margin-top: 2px; }
+.wkPrizeArt {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #06080f;
+  box-shadow: 0 0 0 1.5px var(--tc);
+}
+@media (prefers-reduced-motion: reduce) { .qPeek { animation: none !important; } }
