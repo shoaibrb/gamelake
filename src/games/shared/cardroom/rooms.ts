@@ -401,11 +401,11 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     theme: { bar: ["#1a2140", "#141a33"], line: "#c9a35c", ink: "#f4ead2", muted: "#b9b2a0", card: ["#1a2140", "#10152a"], serif: '"Cinzel", Georgia, serif', font: "/fonts/boardroom.css" },
     ownMusic: true,
   },
-  // Air Hockey "Midnight Arena" (Shoaib picked B, 22 Nov 2026: a frame round the table as it is, glowing player plates beside it):
-  // night bar, lime line, Orbitron; keeps its own arena music (airMusic)
+  // Air Hockey (revamp, 3 Dec 2026): the rink is the frame (room flat + floatBar); round glass buttons in Limint, Orbitron;
+  // keeps its own arena music (airMusic)
   airhockey: {
-    felt: ["#0f2230", "#08121a"],
-    theme: { bar: ["#0f1c26", "#0a141c"], line: "#c8f03c", ink: "#e8f3f6", muted: "#8fb3bd", card: ["#0f1c26", "#08121a"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
+    felt: ["#0b1a2e", "#050b16"],
+    theme: { bar: ["#0b1a2e", "#081322"], line: "#83ee80", ink: "#e8f3f6", muted: "#8fb3bd", card: ["#0f1c26", "#08121a"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
     ownMusic: true,
   },
   // Ping Pong "Sports Hall" (Shoaib picked B, 22 Nov 2026: the table as it is on a maple gym floor, a flip scoreboard beside it):

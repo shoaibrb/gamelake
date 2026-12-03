@@ -34,8 +34,7 @@ export function ChestOpen({
 }) {
   const [phase, setPhase] = useState<0 | 1>(0);
   useEffect(() => {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => (setPhase(1), unlockSound(tier)), still ? 0 : 750);
+    const t = setTimeout(() => (setPhase(1), unlockSound(tier)), 750);
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", key);
     return () => (clearTimeout(t), document.removeEventListener("keydown", key));

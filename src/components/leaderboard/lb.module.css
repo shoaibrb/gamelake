@@ -1267,12 +1267,6 @@
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fx *,
-  .plat {
-    animation: none !important;
-  }
-}
 
 /* ---- narrower screens ---- */
 @media (max-width: 1099px) {

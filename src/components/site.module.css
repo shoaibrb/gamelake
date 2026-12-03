@@ -728,11 +728,6 @@ span.navIcon {
     background-position: -30% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .thumb:not([data-in]):has(> img) {
-    animation: none;
-  }
-}
 /* home: today's dailies, reminder and join-by-code above the game browser */
 .homeTop {
   display: flex;
@@ -1641,11 +1636,6 @@ span.navIcon {
 @keyframes dndEyeRest {
   to {
     opacity: 0.4;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dndTab {
-    transition: none;
   }
 }
 

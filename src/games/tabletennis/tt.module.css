@@ -295,11 +295,6 @@
     transform: scale(1.05);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .smashReady {
-    animation: none;
-  }
-}
 /* phones: the pad is the thumb's strip; Smash sits big under the right thumb, the meter and hint above the slide room */
 @media (max-width: 559px) {
   .sign {

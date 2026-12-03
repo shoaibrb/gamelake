@@ -816,26 +816,6 @@
     box-shadow: 0 0 0 5px rgba(200, 245, 59, 0.25);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .from0,
-  .from1,
-  .from2,
-  .from3,
-  .hinted,
-  .fresh,
-  .deck,
-  .callout,
-  .yourTurn,
-  .bidPanel,
-  .setup,
-  .summary {
-    animation: none;
-  }
-  .tcard,
-  .hcard {
-    transition: none;
-  }
-}
 .phone .yourTurn {
   padding: 3px 9px;
   font-size: 11.5px;
@@ -1014,9 +994,4 @@
 .phone .drawnSuit {
   width: 34px;
   height: 34px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .drawn {
-    animation: none;
-  }
 }

@@ -407,15 +407,3 @@
       0 0 0 10px rgba(233, 176, 74, 0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .boat,
-  .sailing,
-  .crossGlow,
-  .shake,
-  .warn {
-    animation: none;
-  }
-  .boat {
-    transition-duration: 0.01s;
-  }
-}

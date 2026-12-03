@@ -478,7 +478,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
 
   // ---- setup ----------------------------------------------------------------------------------------
   useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduced.current = false;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     setTouch(window.matchMedia("(pointer: coarse)").matches);
     setProfile(loadProfile());

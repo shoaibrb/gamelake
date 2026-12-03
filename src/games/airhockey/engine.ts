@@ -31,6 +31,12 @@ export const GOAL_W = 190;
 export const HZ = 120;
 export const SUB = 4;
 export const WIN_SCORE = 7;
+/** The match lengths on offer (first to 5, 7 or 10); anything else is the usual 7. */
+export const MATCH_TO = [5, 7, 10] as const;
+export const goalsToWin = (v: unknown): number => {
+  const n = Number(v);
+  return (MATCH_TO as readonly number[]).includes(n) ? n : WIN_SCORE;
+};
 /** Fastest a finger/mouse-driven mallet can move, units per second. */
 export const HAND_SPEED = 3000;
 /** Keyboard players steer at this speed. */
@@ -126,6 +132,8 @@ export type Ev =
 
 export type State = {
   tick: number;
+  /** Goals that win the match (first to 5, 7 or 10). */
+  to: number;
   cap: number;
   puck: Puck;
   /** Party mode's second puck (null when there isn't one). */
@@ -189,10 +197,11 @@ function mallet(seat: 0 | 1): Mallet {
 
 const newPuck = (x: number, y: number): Puck => ({ x, y, vx: 0, vy: 0, spin: 0, power: 0 });
 
-export function newGame(level: Level, serveTo: 0 | 1 = 0, opts: { party?: boolean; seed?: number } = {}): State {
+export function newGame(level: Level, serveTo: 0 | 1 = 0, opts: { party?: boolean; seed?: number; to?: number } = {}): State {
   const sp = servePoint(serveTo);
   return {
     tick: 0,
+    to: goalsToWin(opts.to),
     cap: PUCK_CAP[level],
     puck: newPuck(sp.x, sp.y),
     extra: null,
@@ -591,7 +600,7 @@ function scored(st: State, seat: 0 | 1, extra: boolean) {
   const p = st.puck;
   st.score[seat]++;
   st.ev.push({ k: "goal", seat, x: extra ? W / 2 : p.x, extra });
-  if (st.score[seat] >= WIN_SCORE) {
+  if (st.score[seat] >= st.to) {
     if (!extra) parkPuck(st, seat);
     st.winner = seat;
     st.ev.push({ k: "over", winner: seat });

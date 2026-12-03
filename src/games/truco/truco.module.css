@@ -372,12 +372,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .handCard {
-    transition: none;
-  }
-}
-
 /* the approved table layout (23 Nov 2026): on a wide table the cards grow with it (they were fixed at 74 px) */
 @container (min-width: 700px) {
   .face:not(.small),

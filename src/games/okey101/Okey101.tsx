@@ -556,7 +556,7 @@ export function Okey101({ locale }: { locale: Locale }) {
 
   const reduced = useRef(false);
   useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduced.current = false;
   }, []);
 
   const rectOf = (el: Element | null | undefined) => (el ? el.getBoundingClientRect() : null);

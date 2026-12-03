@@ -273,7 +273,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     setDailyDone(!!store(`gl-bubble-daily-${todayKey()}`));
     setBoosts({ ...START_BOOSTS, ...(store<Boosts>(BOOST_KEY) ?? {}) });
     setTouch(window.matchMedia("(pointer: coarse)").matches);
-    g.current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    g.current.reduced = false;
     begin(takeDailyLink() ? "daily" : "easy");
     setMusicTrack(bubbleMusic);
     return () => setMusicTrack(null);

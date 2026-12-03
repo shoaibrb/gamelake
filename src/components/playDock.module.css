@@ -33,8 +33,3 @@
     transform: translateY(14px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dock {
-    animation: none;
-  }
-}

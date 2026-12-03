@@ -206,11 +206,6 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .banner {
-    animation: none;
-  }
-}
 /* party */
 .tag {
   position: absolute;
@@ -357,11 +352,6 @@
   100% {
     transform: translateX(380%);
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gustField i {
-    animation-duration: 0.01s;
   }
 }
 

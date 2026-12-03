@@ -285,16 +285,6 @@
     opacity: 0.55;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .falling,
-  .winDisc,
-  .winHole::after,
-  .ghostTeach,
-  .teachGo::after {
-    animation: none;
-  }
-}
-
 
 /* ---------- the table: one piece from the frame's top down ---------- */
 .layout {
@@ -638,11 +628,6 @@
   :global(html.gl-full) [data-room-table] .scene {
     --c: clamp(24px, min(var(--ch), var(--cw)), 60px);
     height: var(--gh);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bubble {
-    animation: none;
   }
 }
 

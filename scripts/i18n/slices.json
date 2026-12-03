@@ -4,6 +4,9 @@
   "src/games/airhockey/strings.ts": [
    "airHockeyStrings"
   ],
+  "src/games/airhockey/ui.ts": [
+   "ahUi"
+  ],
   "src/games/applegame/strings.ts": [
    "appleStrings"
   ],

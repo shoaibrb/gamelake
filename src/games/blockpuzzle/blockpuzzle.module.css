@@ -330,12 +330,3 @@
   vertical-align: 1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .burst,
-  .drop,
-  .fresh,
-  .hint::before,
-  .teachSlot {
-    animation-duration: 0.01s;
-  }
-}

@@ -313,9 +313,3 @@
     transform: translateX(6px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .form[data-shake] {
-    animation: none;
-  }
-}

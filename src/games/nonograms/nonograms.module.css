@@ -408,10 +408,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .won .cells,
-  .banner span,
-  .pop::before {
-    animation: none;
-  }
-}

@@ -698,16 +698,6 @@
   box-shadow: var(--focus-ring);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hopCheer,
-  .toast {
-    animation: none;
-  }
-  .ringArc {
-    transition: none;
-  }
-}
-
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
   .hubTop {

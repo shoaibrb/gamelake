@@ -139,9 +139,6 @@
   .pic { width: 80px; height: 80px; }
   .label { font-size: 1.02rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-}
 
 /* ---- the question card over 2–4 answers, and the read-aloud card ---- */
 .q {
@@ -249,9 +246,6 @@
   .opts.two .card { min-height: 130px; }
   .opts.two .card .small { width: 64px; height: 64px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .talkcard { animation: none; }
-}
 
 /* 21 Questions: the card is a folded note pulled from the jar beside it */
 :global([data-arch="jar"]) .talkcard {
@@ -289,7 +283,6 @@
 .aloneX:focus-visible { outline: 3px solid var(--v-accent2); }
 .aloneRow { display: flex; flex-wrap: wrap; gap: 8px; }
 .aloneRow > button { flex: 1 1 140px; }
-@media (prefers-reduced-motion: reduce) { .alone { animation: none; } }
 .allItem { display: flex; gap: 12px; align-items: baseline; padding: 12px 14px; border-radius: var(--v-radius, 12px); background: var(--v-card); color: var(--v-card-ink); font: 600 1rem/1.35 var(--v-title-font, var(--font-sans, Figtree, system-ui, sans-serif)); }
 .allItem > span { flex: none; min-width: 1.6em; color: color-mix(in srgb, var(--v-card-ink) 60%, transparent); font-weight: 800; }
 .allItem small { display: block; margin-top: 4px; font: 500 0.86rem/1.35 var(--font-sans, Figtree, system-ui, sans-serif); color: color-mix(in srgb, var(--v-card-ink) 72%, transparent); }

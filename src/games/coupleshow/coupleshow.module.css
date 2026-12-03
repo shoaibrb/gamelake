@@ -382,12 +382,3 @@
     transform: perspective(400px) rotateX(-80deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee::before,
-  .qCard,
-  .flip,
-  .roundCard,
-  .endCard {
-    animation: none;
-  }
-}

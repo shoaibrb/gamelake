@@ -127,11 +127,6 @@
     transform: scale(1.06);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .treeStar {
-    animation: none;
-  }
-}
 .xmas .tile:not(.sel):not(.hint) {
   box-shadow:
     inset 0 0 0 1px rgba(47, 79, 143, 0.22),

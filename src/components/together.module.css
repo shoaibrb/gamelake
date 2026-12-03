@@ -200,15 +200,6 @@
     font-size: 13px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .live {
-    animation: none;
-  }
-  .start,
-  .card {
-    transition: none;
-  }
-}
 
 /* ---- slim game rows: Your favourites, and the Invite friends sheet ---- */
 .list {

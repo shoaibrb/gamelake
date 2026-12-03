@@ -17,7 +17,7 @@
  * Coordinates: the table uses the engine's world with seat 0 at the bottom. A seat-1 browser draws
  * itself at the bottom too, so its positions are turned round (x → W − x, y → H − y) both ways.
  */
-import { GOAL_W, H, MALLET_R, PUCK_CAP, PUCK_R, W, WIN_SCORE, predict, servePoint, SPIN_FADE } from "./engine";
+import { GOAL_W, H, MALLET_R, PUCK_CAP, PUCK_R, W, WIN_SCORE, goalsToWin, predict, servePoint, SPIN_FADE } from "./engine";
 
 export const LIVE_HZ = 30;
 /** The online puck's top speed. */
@@ -75,12 +75,14 @@ export type LiveMatch = {
   hist: [Pos[], Pos[]];
   last: 0 | 1 | null;
   fast: [number, number];
+  /** Goals that win (first to 5, 7 or 10); older tables have none: 7. */
+  to?: number;
 };
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const fin = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 
-export function liveInit(now: number, round: number): LiveMatch {
+export function liveInit(now: number, round: number, to: unknown = WIN_SCORE): LiveMatch {
   const sv: 0 | 1 = round % 2 === 1 ? 0 : 1;
   const sp = servePoint(sv);
   return {
@@ -97,6 +99,7 @@ export function liveInit(now: number, round: number): LiveMatch {
     hist: [[], []],
     last: null,
     fast: [0, 0],
+    to: goalsToWin(to),
   };
 }
 
@@ -182,7 +185,7 @@ function score(m: LiveMatch, scorer: 0 | 1, now: number) {
   m.dirty = true;
   const conceded: 0 | 1 = scorer === 0 ? 1 : 0;
   m.pk = { x: W / 2, y: scorer === 0 ? -PUCK_R * 2 : H + PUCK_R * 2, vx: 0, vy: 0, spin: 0, t: now, seq: m.pk.seq + 1, by: -1 };
-  if (m.sc[scorer] >= WIN_SCORE) {
+  if (m.sc[scorer] >= (m.to ?? WIN_SCORE)) {
     m.win = scorer;
     m.ph = "over";
     return;

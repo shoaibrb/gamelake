@@ -449,11 +449,3 @@
   gap: var(--gap);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .flip,
-  .bounce,
-  .shake,
-  .pop {
-    animation-duration: 0.01ms;
-  }
-}

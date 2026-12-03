@@ -326,12 +326,6 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .goo i,
-  .feed div {
-    animation: none;
-  }
-}
 /* quick emotes (and typed chat in party rooms) above the minimap, in the mat's colours */
 .talk {
   position: absolute;

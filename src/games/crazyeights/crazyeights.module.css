@@ -171,19 +171,6 @@
     transform: translate3d(var(--fx), var(--fy), 0) scale(0.6);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fromSeat {
-    animation: none;
-  }
-  .trickCard,
-  .handCard {
-    transition: none;
-  }
-  .hinted {
-    animation: none;
-    box-shadow: 0 0 0 4px var(--splash);
-  }
-}
 
 /* ---------- buttons under the table ---------- */
 .dock {
@@ -242,7 +229,6 @@
   text-align: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-
 
 .count {
   font: 800 13px var(--font-display);
@@ -521,14 +507,6 @@
     font-size: 14px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .call,
-  .callTag,
-  .suitBadge,
-  .pending {
-    animation: none;
-  }
-}
 
 /* ---------- this game's own touch on the shared navy card table: the wild-8 card back on the draw pile ---------- */
 .c8back.c8back {
@@ -561,13 +539,5 @@
 @keyframes throb {
   50% {
     transform: translateX(-50%) scale(1.08);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .impact {
-    display: none;
-  }
-  .pending {
-    animation: none;
   }
 }

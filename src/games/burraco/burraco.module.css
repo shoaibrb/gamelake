@@ -400,13 +400,6 @@
     gap: 12px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hc,
-  .hc[data-shake="true"] {
-    transition: none;
-    animation: none;
-  }
-}
 
 /* the discard pile spread out: whoever takes it takes it all (approved table layout, 23 Nov 2026) */
 .spread {

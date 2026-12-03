@@ -385,9 +385,3 @@
   width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ball[data-on],
-  .cell[data-hint]::after {
-    animation: none;
-  }
-}

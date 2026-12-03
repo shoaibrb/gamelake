@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, HIDDEN_LOOK, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, RINK_LOOK, REWARDS, HIDDEN_LOOK, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -166,6 +166,16 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
           <b style={{ background: l.c[1], borderColor: l.line }} />
           <u style={{ borderColor: l.ring }} />
         </i>
+      </span>
+    );
+  }
+  if (r.kind === "rink") {
+    // Air Hockey's rink: a little table with its centre line and both mallets
+    const l = RINK_LOOK[r.id] ?? RINK_LOOK.arcade;
+    return (
+      <span className={m.rwRink} style={{ width: 64 * size, height: 40 * size, background: l.ice, ["--line" as string]: l.line, ["--a" as string]: l.a, ["--b" as string]: l.b }}>
+        <i />
+        <b />
       </span>
     );
   }

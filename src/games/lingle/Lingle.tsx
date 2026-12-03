@@ -660,7 +660,7 @@ export function Lingle({ locale }: { locale: Locale }) {
     const r = el.getBoundingClientRect();
     const b = box.getBoundingClientRect();
     const target = box.scrollTop + (r.top - b.top) - (b.height - r.height) * 0.62;
-    box.scrollTo({ top: Math.max(0, target), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    box.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
   }, [shownWords, board, revealing, size.h, phase]);
 
   const peek = useMenuPeek(phase === "play", toMenu);

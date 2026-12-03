@@ -289,16 +289,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .inner {
-    transition-duration: 0.12s;
-  }
-  .got,
-  .wrong {
-    animation: none;
-  }
-}
-
 .wrap[data-look="cosmic"] {
   --mem-back: linear-gradient(135deg, #5b3fd1, #1e8fb8);
   --mem-edge: #1b1650;

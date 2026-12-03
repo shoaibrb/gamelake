@@ -17,7 +17,7 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory" | "spot" | "hidden";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory" | "spot" | "hidden" | "rink";
 
 /** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
 export const POOL_LIVE = true;
@@ -53,6 +53,17 @@ export const SPOT_LOOK: Record<string, { bg: string; line: string; c: [string, s
   ink: { bg: "#fbf6e9", line: "#1d1a16", c: ["#f2c230", "#4a7fc8"], ring: "#d23a2a" },
   wash: { bg: "#f7f0e3", line: "rgba(59,47,38,.35)", c: ["#e39aa6", "#6f9a5c"], ring: "#b4532a" },
   clay: { bg: "#ffe9d6", line: "transparent", c: ["#ff8a73", "#7d8ae0"], ring: "#2bb39a" },
+};
+
+/** Air Hockey's rinks (Shoaib picked Neon Arcade and Arena Ice of the "Air Hockey: revamp" canvas, 3 Dec 2026): looks only. */
+export const RINKS: Reward[] = [
+  { id: "arcade", kind: "rink", unlock: { start: true } },
+  { id: "arena", kind: "rink", unlock: { level: 8 }, tier: "r" },
+];
+/** How each rink shows in the Rewards sheet: its ice, the centre line and the two mallets. */
+export const RINK_LOOK: Record<string, { ice: string; line: string; a: string; b: string }> = {
+  arcade: { ice: "radial-gradient(circle at 50% 50%,#12304f,#0b1a2e 60%,#050b16)", line: "#bfe0ff", a: "#83ee80", b: "#ff5aa8" },
+  arena: { ice: "radial-gradient(circle at 50% 50%,#f6fbff,#dfeaf6 60%,#bfd3e8)", line: "#c8102e", a: "#1f6fe0", b: "#e0332e" },
 };
 
 /** Hidden Objects' looks (Shoaib picked "three looks unlocked by level", 21 Nov 2026). The game also lets each market play its own
@@ -107,9 +118,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string; spot: string; hidden: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string; spot: string; hidden: string; rink: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink", hidden: "sticker" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink", hidden: "sticker", rink: "arcade" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -203,6 +214,7 @@ export const REWARDS: Reward[] = [
   ...MEMORY_LOOKS,
   ...SPOT_LOOKS,
   ...HIDDEN_LOOKS,
+  ...RINKS,
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -291,7 +303,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory", "spot", "hidden"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory", "spot", "hidden", "rink"] as const) {
     const id = eq?.[k];
     // a sponsored back or ball you earned
     if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {

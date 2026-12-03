@@ -136,7 +136,3 @@
 .ghost { border: 1px solid #2c3850; background: transparent; color: #eef2f8; }
 .go:focus-visible,
 .ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px #03050a, 0 0 0 5px #83ee80; }
-@media (prefers-reduced-motion: reduce) {
-  .scrim, .rays, .chest, .prize, .text, .acts { animation: none !important; transition: none !important; }
-  [data-phase="1"] .rays { animation: none; }
-}

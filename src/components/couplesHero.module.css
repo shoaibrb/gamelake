@@ -405,13 +405,3 @@
     font-size: 15px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sky i,
-  .shoot,
-  .tie path,
-  .lan,
-  .lights i,
-  .pols li {
-    animation: none;
-  }
-}

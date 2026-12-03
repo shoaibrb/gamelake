@@ -831,24 +831,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .flakes i,
-  .lights i,
-  .star,
-  .glow,
-  .tinsel,
-  .orn,
-  .door.today,
-  .windows rect,
-  .bauble,
-  .gift:hover .bow {
-    animation: none;
-  }
-  .orn {
-    transform: translateX(-50%);
-  }
-}
-
 /* the page's bundle sponsor ("Presented by" + logo, admin › Sponsors › Bundles) */
 .sponsor {
   align-self: flex-start;

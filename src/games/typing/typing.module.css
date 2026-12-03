@@ -280,9 +280,3 @@
     font-size: 20px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .line span[data-cur],
-  .caret {
-    animation: none;
-  }
-}

@@ -384,7 +384,7 @@ export function HomeWall({
   // moving covers: a clip on hover (computers) or in the middle of the screen once scrolling stops (phones)
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || false) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const slow = !!conn && (conn.saveData || /2g|3g/.test(conn.effectiveType ?? ""));
     let playing: HTMLElement | null = null;

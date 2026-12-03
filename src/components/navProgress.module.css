@@ -32,9 +32,3 @@
     transform: scaleX(0.92);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    animation: none;
-    transform: scaleX(0.6);
-  }
-}

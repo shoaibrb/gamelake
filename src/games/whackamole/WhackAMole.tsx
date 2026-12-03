@@ -402,9 +402,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     setTouch(coarse);
     g.current.touch = coarse;
-    g.current.reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    g.current.reduced = false;
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       begin("race");

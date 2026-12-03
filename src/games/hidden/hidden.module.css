@@ -614,11 +614,3 @@
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ring,
-  .cross path,
-  .hint .hintPulse,
-  .thing[data-found] .icon {
-    animation-duration: 0.01s;
-  }
-}

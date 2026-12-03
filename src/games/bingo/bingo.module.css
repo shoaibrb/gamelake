@@ -151,6 +151,3 @@
   .ticket .num { font-size: 0.86rem; }
   .head span { font-size: 1.25rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ball, .shake { animation: none; }
-}

@@ -1537,19 +1537,6 @@
     margin: -230px 0 0 -230px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fall,
-  .conf,
-  .rays,
-  .golden > span,
-  .card.can {
-    animation: none;
-  }
-  .fall,
-  .conf {
-    display: none;
-  }
-}
 
 /* icons that name things: a machine's picture, the mix's sweet */
 .mixChip {

@@ -797,15 +797,6 @@
     left: 120%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .playPebble,
-  .playPebble::after {
-    animation: none;
-  }
-  .playPebble::after {
-    display: none;
-  }
-}
 .ticket {
   grid-area: ticket;
   box-sizing: border-box;

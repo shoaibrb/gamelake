@@ -227,8 +227,7 @@ export function CoachHelp({
     close(false);
     const el = document.getElementById(RULES_ID);
     if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
     el.focus({ preventScroll: true });
   };
 

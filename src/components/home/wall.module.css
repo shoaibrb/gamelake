@@ -767,20 +767,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tile,
-  .kind {
-    transition: none;
-  }
-  .shine,
-  .newTag::after {
-    display: none;
-  }
-  .tile:hover .media img {
-    animation: none !important;
-  }
-}
-
 /* Touch screens (29 Nov 2026, Shoaib: "how does a user even see game names on a phone?"): every cover shows its
    name in a short shade at the bottom; the cover playing its clip (the one nearest the middle) shows everything a
    computer shows on hover. A long press no longer opens the browser's link card. */

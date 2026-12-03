@@ -640,12 +640,6 @@
     width: min(100%, 620px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .trace,
-  .stamp {
-    animation: none;
-  }
-}
 
 /* the reveal's readout: calm green stretches for the truths, a red burst for the lie, drawn in one after another */
 .readout {
@@ -693,12 +687,6 @@
 }
 .green {
   color: #6fd39b;
-}
-@media (prefers-reduced-motion: reduce) {
-  .still path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
 }
 /* the table's filter stopped a statement: say which one, across the whole bar */
 .stopNote {

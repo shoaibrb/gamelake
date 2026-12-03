@@ -1009,21 +1009,3 @@ button.tile:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .playDome,
-  .playShine,
-  .tile::after,
-  .spinner,
-  .stamp,
-  .plaque,
-  .plug,
-  .crack {
-    animation: none !important;
-  }
-  .crack {
-    stroke-dashoffset: 0;
-  }
-  .piece {
-    transition: none;
-  }
-}

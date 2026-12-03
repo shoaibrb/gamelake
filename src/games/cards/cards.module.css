@@ -260,14 +260,6 @@
     0 0 22px rgba(200, 245, 59, 0.95);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .selected,
-  .matched {
-    translate: none;
-    scale: none;
-  }
-}
-
 /* Christmas card backs (the Christmas Solitaire page) */
 .xmasBacks .back {
   background-image: url("/cards/back-xmas.svg");

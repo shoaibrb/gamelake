@@ -400,7 +400,7 @@ export function Drift({ locale }: { locale: Locale }) {
   useEffect(() => {
     const gg = g.current;
     setProfile(loadProfile());
-    gg.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gg.reduced = false;
     const tch = window.matchMedia("(pointer: coarse)").matches;
     gg.touch = tch;
     setTouch(tch);

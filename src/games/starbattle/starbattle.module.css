@@ -559,14 +559,6 @@
     transform: rotate(0deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .star,
-  .cell[data-lit] .star,
-  .cell[data-hint]::before,
-  .turnIcon {
-    animation: none;
-  }
-}
 
 /* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
 .endCard {

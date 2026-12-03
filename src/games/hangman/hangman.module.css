@@ -114,11 +114,6 @@
     transform: rotate(0deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .turnIcon {
-    animation: none;
-  }
-}
 
 /* ---- the bar: title and mode, the knots, sound / Hops / full screen ------------------------------- */
 .bar {
@@ -1143,24 +1138,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drawIn line,
-  .drawIn circle,
-  .popIn,
-  .stars circle,
-  .glow,
-  .flame,
-  .sweat,
-  .sway,
-  .swing,
-  .cheer,
-  .confetti rect,
-  .cawing,
-  .slot[data-on],
-  .slot[data-missing],
-  .won .slot[data-on],
-  .knot[data-on],
-  .keyTeach {
-    animation: none;
-  }
-}

@@ -272,7 +272,7 @@ export function Mancala({ locale }: { locale: Locale }) {
     const p = loadProfile();
     setProfile(p);
     setDailyDone(isDailyDone(p, ID));
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduced.current = false;
     setTouch(window.matchMedia("(hover: none)").matches);
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));

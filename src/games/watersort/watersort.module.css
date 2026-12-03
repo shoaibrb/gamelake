@@ -316,23 +316,6 @@
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .jar,
-  .moving {
-    transition: none;
-  }
-  .drain,
-  .fill,
-  .stream,
-  .done .stopper,
-  .fresh,
-  .shake,
-  .teachFrom .glass,
-  .teachTo .cap::before {
-    animation: none;
-  }
-}
-
 /* ---------- the win card (approved mockup "Water Sort · Perfume Atelier · win card") ---------- */
 .endCard {
   --ink: #3b2a33;

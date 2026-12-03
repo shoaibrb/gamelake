@@ -408,13 +408,6 @@
     bottom: 140px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero i,
-  .hero b,
-  .feed div {
-    animation: none;
-  }
-}
 
 /* a kid on the start card, their long shadow sweeping round with the sun */
 .hero {
@@ -587,12 +580,6 @@
 @keyframes hop {
   to {
     transform: translateY(-8px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .runner b,
-  .held {
-    animation: none;
   }
 }
 

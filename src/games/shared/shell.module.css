@@ -253,11 +253,6 @@
 :global(html[data-embed-theme="light"]) .coachNum {
   background: var(--surface-sunken);
 }
-@media (prefers-reduced-motion: reduce) {
-  .coach {
-    animation: none;
-  }
-}
 /* Hops' "Teach me" explanation, right under the lake so it's in view with what it talks about */
 /* "Teach me": one button for every game, next to Hops (he says the hint in his bubble) */
 .teachBtn {
@@ -318,11 +313,6 @@
   from {
     transform: scale(0.4);
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .achBadge {
-    animation: none;
   }
 }
 
@@ -428,11 +418,6 @@
   from {
     opacity: 0;
     transform: translateY(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .peekBar {
-    animation: none;
   }
 }
 

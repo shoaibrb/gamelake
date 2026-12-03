@@ -98,11 +98,6 @@
     background-position: -30% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile:not([data-in]):has(> img) {
-    animation: none;
-  }
-}
 .tile:hover img {
   transform: scale(1.05);
 }

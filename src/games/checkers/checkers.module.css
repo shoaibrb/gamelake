@@ -356,16 +356,6 @@
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .piece {
-    transition: none;
-  }
-  .must,
-  .teachSrc,
-  .teachTo {
-    animation: none;
-  }
-}
 
 /* ---- the column on the right: the opening, the moves, the arrows, the buttons ---- */
 .side {

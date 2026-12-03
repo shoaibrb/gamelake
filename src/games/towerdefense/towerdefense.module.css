@@ -964,12 +964,6 @@
 .stage:not([data-wide]) .bubble {
   top: 56px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .goldPop,
-  .send[data-pulse] {
-    animation: none;
-  }
-}
 /* the end card is navy: its cells and second button take glass, not the cream cards */
 .look [data-result] {
   --cz-card: rgba(255, 255, 255, 0.09);

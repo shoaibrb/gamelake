@@ -235,12 +235,3 @@
   width: min(100%, 560px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drop,
-  .apple[data-hint]::before {
-    animation: none;
-  }
-  .drop {
-    opacity: 0;
-  }
-}

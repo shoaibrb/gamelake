@@ -3876,7 +3876,27 @@ cards cover the column under the word bar (`overlayCol`), never only the canvas.
 in a comic panel, no words). Tests `/home/claude/tests/hopsketch/play.py` (phone, desktop, phone full screen: 2 players to the end card
 with a right guess) and `net.py` (two browsers on wrangler dev + pages dev: invite, a right guess, both screens).
 
-## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026)
+## Air Hockey revamp: the rink is the frame (3 Dec 2026)
+Shoaib approved the canvas "Air Hockey: revamp" (https://claude.ai/artifact/e9a64b73-28a1-45bb-8e7f-c3e35e37b95b; rinks Neon Arcade and
+Arena Ice only, Lava Forge turned down). HARD RULE for this game (Shoaib: "trace the mockups, don't create something you didn't show"):
+every icon, position and screen is traced from those boards (the SVG paths in AirHockey.tsx, sizes and colours in
+airhockey.module.css); change them only from a new approved board.
+- Room `flat` + `floatBar` + `hopInGame`, and the room's own bar is HIDDEN (airhockey.module.css): the rink draws its own round glass
+  buttons (Menu = the hidden room Menu, sound = AudioMenu's new `icon` prop, full screen = edgeFrame `toggleFull`). The rink is 8:5
+  on computers, 5:8 on phones (`aspect-ratio`), full screen fills the room; the walls sit on the frame's edges (`fitView`, no pad).
+- draw.ts: themes `THEMES` (arcade/arena) from the boards; score painted in each half (Orbitron / Barlow Condensed 900, fill .10,
+  stroke .38); the end a goal went into glows; rally heat warms the centre line and trail. Fonts /fonts/airhockey.css (Inter,
+  Orbitron 900, Barlow Condensed 900; OFL, in LICENSES.txt).
+- No difficulty, no Party, no Teach me, no replay, no chat (`noChat` in the meta; reactions only, own round button). Play =
+  quick match with option `to` (First to 5/7/10, `gl-ah-to`; table option, engine `State.to`, `liveInit(.., to)`); no table
+  server = Hops at Easy (practice). Finding = tags + spinner over a still rink; the demo match (Hops v Hops, silent) plays behind
+  the start screen. Menu mid-match = the Pause card (online: "the match keeps going"); P/Escape or a hidden tab open it.
+- Tags: initials in the seat's colour (yours Limint/blue, theirs pink/red). Rink picker = the small "Rink" chip the board's notes
+  ask for (rewards kind `rink`, Arena Ice at Level 8). End card via `endSkin`: no League pts tile (the page can't know them).
+- Tests (outside the repo): /tmp/ah/look2.py pc|ph (out/ on 8791), net.py (wrangler dev 8788 + pages dev 8790; a normal user agent,
+  headless ones get no friend code).
+
+## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026, replaced by the revamp above)
 Shoaib wanted the table kept as it is and a frame round it; he picked B of the canvas "Air Hockey: own frame"
 (https://claude.ai/artifact/1s1hXJbyY22YbqFthS4NHX): the room frame (GameShell `room` with `board: true`, `barBelow: !online`, Party as a side
 card `sides`; `ROOMS.airhockey` night bar, lime line, Orbitron, `ownMusic` = airMusic, track "Arena Pulse"), a glowing plate per player
@@ -4687,7 +4707,8 @@ counts; tap = pick + preview, the footer's "Wear …" button wears it) / Game sk
 swatches; a tap wears an owned skin at once; sponsored backs and balls listed in their rows) / Badges (AchievementsGrid), plus the
 event's tab while one runs. Rarity colours: common grey, rare teal, epic purple, legendary gold. Locked items show what unlocks them
 and a progress bar (level or event days). `Sheet` got `aside` (the "n of m collected" note) and `footer` (the Wear button). Epic/legendary unlocks open a full-screen moment over the end card (portal, Escape
-closes). All of it stops under prefers-reduced-motion.
+closes). Animations play whatever the phone's Reduce Motion setting says (Shoaib, 3 Dec 2026: "play everything"): no
+prefers-reduced-motion rules anywhere in the site; never add one back.
 
 ## Limited-time events (16 Nov 2026)
 `src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (11 locales). During an event

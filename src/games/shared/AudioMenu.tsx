@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { chrome } from "./gameStrings";
 import { isMusicOn, isMuted, setMusic, setMuted, unlock } from "./sfx";
@@ -35,11 +35,14 @@ export function AudioMenu({
   className,
   track,
   noMusic,
+  icon,
 }: {
   locale: Locale;
   className: string;
   track?: string;
   noMusic?: boolean;
+  /** The game's own speaker drawing (Air Hockey's approved canvas); `silent` = sound and music both off. */
+  icon?: (silent: boolean) => ReactNode;
 }) {
   const t = chrome(locale);
   const [open, setOpen] = useState(false);
@@ -68,6 +71,7 @@ export function AudioMenu({
   return (
     <div ref={box} className={a.wrap}>
       <button type="button" className={className} aria-label={noMusic ? t.sound : `${t.sound} · ${t.music}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {icon ? icon(silent) : (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {silent ? (
             <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
@@ -75,6 +79,7 @@ export function AudioMenu({
             <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
           )}
         </svg>
+        )}
       </button>
       {open && (
         <div className={a.card} data-am-open role="group" aria-label={noMusic ? t.sound : `${t.sound} · ${t.music}`}>

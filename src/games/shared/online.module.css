@@ -364,13 +364,6 @@
     transform: translateY(-10px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dots,
-  .hurry,
-  .bubble {
-    animation: none;
-  }
-}
 
 /* ---- bigger tables (Ludo) ---- */
 .sizes {

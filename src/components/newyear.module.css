@@ -291,14 +291,6 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .burst {
-    animation: none;
-  }
-  .game {
-    transition: none;
-  }
-}
 
 /* the page's bundle sponsor ("Presented by" + logo, admin › Sponsors › Bundles) */
 .sponsor {

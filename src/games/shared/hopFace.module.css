@@ -17,8 +17,3 @@
 .face img[data-on] {
   opacity: 1;
 }
-@media (prefers-reduced-motion: reduce) {
-  .face img {
-    transition: none;
-  }
-}

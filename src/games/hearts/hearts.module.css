@@ -171,19 +171,6 @@
     transform: translate3d(var(--fx), var(--fy), 0) scale(0.6);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fromSeat {
-    animation: none;
-  }
-  .trickCard,
-  .handCard {
-    transition: none;
-  }
-  .hinted {
-    animation: none;
-    box-shadow: 0 0 0 4px var(--splash);
-  }
-}
 
 /* ---------- buttons under the table ---------- */
 .dock {

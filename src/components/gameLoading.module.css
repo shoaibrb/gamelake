@@ -53,12 +53,6 @@
     background-position: -30% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sweep {
-    animation: none;
-    background: rgba(255, 255, 255, 0.04);
-  }
-}
 .bg {
   position: absolute;
   inset: -24px;
@@ -144,11 +138,4 @@
   text-align: center;
   font-size: 13px;
   color: rgb(214 222 234 / 0.78);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar:not([data-known]) i {
-    animation: none;
-    width: 100%;
-    opacity: 0.4;
-  }
 }

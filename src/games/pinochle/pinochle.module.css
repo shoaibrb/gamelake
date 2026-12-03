@@ -593,23 +593,6 @@
     box-shadow: 0 0 0 5px rgba(200, 245, 59, 0.25);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .from0,
-  .from1,
-  .from2,
-  .from3,
-  .hinted,
-  .yourTurn,
-  .bidPanel,
-  .setup,
-  .summary {
-    animation: none;
-  }
-  .tcard,
-  .hcard {
-    transition: none;
-  }
-}
 
 /* ---------- the contract: the bid, who has it, and trumps ---------- */
 .contract {
@@ -1021,12 +1004,6 @@
 }
 .summary .sumTable td {
   text-align: center;
-}
-@media (prefers-reduced-motion: reduce) {
-  .meldPanel,
-  .tally {
-    animation: none;
-  }
 }
 
 /* ---------- phones: the melds scroll inside the table, a tighter top row and bid panel ---------- */

@@ -631,11 +631,6 @@
     transform: translateY(10px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .start {
-    animation: none;
-  }
-}
 
 /* a phone on its side: the table asks to be held upright (portalled to <body>, so the colours are written out) */
 .turnCard {
@@ -671,9 +666,6 @@
 @keyframes roomTurn {
   0%, 30% { transform: rotate(-90deg); }
   60%, 100% { transform: rotate(0deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .turnIcon { animation: none; }
 }
 
 /* the online card in the room's colours: a brass edge, the title in the game's font */

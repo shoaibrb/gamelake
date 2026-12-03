@@ -104,8 +104,3 @@
   color: #fff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hdr::after {
-    animation: none;
-  }
-}

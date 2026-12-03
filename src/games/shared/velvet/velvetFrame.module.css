@@ -227,11 +227,6 @@
   margin: 10px 12px -50px 0;
   z-index: 2;
 }
-@media (prefers-reduced-motion: reduce) {
-  .peek {
-    animation: none;
-  }
-}
 
 /* full screen: edge to edge, the bar under the notch, the game takes exactly what's left (its root sizes from --gl-avail-h) */
 :global(html.gl-full) .frame {

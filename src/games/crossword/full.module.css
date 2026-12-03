@@ -1200,16 +1200,6 @@
   padding: 20px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .knob {
-    transition: none;
-  }
-  .pri:active,
-  .key:active {
-    transform: none;
-  }
-}
-
 /* on a phone's page the frame ends above the tab bar */
 @media (max-width: 640px) and (orientation: portrait) {
   :global(html:not(.gl-full)) .root.root {

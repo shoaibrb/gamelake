@@ -259,11 +259,6 @@
     filter: brightness(1.08);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .teach {
-    animation: none;
-  }
-}
 
 /* wide: the paper on the left, the clue bar, tools and clue lists on the right (a media query: .desk is the container, and a
    container can't query its own width, so this never applied before 22 Nov 2026) */

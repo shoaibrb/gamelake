@@ -1092,20 +1092,6 @@
     grid-row: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fresh,
-  .win,
-  .teachRing,
-  .winLine,
-  .card,
-  .endCard,
-  .endSeal,
-  .cover,
-  .turnIcon,
-  .hopBubble {
-    animation: none;
-  }
-}
 
 /* ---- online (Shoaib approved the "Board games batch 1" mockups, 29 Nov 2026): plates above and below the board,
    the table's score, reactions, chat and menu in the bar ---- */

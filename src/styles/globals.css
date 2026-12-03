@@ -209,20 +209,8 @@ h3 {
   }
 }
 
-/* Reduce Motion: animations jump straight to their last frame instead of being switched off.
-   Switching them off ("animation: none") left things in their first state: Minesweeper's
-   pads stayed over the numbers and Hops never appeared. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+/* Animations play whatever the phone's Reduce Motion / Remove animations setting says (Shoaib, 3 Dec 2026: battery
+   saver turns it on and GameLake looked dead): no prefers-reduced-motion rules anywhere in the site. */
 
 /* When the app runs full-screen on iPhone the status bar floats over the page:
    keep a solid strip behind the clock so content never scrolls under it. */
@@ -332,7 +320,6 @@ html[data-app] [data-app-hide] {
   transition-delay: 0.25s;
 }
 
-
 /* the count on an icon-only Hint button (HintIcon) */
 [data-hint-n] {
   position: absolute;
@@ -423,11 +410,6 @@ html[data-app] [data-app-hide] {
   }
   to {
     background-position: -30% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gl-shimmer {
-    animation: none;
   }
 }
 

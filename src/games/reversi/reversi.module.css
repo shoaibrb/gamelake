@@ -122,7 +122,6 @@
   text-transform: uppercase;
 }
 
-
 /* ---- the board: no rim of its own, it fills its place between the strips ---- */
 .boardWrap {
   position: relative;
@@ -264,7 +263,6 @@
   box-shadow: 0 0 12px rgba(255, 107, 44, 0.85);
 }
 
-
 /* discs: two faces, white on the back */
 .disc {
   position: absolute;
@@ -303,7 +301,6 @@
 .placed.isWhite {
   animation-name: placedWhite;
 }
-
 
 @keyframes toWhite {
   0% {
@@ -360,18 +357,6 @@
   to {
     opacity: 1;
     transform: scale(1.03);
-  }
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .toWhite,
-  .toBlack,
-  .placed,
-  .dot,
-  .teachGo::after,
-  .teachAvoid::after {
-    animation: none;
   }
 }
 

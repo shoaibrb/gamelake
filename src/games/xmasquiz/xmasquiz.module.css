@@ -68,9 +68,6 @@
   .q { font-size: 1.15rem; }
   .ans { min-height: 48px; font-size: 0.95rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ans { transition: none; }
-}
 
 /* New Year's Eve Quiz: midnight violet cards with gold, the countdown on the start card */
 .ny .panel { background: linear-gradient(170deg, #241f5c, #151a3e); }
@@ -85,7 +82,6 @@
 .ny .ans.wrongPick { background: #4a1f25; }
 .ny .verdict { background: #16163d; }
 .ny .verdict p { color: #d6d3f5; }
-@media (prefers-reduced-motion: reduce) { .card::before { animation: none; } }
 
 /* Read aloud: the host's view (one question with a reveal, or the whole list), printable on white */
 .host { display: flex; flex-direction: column; gap: 12px; }

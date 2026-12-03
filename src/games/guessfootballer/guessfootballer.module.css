@@ -386,13 +386,6 @@
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flip,
-  .stampWon,
-  .stampLost {
-    animation: none;
-  }
-}
 .fl {
   width: 26px;
   height: 17px;

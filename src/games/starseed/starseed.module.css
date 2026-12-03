@@ -1382,15 +1382,3 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fly,
-  .sp,
-  .flash,
-  .right.alignNow {
-    animation: none;
-  }
-  .fly,
-  .sp {
-    display: none;
-  }
-}

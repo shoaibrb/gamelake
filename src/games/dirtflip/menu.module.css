@@ -398,9 +398,3 @@
     padding: 8px 10px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ride,
-  .pbtn {
-    transition: none;
-  }
-}

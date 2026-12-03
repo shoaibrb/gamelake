@@ -381,9 +381,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-pinball-daily-${todayKey()}`));
     setTouch(window.matchMedia("(pointer: coarse)").matches);
-    run.current.reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    run.current.reduced = false;
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {

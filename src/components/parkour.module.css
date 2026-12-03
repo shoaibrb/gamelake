@@ -279,14 +279,6 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .burst {
-    animation: none;
-  }
-  .game {
-    transition: none;
-  }
-}
 
 /* parkour extras: the hero picture card and the tips list */
 .heroCard {

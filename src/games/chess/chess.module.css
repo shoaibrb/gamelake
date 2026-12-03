@@ -55,7 +55,6 @@
   display: none;
 }
 
-
 /* ---- the players' strips, on the board's edges ---- */
 .player,
 .strip {
@@ -543,14 +542,6 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .teachSrc::after,
-  .teachTo::after,
-  .dots i {
-    animation: none;
-  }
-}
 
 /* ---- clocks ---- */
 .clock {
@@ -953,7 +944,6 @@
 .strip .taken {
   max-width: 120px;
 }
-
 
 /* ---- the start screen, drawn on the game (approved mockup, 30 Nov 2026; built like Dominoes') ---- */
 .start {

@@ -170,6 +170,7 @@ export type OnlineStrings = {
     /** Plump: rounds in a game; Toepen: out at this many penalty points */
     length: { label: string; about: (n: number) => string };
     limit: { label: string; about: (n: number) => string };
+    to: { label: string; about: (n: number) => string };
     /** Crazy Eights: which rules (Klaverjassen: Rotterdam or Amsterdam) */
     rules: { label: string; names: Record<string, string> };
     /** Ragdoll Ruckus: where to fight, and weapons on or off */
@@ -328,6 +329,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Deals", about: (n) => `${n} deals` },
       length: { label: "Length", about: (n) => `${n} rounds` },
       limit: { label: "Out at", about: (n) => `Out at ${n} penalty points` },
+      to: { label: "First to", about: (n) => `First to ${n} goals` },
       laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
       secs: { label: "Time to draw", about: (n) => `${n} seconds per drawing` },
       theme: { label: "Word list", names: { all: "Everyday", xmas: "Christmas" } },
@@ -481,6 +483,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Manos", about: (n) => `${n} manos` },
       length: { label: "Duración", about: (n) => `${n} rondas` },
       limit: { label: "Límite", about: (n) => `Eliminado con ${n} puntos de castigo` },
+      to: { label: "Gana con", about: (n) => `Gana quien marque ${n} goles` },
       laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
       secs: { label: "Tiempo para dibujar", about: (n) => `${n} segundos por dibujo` },
       theme: { label: "Palabras", names: { all: "Todas", xmas: "Navidad" } },
@@ -634,6 +637,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Mãos", about: (n) => `${n} mãos` },
       length: { label: "Duração", about: (n) => `${n} rodadas` },
       limit: { label: "Limite", about: (n) => `Eliminado com ${n} pontos de penalidade` },
+      to: { label: "Vence com", about: (n) => `Vence quem fizer ${n} gols` },
       laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
       secs: { label: "Tempo para desenhar", about: (n) => `${n} segundos por desenho` },
       theme: { label: "Palavras", names: { all: "Todas", xmas: "Natal" } },
@@ -787,6 +791,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "El", about: (n) => `${n} el` },
       length: { label: "Uzunluk", about: (n) => `${n} tur` },
       limit: { label: "Sınır", about: (n) => `${n} ceza puanında elenirsin` },
+      to: { label: "Maç kaç gol", about: (n) => `${n} gol atan kazanır` },
       laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
       secs: { label: "Çizim süresi", about: (n) => `Çizim başına ${n} saniye` },
       theme: { label: "Kelimeler", names: { all: "Hepsi", xmas: "Yılbaşı" } },
@@ -940,6 +945,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Donnes", about: (n) => `${n} donnes` },
       length: { label: "Durée", about: (n) => `${n} manches` },
       limit: { label: "Limite", about: (n) => `Éliminé à ${n} points de pénalité` },
+      to: { label: "Premier à", about: (n) => `Le premier à ${n} buts gagne` },
       laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
       secs: { label: "Temps pour dessiner", about: (n) => `${n} secondes par dessin` },
       theme: { label: "Mots", names: { all: "Tous", xmas: "Noël" } },
@@ -1093,6 +1099,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Spiele", about: (n) => `${n} Spiele` },
       length: { label: "Länge", about: (n) => `${n} Runden` },
       limit: { label: "Grenze", about: (n) => `Raus bei ${n} Strafpunkten` },
+      to: { label: "Wer zuerst", about: (n) => `Wer zuerst ${n} Tore schießt, gewinnt` },
       laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
       secs: { label: "Zeit zum Zeichnen", about: (n) => `${n} Sekunden pro Bild` },
       theme: { label: "Wörter", names: { all: "Alle", xmas: "Weihnachten" } },
@@ -1246,6 +1253,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Mani", about: (n) => `${n} mani` },
       length: { label: "Durata", about: (n) => `${n} turni` },
       limit: { label: "Limite", about: (n) => `Fuori a ${n} punti di penalità` },
+      to: { label: "Vince chi", about: (n) => `Vince chi segna ${n} gol` },
       laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
       secs: { label: "Tempo per disegnare", about: (n) => `${n} secondi per disegno` },
       theme: { label: "Parole", names: { all: "Tutte", xmas: "Natale" } },
@@ -1399,6 +1407,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Rozdania", about: (n) => `${n} rozdań` },
       length: { label: "Długość", about: (n) => `${n} rund` },
       limit: { label: "Limit", about: (n) => `Odpadasz przy ${n} punktach karnych` },
+      to: { label: "Mecz do", about: (n) => `Wygrywa, kto pierwszy strzeli ${n} goli` },
       laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },
       secs: { label: "Czas na rysunek", about: (n) => `${n} sekund na rysunek` },
       theme: { label: "Słowa", names: { all: "Wszystkie", xmas: "Święta" } },
@@ -1552,6 +1561,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Potjes", about: (n) => `${n} potjes` },
       length: { label: "Lengte", about: (n) => `${n} rondes` },
       limit: { label: "Grens", about: (n) => `Af bij ${n} strafpunten` },
+      to: { label: "Eerst tot", about: (n) => `Wie eerst ${n} keer scoort, wint` },
       laps: { label: "Beurten per speler", about: (n) => (n === 1 ? "Iedereen tekent één keer" : `Iedereen tekent ${n} keer`) },
       secs: { label: "Tekentijd", about: (n) => `${n} seconden per tekening` },
       theme: { label: "Woordenlijst", names: { all: "Alledaags", xmas: "Kerst" } },
@@ -1705,6 +1715,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "Givar", about: (n) => `${n} givar` },
       length: { label: "Längd", about: (n) => `${n} omgångar` },
       limit: { label: "Gräns", about: (n) => `Ute vid ${n} straffpoäng` },
+      to: { label: "Först till", about: (n) => `Först till ${n} mål vinner` },
       laps: { label: "Turer var", about: (n) => (n === 1 ? "Alla ritar en gång" : `Alla ritar ${n} gånger`) },
       secs: { label: "Tid att rita", about: (n) => `${n} sekunder per teckning` },
       theme: { label: "Ordlista", names: { all: "Vardag", xmas: "Jul" } },
@@ -1858,6 +1869,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "ディール", about: (n) => `${n}ディール` },
       length: { label: "長さ", about: (n) => `${n}ラウンド` },
       limit: { label: "脱落ライン", about: (n) => `ペナルティ${n}点で脱落` },
+      to: { label: "先取点", about: (n) => `${n}点先取で勝ち` },
       laps: { label: "描く回数", about: (n) => (n === 1 ? "全員1回ずつ描きます" : `全員${n}回ずつ描きます`) },
       secs: { label: "制限時間", about: (n) => `1枚${n}秒` },
       theme: { label: "言葉リスト", names: { all: "日常", xmas: "クリスマス" } },
@@ -2011,6 +2023,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       deals: { label: "판 수", about: (n) => `${n}판` },
       length: { label: "길이", about: (n) => `${n}라운드` },
       limit: { label: "탈락 점수", about: (n) => `벌점 ${n}점이면 탈락` },
+      to: { label: "선승", about: (n) => `${n}골을 먼저 넣으면 승리` },
       laps: { label: "1인당 차례", about: (n) => (n === 1 ? "모두 한 번씩 그려요" : `모두 ${n}번씩 그려요`) },
       secs: { label: "그리는 시간", about: (n) => `그림당 ${n}초` },
       theme: { label: "단어 목록", names: { all: "일상", xmas: "크리스마스" } },
@@ -2079,6 +2092,7 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "deals") return { pill: value, about: t.opt.deals.about(Number(value)) };
   if (key === "length") return { pill: value, about: t.opt.length.about(Number(value)) };
   if (key === "limit") return { pill: value, about: t.opt.limit.about(Number(value)) };
+  if (key === "to") return { pill: value, about: t.opt.to.about(Number(value)) };
   if (key === "stage") return { pill: t.opt.stage.names[value] ?? value, about: "" };
   if (key === "weapons") return { pill: t.opt.weapons.names[value] ?? value, about: "" };
   if (key === "laps") return { pill: value, about: t.opt.laps.about(Number(value)) };
@@ -2093,7 +2107,7 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "world" ? (t.opt.pack.names.ss_label ?? key) : key === "song" ? (t.opt.pack.names.du_label ?? key) : key === "diff" ? (t.opt.pack.names.dd_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tells" ? (t.opt.pack.names.tt_label ?? key) : key === "case" ? (t.opt.pack.names.er_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "length" ? t.opt.length.label : key === "limit" ? t.opt.limit.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key === "pieces" ? t.opt.pieces.label : key === "backdo" ? t.opt.backdo.label : key === "size" ? t.opt.board.label : key;
+  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "world" ? (t.opt.pack.names.ss_label ?? key) : key === "song" ? (t.opt.pack.names.du_label ?? key) : key === "diff" ? (t.opt.pack.names.dd_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tells" ? (t.opt.pack.names.tt_label ?? key) : key === "case" ? (t.opt.pack.names.er_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "length" ? t.opt.length.label : key === "limit" ? t.opt.limit.label : key === "to" ? t.opt.to.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key === "pieces" ? t.opt.pieces.label : key === "backdo" ? t.opt.backdo.label : key === "size" ? t.opt.board.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

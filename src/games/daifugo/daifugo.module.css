@@ -570,13 +570,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pile > span,
-  .note,
-  .seat[data-turn] .av {
-    animation: none;
-  }
-  .cardBtn {
-    transition: none;
-  }
-}

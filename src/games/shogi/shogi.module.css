@@ -378,14 +378,6 @@
   box-shadow: inset 0 0 0 3px #b8302e;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .piece {
-    transition: none;
-  }
-  .pulse {
-    animation: none;
-  }
-}
 /* online: the plates (SeatPlates) carry the pieces in hand */
 .plates .hand {
   flex-wrap: nowrap;

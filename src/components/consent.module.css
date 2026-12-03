@@ -186,11 +186,6 @@
     max-height: calc(100svh - 108px - env(safe-area-inset-bottom));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sw::after {
-    transition: none;
-  }
-}
 
 /* capsule buttons (site-wide Limint, 3 Dec 2026) */
 .btn, .accept, .solid {

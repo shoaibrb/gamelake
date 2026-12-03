@@ -30,7 +30,7 @@ export class Turntable {
   private shown = true;
   private io: IntersectionObserver;
   private ro: ResizeObserver;
-  private reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  private reduced = false;
 
   constructor(
     private canvas: HTMLCanvasElement,

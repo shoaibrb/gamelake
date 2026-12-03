@@ -99,8 +99,3 @@
   transform: translateX(14px);
   background: var(--am-on, #fff);
 }
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: none;
-  }
-}

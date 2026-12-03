@@ -640,7 +640,7 @@
 .full > .head { margin-bottom: 14px; }
 
 /* today's quests */
-.quests { display: grid; gap: 12px; margin-top: 16px; }
+.quests { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
 .quest {
   display: flex;
   align-items: center;
@@ -860,9 +860,6 @@
   .chip b { font-size: 18px; }
   .chips { gap: 6px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .aurora, .avBtn, .orbit, .spark, .lvBadge, .xpBar i, .go, .flick, .panel::before, .seg[data-lit], .rcfill, .qBar i, .wig, .btnGold { animation: none !important; }
-}
 
 /* ---- release 3b: rival, while you were away, monthly recap ---- */
 .k { margin: 0; font: 800 12px Figtree, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -907,7 +904,6 @@
   .recap > div:last-child > div { justify-content: center; }
   .story { margin: 0 auto; }
 }
-@media (prefers-reduced-motion: reduce) { .vsMid svg { animation: none; } }
 .vsBeat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 178, 58, 0.1); color: #ffd9a0; font: 700 14px/1.4 Figtree, sans-serif; }
 
 /* chest prizes (Shoaib approved 3 Dec 2026): each chest shows what's inside before you open it */
@@ -963,11 +959,17 @@
   background: #06080f;
   box-shadow: 0 0 0 1.5px var(--tc);
 }
-@media (prefers-reduced-motion: reduce) { .qPeek { animation: none !important; } }
 
 /* "· Chest-only" after a chest-only prize's name (3 Dec 2026) */
 .qOnly {
   font-style: normal;
   font-weight: 700;
   color: var(--tc, #cfd8e6);
+}
+/* narrow phones (360 px Android): the chest column gets smaller so the quest's words keep their room */
+@media (max-width: 400px) {
+  .quest { gap: 10px; padding: 10px 10px 10px 12px; }
+  .qIcon { width: 40px; height: 40px; }
+  .qChest { width: 62px; }
+  .qPeek { right: -4px; }
 }

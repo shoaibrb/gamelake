@@ -613,14 +613,6 @@
     transform: translate(-50%, -6px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chip,
-  .entry[data-shake],
-  .caret,
-  .turnIcon {
-    animation: none;
-  }
-}
 
 /* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
 .endCard {

@@ -220,14 +220,6 @@
   box-shadow: inset 0 0 0 4px currentColor;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .piece {
-    transition: none;
-  }
-  .pulse {
-    animation: none;
-  }
-}
 /* online: Pass sits in your plate (SeatPlates) */
 .pass.mini {
   height: 36px;

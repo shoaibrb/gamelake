@@ -205,6 +205,8 @@
   }
   .slot {
     flex: 1;
+    width: auto;
+    min-width: 0;
     max-width: 52px;
     height: 50px;
     font-size: 24px;
@@ -212,12 +214,5 @@
   .acts .sit {
     flex: 1;
     justify-content: center;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ringIn,
-  .slot[data-full],
-  .slots:focus-within .slot[data-cur]::after {
-    animation: none !important;
   }
 }

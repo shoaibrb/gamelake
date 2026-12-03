@@ -399,16 +399,6 @@
 .turnLine[data-o] {
   color: var(--yel);
 }
-@media (prefers-reduced-motion: reduce) {
-  .stroke,
-  .winLine path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .hint {
-    animation: none;
-  }
-}
 
 /* ---------- finding an opponent / opponent found: a note chalked in a box over the grid ---------- */
 .note {

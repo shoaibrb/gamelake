@@ -64,20 +64,6 @@
     transform: translate(-50%, -38px) scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pop {
-    animation: fade 0.9s linear forwards;
-  }
-  @keyframes fade {
-    0%,
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-}
 .moves {
   position: absolute;
   right: 10px;

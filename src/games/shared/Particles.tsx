@@ -64,9 +64,7 @@ export const Particles = forwardRef<ParticlesHandle>(
     const reduced = useRef(false);
 
     useEffect(() => {
-      reduced.current = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      reduced.current = false;
       const c = canvas.current!;
       const resize = () => {
         const dpr = Math.min(2, window.devicePixelRatio || 1);

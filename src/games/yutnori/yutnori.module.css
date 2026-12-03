@@ -1277,18 +1277,3 @@ button.slip:not(:disabled) {
     transform: translateY(-4px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lacquer,
-  .sheen,
-  .mal[data-can]::before,
-  .zone :global(.ynStick),
-  .zone :global(.ynStamp),
-  .seal,
-  .place,
-  .toast {
-    animation: none !important;
-  }
-  .mal {
-    transition: none;
-  }
-}

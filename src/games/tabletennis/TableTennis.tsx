@@ -226,7 +226,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   );
 
   useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduced.current = false;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     setProfile(loadProfile());
     begin(start);

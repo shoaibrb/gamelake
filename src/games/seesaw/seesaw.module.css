@@ -604,12 +604,6 @@
     height: 42px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bigStars i.on,
-  .done {
-    animation: none;
-  }
-}
 /* the level list takes its world's colours */
 .levels[data-world="1"] {
   background: radial-gradient(80% 60% at 20% 0%, rgba(255, 240, 160, 0.16), transparent 70%), linear-gradient(180deg, rgba(60, 130, 70, 0.55), rgba(20, 50, 30, 0.45));

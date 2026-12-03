@@ -247,11 +247,6 @@
     box-shadow: 0 0 0 8px rgba(180, 240, 60, 0.25);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flagBtn[data-stuck] {
-    animation: none;
-  }
-}
 
 /* phones: round thumb pads in the bottom corners */
 /* Thumb pads: lean back / forward under the left thumb, brake and a bigger gas under the right. Fully inside the screen

@@ -743,13 +743,6 @@
     white-space: nowrap;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .start,
-  .peek,
-  .stars svg[data-on] {
-    animation: none;
-  }
-}
 
 /* The online card (Challenge: quick match, invite, waiting) in the game's own colours: pass `look={cz.online}` to OnlineOverlay.
    Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card.

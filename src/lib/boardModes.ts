@@ -89,6 +89,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   streetfootball: [],
   // Ludo: Play finds three opponents (people or fillers); only the Online board
   ludo: [],
+  // Air Hockey (revamp, 3 Dec 2026): Play finds an opponent online; no difficulty levels any more
+  airhockey: [],
   // Yut Nori and Word Tiles: Play finds the other players (people or fillers); only the Online board
   yutnori: [],
   wordtiles: [],

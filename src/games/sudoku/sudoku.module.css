@@ -461,19 +461,6 @@
     transform: rotate(360deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .island,
-  .placed .digit,
-  .flash {
-    animation: none;
-  }
-  .cell.teachCell {
-    animation: none;
-    box-shadow:
-      inset 0 0 0 3px var(--splash),
-      0 0 12px var(--splash);
-  }
-}
 
 /* race: progress bars above the number pad, the table bar below the tools */
 .raceBox > * {

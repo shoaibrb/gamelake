@@ -810,15 +810,6 @@ button.row:focus-visible {
     transform: scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .thrown,
-  .hinted .lift::before,
-  .unhint .lift::after,
-  .rowHint,
-  .btnHint:not(:disabled)::after {
-    animation: none;
-  }
-}
 
 /* full screen on a computer: the tray and the sheet grow into the room the frame measured (--room-w / --room-h) */
 @media (min-width: 760px) {

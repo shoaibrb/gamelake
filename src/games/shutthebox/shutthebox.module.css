@@ -617,17 +617,6 @@
     background-position: -30% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .thrown,
-  .hinted .front::after,
-  .nudge,
-  .boxShut .rack::before {
-    animation: none;
-  }
-  .flap {
-    transition-duration: 0.01s;
-  }
-}
 
 /* full screen on a computer: the box grows into the room the frame measured (--room-w / --room-h) */
 @media (min-width: 760px) {

@@ -472,12 +472,3 @@ input.opt:focus {
     margin-top: auto;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gone::after,
-  .won {
-    animation: none;
-  }
-  .go {
-    transition: none;
-  }
-}

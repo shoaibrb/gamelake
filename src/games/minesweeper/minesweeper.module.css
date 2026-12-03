@@ -534,13 +534,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .caustics,
-  .caustics2 {
-    animation: none;
-  }
-}
-
 /* ---------- Retention layer ---------- */
 .segDaily {
   display: inline-flex;
@@ -935,7 +928,6 @@
   }
 }
 
-
 /* Gentle moving waves over the whole lake: one layer, transform only */
 .waves {
   position: absolute;
@@ -951,11 +943,6 @@
   }
   to {
     transform: translate3d(-120px, 0, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .waves {
-    animation: none;
   }
 }
 
@@ -1304,12 +1291,6 @@
   }
   .endActions > :not(.play) {
     min-height: 50px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .bubble {
-    animation: none;
   }
 }
 

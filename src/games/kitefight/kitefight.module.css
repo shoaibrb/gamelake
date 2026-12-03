@@ -433,13 +433,6 @@
     bottom: 110px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero,
-  .flyer,
-  .feed div {
-    animation: none;
-  }
-}
 
 /* Phones held sideways (23 Nov 2026, Shoaib: the HUD ran off the bottom). The yard never asks for more height than the screen
    has (its 420 px floor pushed Pull/Dash and the minimap below the screen), and the HUD tightens so the field stays playable. */

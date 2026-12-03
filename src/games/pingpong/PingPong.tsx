@@ -353,9 +353,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
 
   // ---- setup ------------------------------------------------------------------------------------
   useEffect(() => {
-    reduced.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    reduced.current = false;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     setProfile(loadProfile());
     const code = new URLSearchParams(window.location.search).get("table");

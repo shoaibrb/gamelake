@@ -279,14 +279,6 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .burst {
-    animation: none;
-  }
-  .game {
-    transition: none;
-  }
-}
 
 /* friends extras: the join box, the steps and the seat chip on each card */
 .join {

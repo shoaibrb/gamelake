@@ -123,10 +123,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .body,
-  .hatWobble,
-  .sweat {
-    animation: none !important;
-  }
-}

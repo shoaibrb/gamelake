@@ -416,15 +416,6 @@
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .slab,
-  .capsuleNew,
-  .wordNew,
-  .hintRing,
-  .teachRing {
-    animation: none;
-  }
-}
 
 /* ---------- the festive pages keep their own cards ---------- */
 /* Christmas Word Search (variant page): a cream card with red letters on a pine-green slab, holly in the corners */

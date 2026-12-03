@@ -275,10 +275,3 @@
     opacity: 0.4;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile,
-  .hop,
-  .barNew {
-    animation: none;
-  }
-}

@@ -390,9 +390,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
     setDailyDone(!!store(`gl-dinorun-daily-${todayKey()}`));
     const coarse = window.matchMedia("(pointer: coarse)");
     setTouch(coarse.matches);
-    g.current.reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    g.current.reduced = false;
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       begin("race");

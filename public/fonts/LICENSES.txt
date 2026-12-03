@@ -2378,3 +2378,6 @@ Teko (public/fonts/footballquiz.css), Copyright 2014 Indian Type Foundry (info@i
 Gowun Batang (public/fonts/yutnori.css), Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang),
 and Nanum Brush Script (the same file, cut to the Hangul Yut Nori writes), Copyright 2010 NHN Corporation: SIL Open Font
 License 1.1 (see the full licence text above), via Fontsource.
+
+Inter (public/fonts/airhockey.css), Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter): SIL Open Font
+License 1.1 (see the full licence text above), via Fontsource.

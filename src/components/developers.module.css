@@ -1390,14 +1390,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .choice,
-  .oursGrid img,
-  .meterBar span {
-    transition: none;
-  }
-}
-
 /* capsule buttons (site-wide Limint, 3 Dec 2026) */
 .jumpPlay, .primaryTeal, .secondary {
   border-radius: 999px;

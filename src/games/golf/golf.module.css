@@ -115,11 +115,6 @@
     transform: translate(-50%, 0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .holeCard {
-    animation: none;
-  }
-}
 /* the scorecard: one cell per hole, birdies circled and bogeys boxed as on a real card */
 .scorecard {
   display: flex;

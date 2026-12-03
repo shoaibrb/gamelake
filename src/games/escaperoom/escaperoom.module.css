@@ -1177,14 +1177,6 @@ button.slot {
 .end .row {
   align-items: center;
 }
-@media (prefers-reduced-motion: reduce) {
-  .glint,
-  .finalBar,
-  .scene,
-  .layer {
-    animation: none;
-  }
-}
 .pano .glint {
   width: 26px;
   height: 26px;

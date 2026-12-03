@@ -98,12 +98,6 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .desk :global(.mcDrop),
-  .desk :global(.mcPath) {
-    animation: none;
-  }
-}
 
 /* ---------------- the match ---------------- */
 .game {

@@ -499,7 +499,7 @@ export function Lake({
   /* ---------------- start up: the 3D scene ---------------- */
   useEffect(() => {
     const gg = g.current;
-    gg.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gg.reduced = false;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-minigolf-daily-${todayKey()}`));

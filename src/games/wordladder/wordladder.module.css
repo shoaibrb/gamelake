@@ -386,16 +386,6 @@
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fresh .letters,
-  .shake,
-  .teach,
-  .keyTeach {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-  }
-}
-
 /* Korean: the rung's jamo joined into the word, beside the tiles */
 .joined {
   margin-left: 8px;

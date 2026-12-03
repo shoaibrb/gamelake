@@ -258,14 +258,6 @@
       0 0 18px 4px var(--pc);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .movable::before,
-  .movable .rest,
-  .dieLive,
-  .target {
-    animation: none;
-  }
-}
 
 /* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
 
@@ -1147,12 +1139,6 @@
   from {
     opacity: 0;
     transform: translateY(4px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .spin,
-  .bubble {
-    animation: none;
   }
 }
 .dieBig { display: block; }

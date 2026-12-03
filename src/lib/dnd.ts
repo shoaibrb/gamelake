@@ -215,12 +215,11 @@ export function setDnd(on: boolean) {
   if ((html.dataset.dnd === "1") === on) return;
   finish();
   if (on && !html.classList.contains("gl-full")) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // what sits right under the game's own bar slides into (or out of) the room the toolbar leaves
   const under = Array.from(document.querySelectorAll<HTMLElement>("[data-player] [data-gl-bar]"))
     .map((bar) => bar.nextElementSibling as HTMLElement | null)
     .filter((el): el is HTMLElement => !!el);
-  const before = still ? [] : under.map((el) => el.getBoundingClientRect().top);
+  const before = under.map((el) => el.getBoundingClientRect().top);
   if (on) {
     html.dataset.dnd = "1";
   } else {
@@ -234,7 +233,7 @@ export function setDnd(on: boolean) {
       startWatch();
     }
   };
-  if (still || !under.length) {
+  if (!under.length) {
     requestAnimationFrame(done);
     return;
   }

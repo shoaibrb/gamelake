@@ -199,6 +199,7 @@ const rand = () => Math.random();
 
 /** Typed chat: private tables, and the quick tables of games whose approved design has it (Ludo: Play is a 4-seat quick table). */
 function talks(s: Pick<State, "invite" | "game">) {
+  if (metaOf(s.game).noChat) return false;
   return !!s.invite || !!metaOf(s.game).quickChat;
 }
 export class Table extends DurableObject<Env> {

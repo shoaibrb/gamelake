@@ -165,9 +165,3 @@
   color: #ffcf5a;
   font: 800 17px var(--font-display);
 }
-@media (prefers-reduced-motion: reduce) {
-  .knockBtn,
-  .raised {
-    animation: none;
-  }
-}

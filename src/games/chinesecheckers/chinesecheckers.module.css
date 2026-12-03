@@ -1065,16 +1065,3 @@
     opacity: 0.35;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .movable::before,
-  .hinted::before,
-  .dest,
-  .hop,
-  .landed .rest,
-  .num,
-  .place,
-  .playMarble,
-  .playMarble::after {
-    animation: none;
-  }
-}

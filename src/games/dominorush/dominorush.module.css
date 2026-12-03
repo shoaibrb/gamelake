@@ -408,14 +408,6 @@
     bottom: 140px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero i,
-  .hero b,
-  .feed div {
-    animation: none;
-  }
-}
-
 
 /* the start card: a line of dominoes in your colour toppling over, again and again */
 .hero {
@@ -582,14 +574,6 @@
   .danger {
     font-size: 14px;
     top: calc(50% + 50px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero i,
-  .runner i,
-  .danger,
-  .topple[data-hot] {
-    animation: none;
   }
 }
 

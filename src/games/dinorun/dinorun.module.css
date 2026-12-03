@@ -46,11 +46,6 @@
     transform: translate(-50%, -50%) scale(1.05);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .startHint {
-    animation: none;
-  }
-}
 
 /* the duck button, bottom right under the thumb (phones) */
 .duckBtn {

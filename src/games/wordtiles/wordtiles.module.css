@@ -1223,15 +1223,3 @@
     clip-path: polygon(0 18%, 0 0, 2% 82%, 2% 100%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .playTiles .tile,
-  .playSheen,
-  .pinkBtn::after,
-  .print,
-  .place,
-  .proofWord em,
-  .btile[data-pend],
-  .ticketCard[data-active] .tkName::before {
-    animation: none !important;
-  }
-}

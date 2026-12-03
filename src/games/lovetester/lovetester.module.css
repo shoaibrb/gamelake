@@ -685,13 +685,3 @@
     gap: 40px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .grade,
-  .meterBig .tube span {
-    animation: none;
-  }
-  .tube span,
-  .pad {
-    transition: none;
-  }
-}

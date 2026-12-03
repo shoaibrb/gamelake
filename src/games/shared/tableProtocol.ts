@@ -80,6 +80,8 @@ export type GameMeta = {
   dropIn?: boolean;
   /** Typed chat at its quick-match tables too (same filter, account and age gates, reports): Ludo, whose Play is a 4-seat quick table. */
   quickChat?: boolean;
+  /** No typed chat at any of its tables, private ones included (Air Hockey, Shoaib 3 Dec 2026: reactions only). */
+  noChat?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -203,7 +205,7 @@ export const TABLE_GAMES = {
   streetfootball: { kind: "live", seats: { min: 2, max: 2 }, friendsOnly: true, noHops: true },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
-  airhockey: { kind: "live", seats: { min: 2, max: 2 } },
+  airhockey: { kind: "live", seats: { min: 2, max: 2 }, noChat: true, options: { to: { values: ["5", "7", "10"], default: "7", tag: true } } },
   tabletennis: { kind: "live", seats: { min: 2, max: 2 } },
   // up to 8 cars; Hops drives the empty seats
   // Rooftop Scramble party: up to 8 runners, Duos (teams of two) or every runner for themselves; seats picked

@@ -734,23 +734,6 @@
     font-size: 16px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .swing,
-  .glow,
-  .drift b,
-  .drift b svg,
-  .bokeh,
-  .title,
-  .clkUnit > span,
-  .ball,
-  .c.today,
-  .card {
-    animation: none;
-  }
-  .drift b {
-    display: none;
-  }
-}
 
 /* the page's bundle sponsor ("Presented by" + logo, admin › Sponsors › Bundles) */
 .sponsor {

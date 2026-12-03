@@ -829,10 +829,6 @@
 .cabinet li { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
 .cabinet b { font-size: 12px; line-height: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cabinet .thinBar { width: 56px; margin: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .hero { animation: none; }
-  .cta, .roadCard[data-state="next"]::before { transition: none; }
-}
 /* the road scrolls inside its own box: it must never widen the column (phones) */
 @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 .mainCol > * { min-width: 0; }

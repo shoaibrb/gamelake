@@ -296,13 +296,6 @@
     transform: translateY(-5px) scale(1.06);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile,
-  .tileTeach,
-  .solved .slot {
-    animation: none;
-  }
-}
 
 /* Christmas Word Scramble (variant page): pine-green slab, letters as red and gold baubles, cream slots, holly in the corners */
 .xmas .slab {

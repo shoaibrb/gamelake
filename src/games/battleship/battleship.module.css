@@ -407,12 +407,6 @@
     opacity: 0.15;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sweep,
-  .blip {
-    animation: none;
-  }
-}
 .placeBtns {
   display: flex;
   gap: 10px;

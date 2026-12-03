@@ -389,14 +389,3 @@
     gap: 5px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flip,
-  .flip::after,
-  .pop,
-  .bounce,
-  .shake,
-  .enter,
-  .toast {
-    animation: none !important;
-  }
-}

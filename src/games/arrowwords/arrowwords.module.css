@@ -431,12 +431,6 @@
   gap: 6px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .key:active {
-    transform: none;
-  }
-}
-
 /* On a phone's page the frame ends above the tab bar, so the keyboard's last row is never under it. */
 @media (max-width: 640px) and (orientation: portrait) {
   :global(html:not(.gl-full)) .page.page {

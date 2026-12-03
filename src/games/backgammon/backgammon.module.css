@@ -416,15 +416,6 @@
     transform: translate(-50%, -50%) scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .target,
-  .teachTo,
-  .teachFrom,
-  .cubeOffer,
-  .spinning {
-    animation: none;
-  }
-}
 
 /* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
 :global(html.gl-full) [data-room-table] .wrap {

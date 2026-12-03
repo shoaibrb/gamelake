@@ -392,11 +392,3 @@ g.ring {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ring,
-  g.ring,
-  .cross path,
-  .hint .hintPulse {
-    animation-duration: 0.01s;
-  }
-}

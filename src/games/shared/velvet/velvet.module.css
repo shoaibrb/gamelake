@@ -857,14 +857,6 @@
   color: var(--v-on-accent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .motif svg,
-  .endCard,
-  .endStars svg[data-on] {
-    animation: none;
-  }
-}
-
 /* ---------- jar (21 Questions): dusty rose, folded paper notes, a kraft tag tied with twine ---------- */
 .a_jar {
   --v-title-style: italic;

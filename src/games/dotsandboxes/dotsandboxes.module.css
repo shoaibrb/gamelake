@@ -902,13 +902,3 @@
     transform: rotate(-2deg) translateY(6px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .line,
-  .box,
-  .trail,
-  .hintLine,
-  .dots span,
-  .bubble {
-    animation: none;
-  }
-}

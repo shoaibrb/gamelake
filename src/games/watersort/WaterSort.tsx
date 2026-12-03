@@ -278,7 +278,7 @@ const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 const same = (a: Tubes, b: Tubes) => JSON.stringify(a) === JSON.stringify(b);
 const reduced = () => {
   try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return false;
   } catch {
     return false;
   }

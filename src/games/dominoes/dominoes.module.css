@@ -522,21 +522,6 @@
     transform: scale(1.05);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .placed,
-  .ghost,
-  .handTile {
-    transition: none;
-  }
-  .landYou,
-  .landHop,
-  .drawn,
-  .ghost,
-  .boneGo,
-  .teach .tile {
-    animation: none;
-  }
-}
 
 /* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
 :global(html.gl-full) [data-room-table] .game {

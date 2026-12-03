@@ -75,7 +75,6 @@
   .float { left: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
 
 /* the bell on Me */
 .bell {
@@ -147,9 +146,6 @@
   0%, 84%, 100% { transform: scale(1); }
   88% { transform: scale(1.25); }
   92% { transform: scale(0.95); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ring .count, .ring svg { animation: none; }
 }
 
 /* the inbox in Abyss (approved Notifications board, 3 Dec 2026): unread cards lit with a red dot, read ones faded */
@@ -256,7 +252,6 @@
 .foot { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 8px 8px 2px; padding: 12px 0 4px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); background: transparent; color: #c4cdda; font: 700 14px Figtree, sans-serif; cursor: pointer; text-align: left; }
 .foot:hover { color: #fff; }
 .foot:focus-visible { outline: none; box-shadow: 0 0 0 2px #83ee80; border-radius: 8px; }
-@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
 
 /* capsule buttons (site-wide Limint, 3 Dec 2026) */
 .go {

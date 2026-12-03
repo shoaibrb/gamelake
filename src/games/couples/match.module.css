@@ -770,13 +770,3 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ringArc,
-  .areaBar span {
-    animation: none;
-  }
-  .opt,
-  .go {
-    transition: none;
-  }
-}

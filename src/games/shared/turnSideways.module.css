@@ -50,9 +50,3 @@
     transform: rotate(-90deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .icon {
-    animation: none;
-    transform: rotate(-90deg);
-  }
-}

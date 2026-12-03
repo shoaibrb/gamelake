@@ -70,12 +70,6 @@
     transform: translateY(4px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .startHint,
-  .launchHint {
-    animation: none;
-  }
-}
 .ballIcon {
   display: inline-block;
   width: 14px;
@@ -93,7 +87,6 @@
   display: grid;
   gap: 8px;
 }
-
 
 /* ---- layout: keys card | table | mission card on wide frames; mission strip, table and thumb pads otherwise ---- */
 .tableWrap {

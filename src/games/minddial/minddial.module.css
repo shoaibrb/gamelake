@@ -553,11 +553,3 @@
     overflow: auto;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .zones {
-    animation: none;
-  }
-  .go {
-    transition: none;
-  }
-}

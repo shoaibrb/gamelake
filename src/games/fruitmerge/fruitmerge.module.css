@@ -444,11 +444,6 @@
     transform: rotate(0deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .turnIcon {
-    animation: none;
-  }
-}
 
 /* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
 .endCard {

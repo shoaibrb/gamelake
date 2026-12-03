@@ -823,11 +823,6 @@ a.card:hover {
   background: linear-gradient(transparent, rgba(5, 9, 16, 0.9));
   font: 700 14px/1.2 var(--font-sans);
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile {
-    transition: none;
-  }
-}
 /* phones: today's rounds two to a row */
 @media (max-width: 560px) {
   .today {

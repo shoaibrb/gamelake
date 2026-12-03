@@ -5,6 +5,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   max-width: 1180px;
   margin: 0 auto;
@@ -109,13 +110,6 @@
   50% {
     opacity: 0.35;
     box-shadow: 0 0 0 1px rgba(131, 238, 128, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pill i,
-  .count i,
-  .forYou::before {
-    animation: none;
   }
 }
 .pillGold {
@@ -781,7 +775,12 @@
   border-top: 1px solid #151e2e;
 }
 .againRow .whoText {
-  flex: 1;
+  flex: 1 1 150px;
+}
+.againRow .whoText small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .againRow .whoText b {
   font-size: 15px;
