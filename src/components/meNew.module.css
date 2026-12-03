@@ -121,13 +121,15 @@
 }
 .titlePill {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   overflow: hidden;
-  font-size: 11.5px;
+  height: 32px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  padding: 2px 9px;
-  border-radius: 6px;
+  line-height: 1;
+  padding: 0 15px;
+  border-radius: 9px;
 }
 .level {
   margin-top: 20px;
@@ -749,11 +751,6 @@
 .save, .more { border-radius: 999px; }
 
 /* Reward Road: earned cards are lit, the next one fills with charge as you level, later ones wait in the dark */
-.roadSub {
-  margin: -6px 0 12px;
-  color: var(--ink-muted);
-  font-size: 14px;
-}
 .road {
   list-style: none;
   margin: 0;

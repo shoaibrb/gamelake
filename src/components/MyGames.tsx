@@ -32,6 +32,8 @@ import { rewardName, rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { Medal, emblemFor } from "./Medal";
 import { FramedAvatar, RewardSwatch, nameClass, titleClass } from "./Flair";
 import { EventCard } from "./EventCard";
+import { AwayCard, RecapCard, RivalCard, recapDue } from "./MeMore";
+import { noteMonthRank } from "@/games/shared/month";
 import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { PageTracker } from "./PageTracker";
@@ -289,6 +291,22 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
         .slice(0, 8)
     : [];
 
+  // places climbed this week: against the first place Me saw this week (gl-me-rank0, this device)
+  const [climb, setClimb] = useState(0);
+  useEffect(() => {
+    const r = board?.me?.rank;
+    if (!r || !board?.reset) return;
+    // the best weekly place of the month, for the monthly recap
+    const pr = loadProfile();
+    if (noteMonthRank(pr, r)) saveProfile(pr);
+    try {
+      const o = JSON.parse(localStorage.getItem("gl-me-rank0") ?? "null") as { w: number; r: number } | null;
+      if (o && o.w === board.reset) setClimb(o.r - r);
+      else localStorage.setItem("gl-me-rank0", JSON.stringify({ w: board.reset, r }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [board]);
   const guest = online && user && !user.claimed;
   const meCard = !!support.pieces?.me && !!support.pieces.page;
   const supporter = !!support.me?.active && !!support.pieces;
@@ -433,8 +451,13 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
 
         <div className={s.stageAv}>
           <i className={s.platform} aria-hidden="true" />
+          <i className={s.platRim} aria-hidden="true" />
           <button type="button" className={s.avBtn} onClick={() => setRewards(true)} aria-label={l.changeLook}>
             <i className={s.orbit} aria-hidden="true" />
+            <i className={s.spark} style={{ left: -30, top: 40 }} aria-hidden="true" />
+            <i className={s.spark} style={{ right: -26, top: 8, width: 12, height: 12, animationDelay: ".8s" }} aria-hidden="true" />
+            <i className={s.spark} style={{ right: -40, bottom: 70, animationDelay: "1.5s" }} aria-hidden="true" />
+            <i className={s.spark} style={{ left: 10, bottom: -6, width: 6, height: 6, animationDelay: ".4s" }} aria-hidden="true" />
             {eq ? <FramedAvatar name={name} frame={eq.frame} avatar={eq.avatar} size="xxl" /> : <span className={s.avBlank} />}
             <span className={s.lvBadge} style={{ "--p": `${Math.round((lv.into / lv.need) * 100)}%` } as CSSProperties}>
               <span>
@@ -483,7 +506,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               </svg>
               <span>
                 <b>{board?.me ? `#${fmt(board.me.rank)}` : "–"}</b>
-                <small>{board?.me ? q.thisWeek : t.playToRank}</small>
+                <small>{board?.me ? (climb ? `${q.thisWeek} · ${climb > 0 ? "▲" : "▼"}${fmt(Math.abs(climb))}` : q.thisWeek) : t.playToRank}</small>
               </span>
             </Link>
             <Link href={`${localePath(locale, "leaderboard/")}#badges`} className={`${s.chip} ${s.chipCup}`}>
@@ -577,12 +600,14 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
         </section>
       )}
 
+      {/* ---- last month as a story card (the 1st to the 7th) ---- */}
+      {profile?.mp && clock && eq && recapDue(profile.mp, clock) && <RecapCard locale={locale} mp={profile.mp} name={name} avatar={eq.avatar} frame={eq.frame} />}
+
       {/* ---- Reward Road ---- */}
       {profile && roadCards.length > 0 && (
-        <section className={`${s.panel} ${s.roadPanel}`}>
+        <section id="road" className={`${s.panel} ${s.roadPanel}`}>
           <div className={s.head}>
             <h2 className={s.h2}>{l.road}</h2>
-            <span className={s.headSub}>{l.roadSub}</span>
             <button type="button" className={s.headLink} onClick={() => setRewards(true)}>
               {q.allRewards(REWARD_TOTAL)}
               {fresh > 0 && <span className={m.dot}>{fresh}</span>}
@@ -642,6 +667,15 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
 
       <div className={s.cols}>
         <div className={s.colL}>
+          {profile && (
+            <AwayCard
+              locale={locale}
+              board={board}
+              reward={nextReward && toNext <= lv.need ? { name: nextName, xp: toNext } : null}
+              onRoad={() => document.getElementById("road")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className={s.oA}
+            />
+          )}
           {starter && (
             <section className={`${s.panel} ${s.o0}`}>
               <h2 className={s.h3}>{q.starter}</h2>
@@ -812,6 +846,18 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               </Link>
             )}
           </section>
+
+          {/* ---- this week's rival ---- */}
+          {profile && eq && user?.claimed && online && netOn && (
+            <RivalCard
+              locale={locale}
+              board={board}
+              onlineGames={profile.counts?.on ?? 0}
+              you={{ name, frame: eq.frame, avatar: eq.avatar }}
+              play={mostPlayed ? { href: gameHref(locale, mostPlayed), name: mostPlayed.name[locale] } : null}
+              className={s.o3}
+            />
+          )}
 
           {/* ---- the trophy cabinet ---- */}
           {medals.length > 0 && (

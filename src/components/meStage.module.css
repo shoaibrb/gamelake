@@ -14,16 +14,33 @@
   --pedge: linear-gradient(90deg, #00d1c1, #1e6bff, #6a3cff, #1e6bff, #00d1c1);
   font-family: Figtree, var(--font-sans), sans-serif;
 }
-/* the aurora behind the stage: soft gradients that fade out before any edge, so it never shows as a box */
+/* Abyss behind the whole page, edge to edge, fading into the site's navy at the top and bottom */
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: calc(-1 * var(--page-top, 32px));
+  bottom: -64px;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: linear-gradient(180deg, #03050a, #03050a calc(100% - 160px), var(--surface, #0d1420));
+  pointer-events: none;
+}
+/* the aurora behind the stage: full width of the window (body clips the overflow) and faded out at the bottom by a
+   mask, so no edge of it ever shows */
 .aurora {
   position: absolute;
   z-index: -1;
-  inset: -40px 0 auto;
-  height: 900px;
+  top: -120px;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 1100px;
   background:
-    radial-gradient(45% 38% at 22% 26%, rgba(0, 209, 193, 0.26), transparent 70%),
-    radial-gradient(40% 34% at 70% 18%, rgba(106, 60, 255, 0.26), transparent 70%),
-    radial-gradient(50% 30% at 50% 62%, rgba(30, 107, 255, 0.16), transparent 70%);
+    radial-gradient(38% 42% at 26% 30%, rgba(0, 209, 193, 0.24), transparent 72%),
+    radial-gradient(34% 38% at 72% 22%, rgba(106, 60, 255, 0.24), transparent 72%),
+    radial-gradient(48% 34% at 50% 60%, rgba(30, 107, 255, 0.14), transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
   pointer-events: none;
   animation: breathe 9s ease-in-out infinite;
 }
@@ -86,6 +103,9 @@
   border-radius: 50%;
   cursor: pointer;
   animation: bob 4s ease-in-out infinite;
+  /* its own layer: the bob and the spinning rings move on the graphics card instead of repainting every frame (they jittered) */
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .avBtn > span:first-of-type {
   --fs: 184px;
@@ -105,7 +125,32 @@
   border: 2px dashed rgba(34, 230, 255, 0.6);
   filter: drop-shadow(0 0 6px #22e6ff);
   animation: spin 14s linear infinite reverse;
+  will-change: transform;
   pointer-events: none;
+}
+/* the platform's lit rim and the twinkles round the avatar (the approved stage) */
+.platRim {
+  position: absolute;
+  bottom: -30px;
+  width: 200px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(190, 170, 255, 0.55);
+  box-shadow: 0 0 30px rgba(155, 123, 255, 0.6);
+  pointer-events: none;
+}
+.spark {
+  position: absolute;
+  z-index: 6;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: tw 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tw {
+  50% { opacity: 0.15; transform: scale(0.5); }
 }
 @keyframes spin {
   to { transform: rotate(1turn); }
@@ -128,6 +173,11 @@
   border-radius: 50%;
   background: conic-gradient(#83ee80 0 var(--p), #24324b var(--p));
   box-shadow: 0 0 30px rgba(131, 238, 128, 0.55), 0 0 60px rgba(124, 92, 255, 0.4);
+  animation: lvPulse 2.6s infinite;
+}
+@keyframes lvPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(131, 238, 128, 0.55), 0 0 30px rgba(131, 238, 128, 0.55), 0 0 60px rgba(124, 92, 255, 0.4); }
+  60% { box-shadow: 0 0 0 14px rgba(131, 238, 128, 0), 0 0 30px rgba(131, 238, 128, 0.55), 0 0 60px rgba(124, 92, 255, 0.4); }
 }
 .lvBadge > span {
   position: absolute;
@@ -315,7 +365,6 @@
 .h2 { margin: 0; font: 800 26px/1.15 "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -0.02em; }
 .h3 { margin: 0; font: 800 22px/1.2 "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -0.02em; }
 .ttl { margin: 0; font: 800 20px/1.2 "Bricolage Grotesque", Figtree, sans-serif; }
-.headSub { font: 700 14px Figtree, sans-serif; color: #8fa1b8; }
 .headRight { margin-left: auto; font: 700 13px Figtree, sans-serif; color: #93a2b8; }
 .headLink {
   margin-left: auto;
@@ -721,6 +770,7 @@
 @media (max-width: 999px) {
   .cols { display: flex; flex-direction: column; }
   .colL, .colR { display: contents; }
+  .oA { order: -1; }
   .o0 { order: 0; }
   .o1 { order: 1; }
   .o2 { order: 2; }
@@ -761,6 +811,7 @@
   .stageAv { width: 340px; height: 340px; }
   .avBtn > span:first-of-type { --fs: 270px; }
   .platform { width: 340px; height: 70px; bottom: -40px; }
+  .platRim { width: 260px; height: 34px; bottom: -26px; }
   .orbit { inset: -34px; }
   .lvBadge { width: 84px; height: 84px; bottom: -36px; }
   .lvBadge > span { inset: 7px; }
@@ -787,5 +838,50 @@
   .chips { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aurora, .avBtn, .orbit, .xpBar i, .go, .flick, .panel::before, .seg[data-lit], .rcfill, .qBar i, .wig, .btnGold { animation: none !important; }
+  .aurora, .avBtn, .orbit, .spark, .lvBadge, .xpBar i, .go, .flick, .panel::before, .seg[data-lit], .rcfill, .qBar i, .wig, .btnGold { animation: none !important; }
 }
+
+/* ---- release 3b: rival, while you were away, monthly recap ---- */
+.k { margin: 0; font: 800 12px Figtree, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.away { box-shadow: inset 0 0 0 1px rgba(131, 238, 128, 0.4), 0 0 30px rgba(131, 238, 128, 0.1); }
+.away .mini:first-of-type { margin-top: 10px; }
+.vs { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.vsSide { flex: 1; min-width: 0; text-align: center; }
+.vsSide p { margin: 8px 0 0; font: 800 15px Figtree, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vsSide b { display: block; margin-top: 2px; font: 800 22px "Bricolage Grotesque", Figtree, sans-serif; }
+.vsAv { display: inline-block; border-radius: 50%; box-shadow: 0 0 0 3px #3b8bff, 0 0 22px rgba(59, 139, 255, 0.6); }
+.vsSide[data-me] .vsAv { box-shadow: 0 0 0 3px #83ee80, 0 0 22px rgba(131, 238, 128, 0.55); }
+.vsMid { position: relative; display: flex; align-items: center; justify-content: center; width: 64px; flex: none; }
+.vsMid svg { position: absolute; filter: drop-shadow(0 0 10px #7fe8ff); animation: zap 1.8s infinite; }
+.vsMid span { position: relative; font: italic 800 36px "Bricolage Grotesque", Figtree, sans-serif; color: #fff; text-shadow: 0 0 14px #83ee80, 0 0 30px #3b8bff; }
+@keyframes zap { 0%, 100% { opacity: 0.35; } 8% { opacity: 1; } 16% { opacity: 0.5; } 24% { opacity: 1; } 40% { opacity: 0.35; } }
+.vsBar { display: flex; height: 12px; margin-top: 18px; border-radius: 6px; background: #0f1a30; overflow: hidden; }
+.vsBar i:first-child { background: linear-gradient(90deg, #5fd67a, #83ee80); box-shadow: 2px 0 0 #03050a; }
+.vsBar i:last-child { flex: 1; background: linear-gradient(90deg, #3b8bff, #2a6be0); }
+.vsLine { margin: 12px 0 0; font: 700 15px Figtree, sans-serif; }
+.recap { display: flex; gap: 22px; align-items: center; margin-top: 24px; }
+.story {
+  position: relative;
+  flex: none;
+  width: 210px;
+  aspect-ratio: 9 / 16;
+  padding: 16px 12px 34px;
+  border-radius: 18px;
+  text-align: center;
+  background: radial-gradient(80% 50% at 20% 15%, rgba(59, 139, 255, 0.3), transparent), radial-gradient(80% 50% at 85% 80%, rgba(131, 238, 128, 0.2), transparent), linear-gradient(160deg, #071226, #03050a 55%, #0a1f1a);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #1f2d47;
+}
+.story .k { font-size: 10px; }
+.storyAv { display: block; margin: 12px auto 0; width: max-content; }
+.storyBig { display: block; margin-top: 8px; font: 800 34px/1 "Bricolage Grotesque", Figtree, sans-serif; }
+.story small { display: block; font: 600 11px Figtree, sans-serif; color: #9aa8bd; }
+.storySt { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.storySt div { padding: 6px 4px; border-radius: 10px; background: rgba(23, 34, 56, 0.85); }
+.storySt b { display: block; font: 800 15px Figtree, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story .storyFoot { position: absolute; left: 0; right: 0; bottom: 12px; color: #cfd8e6; font-weight: 700; }
+@media (max-width: 560px) {
+  .recap { flex-direction: column; align-items: stretch; text-align: center; }
+  .recap > div:last-child > div { justify-content: center; }
+  .story { margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .vsMid svg { animation: none; } }

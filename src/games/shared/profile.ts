@@ -13,6 +13,7 @@ import { REWARDS, applyCardBack, cleanEquip, cleanSponsored, type SponsoredRewar
 import { rewardsStrings } from "@/lib/rewardsStrings";
 import type { Locale } from "@/lib/i18n";
 import { bumpQuest, bumpWeek, mergeQuests, mergeWeek, noteBest, type DayQuests, type Week } from "./chest";
+import { bumpMonth, mergeMonth, type Month } from "./month";
 import { DAILY_IDS, orMask, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
 
 export { levelFromXp, xpForLevel };
@@ -65,6 +66,9 @@ export type Profile = {
   /** This week's chest (chest.ts) and how many chests were opened in all. */
   wk?: Week;
   ch?: number;
+  /** This month's counts and last month's, for the monthly recap (month.ts). */
+  mo?: Month;
+  mp?: Month;
   /** Today's quests (chest.ts). */
   dq?: DayQuests;
   /** Personal bests: difficulty key → [day the best was set ("" unknown), last score] (chest.ts noteBest). */
@@ -154,6 +158,8 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   if (o.shd || p.shd) p.shd = Array.from(new Set([...(p.shd ?? []), ...(Array.isArray(o.shd) ? o.shd.filter((x) => typeof x === "string") : [])])).sort().slice(-12);
   if (typeof o.she === "string" && o.she > (p.she ?? "")) p.she = o.she;
   p.wk = mergeWeek(p.wk, o.wk);
+  p.mo = mergeMonth(p.mo, o.mo);
+  p.mp = mergeMonth(p.mp, o.mp);
   p.dq = mergeQuests(p.dq, o.dq);
   if (o.ch || p.ch) p.ch = Math.max(p.ch ?? 0, Number(o.ch) || 0);
   if (o.pb && typeof o.pb === "object") {
@@ -403,6 +409,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   // hats aren't earned any more (15 Nov 2026, rewards instead): the end cards' hat news stays empty
   const newHats: Hat[] = [];
   const newAchievements = checkAchievements(p);
+  bumpMonth(p, game, p.dailyStreak ?? 0);
   saveProfile(p);
   afterGame(r.difficulty, r);
   return { xpGained, newHats, leveledUp: levelFromXp(p.xp).level > before, newBestScore, newAchievements };

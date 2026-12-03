@@ -46,13 +46,35 @@ const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => {
   return x.length === b.length && x.every((v, i) => v === b[i]);
 };
 
+/** The approved Settings board's four kinds; the bits match server/social.ts KIND_BIT. */
+export const PUSH_KINDS = { daily: 1, streak: 8, challenge: 2, reward: 16 } as const;
+const OFF_KEY = "gl-push-off";
+export function pushOff(): number {
+  try {
+    return (Number(localStorage.getItem(OFF_KEY)) || 0) & 7;
+  } catch {
+    return 0;
+  }
+}
+/** Turn one kind on or off and tell the server (when notifications are on). */
+export async function setPushKind(kind: keyof typeof PUSH_KINDS, on: boolean, locale: string) {
+  const off = on ? pushOff() & ~PUSH_KINDS[kind] : pushOff() | PUSH_KINDS[kind];
+  try {
+    localStorage.setItem(OFF_KEY, String(off));
+  } catch {
+    /* storage unavailable */
+  }
+  await syncPush(locale);
+  return off;
+}
+
 // a signed-in browser sends its account, so friends' challenges and "took your challenge" reach this device too
 const tellServer = (endpoint: string, locale: string) => {
   const acc = getAccount();
   return fetch("/api/push/subscribe", {
     method: "POST",
     headers: { "content-type": "application/json", ...(acc?.token ? { authorization: `Bearer ${acc.token}` } : {}) },
-    body: JSON.stringify({ endpoint, locale, tz: -new Date().getTimezoneOffset() }),
+    body: JSON.stringify({ endpoint, locale, tz: -new Date().getTimezoneOffset(), off: pushOff() }),
   });
 };
 

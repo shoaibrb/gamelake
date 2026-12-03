@@ -1138,3 +1138,30 @@ button.you {
 @media (prefers-reduced-motion: reduce) {
   .sheetAbyss { animation: none; }
 }
+
+/* Notification kinds under the Notifications row (release 3b) */
+.kinds {
+  flex-basis: 100%;
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0 4px;
+  padding-left: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.kind {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.kind small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}

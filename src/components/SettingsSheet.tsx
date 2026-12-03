@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, deleteAccount, logout, rename, type AccountUser } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
 import { meStrings } from "@/lib/meStrings";
+import { meMoreStrings } from "@/lib/meMoreStrings";
 import { meLookStrings } from "@/lib/meLookStrings";
 import { socialStrings } from "@/lib/socialStrings";
 import { equippedOf } from "@/games/shared/profile";
@@ -151,7 +152,7 @@ export function SettingsSheet({
       <div className={m.group}>
         <h3 className={m.groupTitle}>{socialStrings[locale].notifTitle}</h3>
         <div className={m.list}>
-          <NotifySwitch locale={locale} label={L.notifRow} />
+          <NotifySwitch locale={locale} label={L.notifRow} kinds={meMoreStrings[locale].pushKinds} quiet={meMoreStrings[locale].pushQuiet} />
         </div>
       </div>
 

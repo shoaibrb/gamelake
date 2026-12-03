@@ -61,6 +61,10 @@ export const SOCIAL_MIGRATIONS = [
   `ALTER TABLE users ADD COLUMN prv TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE push_subs ADD COLUMN uid TEXT`,
   `CREATE INDEX IF NOT EXISTS push_subs_uid ON push_subs(uid)`,
+  // the Me inbox (3 Dec 2026): who and which game, so the page words the note in its own language
+  `ALTER TABLE push_notes ADD COLUMN who TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE push_notes ADD COLUMN game TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE push_subs ADD COLUMN streak_day TEXT`,
 ];
 
 export type Privacy = { r: 0 | 1 | 2; c: 0 | 1; o: 0 | 1 };
@@ -103,7 +107,7 @@ export const deleteSocialRows = (db: D1Database, id: string) => [
 /** The tables cron: old notes and old "played with" rows go. */
 export async function cleanSocial(db: D1Database) {
   await db.batch([
-    db.prepare("DELETE FROM push_notes WHERE at < ?").bind(now() - 86_400),
+    db.prepare("DELETE FROM push_notes WHERE at < ?").bind(now() - INBOX_DAYS * 86_400),
     db.prepare("DELETE FROM played_with WHERE at < ?").bind(now() - 90 * 86_400),
     db.prepare("DELETE FROM friend_requests WHERE at < ?").bind(now() - 60 * 86_400),
   ]);
@@ -133,20 +137,25 @@ export async function canChallenge(db: D1Database, from: string, to: string) {
 
 // ---- notes (notifications) -------------------------------------------------------------------------------------
 
-export type NoteKind = "challenge" | "taken" | "posted";
+/** Notes stay in the Me inbox for 30 days (the approved Notifications board). */
+export const INBOX_DAYS = 30;
+/** Bits of push_subs.off, the kinds a browser turned off (Me › Settings › Notifications): 1 daily puzzles, 2 challenges
+ * and rematches, 8 streak about to end, 16 rewards unlocked. */
+export const KIND_BIT = { daily: 1, challenge: 2, streak: 8, reward: 16 } as const;
+export type NoteKind = "challenge" | "taken" | "posted" | "streak" | "reward";
 const NOTE: Record<Locale, Record<NoteKind, [string, string]>> = {
-  en: { challenge: ["{name} challenges you", "{game}: tap to play"], taken: ["{name} took your challenge", "{game}: tap to play now"], posted: ["{name} posted a challenge", "{game}: tap to take it"] },
-  es: { challenge: ["{name} te reta", "{game}: toca para jugar"], taken: ["{name} aceptó tu reto", "{game}: toca para jugar ya"], posted: ["{name} publicó un reto", "{game}: toca para aceptarlo"] },
-  pt: { challenge: ["{name} te desafiou", "{game}: toque para jogar"], taken: ["{name} aceitou seu desafio", "{game}: toque para jogar agora"], posted: ["{name} postou um desafio", "{game}: toque para aceitar"] },
-  tr: { challenge: ["{name} sana meydan okuyor", "{game}: oynamak için dokun"], taken: ["{name} meydan okumanı kabul etti", "{game}: hemen oynamak için dokun"], posted: ["{name} bir meydan okuma paylaştı", "{game}: kabul etmek için dokun"] },
-  fr: { challenge: ["{name} vous défie", "{game} : touchez pour jouer"], taken: ["{name} a relevé votre défi", "{game} : touchez pour jouer"], posted: ["{name} a lancé un défi", "{game} : touchez pour le relever"] },
-  de: { challenge: ["{name} fordert dich heraus", "{game}: tippen zum Spielen"], taken: ["{name} hat deine Herausforderung angenommen", "{game}: tippen und jetzt spielen"], posted: ["{name} hat eine Herausforderung gestellt", "{game}: tippen zum Annehmen"] },
-  pl: { challenge: ["{name} rzuca ci wyzwanie", "{game}: dotknij, aby zagrać"], taken: ["{name} przyjmuje twoje wyzwanie", "{game}: dotknij, aby zagrać teraz"], posted: ["{name} rzuca wyzwanie", "{game}: dotknij, aby je przyjąć"] },
-  it: { challenge: ["{name} ti sfida", "{game}: tocca per giocare"], taken: ["{name} ha accettato la tua sfida", "{game}: tocca per giocare ora"], posted: ["{name} ha lanciato una sfida", "{game}: tocca per accettarla"] },
-  nl: { challenge: ["{name} daagt je uit", "{game}: tik om te spelen"], taken: ["{name} neemt je uitdaging aan", "{game}: tik om nu te spelen"], posted: ["{name} zette een uitdaging klaar", "{game}: tik om mee te doen"] },
-  sv: { challenge: ["{name} utmanar dig", "{game}: tryck för att spela"], taken: ["{name} antog din utmaning", "{game}: tryck för att spela nu"], posted: ["{name} lade upp en utmaning", "{game}: tryck för att anta den"] },
-  ja: { challenge: ["{name}さんから挑戦状", "{game}：タップして遊ぶ"], taken: ["{name}さんが挑戦を受けました", "{game}：タップして今すぐ遊ぶ"], posted: ["{name}さんが挑戦を募集中", "{game}：タップして受ける"] },
-  ko: { challenge: ["{name}님이 도전을 보냈어요", "{game}: 눌러서 플레이"], taken: ["{name}님이 도전을 받았어요", "{game}: 눌러서 지금 플레이"], posted: ["{name}님이 도전을 올렸어요", "{game}: 눌러서 받기"] },
+  en: { challenge: ["{name} challenges you", "{game}: tap to play"], taken: ["{name} took your challenge", "{game}: tap to play now"], posted: ["{name} posted a challenge", "{game}: tap to take it"], streak: ["Your {name}-day streak ends tonight", "One daily keeps it going"], reward: ["New reward: {game}", "It's yours. Wear it on Me"] },
+  es: { challenge: ["{name} te reta", "{game}: toca para jugar"], taken: ["{name} aceptó tu reto", "{game}: toca para jugar ya"], posted: ["{name} publicó un reto", "{game}: toca para aceptarlo"], streak: ["Tu racha de {name} días termina esta noche", "Un diario la mantiene"], reward: ["Nueva recompensa: {game}", "Ya es tuya. Póntela en Perfil"] },
+  pt: { challenge: ["{name} te desafiou", "{game}: toque para jogar"], taken: ["{name} aceitou seu desafio", "{game}: toque para jogar agora"], posted: ["{name} postou um desafio", "{game}: toque para aceitar"], streak: ["Sua sequência de {name} dias acaba hoje à noite", "Um diário mantém ela viva"], reward: ["Nova recompensa: {game}", "É sua. Use no Perfil"] },
+  tr: { challenge: ["{name} sana meydan okuyor", "{game}: oynamak için dokun"], taken: ["{name} meydan okumanı kabul etti", "{game}: hemen oynamak için dokun"], posted: ["{name} bir meydan okuma paylaştı", "{game}: kabul etmek için dokun"], streak: ["{name} günlük serin bu gece bitiyor", "Bir günlük oyun seriyi sürdürür"], reward: ["Yeni ödül: {game}", "Artık senin. Profil'de kullan"] },
+  fr: { challenge: ["{name} vous défie", "{game} : touchez pour jouer"], taken: ["{name} a relevé votre défi", "{game} : touchez pour jouer"], posted: ["{name} a lancé un défi", "{game} : touchez pour le relever"], streak: ["Votre série de {name} jours s'arrête ce soir", "Un défi du jour suffit à la garder"], reward: ["Nouvelle récompense : {game}", "Elle est à vous. Portez-la sur Profil"] },
+  de: { challenge: ["{name} fordert dich heraus", "{game}: tippen zum Spielen"], taken: ["{name} hat deine Herausforderung angenommen", "{game}: tippen und jetzt spielen"], posted: ["{name} hat eine Herausforderung gestellt", "{game}: tippen zum Annehmen"], streak: ["Deine {name}-Tage-Serie endet heute Nacht", "Ein Tagesrätsel hält sie am Leben"], reward: ["Neue Belohnung: {game}", "Sie gehört dir. Leg sie im Profil an"] },
+  pl: { challenge: ["{name} rzuca ci wyzwanie", "{game}: dotknij, aby zagrać"], taken: ["{name} przyjmuje twoje wyzwanie", "{game}: dotknij, aby zagrać teraz"], posted: ["{name} rzuca wyzwanie", "{game}: dotknij, aby je przyjąć"], streak: ["Twoja seria {name} dni kończy się dziś w nocy", "Jedna dzienna ją utrzyma"], reward: ["Nowa nagroda: {game}", "Jest twoja. Załóż ją w Profilu"] },
+  it: { challenge: ["{name} ti sfida", "{game}: tocca per giocare"], taken: ["{name} ha accettato la tua sfida", "{game}: tocca per giocare ora"], posted: ["{name} ha lanciato una sfida", "{game}: tocca per accettarla"], streak: ["La tua serie di {name} giorni finisce stanotte", "Un giornaliero la tiene viva"], reward: ["Nuova ricompensa: {game}", "È tua. Indossala nel Profilo"] },
+  nl: { challenge: ["{name} daagt je uit", "{game}: tik om te spelen"], taken: ["{name} neemt je uitdaging aan", "{game}: tik om nu te spelen"], posted: ["{name} zette een uitdaging klaar", "{game}: tik om mee te doen"], streak: ["Je reeks van {name} dagen eindigt vannacht", "Eén dagelijkse puzzel houdt hem vast"], reward: ["Nieuwe beloning: {game}", "Hij is van jou. Draag hem op Ik"] },
+  sv: { challenge: ["{name} utmanar dig", "{game}: tryck för att spela"], taken: ["{name} antog din utmaning", "{game}: tryck för att spela nu"], posted: ["{name} lade upp en utmaning", "{game}: tryck för att anta den"], streak: ["Din svit på {name} dagar tar slut i natt", "Ett dagligt pussel håller den vid liv"], reward: ["Ny belöning: {game}", "Den är din. Bär den på Jag"] },
+  ja: { challenge: ["{name}さんから挑戦状", "{game}：タップして遊ぶ"], taken: ["{name}さんが挑戦を受けました", "{game}：タップして今すぐ遊ぶ"], posted: ["{name}さんが挑戦を募集中", "{game}：タップして受ける"], streak: ["{name}日連続が今夜で途切れます", "デイリーを1つ遊べば続きます"], reward: ["新しいごほうび: {game}", "あなたのものです。マイページで使えます"] },
+  ko: { challenge: ["{name}님이 도전을 보냈어요", "{game}: 눌러서 플레이"], taken: ["{name}님이 도전을 받았어요", "{game}: 눌러서 지금 플레이"], posted: ["{name}님이 도전을 올렸어요", "{game}: 눌러서 받기"], streak: ["{name}일 연속 기록이 오늘 밤 끝나요", "데일리 하나면 이어져요"], reward: ["새 보상: {game}", "이제 내 거예요. 나 페이지에서 착용하세요"] },
 };
 const LOCS = new Set(Object.keys(NOTE));
 
@@ -157,29 +166,82 @@ const localHour = (tz: number, ms = Date.now()) => new Date(ms + tz * 60_000).ge
  * A note for `uid`: written in their language, then an empty push to each of their browsers that has notifications on.
  * Quiet 23:00–08:00 in the browser's own time (the note waits there; the next push or visit shows it). Never throws.
  */
-export async function notify(db: D1Database, uid: string, kind: NoteKind, from: string, game: string, code: string) {
+export async function notify(db: D1Database, uid: string, kind: NoteKind, from: string, game: string, code: string, label = "") {
   try {
-    const subs = (await db.prepare("SELECT endpoint, locale, tz FROM push_subs WHERE uid = ? LIMIT 6").bind(uid).all<{ endpoint: string; locale: string; tz: number }>()).results ?? [];
-    if (!subs.length) return;
-    const loc = (LOCS.has(subs[0].locale) ? subs[0].locale : "en") as Locale;
+    const bit = kind === "streak" ? KIND_BIT.streak : kind === "reward" ? KIND_BIT.reward : KIND_BIT.challenge;
+    const subs = (await db.prepare("SELECT endpoint, locale, tz, off FROM push_subs WHERE uid = ? LIMIT 6").bind(uid).all<{ endpoint: string; locale: string; tz: number; off: number }>()).results ?? [];
+    const loc = (LOCS.has(subs[0]?.locale) ? subs[0].locale : "en") as Locale;
     const [t, b] = NOTE[loc][kind];
-    const fill = (s: string) => s.replace("{name}", from.slice(0, 24)).replace("{game}", gameName(game, loc));
+    const fill = (x: string) => x.replace("{name}", from.slice(0, 24)).replace("{game}", kind === "reward" ? label.slice(0, 40) : gameName(game, loc));
+    // the note always goes to the Me inbox; the push only to browsers that keep this kind on
     await db
-      .prepare("INSERT INTO push_notes (uid, kind, title, body, url, at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(uid, kind, fill(t), fill(b), `/t/${code}`, now())
+      .prepare("INSERT INTO push_notes (uid, kind, title, body, url, at, who, game) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(uid, kind, fill(t), fill(b), code.startsWith("/") ? code : `/t/${code}`, now(), from.slice(0, 40), game.slice(0, 40))
       .run();
+    const to = subs.filter((x) => !(x.off & bit) && localHour(x.tz) >= 8 && localHour(x.tz) < 23);
+    if (!to.length) return;
     const v = await vapidKeys(db);
-    await Promise.all(
-      subs
-        .filter((s) => {
-          const h = localHour(s.tz);
-          return h >= 8 && h < 23;
-        })
-        .map((s) => sendPush(s.endpoint, v).catch(() => "retry")),
-    );
+    await Promise.all(to.map((x) => sendPush(x.endpoint, v).catch(() => "retry")));
   } catch {
     /* a missed notification never breaks the action that caused it */
   }
+}
+
+/**
+ * Streak about to end (8 pm the player's time): accounts with a daily streak of 2+ that haven't played a daily today and
+ * hold no shield to cover it, once a day per browser, only where that kind is on (bit 8). Read from the saved profile.
+ */
+export async function sendStreakNotes(db: D1Database, nowMs = Date.now()) {
+  const rows =
+    (
+      await db
+        .prepare(
+          `SELECT s.endpoint, s.tz, s.streak_day, s.uid, json_extract(u.profile, '$.dailyLast') AS last, json_extract(u.profile, '$.dailyStreak') AS streak, json_extract(u.profile, '$.sh') AS sh
+           FROM push_subs s JOIN users u ON u.id = s.uid WHERE s.uid IS NOT NULL AND (s.off & ${KIND_BIT.streak}) = 0 AND u.banned = 0 LIMIT 2000`,
+        )
+        .all<{ endpoint: string; tz: number; streak_day: string | null; uid: string; last: string | null; streak: number | null; sh: number | null }>()
+    ).results ?? [];
+  let sent = 0;
+  const noted = new Set<string>();
+  for (const r of rows) {
+    const local = new Date(nowMs + r.tz * 60_000);
+    if (local.getUTCHours() !== 20) continue;
+    const day = local.toISOString().slice(0, 10);
+    const yesterday = new Date(nowMs + r.tz * 60_000 - 86_400_000).toISOString().slice(0, 10);
+    if (r.streak_day === day || r.last !== yesterday || (r.streak ?? 0) < 2 || (r.sh ?? 0) > 0) continue;
+    await db.prepare("UPDATE push_subs SET streak_day = ? WHERE endpoint = ?").bind(day, r.endpoint).run();
+    // one note per account (notify pushes to all of its browsers with the kind on)
+    if (noted.has(r.uid)) continue;
+    noted.add(r.uid);
+    await notify(db, r.uid, "streak", String(r.streak), "", "/#daily");
+    if (++sent >= 30) break;
+  }
+  return { sent };
+}
+
+/** Last week's top 3 get the crown frame (rank board): a note to each once, on the week's first run. */
+export async function crownNotes(db: D1Database, week: string, lastWeek: string, label: (place: number) => string) {
+  const done = await db.prepare("SELECT value FROM settings WHERE key = 'crown_noted'").first<{ value: string }>();
+  if (done?.value === week) return { sent: 0 };
+  await db.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('crown_noted', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(week, now()).run();
+  const top =
+    (
+      await db
+        .prepare("SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND u.username IS NOT NULL AND u.banned = 0 AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3")
+        .bind(lastWeek)
+        .all<{ id: string }>()
+    ).results ?? [];
+  for (const [i, r] of top.entries()) await notify(db, r.id, "reward", String(i + 1), "crown", "/me/#rewards", label(i + 1));
+  return { sent: top.length };
+}
+
+/** The Me inbox: the account's notes of the last 30 days, newest first. */
+export async function inboxNotes(db: D1Database, uid: string) {
+  const r = await db
+    .prepare("SELECT id, kind, who, game, url, at FROM push_notes WHERE uid = ? AND at > ? ORDER BY id DESC LIMIT 40")
+    .bind(uid, now() - INBOX_DAYS * 86_400)
+    .all<{ id: number; kind: string; who: string; game: string; url: string; at: number }>();
+  return r.results ?? [];
 }
 
 /** What the service worker shows for a push to `endpoint`: the newest unseen note of its account, or nothing (= daily). */
@@ -242,6 +304,7 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
   }
 
   // how many friend requests came in after `since` (seconds): the count on Friends and Me
+  if (path === "social/inbox" && method === "GET") return json({ notes: await inboxNotes(db, user.id) });
   if (path === "social/count" && method === "GET") {
     const since = Math.max(0, Math.floor(Number(new URL(req.url).searchParams.get("since")) || 0));
     const row = await db.prepare("SELECT COUNT(*) AS n FROM friend_requests WHERE to_uid = ? AND at > ?").bind(user.id, since).first<{ n: number }>();

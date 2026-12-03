@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { socialStrings } from "@/lib/socialStrings";
 import { dailyHubPath } from "@/lib/dailyRoute";
-import { disablePush, enablePush, pushState, syncPush, type PushState } from "@/lib/push";
+import { PUSH_KINDS, disablePush, enablePush, pushOff, pushState, setPushKind, syncPush, type PushState } from "@/lib/push";
 import { loadSocial, myAge, setPrivacy, unblock, type Person, type Privacy } from "@/lib/social";
 import { Select } from "./AgeCheck";
 import m from "./me.module.css";
@@ -14,11 +14,13 @@ import x from "./social.module.css";
  * One Notifications switch (Shoaib, 26 Nov 2026: not only the daily reminder): friends' challenges, a taken challenge
  * and the daily puzzles, even with GameLake closed.
  */
-export function NotifySwitch({ locale, label }: { locale: Locale; label?: string }) {
+export function NotifySwitch({ locale, label, kinds, quiet }: { locale: Locale; label?: string; kinds?: Record<keyof typeof PUSH_KINDS, [string, string]>; quiet?: string }) {
   const t = socialStrings[locale];
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [off, setOff] = useState(0);
+  useEffect(() => setOff(pushOff()), []);
   useEffect(() => {
     pushState()
       .then((st) => {
@@ -45,12 +47,31 @@ export function NotifySwitch({ locale, label }: { locale: Locale; label?: string
     <div className={m.li} style={{ flexWrap: "wrap" }}>
       <span className={m.liText}>
         {label ?? t.notifTitle}
-        <small>{note || t.notifBody}</small>
+        <small>{note || (on && quiet) || t.notifBody}</small>
       </span>
       {(state === "on" || state === "off") && (
         <button type="button" role="switch" aria-checked={on} aria-label={t.notifTitle} className={m.switch} disabled={busy} onClick={() => void toggle()}>
           <span />
         </button>
+      )}
+      {/* which kinds (release 3b of the Me redesign): each one off stops that kind on this browser */}
+      {on && kinds && (
+        <div className={m.kinds}>
+          {(Object.keys(PUSH_KINDS) as (keyof typeof PUSH_KINDS)[]).map((k) => {
+            const kOn = !(off & PUSH_KINDS[k]);
+            return (
+              <label key={k} className={m.kind}>
+                <span>
+                  {kinds[k][0]}
+                  <small>{kinds[k][1]}</small>
+                </span>
+                <button type="button" role="switch" aria-checked={kOn} aria-label={kinds[k][0]} className={m.switch} onClick={() => void setPushKind(k, !kOn, locale).then(setOff)}>
+                  <span />
+                </button>
+              </label>
+            );
+          })}
+        </div>
       )}
     </div>
   );

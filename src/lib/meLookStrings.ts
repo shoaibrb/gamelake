@@ -27,7 +27,6 @@ export type MeLookStrings = {
   newIn: (time: string) => string;
   allDone: string;
   road: string;
-  roadSub: string;
   charged: (pct: number) => string;
   you: string;
   trophies: string;
@@ -43,7 +42,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `New dailies in ${t}`,
     allDone: "All dailies done",
     road: "Reward Road",
-    roadSub: "Every game charges the road. Nothing to buy.",
     charged: (p) => `${p}% charged`,
     you: "You",
     trophies: "Trophy cabinet",
@@ -74,7 +72,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nuevos diarios en ${t}`,
     allDone: "Todos los diarios hechos",
     road: "Camino de premios",
-    roadSub: "Cada partida carga el camino. Nada que comprar.",
     charged: (p) => `${p}% cargado`,
     you: "Tú",
     trophies: "Vitrina de trofeos",
@@ -105,7 +102,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Novos diários em ${t}`,
     allDone: "Todos os diários feitos",
     road: "Trilha de prêmios",
-    roadSub: "Cada partida carrega a trilha. Nada para comprar.",
     charged: (p) => `${p}% carregado`,
     you: "Você",
     trophies: "Estante de troféus",
@@ -136,7 +132,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Yeni günlükler ${t} sonra`,
     allDone: "Tüm günlükler bitti",
     road: "Ödül Yolu",
-    roadSub: "Her oyun yolu doldurur. Satın alınacak bir şey yok.",
     charged: (p) => `%${p} doldu`,
     you: "Sen",
     trophies: "Kupa dolabı",
@@ -167,7 +162,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nouveaux défis dans ${t}`,
     allDone: "Tous les défis du jour faits",
     road: "Route des récompenses",
-    roadSub: "Chaque partie charge la route. Rien à acheter.",
     charged: (p) => `${p} % chargé`,
     you: "Toi",
     trophies: "Vitrine à trophées",
@@ -198,7 +192,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Neue Tagesrätsel in ${t}`,
     allDone: "Alle Tagesrätsel geschafft",
     road: "Belohnungsweg",
-    roadSub: "Jedes Spiel lädt den Weg auf. Nichts zu kaufen.",
     charged: (p) => `${p} % geladen`,
     you: "Du",
     trophies: "Trophäenregal",
@@ -229,7 +222,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nowe codzienne za ${t}`,
     allDone: "Wszystkie codzienne zrobione",
     road: "Droga nagród",
-    roadSub: "Każda gra ładuje drogę. Nic do kupienia.",
     charged: (p) => `Naładowano ${p}%`,
     you: "Ty",
     trophies: "Gablota trofeów",
@@ -260,7 +252,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nuovi giornalieri tra ${t}`,
     allDone: "Tutti i giornalieri fatti",
     road: "Strada dei premi",
-    roadSub: "Ogni partita carica la strada. Niente da comprare.",
     charged: (p) => `Carico al ${p}%`,
     you: "Tu",
     trophies: "Bacheca dei trofei",
@@ -291,7 +282,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nieuwe dagpuzzels over ${t}`,
     allDone: "Alle dagpuzzels gedaan",
     road: "Beloningspad",
-    roadSub: "Elk spel laadt het pad op. Niets te kopen.",
     charged: (p) => `${p}% geladen`,
     you: "Jij",
     trophies: "Prijzenkast",
@@ -322,7 +312,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `Nya dagliga om ${t}`,
     allDone: "Alla dagliga klara",
     road: "Belöningsvägen",
-    roadSub: "Varje spel laddar vägen. Inget att köpa.",
     charged: (p) => `${p} % laddat`,
     you: "Du",
     trophies: "Prisskåpet",
@@ -353,7 +342,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `新しいデイリーまで ${t}`,
     allDone: "今日のデイリーはすべてクリア",
     road: "ごほうびロード",
-    roadSub: "遊ぶたびにロードがたまります。購入は不要。",
     charged: (p) => `${p}% チャージ`,
     you: "あなた",
     trophies: "トロフィー棚",
@@ -384,7 +372,6 @@ export const meLookStrings: Record<Locale, MeLookStrings> = {
     newIn: (t) => `새 데일리까지 ${t}`,
     allDone: "오늘의 데일리 모두 완료",
     road: "보상 로드",
-    roadSub: "게임할 때마다 로드가 충전돼요. 살 건 없어요.",
     charged: (p) => `${p}% 충전`,
     you: "나",
     trophies: "트로피 장식장",

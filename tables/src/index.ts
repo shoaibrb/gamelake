@@ -42,7 +42,7 @@ import { ageMention } from "../../server/ageMention";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
-import { cleanSocial, notify } from "../../server/social";
+import { cleanSocial, crownNotes, notify, sendStreakNotes } from "../../server/social";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
@@ -1920,6 +1920,17 @@ export default {
         // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
         await job("chat", () => cleanChat(db));
         await job("social", () => cleanSocial(db));
+        // Me's notifications (3 Dec 2026): a streak about to end at 8 pm, and last week's crowns on the week's first run
+        await job("streak", () => sendStreakNotes(db));
+        await job("crowns", () => {
+          const wk = (t: number) => {
+            const d = new Date(t);
+            d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+            return d.toISOString().slice(0, 10);
+          };
+          const names = ["", "Gold crown", "Silver crown", "Bronze crown"];
+          return crownNotes(db, wk(Date.now()), wk(Date.now() - 7 * 86_400_000), (p) => names[p]);
+        });
         // Admin › Inbox: trash and spam older than 30 days
         await job("mail", () => cleanMail(db));
         // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest

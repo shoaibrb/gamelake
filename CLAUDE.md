@@ -5231,3 +5231,21 @@ features (streak shields, weekly chest, weekly rival, "while you were away", per
   - States: guest card with Google / Discord / username buttons, offline card listing saved games, all-done Today
     (Clean sweep + countdown; the hero Play switches to your most played game).
   - Still to come (3b): weekly rival, "While you were away", monthly recap, notifications by kind.
+- Release 3b (3 Dec 2026), plus fixes after Shoaib compared Me with the boards:
+  - Weekly rival (`MeMore.tsx` `RivalCard`; ranks `me.next` now carries the rival's hat, level, country): "Your first
+    rival" with n of 3 online games until `counts.on` reaches 3, "You're #1" at the top. "Lina just beat your best" is
+    NOT built (nothing tracks it yet): add it only with real server tracking.
+  - "While you were away" (`AwayCard`): once after 24 h away (`gl-me-seen`), rank change, friend requests, a reward
+    close by; hidden when empty. The rank chip shows ▲/▼ places since the first place Me saw this week (`gl-me-rank0`).
+  - Monthly recap (`month.ts`: profile `mo` this month, `mp` last; `RecapCard` days 1–7, canvas 1080×1920, Share/Save).
+  - Notifications: the approved Settings board's four kinds (push_subs.off bits: 1 daily, 2 challenges and rematches,
+    8 streak about to end, 16 rewards unlocked; `KIND_BIT` in server/social.ts = `PUSH_KINDS` in src/lib/push.ts). The
+    tables cron sends the 8 pm streak note (`sendStreakNotes`: streak ≥ 2, no daily today, no shield; `streak_day`
+    once a day) and last week's crowns once a week (`crownNotes`, settings `crown_noted`).
+  - Inbox (NoticeBell, the approved Notifications board): tabs All/Friends/Rewards/News, Mark all read, challenges and
+    crowns from `push_notes` (now always written for accounts, with `who`/`game`, kept 30 days; GET `social/inbox`),
+    friend requests (Accept/Decline), rewards this device saw unlocked (`src/lib/inbox.ts` `rewardLog`), the running
+    event and site news. Read/dismissed on this device (`gl-inbox-read`, `gl-inbox-hide`).
+  - Titles are enamel plates in the tier's metal with dark letters (`tt_c/r/e/l`, only gold shines), 32 px on Me.
+  - The Abyss runs edge to edge (`.page::before`, aurora 100vw with a fading mask); the avatar bob and rings are on
+    their own layer (`will-change`), with the platform rim, twinkles and pulsing Level badge from the board.

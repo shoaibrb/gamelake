@@ -74,11 +74,13 @@ let failsColumn = false;
 /** The `fails` column is newer than the table: add it once (the API adds it too; a repeat is harmless). */
 async function ensureFailsColumn(db: D1Database) {
   if (failsColumn) return;
-  try {
-    await db.prepare("ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0").run();
-  } catch {
-    /* already there */
-  }
+  // `fails` and `off` (kinds turned off) are newer than the table
+  for (const col of ["fails", "off"])
+    try {
+      await db.prepare(`ALTER TABLE push_subs ADD COLUMN ${col} INTEGER NOT NULL DEFAULT 0`).run();
+    } catch {
+      /* already there */
+    }
   failsColumn = true;
 }
 
@@ -95,7 +97,8 @@ const REMIND_UNTIL = 21;
 export async function sendDueReminders(db: D1Database, limit = 40, nowMs = Date.now()) {
   await ensureFailsColumn(db);
   const v = await vapidKeys(db);
-  const rows = await db.prepare("SELECT endpoint, tz, last_day, fails FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null; fails: number }>();
+  // browsers that turned the daily-puzzles reminder off (bit 1 of `off`) get none
+  const rows = await db.prepare("SELECT endpoint, tz, last_day, fails FROM push_subs WHERE (off & 1) = 0").all<{ endpoint: string; tz: number; last_day: string | null; fails: number }>();
   const all = rows.results ?? [];
   const due = all
     .filter((r) => {

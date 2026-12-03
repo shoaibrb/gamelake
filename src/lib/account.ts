@@ -509,7 +509,7 @@ export type RankRow = {
 /** Site-wide board: points (XP) this week or all time, people with an account only. */
 export type Ranks = {
   rows: RankRow[];
-  me: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null;
+  me: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number; hat?: string; level?: number; country?: string | null } | null } | null;
   claimed: boolean;
   /** When this week's board starts over (ms), null for all time. */
   reset: number | null;

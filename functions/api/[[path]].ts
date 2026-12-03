@@ -344,7 +344,7 @@ const PAGES = new Set(["streetfootball", "hidden", "home", "duet", "me", "leader
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS, ...SOCIAL_MIGRATIONS, ...AUTH_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE push_subs ADD COLUMN off INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS, ...SOCIAL_MIGRATIONS, ...AUTH_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -1009,7 +1009,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       }
       let top: Top[];
       let crown: string[];
-      let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null = null;
+      let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number; hat: string; level: number; country: string | null } | null } | null = null;
       if (me?.username) {
         // one round trip: the board, the crowns, and where this player stands
         const myV = `(SELECT v FROM (${src}) WHERE id = ?)`;
@@ -1018,14 +1018,14 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           crownQ(),
           db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...wks(1), me.id),
           db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ${myV}`).bind(...wks(2), me.id),
-          db.prepare(`SELECT name, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
+          db.prepare(`SELECT name, hat, level, country, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
         ]);
         top = (t.results ?? []) as Top[];
         crown = ((c.results ?? []) as { id: string }[]).map((r) => r.id);
         const m = (my.results?.[0] ?? null) as { v: number; level: number; country: string | null } | null;
         const a = (above.results?.[0] ?? null) as { n: number } | null;
-        const nx = (next.results?.[0] ?? null) as { name: string; v: number } | null;
-        if (m) mine = { rank: (a?.n ?? 0) + 1, value: m.v, level: m.level, country: shownCountry(m.country), next: nx ? { name: nx.name, value: nx.v } : null };
+        const nx = (next.results?.[0] ?? null) as { name: string; hat: string; level: number; country: string | null; v: number } | null;
+        if (m) mine = { rank: (a?.n ?? 0) + 1, value: m.v, level: m.level, country: shownCountry(m.country), next: nx ? { name: nx.name, value: nx.v, hat: nx.hat, level: nx.level, country: shownCountry(nx.country) } : null };
       } else {
         ({ top, crown } = await pub);
       }
@@ -1324,9 +1324,11 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       return json({ key: (await vapidKeys(db)).publicKey }, 200, { "cache-control": "public, max-age=3600" });
     }
     if (path === "push/subscribe" && method === "POST") {
-      const b = await body<{ endpoint: string; locale: string; tz: number }>(req);
+      const b = await body<{ endpoint: string; locale: string; tz: number; off?: number }>(req);
       const endpoint = allowedEndpoint(b.endpoint);
       const locale = LOCALES.has(String(b.locale)) ? String(b.locale) : "en";
+      // kinds of notification this browser turned off (Me › Settings): 1 daily puzzles, 2 friends' challenges, 4 open challenges
+      const off = (Math.round(Number(b.off) || 0) & 31) >>> 0;
       const tz = Math.max(-840, Math.min(840, Math.round(Number(b.tz) || 0)));
       if (!endpoint) return fail(400, "bad_endpoint");
       if (!(await allow(db, `push:${ip}`, 20, 3600))) return fail(429, "slow_down");
@@ -1334,8 +1336,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const who = await currentUser(db, req).catch(() => null);
       const uid = who?.username && !who.banned ? who.id : null;
       await db
-        .prepare("INSERT INTO push_subs (endpoint, locale, tz, created_at, uid) VALUES (?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET locale = excluded.locale, tz = excluded.tz, uid = excluded.uid")
-        .bind(endpoint, locale, tz, now(), uid)
+        .prepare("INSERT INTO push_subs (endpoint, locale, tz, created_at, uid, off) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET locale = excluded.locale, tz = excluded.tz, uid = excluded.uid, off = excluded.off")
+        .bind(endpoint, locale, tz, now(), uid, off)
         .run();
       return json({ ok: true });
     }
