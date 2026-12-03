@@ -187,7 +187,10 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     if (protos[0] !== "gl") return json({ error: "bad_protocol" }, 400);
     const user = await me(env.DB, protos[1] ?? null);
     if (!user || user.banned) return json({ error: "no_session" }, 401);
-    return env.LOBBY.get(env.LOBBY.idFromName(`inbox:${user.id}`)).fetch("https://lobby/inbox", { headers: { upgrade: "websocket" } });
+    // the game page this tab is on (Friends shows "Playing Chess"); only a plain id is passed on
+    const g = new URL(req.url).searchParams.get("g") ?? "";
+    const gq = /^[a-z0-9]{2,24}$/.test(g) ? `?g=${g}` : "";
+    return env.LOBBY.get(env.LOBBY.idFromName(`inbox:${user.id}`)).fetch(`https://lobby/inbox${gq}`, { headers: { upgrade: "websocket" } });
   }
 
   // placement probe: which data centre a table would run in with a location hint, and how far it is
@@ -272,9 +275,19 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       ).map((r) => r.id),
     );
     const on = await Promise.all(
-      ids.filter((x) => !hidden.has(x)).map((x) => inboxOf(x).fetch("https://lobby/online").then((r) => r.json() as Promise<{ on?: boolean }>).then((r) => (r.on ? x : null)).catch(() => null)),
+      ids
+        .filter((x) => !hidden.has(x))
+        .map((x) =>
+          inboxOf(x)
+            .fetch("https://lobby/online")
+            .then((r) => r.json() as Promise<{ on?: boolean; game?: string | null }>)
+            .then((r) => (r.on ? { id: x, game: r.game ?? null } : null))
+            .catch(() => null),
+        ),
     );
-    return json({ online: on.filter(Boolean) });
+    const live = on.filter((x): x is { id: string; game: string | null } => !!x);
+    // `online` stays a list of ids for older pages; `playing` names the game page each one is on
+    return json({ online: live.map((x) => x.id), playing: Object.fromEntries(live.filter((x) => x.game).map((x) => [x.id, x.game])) });
   }
 
   // Open challenges: the list (counts per game, your own, your friends'), post one, cancel yours, take one

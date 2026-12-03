@@ -36,6 +36,16 @@ export const SOCIAL_SCHEMA = [
     PRIMARY KEY (by_uid, uid)
   )`,
   `CREATE INDEX IF NOT EXISTS blocks_uid ON blocks(uid)`,
+  /** Head to head: a's wins and losses against b in one game, from online rounds with exactly two accounts (kept 1 year). */
+  `CREATE TABLE IF NOT EXISTS h2h (
+    a TEXT NOT NULL,
+    b TEXT NOT NULL,
+    game TEXT NOT NULL,
+    w INTEGER NOT NULL DEFAULT 0,
+    l INTEGER NOT NULL DEFAULT 0,
+    at INTEGER NOT NULL,
+    PRIMARY KEY (a, b, game)
+  )`,
   `CREATE TABLE IF NOT EXISTS played_with (
     a TEXT NOT NULL,
     b TEXT NOT NULL,
@@ -100,6 +110,7 @@ export const deleteSocialRows = (db: D1Database, id: string) => [
   db.prepare("DELETE FROM friend_requests WHERE by_uid = ? OR to_uid = ?").bind(id, id),
   db.prepare("DELETE FROM blocks WHERE by_uid = ? OR uid = ?").bind(id, id),
   db.prepare("DELETE FROM played_with WHERE a = ? OR b = ?").bind(id, id),
+  db.prepare("DELETE FROM h2h WHERE a = ? OR b = ?").bind(id, id),
   db.prepare("DELETE FROM push_notes WHERE uid = ?").bind(id),
   db.prepare("UPDATE push_subs SET uid = NULL WHERE uid = ?").bind(id),
 ];
@@ -109,6 +120,7 @@ export async function cleanSocial(db: D1Database) {
   await db.batch([
     db.prepare("DELETE FROM push_notes WHERE at < ?").bind(now() - INBOX_DAYS * 86_400),
     db.prepare("DELETE FROM played_with WHERE at < ?").bind(now() - 90 * 86_400),
+    db.prepare("DELETE FROM h2h WHERE at < ?").bind(now() - 365 * 86_400),
     db.prepare("DELETE FROM friend_requests WHERE at < ?").bind(now() - 60 * 86_400),
   ]);
 }
@@ -312,12 +324,17 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
   }
 
   if (path === "social" && method === "GET") {
-    const [fr, inc, out, bl] = await Promise.all([
+    const [fr, inc, out, bl, met, rec] = await Promise.all([
       db.prepare("SELECT b, at FROM friends WHERE a = ? ORDER BY at DESC LIMIT 500").bind(user.id).all<{ b: string; at: number }>(),
       db.prepare("SELECT by_uid AS id, at FROM friend_requests WHERE to_uid = ? ORDER BY at DESC LIMIT 50").bind(user.id).all<{ id: string; at: number }>(),
       db.prepare("SELECT to_uid AS id FROM friend_requests WHERE by_uid = ? LIMIT 200").bind(user.id).all<{ id: string }>(),
       db.prepare("SELECT uid AS id FROM blocks WHERE by_uid = ? LIMIT 500").bind(user.id).all<{ id: string }>(),
+      // people you sat at a table with lately (newest first): the ones who aren't friends yet are offered on the page
+      db.prepare("SELECT b, game, at FROM played_with WHERE a = ? ORDER BY at DESC LIMIT 40").bind(user.id).all<{ b: string; game: string; at: number }>(),
+      db.prepare("SELECT b, game, w, l FROM h2h WHERE a = ? ORDER BY at DESC LIMIT 300").bind(user.id).all<{ b: string; game: string; w: number; l: number }>(),
     ]);
+    const known = new Set([...(fr.results ?? []).map((x) => x.b), ...(bl.results ?? []).map((x) => x.id)]);
+    const metRows = (met.results ?? []).filter((x) => !known.has(x.b)).slice(0, 8);
     const incIds = (inc.results ?? []).map((x) => x.id);
     const incAt = new Map((inc.results ?? []).map((x) => [x.id, x.at]));
     const played = incIds.length
@@ -328,7 +345,7 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
             .all<{ b: string; game: string }>()
         ).results ?? [])
       : [];
-    const all = await cards(db, [...(fr.results ?? []).map((x) => x.b), ...incIds, ...(bl.results ?? []).map((x) => x.id)]);
+    const all = await cards(db, [...(fr.results ?? []).map((x) => x.b), ...incIds, ...(bl.results ?? []).map((x) => x.id), ...metRows.map((x) => x.b)]);
     const by = new Map(all.map((c) => [c.id, c]));
     const pick = (id: string) => {
       const c = by.get(id) as (Card & { seen_at?: number }) | undefined;
@@ -344,6 +361,12 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
       }).filter(Boolean),
       outgoing: (out.results ?? []).map((x) => x.id),
       blocked: (bl.results ?? []).map((x) => pick(x.id)).filter(Boolean),
+      met: metRows.map((x) => {
+        const c = pick(x.b);
+        return c && { ...c, game: x.game, at: x.at };
+      }).filter(Boolean),
+      /** friend id → game → [your wins, your losses] */
+      h2h: (rec.results ?? []).reduce<Record<string, Record<string, [number, number]>>>((o, r) => (((o[r.b] ??= {})[r.game] = [r.w, r.l]), o), {}),
     });
   }
 

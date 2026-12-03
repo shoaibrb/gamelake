@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import { type Locale } from "@/lib/i18n";
 import { games, type Game } from "@/lib/games";
 import { coverAlt } from "@/lib/gameCovers";
@@ -15,7 +21,8 @@ import {
   listChallenges,
   loadSocial,
   myAge,
-  onlineFriends,
+  onlineNow,
+  requestFriend,
   requestByName,
   SOCIAL_EVENT,
   takeChallenge,
@@ -26,11 +33,15 @@ import {
   type Social,
 } from "@/lib/social";
 import { isTableGame, metaOf, TABLE_GAMES } from "@/games/shared/tableProtocol";
-import { askRematch, recentTables, type RecentTable } from "@/games/shared/recentTables";
+import {
+  askRematch,
+  recentTables,
+  type RecentTable,
+} from "@/games/shared/recentTables";
 import { FramedAvatar, nameClass } from "./Flair";
 import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
-import { JoinWithCode } from "./JoinWithCode";
+import { DoorCode } from "./DoorCode";
 import { PageTracker } from "./PageTracker";
 import { Sheet } from "./Sheet";
 import { AgeCheck } from "./AgeCheck";
@@ -39,6 +50,8 @@ import { SignUpForm, SignUpSheet } from "./SignUpSheet";
 import { markRequestsSeen } from "@/lib/friendCount";
 import t2 from "./together.module.css";
 import x from "./social.module.css";
+import f from "./friendsPage.module.css";
+import { friendsPageStrings } from "@/lib/friendsPageStrings";
 
 /**
  * Friends (was "Play together"; Shoaib approved the canvas, 26 Nov 2026): your friends with who's online and a
@@ -53,13 +66,25 @@ const challengeable = (): Game[] =>
     .map((id) => games.find((g) => g.id === id))
     .filter((g): g is Game => !!g);
 
-const TILES = 8;
+const TILES = 4;
+
+/** The faces behind the sign-up card (a picture of the idea, not real people). */
+const TEASER: [string, string][] = [
+  ["Lina", "aurora~none~octo"],
+  ["Kaan", "sky~none~buzz"],
+  ["Ana", "none~none~hoot"],
+  ["Jonas", "none~none~bao"],
+  ["Lucas", "none~none~blaze"],
+];
 
 function favourites(list: Game[]): Game[] {
   const score = new Map<string, number>();
-  for (const r of recentTables()) score.set(r.game, (score.get(r.game) ?? 0) + 3);
+  for (const r of recentTables())
+    score.set(r.game, (score.get(r.game) ?? 0) + 3);
   try {
-    (JSON.parse(localStorage.getItem("gl-recent") ?? "[]") as string[]).forEach((id, i) => score.set(id, (score.get(id) ?? 0) + (8 - i) / 4));
+    (JSON.parse(localStorage.getItem("gl-recent") ?? "[]") as string[]).forEach(
+      (id, i) => score.set(id, (score.get(id) ?? 0) + (8 - i) / 4),
+    );
   } catch {
     /* no history */
   }
@@ -70,14 +95,23 @@ function favourites(list: Game[]): Game[] {
 }
 
 const agoDay = (locale: Locale, at: number) => {
-  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86_400_000);
+  const days = Math.round(
+    (new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) /
+      86_400_000,
+  );
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  return days < 7 ? rtf.format(-days, "day") : new Date(at).toLocaleDateString(locale, { day: "numeric", month: "short" });
+  return days < 7
+    ? rtf.format(-days, "day")
+    : new Date(at).toLocaleDateString(locale, {
+        day: "numeric",
+        month: "short",
+      });
 };
 
 export function Together({ locale }: { locale: Locale }) {
   const tg = togetherStrings[locale];
   const t = socialStrings[locale];
+  const fp = friendsPageStrings[locale];
   const list = useMemo(challengeable, []);
   const [signed, setSigned] = useState(false);
   const [ready, setReady] = useState(false);
@@ -86,11 +120,12 @@ export function Together({ locale }: { locale: Locale }) {
   const [age, setAge] = useState<Age>(0);
   const [social, setSocial] = useState<Social | null>(null);
   const [online, setOnline] = useState<Set<string>>(() => new Set());
+  const [playing, setPlaying] = useState<Record<string, string>>({});
+  const [sent, setSent] = useState<Set<string>>(() => new Set());
   const [ch, setCh] = useState<ChallengeList | null>(null);
   const [recent, setRecent] = useState<RecentTable[]>([]);
   const [away, setAway] = useState<{ code: string; text: string } | null>(null);
   const [favs, setFavs] = useState<Game[]>([]);
-  const [chip, setChip] = useState<"mine" | "most" | "all" | null>(null);
   const [allOpen, setAllOpen] = useState(false);
   const [showOff, setShowOff] = useState(false);
   const [card, setCard] = useState<string | null>(null);
@@ -100,7 +135,9 @@ export function Together({ locale }: { locale: Locale }) {
   const [name, setName] = useState("");
   const [sentNote, setSentNote] = useState(false);
   // the game picker: posting an open challenge, or challenging one friend
-  const [pick, setPick] = useState<null | { to?: { id: string; name: string } }>(null);
+  const [pick, setPick] = useState<null | {
+    to?: { id: string; name: string };
+  }>(null);
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
   const [scope, setScope] = useState<0 | 1>(0);
@@ -121,7 +158,10 @@ export function Together({ locale }: { locale: Locale }) {
         if (r.age) setAge(r.age);
         // the requests are on screen now: the count on Friends and Me goes back to zero
         markRequestsSeen(Math.max(0, ...r.incoming.map((p) => p.at ?? 0)));
-        if (r.friends.length) void onlineFriends(r.friends.map((f) => f.id)).then(setOnline).catch(() => null);
+        if (r.friends.length)
+          void onlineNow(r.friends.map((p) => p.id))
+            .then((o) => (setOnline(o.on), setPlaying(o.playing)))
+            .catch(() => null);
       })
       .catch(() => null);
   }, []);
@@ -140,9 +180,14 @@ export function Together({ locale }: { locale: Locale }) {
     const seen = new Set<string>();
     setRecent(
       recentTables()
-        .filter((r) => isTableGame(r.game) && games.some((g) => g.id === r.game))
+        .filter(
+          (r) => isTableGame(r.game) && games.some((g) => g.id === r.game),
+        )
         .filter((r) => {
-          const k = `${r.game}|${r.others.map((o) => o.name).sort().join(",")}`;
+          const k = `${r.game}|${r.others
+            .map((o) => o.name)
+            .sort()
+            .join(",")}`;
           if (seen.has(k)) return false;
           seen.add(k);
           return true;
@@ -160,7 +205,10 @@ export function Together({ locale }: { locale: Locale }) {
       if (document.visibilityState !== "visible") return;
       setNowMs(Date.now());
     }, 1000);
-    const poll = setInterval(() => document.visibilityState === "visible" && loadCh(), 10_000);
+    const poll = setInterval(
+      () => document.visibilityState === "visible" && loadCh(),
+      10_000,
+    );
     const again = () => (refresh(), loadCh());
     window.addEventListener(SOCIAL_EVENT, refresh);
     window.addEventListener(ACCOUNT_EVENT, again);
@@ -173,23 +221,27 @@ export function Together({ locale }: { locale: Locale }) {
   }, [list, refresh, loadCh]);
 
   /** Friends need "13 or older": ask first, then do it. */
-  const needAge = (fn: () => void) => (age === 1 ? fn() : age === 2 ? undefined : setAsking(() => fn));
+  const needAge = (fn: () => void) =>
+    age === 1 ? fn() : age === 2 ? undefined : setAsking(() => fn);
   const needAccount = (fn: () => void) => (signed ? fn() : setSigning(true));
 
   const addByName = (e: FormEvent) => {
     e.preventDefault();
     const n = name.trim();
     if (!n) return;
-    needAge(() =>
-      void requestByName(n)
-        .catch(() => null)
-        .then(() => (setName(""), setSentNote(true))),
+    needAge(
+      () =>
+        void requestByName(n)
+          .catch(() => null)
+          .then(() => (setName(""), setSentNote(true))),
     );
   };
 
   const take = async (q: { game?: string; code?: string }) => {
     setMsg("");
-    const r = await takeChallenge({ ...q, locale }).catch(() => ({ code: null }));
+    const r = await takeChallenge({ ...q, locale }).catch(() => ({
+      code: null,
+    }));
     if (r.code) location.href = `/t/${r.code}`;
     else {
       setMsg(t.gone);
@@ -200,60 +252,51 @@ export function Together({ locale }: { locale: Locale }) {
   // tiles: games with people waiting, your games, everything
   const waiting = ch?.games ?? {};
   const totalWaiting = Object.values(waiting).reduce((a, b) => a + b, 0);
-  const byWaiting = (a: Game, b: Game) => (waiting[b.id] ?? 0) - (waiting[a.id] ?? 0) || (ch?.last[b.id] ?? 0) - (ch?.last[a.id] ?? 0);
-  const mineList = favs.length ? favs : [];
-  const activeChip = chip ?? (totalWaiting > 0 ? "most" : mineList.length ? "mine" : "all");
+  const byWaiting = (a: Game, b: Game) =>
+    (waiting[b.id] ?? 0) - (waiting[a.id] ?? 0) ||
+    (ch?.last[b.id] ?? 0) - (ch?.last[a.id] ?? 0);
+  // most waiting first, then your usual games, then the rest
   const tiles = useMemo(() => {
-    if (activeChip === "mine") return [...mineList].sort(byWaiting);
-    if (activeChip === "most") return list.filter((g) => waiting[g.id]).sort(byWaiting);
-    return [...list].sort(byWaiting);
+    const fav = (g: Game) => favs.indexOf(g) + 1 || 999;
+    return [...list].sort((a, b) => byWaiting(a, b) || fav(a) - fav(b));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeChip, mineList, list, ch]);
+  }, [list, ch, favs]);
   const shownTiles = allOpen ? tiles : tiles.slice(0, TILES);
 
   const tileNote = (g: Game) => {
     const n = waiting[g.id] ?? 0;
     if (n) return null;
     const last = ch?.last[g.id];
-    return last ? t.playedAgo(t.ago(((ch?.now ?? nowMs) - last) / 1000)) : t.noOneYet;
+    return last
+      ? t.playedAgo(t.ago(((ch?.now ?? nowMs) - last) / 1000))
+      : t.noOneYet;
   };
 
   const friends = social?.friends ?? [];
   const on = friends.filter((f) => online.has(f.id));
   const off = friends.filter((f) => !online.has(f.id));
   const mine = ch?.mine && (ch.mine.until ?? 0) > nowMs ? ch.mine : null;
-  const fromFriends = (ch?.friends ?? []).filter((e) => !mine || e.code !== mine.code);
+  const fromFriends = (ch?.friends ?? []).filter(
+    (e) => !mine || e.code !== mine.code,
+  );
   const left = (until: number) => {
     const s = Math.max(0, Math.round((until - nowMs) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  };
-
-  const personRow = (f: Social["friends"][number], isOn: boolean) => {
-    const fl = parseFlair(f.hat);
-    return (
-      <li key={f.id} className={x.person}>
-        <button type="button" className={x.who} onClick={() => setCard(f.id)}>
-          <span className={isOn ? x.dot : undefined}>
-            <FramedAvatar name={f.name} frame={fl.frame} avatar={fl.avatar} size="md" />
-          </span>
-          <span className={x.whoText}>
-            <b className={fl.frame !== "none" ? nameClass(fl.frame) : undefined}>{f.name}</b>
-            <small className={isOn ? x.on : undefined}>{isOn ? t.online : f.seen ? t.lastSeen(t.ago(Date.now() / 1000 - f.seen)) : t.level(f.level)}</small>
-          </span>
-        </button>
-        <button type="button" className={`${x.out} ${x.small}`} onClick={() => setPick({ to: { id: f.id, name: f.name } })}>
-          {t.challenge}
-        </button>
-      </li>
-    );
   };
 
   const pickList = useMemo(() => {
     const q = query.trim().toLocaleLowerCase(locale);
     const pool = pick?.to ? [...list] : list;
     return pool
-      .filter((g) => !q || g.name[locale].toLocaleLowerCase(locale).includes(q) || g.name.en.toLowerCase().includes(q))
-      .sort((a, b) => (favs.indexOf(a) + 1 || 999) - (favs.indexOf(b) + 1 || 999));
+      .filter(
+        (g) =>
+          !q ||
+          g.name[locale].toLocaleLowerCase(locale).includes(q) ||
+          g.name.en.toLowerCase().includes(q),
+      )
+      .sort(
+        (a, b) => (favs.indexOf(a) + 1 || 999) - (favs.indexOf(b) + 1 || 999),
+      );
   }, [list, query, locale, favs, pick]);
   const pickedGame = list.find((g) => g.id === picked);
 
@@ -265,7 +308,17 @@ export function Together({ locale }: { locale: Locale }) {
   };
 
   const icon = (d: React.ReactNode, size = 18) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       {d}
     </svg>
   );
@@ -277,327 +330,718 @@ export function Together({ locale }: { locale: Locale }) {
   );
   const chevron = icon(<path d="M9 6l6 6-6 6" />, 14);
 
-  // not signed in: nothing but the sign-up card (Shoaib, 26 Nov 2026)
+  const swords = icon(
+    <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5L13 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2" />,
+    16,
+  );
+  const replay = icon(<path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4" />, 16);
+  const gameOf = (id: string) => games.find((g) => g.id === id);
+  const cover = (g: Game | undefined, cls: string) =>
+    g ? (
+      <span className={cls}>
+        <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+      </span>
+    ) : null;
+  const avatar = (
+    p: { name: string; hat: string },
+    size: "sm" | "md" | "lg" | "xl" = "md",
+  ) => {
+    const fl = parseFlair(p.hat);
+    return (
+      <FramedAvatar
+        name={p.name}
+        frame={fl.frame}
+        avatar={fl.avatar}
+        size={size}
+      />
+    );
+  };
+
+  // not signed in: what Friends looks like, the sign-up card, and the door (joining a friend's table needs no account)
   if (ready && !signed)
     return (
-      <div className={`${t2.page} ${x.gatePage}`}>
+      <div className={f.page}>
         <PageTracker page="together" locale={locale} />
-        <section className={x.gate} aria-labelledby="fr-gate">
-          <div className={x.gateFaces} aria-hidden="true">
-            <span style={{ background: "#ff7aa2" }}>M</span>
-            <span style={{ background: "var(--splash)" }}>S</span>
-            <span style={{ background: "var(--ripple)" }}>A</span>
-          </div>
-          <h1 id="fr-gate" className={x.gateTitle}>
-            {t.gateTitle}
-          </h1>
-          <p className={x.gateSub}>{t.gateSub}</p>
-          <ul className={x.gatePerks}>
-            {t.gatePerks.map((p) => (
-              <li key={p}>
-                <span aria-hidden="true">✓</span>
-                {p}
-              </li>
+        <div className={f.outCol}>
+          <h1 className={f.h1}>{t.title}</h1>
+          <div className={f.teaser} aria-hidden="true">
+            {TEASER.map(([n, hat]) => (
+              <span key={n} className={f.teaserFace}>
+                {avatar({ name: n, hat }, "lg")}
+                <small>{n}</small>
+              </span>
             ))}
-          </ul>
-          <SignUpForm locale={locale} onDone={() => (refresh(), loadCh())} />
-          <p className={x.gateNote}>{t.noEmail}</p>
-        </section>
+          </div>
+          <section className={`${f.card} ${f.gate}`} aria-labelledby="fr-gate">
+            <h2 id="fr-gate" className={f.gateTitle}>
+              {t.gateTitle}
+            </h2>
+            <p className={f.muted}>{t.gateSub}</p>
+            <ul className={f.perks}>
+              {t.gatePerks.map((p) => (
+                <li key={p}>
+                  <span aria-hidden="true">✓</span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <SignUpForm locale={locale} onDone={() => (refresh(), loadCh())} />
+            <p className={f.small}>{t.noEmail}</p>
+          </section>
+          <DoorCode locale={locale} guest />
+        </div>
       </div>
     );
 
-  const faceList = [...on, ...off];
-  const shownFriends = allFriends ? faceList : faceList.slice(0, 7);
-  return (
-    <div className={`${t2.page} ${x.fpage}`}>
-      <PageTracker page="together" locale={locale} />
-      <div className={x.titleRow}>
-        <h1 className={t2.title}>{t.title}</h1>
-        {signed && age !== 2 && (
-          <button type="button" className={`${x.out} ${x.addBtn}`} onClick={() => needAge(() => (setSentNote(false), setAddOpen(true)))}>
-            {addIcon}
-            <span>{t.addFriend}</span>
+  const noFriends = ready && friends.length === 0;
+  const faces = [...on, ...off];
+  const shownFaces = allFriends ? faces : faces.slice(0, 7);
+  const statusOf = (id: string, seen: number) =>
+    online.has(id)
+      ? playing[id] && gameOf(playing[id])
+        ? fp.playing(gameOf(playing[id])!.name[locale])
+        : t.online
+      : seen
+        ? t.lastSeen(t.ago(Date.now() / 1000 - seen))
+        : "";
+  const challengeIn = (id: string, name: string, game?: string) => {
+    if (game && list.some((g) => g.id === game)) {
+      wantChallenge(game, id, name);
+      location.href = href(gameOf(game)!, "invite");
+    } else setPick({ to: { id, name } });
+  };
+  const met = (social?.met ?? []).filter(
+    (p) => !social?.outgoing.includes(p.id),
+  );
+  const usual = (favs.length ? favs : list).slice(0, 4);
+
+  const friendRow = (fr: Social["friends"][number]) => {
+    const isOn = online.has(fr.id);
+    const game = isOn ? playing[fr.id] : undefined;
+    return (
+      <li key={fr.id} className={f.friend}>
+        <button type="button" className={f.who} onClick={() => setCard(fr.id)}>
+          <span className={f.av} data-on={isOn ? "" : undefined}>
+            {avatar(fr)}
+          </span>
+          <span className={f.whoText}>
+            <b className={nameClass(parseFlair(fr.hat).frame)}>{fr.name}</b>
+            <small className={isOn ? f.on : undefined}>
+              {statusOf(fr.id, fr.seen)}
+            </small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={f.btnSm}
+          onClick={() => challengeIn(fr.id, fr.name, game)}
+        >
+          {swords}
+          {game ? fp.join : t.challenge}
+        </button>
+      </li>
+    );
+  };
+
+  const requests = !!social?.incoming.length && (
+    <section className={`${f.card} ${f.req}`} aria-labelledby="fr-req">
+      <div className={f.cardHead}>
+        <h2 id="fr-req" className={f.kickerGold}>
+          {fp.friendRequest}
+        </h2>
+        <span className={f.pillGold}>{fp.newOnes(social.incoming.length)}</span>
+      </div>
+      {social.incoming.map((p) => (
+        <div key={p.id} className={f.reqRow}>
+          <button type="button" className={f.who} onClick={() => setCard(p.id)}>
+            {avatar(p)}
+            <span className={f.whoText}>
+              <b>
+                {p.name} <span className={f.lv}>· {t.level(p.level)}</span>
+              </b>
+              <small>
+                {p.game
+                  ? t.playedTogether(gameOf(p.game)?.name[locale] ?? p.game)
+                  : ""}
+              </small>
+            </span>
+          </button>
+          <div className={f.reqActs}>
+            <button
+              type="button"
+              className={f.btnGo}
+              onClick={() =>
+                needAge(() => void acceptFriend(p.id).catch(() => null))
+              }
+            >
+              {t.accept}
+            </button>
+            <button
+              type="button"
+              className={f.btn}
+              onClick={() => void declineFriend(p.id).catch(() => null)}
+            >
+              {fp.notNow}
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+
+  const metCard = met.length > 0 && (
+    <section className={`${f.card} ${f.met}`} aria-labelledby="fr-met">
+      <h2 id="fr-met" className={f.kicker}>
+        {fp.played}
+      </h2>
+      <ul className={f.metList}>
+        {met.slice(0, noFriends ? 6 : 3).map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              className={f.metWho}
+              onClick={() => setCard(p.id)}
+            >
+              {avatar(p, "lg")}
+              <b>{p.name}</b>
+              <small>{gameOf(p.game)?.name[locale] ?? ""}</small>
+            </button>
+            <button
+              type="button"
+              className={f.btnSm}
+              disabled={sent.has(p.id)}
+              onClick={() =>
+                needAge(
+                  () => (
+                    setSent((x) => new Set(x).add(p.id)),
+                    void requestFriend(p.id).catch(() => null)
+                  ),
+                )
+              }
+            >
+              {sent.has(p.id) ? (
+                fp.added
+              ) : (
+                <>
+                  {addIcon}
+                  {fp.add}
+                </>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  const bring = (
+    <section className={`${f.card} ${f.bring}`} aria-labelledby="fr-bring">
+      <div className={f.bringFaces} aria-hidden="true">
+        {avatar({ name: "A", hat: "none~none~ghost" }, "lg")}
+        {avatar({ name: "B", hat: "violet~none~comet" }, "xl")}
+        {avatar({ name: "C", hat: "none~none~bao" }, "lg")}
+      </div>
+      <h2 id="fr-bring" className={f.bringTitle}>
+        {fp.bring}
+      </h2>
+      <p className={f.muted}>{fp.bringSub}</p>
+      <form className={f.nameForm} onSubmit={addByName}>
+        <input
+          className={f.nameInput}
+          value={name}
+          maxLength={20}
+          autoComplete="off"
+          autoCapitalize="none"
+          placeholder={fp.username}
+          aria-label={fp.username}
+          onChange={(e) => (setName(e.target.value), setSentNote(false))}
+        />
+        <button type="submit" className={f.btnGo} disabled={!name.trim()}>
+          {fp.sendRequest}
+        </button>
+      </form>
+      {sentNote && (
+        <p className={f.small} role="status">
+          {t.sentNote}
+        </p>
+      )}
+    </section>
+  );
+
+  const how = (
+    <section className={f.card} aria-labelledby="fr-how">
+      <h2 id="fr-how" className={f.kicker}>
+        {fp.howItWorks}
+      </h2>
+      <ol className={f.steps}>
+        {fp.steps.map(([a, b], i) => (
+          <li key={a}>
+            <span className={f.stepN}>{i + 1}</span>
+            <span className={f.whoText}>
+              <b>{a}</b>
+              <small>{b}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+
+  const forYou = (fromFriends.length > 0 || mine) && (
+    <section aria-labelledby="fr-foryou">
+      <h2 id="fr-foryou" className={f.h2}>
+        {fp.forYou}
+      </h2>
+      <div className={f.stack}>
+        {fromFriends.map((e) => {
+          const g = gameOf(e.game);
+          const until = e.until ?? e.at + 600_000;
+          const share = Math.max(0, Math.min(1, (until - nowMs) / 600_000));
+          const rec = social?.h2h?.[e.uid]?.[e.game];
+          return (
+            <div key={e.code} className={f.forYou}>
+              {cover(g, f.fyArt)}
+              <span className={f.fyText}>
+                <span className={f.fyWho}>
+                  {avatar(e, "sm")}
+                  <b>{fp.challenged(e.name)}</b>
+                </span>
+                <span className={f.fyGame}>{g?.name[locale] ?? e.game}</span>
+                <small className={f.muted}>
+                  {rec && rec[0] + rec[1] > 0
+                    ? fp.record(rec[0], rec[1])
+                    : t.level(e.level)}
+                </small>
+              </span>
+              <span
+                className={f.timer}
+                style={{ ["--left" as string]: `${share * 360}deg` }}
+                aria-label={t.timeLeft(left(until))}
+              >
+                <span>{left(until)}</span>
+              </span>
+              <button
+                type="button"
+                className={f.btnBig}
+                onClick={() => void take({ code: e.code })}
+              >
+                {t.playNow}
+              </button>
+            </div>
+          );
+        })}
+        {mine && (
+          <div className={`${f.forYou} ${f.mine}`}>
+            {cover(gameOf(mine.game), f.fyArt)}
+            <span className={f.fyText}>
+              <span className={f.fyGame}>
+                {t.yourChallenge(gameOf(mine.game)?.name[locale] ?? mine.game)}
+              </span>
+              <small className={f.muted}>
+                {t.timeLeft(left(mine.until ?? 0))}
+              </small>
+            </span>
+            <span className={f.reqActs}>
+              <button
+                type="button"
+                className={f.btn}
+                onClick={() =>
+                  void cancelChallenge()
+                    .catch(() => null)
+                    .then(loadCh)
+                }
+              >
+                {t.cancelIt}
+              </button>
+              <a className={f.btnGo} href={`/t/${mine.code}`}>
+                {t.backToMine}
+              </a>
+            </span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+
+  const jump = (
+    <section aria-labelledby="fr-jump">
+      <div className={f.secHead}>
+        <h2 id="fr-jump" className={f.h2}>
+          {fp.jumpIn}
+        </h2>
+        {totalWaiting > 0 && (
+          <span className={f.pill}>
+            <i aria-hidden="true" />
+            {fp.peopleWaiting(totalWaiting)}
+          </span>
+        )}
+        {tiles.length > TILES && (
+          <button
+            type="button"
+            className={f.link}
+            onClick={() => setAllOpen((v) => !v)}
+            aria-expanded={allOpen}
+          >
+            {allOpen ? tg.close : `${t.allChip} · ${tiles.length}`}
+            {chevron}
           </button>
         )}
       </div>
+      {ch && totalWaiting === 0 && !fromFriends.length && !mine && (
+        <p className={f.quiet}>
+          <b>{t.quiet}</b> {t.quietBody}
+        </p>
+      )}
+      <div className={f.tiles}>
+        {shownTiles.map((g) => {
+          const n = waiting[g.id] ?? 0;
+          const note = tileNote(g);
+          return (
+            <button
+              key={g.id}
+              type="button"
+              className={f.tile}
+              onClick={() =>
+                n > 0
+                  ? void take({ game: g.id })
+                  : needAccount(
+                      () => (setPicked(g.id), setScope(0), setPick({})),
+                    )
+              }
+            >
+              <span className={f.tileArt}>
+                <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                {n > 0 && (
+                  <span className={f.count}>
+                    <i aria-hidden="true" />
+                    {t.waiting(n)}
+                  </span>
+                )}
+              </span>
+              <span className={f.tileBody}>
+                <b>{g.name[locale]}</b>
+                <span className={f.tileRow}>
+                  <small>{n > 0 ? fp.startsNow : (note ?? "")}</small>
+                  <span className={n > 0 ? f.tileGo : f.tileAct}>
+                    {n > 0 ? fp.play : t.postOne}
+                    {chevron}
+                  </span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className={`${f.card} ${f.post}`}>
+        <span className={f.whoText}>
+          <b>{fp.nobody}</b>
+          <small>{fp.nobodySub}</small>
+        </span>
+        <span className={f.chips}>
+          {usual.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              className={f.gameChip}
+              onClick={() =>
+                needAccount(() => (setPicked(g.id), setScope(0), setPick({})))
+              }
+            >
+              {cover(g, f.chipArt)}
+              {g.name[locale]}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={f.btnSm}
+            onClick={() => needAccount(() => (setPicked(null), setPick({})))}
+          >
+            {fp.more}
+          </button>
+        </span>
+      </div>
+      {msg && (
+        <p className={f.err} role="status">
+          {msg}
+        </p>
+      )}
+    </section>
+  );
 
-      <JoinWithCode locale={locale} />
+  const again = recent.length > 0 && (
+    <section aria-labelledby="tg-again">
+      <h2 id="tg-again" className={f.h2}>
+        {fp.playAgain}
+      </h2>
+      <ul className={`${f.card} ${f.again}`}>
+        {recent.map((r) => {
+          const g = gameOf(r.game)!;
+          const first = r.others[0];
+          const names =
+            r.others.length > 2
+              ? `${r.others
+                  .slice(0, 2)
+                  .map((o) => o.name)
+                  .join(", ")} ${tg.more(r.others.length - 2)}`
+              : r.others.map((o) => o.name).join(", ");
+          const won = r.you > r.them;
+          const result = won
+            ? tg.won(r.you, r.them)
+            : r.you < r.them
+              ? tg.lost(r.you, r.them)
+              : r.you + r.them > 0
+                ? tg.tied(r.you, r.them)
+                : "";
+          const one = r.others.length === 1;
+          const stranger =
+            one &&
+            first.id &&
+            !friends.some((x) => x.id === first.id) &&
+            !social?.outgoing.includes(first.id) &&
+            !sent.has(first.id);
+          return (
+            <li key={r.code} className={f.againRow}>
+              {cover(g, f.againArt)}
+              <span className={f.whoText}>
+                <b>
+                  {g.name[locale]} <span className={f.with}>·</span> {names}
+                </b>
+                <small>
+                  {result && (
+                    <span
+                      className={
+                        won ? f.won : r.you < r.them ? f.lost : undefined
+                      }
+                    >
+                      {result}
+                    </span>
+                  )}
+                  {result ? " · " : ""}
+                  {agoDay(locale, r.at)}
+                </small>
+              </span>
+              <span className={f.againAv}>{avatar(first, "sm")}</span>
+              {stranger && (
+                <button
+                  type="button"
+                  className={`${f.btnSm} ${f.addOut}`}
+                  aria-label={`${t.addFriend} · ${first.name}`}
+                  onClick={() =>
+                    needAge(
+                      () => (
+                        setSent((x) => new Set(x).add(first.id!)),
+                        void requestFriend(first.id!).catch(() => null)
+                      ),
+                    )
+                  }
+                >
+                  {addIcon}
+                  <span className={f.hideNarrow}>{t.addFriend}</span>
+                </button>
+              )}
+              <a
+                className={f.btnSm}
+                href={`${href(g, "invite")}${r.size > 2 ? `&seats=${r.size}` : ""}`}
+                rel="nofollow"
+                onClick={(e) => {
+                  const people = r.others.filter((o) => o.id);
+                  if (people.length)
+                    askRematch({
+                      game: r.game,
+                      to: people.map((o) => o.id!),
+                      names: people.map((o) => o.name),
+                      hats: people.map((o) => o.hat),
+                    });
+                  else if (one) {
+                    // nobody at that table can be asked (they had no account): they're busy or gone, like anyone who left
+                    e.preventDefault();
+                    setAway({
+                      code: r.code,
+                      text: (Math.random() < 0.5 ? tg.busyNow : tg.offlineNow)(
+                        first.name,
+                      ),
+                    });
+                  }
+                }}
+              >
+                {replay}
+                {one ? tg.rematch : tg.inviteAgain}
+              </a>
+              {away?.code === r.code && (
+                <small className={f.awayNote} role="status">
+                  {away.text}
+                </small>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 
-      <div className={x.cols}>
-        <div className={x.left}>
+  return (
+    <div className={f.page}>
+      <PageTracker page="together" locale={locale} />
+      <div className={f.titleRow}>
+        <h1 className={f.h1}>{t.title}</h1>
+        {on.length > 0 && (
+          <span className={f.pill}>
+            <i aria-hidden="true" />
+            {fp.online(on.length)}
+          </span>
+        )}
+        {age !== 2 && !noFriends && (
+          <button
+            type="button"
+            className={`${f.btn} ${f.addBtn}`}
+            onClick={() =>
+              needAge(() => (setSentNote(false), setAddOpen(true)))
+            }
+            aria-label={t.addFriend}
+          >
+            {addIcon}
+            <span className={f.hideNarrow}>{t.addFriend}</span>
+          </button>
+        )}
+      </div>
+      {noFriends && age !== 2 && <p className={f.intro}>{fp.intro}</p>}
+
+      {/* phones: friends as a row of faces with what they're doing */}
+      {age !== 2 && !noFriends && (
+        <section className={f.faces} aria-label={t.title}>
+          <ul data-all={allFriends ? "" : undefined}>
+            <li>
+              <button
+                type="button"
+                className={f.face}
+                onClick={() =>
+                  needAge(() => (setSentNote(false), setAddOpen(true)))
+                }
+              >
+                <span className={f.faceAdd}>{addIcon}</span>
+                <b>{t.addShort}</b>
+              </button>
+            </li>
+            {shownFaces.map((fr) => {
+              const isOn = online.has(fr.id);
+              const game =
+                isOn && playing[fr.id] ? gameOf(playing[fr.id]) : undefined;
+              return (
+                <li key={fr.id}>
+                  <button
+                    type="button"
+                    className={f.face}
+                    onClick={() => setCard(fr.id)}
+                  >
+                    <span className={f.av} data-on={isOn ? "" : undefined}>
+                      {avatar(fr, "lg")}
+                    </span>
+                    <b>{fr.name}</b>
+                    <small className={isOn ? f.on : undefined}>
+                      {isOn
+                        ? game
+                          ? game.name[locale]
+                          : t.online
+                        : fr.seen
+                          ? t.ago(Date.now() / 1000 - fr.seen)
+                          : ""}
+                    </small>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {faces.length > 7 && (
+            <button
+              type="button"
+              className={f.link}
+              onClick={() => setAllFriends((v) => !v)}
+              aria-expanded={allFriends}
+            >
+              {allFriends ? tg.close : t.seeAll(faces.length)}
+            </button>
+          )}
+        </section>
+      )}
+
+      <DoorCode locale={locale} />
+
+      <div className={f.cols}>
+        <div className={f.left}>
           {age === 2 ? (
-            <p className={x.empty}>{t.youngBody}</p>
+            <p className={`${f.card} ${f.muted}`}>{t.youngBody}</p>
+          ) : noFriends ? (
+            <>
+              {requests}
+              {bring}
+              {metCard}
+              {how}
+            </>
           ) : (
             <>
-              {!!social?.incoming.length && (
-                <section className={`${x.card} ${x.reqCard}`} aria-labelledby="fr-req">
-                  <p id="fr-req" className={x.sub}>
-                    {t.requests(social.incoming.length).toUpperCase()}
-                  </p>
-                  <ul className={x.people}>
-                    {social.incoming.map((p) => {
-                      const fl = parseFlair(p.hat);
-                      return (
-                        <li key={p.id} className={x.person}>
-                          <button type="button" className={x.who} onClick={() => setCard(p.id)}>
-                            <FramedAvatar name={p.name} frame={fl.frame} avatar={fl.avatar} size="md" />
-                            <span className={x.whoText}>
-                              <b>{p.name}</b>
-                              <small>{p.game ? t.playedTogether(games.find((g) => g.id === p.game)?.name[locale] ?? p.game) : t.level(p.level)}</small>
-                            </span>
-                          </button>
-                          <button type="button" className={`${x.out} ${x.small}`} onClick={() => needAge(() => void acceptFriend(p.id).catch(() => null))}>
-                            {t.accept}
-                          </button>
-                          <button type="button" className={`${x.out} ${x.small} ${x.iconOnly}`} aria-label={tg.later} title={tg.later} onClick={() => void declineFriend(p.id).catch(() => null)}>
-                            {icon(<path d="M6 6l12 12M18 6L6 18" />, 14)}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              )}
-
-              {/* phones: friends as a row of faces, online first */}
-              <section className={x.facesSec} aria-label={t.title}>
-                <div className={x.facesHead}>
-                  <p className={x.sub}>{on.length ? `${t.title} · ${t.onlineNow(on.length)}`.toUpperCase() : t.title.toUpperCase()}</p>
-                  {faceList.length > 7 && (
-                    <button type="button" className={x.linkBtn} onClick={() => setAllFriends((v) => !v)} aria-expanded={allFriends}>
-                      {allFriends ? tg.close : t.seeAll(faceList.length)}
-                    </button>
-                  )}
-                </div>
-                <ul className={x.faces} data-all={allFriends ? "" : undefined}>
-                  <li>
-                    <button type="button" className={x.face} onClick={() => (setSentNote(false), setAddOpen(true))}>
-                      <span className={x.faceAdd}>{addIcon}</span>
-                      <small>{t.addShort}</small>
-                    </button>
-                  </li>
-                  {shownFriends.map((f) => {
-                    const fl = parseFlair(f.hat);
-                    const isOn = online.has(f.id);
-                    return (
-                      <li key={f.id}>
-                        <button type="button" className={x.face} onClick={() => setCard(f.id)}>
-                          <span className={isOn ? x.dot : undefined}>
-                            <FramedAvatar name={f.name} frame={fl.frame} avatar={fl.avatar} size="md" />
-                          </span>
-                          <small className={isOn ? undefined : x.faceOff}>{f.name}</small>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {friends.length === 0 && <p className={x.empty}>{t.noFriends}</p>}
-              </section>
-
-              {/* computers: the list with Challenge on each */}
-              <section className={`${x.card} ${x.listSec}`} aria-labelledby="fr-friends">
-                <h2 id="fr-friends" className={x.srOnly}>
+              {requests}
+              <section
+                className={`${f.card} ${f.list}`}
+                aria-labelledby="fr-friends"
+              >
+                <h2 id="fr-friends" className={f.srOnly}>
                   {t.title}
                 </h2>
-                {friends.length === 0 ? (
-                  <p className={x.empty}>{t.noFriends}</p>
-                ) : (
+                {on.length > 0 && (
                   <>
-                    {on.length > 0 && (
-                      <>
-                        <p className={x.sub}>{t.onlineNow(on.length).toUpperCase()}</p>
-                        <ul className={x.people}>{on.map((f) => personRow(f, true))}</ul>
-                      </>
-                    )}
-                    {off.length > 0 && (
-                      <>
-                        <button type="button" className={x.fold} aria-expanded={showOff || on.length === 0} onClick={() => setShowOff((v) => !v)}>
-                          {t.offline(off.length).toUpperCase()} {showOff || on.length === 0 ? "▾" : "▸"}
-                        </button>
-                        {(showOff || on.length === 0) && <ul className={x.people}>{off.map((f) => personRow(f, false))}</ul>}
-                      </>
+                    <div className={f.cardHead}>
+                      <p className={f.kickerOn}>{t.onlineNow(on.length)}</p>
+                      <button
+                        type="button"
+                        className={f.iconBtn}
+                        aria-label={t.addFriend}
+                        onClick={() =>
+                          needAge(() => (setSentNote(false), setAddOpen(true)))
+                        }
+                      >
+                        {addIcon}
+                      </button>
+                    </div>
+                    <ul className={f.people}>{on.map(friendRow)}</ul>
+                  </>
+                )}
+                {off.length > 0 && (
+                  <>
+                    <button
+                      type="button"
+                      className={f.fold}
+                      aria-expanded={showOff || on.length === 0}
+                      onClick={() => setShowOff((v) => !v)}
+                    >
+                      {t.offline(off.length)}
+                      <span aria-hidden="true">
+                        {showOff || on.length === 0 ? "▾" : "▸"}
+                      </span>
+                    </button>
+                    {(showOff || on.length === 0) && (
+                      <ul className={f.people}>{off.map(friendRow)}</ul>
                     )}
                   </>
                 )}
               </section>
+              {metCard}
             </>
           )}
         </div>
-
-        <div className={x.right}>
-          <section aria-labelledby="fr-open">
-            <div className={x.head}>
-              <h2 id="fr-open" className={x.h2}>
-                {totalWaiting > 0 && <span className={t2.live} aria-hidden="true" />}
-                {t.openTitle}
-              </h2>
-              <button type="button" className={`${x.out} ${x.small}`} onClick={() => needAccount(() => (setPicked(null), setPick({})))}>
-                + {t.post}
-              </button>
-            </div>
-
-            {fromFriends.map((e) => {
-              const g = games.find((y) => y.id === e.game);
-              const fl = parseFlair(e.hat);
-              return (
-                <div key={e.code} className={`${x.banner} ${x.bannerHot}`}>
-                  <FramedAvatar name={e.name} frame={fl.frame} avatar={fl.avatar} size="md" />
-                  <span className={x.whoText} style={{ flex: 1 }}>
-                    <b>{t.friendPosted(e.name, g?.name[locale] ?? e.game)}</b>
-                    <small>{t.timeLeft(left(e.until ?? e.at + 600_000))}</small>
-                  </span>
-                  <button type="button" className={`${x.go} ${x.small}`} onClick={() => void take({ code: e.code })}>
-                    {t.playNow}
-                  </button>
-                </div>
-              );
-            })}
-
-            {mine && (
-              <div className={`${x.banner} ${x.bannerMine}`}>
-                <span className={x.bannerArt}>{(() => { const g = games.find((y) => y.id === mine.game); return g ? <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} /> : null; })()}</span>
-                <span className={x.whoText} style={{ flex: 1 }}>
-                  <b>{t.yourChallenge(games.find((g) => g.id === mine.game)?.name[locale] ?? mine.game)}</b>
-                  <small>{t.timeLeft(left(mine.until ?? 0))}</small>
-                </span>
-                <span className={x.bannerActs}>
-                  <button type="button" className={`${x.quiet} ${x.small}`} onClick={() => void cancelChallenge().catch(() => null).then(loadCh)}>
-                    {t.cancelIt}
-                  </button>
-                  <a className={`${x.out} ${x.small}`} href={`/t/${mine.code}`}>
-                    {t.backToMine}
-                  </a>
-                </span>
-              </div>
-            )}
-
-            {ch && totalWaiting === 0 && !fromFriends.length && !mine && (
-              <div className={x.quietCard}>
-                <p>
-                  <b>{t.quiet}</b>
-                  {t.quietBody}
-                </p>
-              </div>
-            )}
-
-            {ch && (
-              <>
-                <div className={x.chips} role="radiogroup" aria-label={t.openTitle}>
-                  {totalWaiting > 0 && (
-                    <button type="button" role="radio" aria-checked={activeChip === "most"} className={x.chip} onClick={() => (setChip("most"), setAllOpen(false))}>
-                      {t.mostWaiting}
-                    </button>
-                  )}
-                  {mineList.length > 0 && (
-                    <button type="button" role="radio" aria-checked={activeChip === "mine"} className={x.chip} onClick={() => (setChip("mine"), setAllOpen(false))}>
-                      {t.yourGames}
-                    </button>
-                  )}
-                  <button type="button" role="radio" aria-checked={activeChip === "all"} className={x.chip} onClick={() => (setChip("all"), setAllOpen(false))}>
-                    {t.allChip}
-                  </button>
-                </div>
-                <div className={x.tiles}>
-                  {shownTiles.map((g) => {
-                    const n = waiting[g.id] ?? 0;
-                    const note = tileNote(g);
-                    return (
-                      <button
-                        key={g.id}
-                        type="button"
-                        className={x.tile}
-                        onClick={() => (n > 0 ? void take({ game: g.id }) : needAccount(() => (setPicked(g.id), setScope(0), setPick({}))))}
-                      >
-                        <span className={x.tileArt}>
-                          <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-                          {n > 0 && (
-                            <span className={x.count}>
-                              <i aria-hidden="true" />
-                              {t.waiting(n)}
-                            </span>
-                          )}
-                        </span>
-                        <span className={x.tileBody}>
-                          <b>{g.name[locale]}</b>
-                          <span className={x.tileRow}>
-                            <small>{note ?? ""}</small>
-                            <span className={n > 0 ? x.tileGo : x.tileAct}>
-                              {n > 0 ? t.playNow : t.postOne}
-                              {chevron}
-                            </span>
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {!allOpen && tiles.length > TILES && (
-                  <button type="button" className={x.linkBtn} onClick={() => setAllOpen(true)}>
-                    {activeChip === "most" ? t.allGames(tiles.length) : `${t.allChip} · ${tiles.length}`}
-                    {chevron}
-                  </button>
-                )}
-              </>
-            )}
-            {msg && (
-              <p className={x.err} role="status">
-                {msg}
-              </p>
-            )}
-          </section>
-
-          {recent.length > 0 && (
-            <section className={t2.sec} aria-labelledby="tg-again">
-              <h2 id="tg-again" className={x.h2}>
-                {tg.playAgain}
-              </h2>
-              <ul className={t2.again}>
-                {recent.map((r) => {
-                  const g = games.find((y) => y.id === r.game)!;
-                  const first = r.others[0];
-                  const fl = parseFlair(first.hat);
-                  const names = r.others.length > 2 ? `${r.others.slice(0, 2).map((o) => o.name).join(", ")} ${tg.more(r.others.length - 2)}` : r.others.map((o) => o.name).join(", ");
-                  const result = r.you > r.them ? tg.won(r.you, r.them) : r.you < r.them ? tg.lost(r.you, r.them) : r.you + r.them > 0 ? tg.tied(r.you, r.them) : "";
-                  const one = r.others.length === 1;
-                  return (
-                    <li key={r.code} className={t2.row}>
-                      <FramedAvatar name={first.name} frame={fl.frame} avatar={fl.avatar} size="md" />
-                      <span className={t2.rowText}>
-                        <b className={one && fl.frame !== "none" ? nameClass(fl.frame) : undefined}>{names}</b>
-                        <small>{[g.name[locale], result, agoDay(locale, r.at)].filter(Boolean).join(" · ")}</small>
-                      </span>
-                      <a
-                        className={`${x.out} ${x.small}`}
-                        href={`${href(g, "invite")}${r.size > 2 ? `&seats=${r.size}` : ""}`}
-                        rel="nofollow"
-                        onClick={(e) => {
-                          const people = r.others.filter((o) => o.id);
-                          if (people.length) askRematch({ game: r.game, to: people.map((o) => o.id!), names: people.map((o) => o.name), hats: people.map((o) => o.hat) });
-                          else if (one) {
-                            // nobody at that table can be asked (they had no account): they're busy or gone, like anyone who left
-                            e.preventDefault();
-                            setAway({ code: r.code, text: (Math.random() < 0.5 ? tg.busyNow : tg.offlineNow)(first.name) });
-                          }
-                        }}
-                      >
-                        {one ? tg.rematch : tg.inviteAgain}
-                      </a>
-                      {away?.code === r.code && (
-                        <small className={t2.awayNote} role="status">
-                          {away.text}
-                        </small>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
+        <div className={f.right}>
+          {forYou}
+          {jump}
+          {again}
         </div>
       </div>
 
       {/* add a friend by username */}
-      <Sheet open={addOpen} onClose={() => setAddOpen(false)} title={t.addFriend} closeLabel={tg.close}>
+      <Sheet
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        title={t.addFriend}
+        closeLabel={tg.close}
+      >
         <form className={x.add} onSubmit={addByName}>
           <input
             className={x.input}
@@ -628,8 +1072,19 @@ export function Together({ locale }: { locale: Locale }) {
         closeLabel={tg.close}
         footer={
           <div className={x.foot}>
-            <button type="button" className={x.go} disabled={!pickedGame} onClick={go}>
-              {pickedGame ? (pick?.to ? `${t.challenge} · ${pickedGame.name[locale]}` : t.postGame(pickedGame.name[locale])) : pick?.to ? t.challenge : t.post}
+            <button
+              type="button"
+              className={x.go}
+              disabled={!pickedGame}
+              onClick={go}
+            >
+              {pickedGame
+                ? pick?.to
+                  ? `${t.challenge} · ${pickedGame.name[locale]}`
+                  : t.postGame(pickedGame.name[locale])
+                : pick?.to
+                  ? t.challenge
+                  : t.post}
             </button>
             {!pick?.to && <small>{t.staysUp}</small>}
           </div>
@@ -639,28 +1094,55 @@ export function Together({ locale }: { locale: Locale }) {
           <>
             <span className={x.label}>{t.whoCan}</span>
             <div className={x.scope} role="radiogroup" aria-label={t.whoCan}>
-              <button type="button" role="radio" aria-checked={scope === 0} className={x.chip} onClick={() => setScope(0)}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={scope === 0}
+                className={x.chip}
+                onClick={() => setScope(0)}
+              >
                 {t.anyone}
               </button>
-              <button type="button" role="radio" aria-checked={scope === 1} className={x.chip} onClick={() => setScope(1)}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={scope === 1}
+                className={x.chip}
+                onClick={() => setScope(1)}
+              >
                 {t.friendsOnly}
               </button>
             </div>
           </>
         )}
         <div className={t2.pickTop}>
-          <input className={`${t2.search} ${x.input}`} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.findGame} aria-label={t.findGame} />
+          <input
+            className={`${t2.search} ${x.input}`}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.findGame}
+            aria-label={t.findGame}
+          />
         </div>
         <ul className={x.pickList} role="radiogroup" aria-label={t.findGame}>
           {pickList.map((g) => (
             <li key={g.id}>
-              <button type="button" role="radio" aria-checked={picked === g.id} className={x.pickRow} onClick={() => setPicked(g.id)}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={picked === g.id}
+                className={x.pickRow}
+                onClick={() => setPicked(g.id)}
+              >
                 <span className={x.pickThumb}>
                   <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                 </span>
                 <span className={x.whoText} style={{ flex: 1 }}>
                   <b>{g.name[locale]}</b>
-                  {(waiting[g.id] ?? 0) > 0 && <small className={x.on}>{t.waiting(waiting[g.id])}</small>}
+                  {(waiting[g.id] ?? 0) > 0 && (
+                    <small className={x.on}>{t.waiting(waiting[g.id])}</small>
+                  )}
                 </span>
               </button>
             </li>
@@ -668,7 +1150,13 @@ export function Together({ locale }: { locale: Locale }) {
         </ul>
       </Sheet>
 
-      {card && <PlayerCard locale={locale} id={card} onClose={() => (setCard(null), refresh())} />}
+      {card && (
+        <PlayerCard
+          locale={locale}
+          id={card}
+          onClose={() => (setCard(null), refresh())}
+        />
+      )}
       {asking && (
         <AgeCheck
           locale={locale}
@@ -682,7 +1170,14 @@ export function Together({ locale }: { locale: Locale }) {
           }}
         />
       )}
-      {signing && <SignUpSheet locale={locale} open={signing} onClose={() => setSigning(false)} onDone={() => (setSigning(false), refresh(), loadCh())} />}
+      {signing && (
+        <SignUpSheet
+          locale={locale}
+          open={signing}
+          onClose={() => setSigning(false)}
+          onDone={() => (setSigning(false), refresh(), loadCh())}
+        />
+      )}
     </div>
   );
 }

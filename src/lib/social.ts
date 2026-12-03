@@ -8,7 +8,18 @@ import { api, getAccount, refreshMe } from "./account";
 export type Age = 0 | 1 | 2;
 export type Privacy = { r: 0 | 1 | 2; c: 0 | 1; o: 0 | 1 };
 export type Person = { id: string; name: string; hat: string; level: number; seen: number };
-export type Social = { age: Age; prv: Privacy; friends: Person[]; incoming: (Person & { game: string | null; at?: number })[]; outgoing: string[]; blocked: Person[] };
+export type Social = {
+  age: Age;
+  prv: Privacy;
+  friends: Person[];
+  incoming: (Person & { game: string | null; at?: number })[];
+  outgoing: string[];
+  blocked: Person[];
+  /** people you sat at a table with lately who aren't friends yet (newest first) */
+  met?: (Person & { game: string; at: number })[];
+  /** friend id → game → [your wins, your losses] */
+  h2h?: Record<string, Record<string, [number, number]>>;
+};
 export type PlayerCard = {
   player: { id: string; name: string; hat: string; level: number };
   friend: boolean;
@@ -107,6 +118,9 @@ async function rt<T>(path: string, b: unknown = {}): Promise<T> {
 }
 
 export const onlineFriends = (ids: string[]) => rt<{ online: string[] }>("online", { ids }).then((r) => new Set(r.online));
+/** The same, with the game page each online friend is on ("Playing Chess"). */
+export const onlineNow = (ids: string[]) =>
+  rt<{ online: string[]; playing?: Record<string, string> }>("online", { ids }).then((r) => ({ on: new Set(r.online), playing: r.playing ?? {} }));
 export const listChallenges = () => rt<ChallengeList>("challenges");
 export const postChallenge = (code: string, scope: 0 | 1) => rt<{ ok?: boolean; until?: number }>("challenge", { code, scope });
 export const cancelChallenge = () => rt<{ ok: boolean }>("challenge/cancel");

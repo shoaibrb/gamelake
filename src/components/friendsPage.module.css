@@ -1,0 +1,951 @@
+/* Friends (approved canvas "GameLake Friends page: improved", 3 Dec 2026): Abyss + Limint like Me, capsule buttons.
+   Computers: a friends column on the left, For you / Jump into a game / Play again on the right. Phones: one column,
+   friends as a row of faces at the top. */
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 22px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  color: #eef2f8;
+  font-family: Figtree, var(--font-sans), sans-serif;
+  --lime: #83ee80;
+  --lime-ink: #06140a;
+  --card: #0b1120;
+  --line: #1c2638;
+  --line2: #2c3850;
+  --muted: #9aa7bb;
+  /* the backdrop never reaches up into the site header */
+  clip-path: inset(0 -100vw -400px -100vw);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: -64px;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background:
+    radial-gradient(40% 380px at 15% 0, rgba(15, 58, 40, 0.45), transparent 70%),
+    radial-gradient(36% 340px at 85% 30px, rgba(26, 42, 90, 0.5), transparent 70%),
+    linear-gradient(180deg, var(--surface, #0d1420), #03050a 120px, #03050a calc(100% - 160px), var(--surface, #0d1420));
+  pointer-events: none;
+}
+.h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.h2 {
+  margin: 0 0 14px;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.addBtn {
+  margin-left: auto;
+}
+.intro {
+  margin: -12px 0 0;
+  color: var(--muted);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.muted {
+  color: var(--muted);
+  margin: 0;
+}
+.small {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #10301a;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pill i,
+.count i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px rgba(131, 238, 128, 0.2);
+}
+.pillGold {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #3a2a0a;
+  color: #ffcf4a;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---- buttons: capsules, solid Limint for the main action, outline for the rest ---- */
+.btn,
+.btnSm,
+.btnGo,
+.btnBig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: #131b2c;
+  color: #eef2f8;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btnSm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.btnGo,
+.btnBig {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime-ink);
+}
+.btnBig {
+  height: 48px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+.btn:hover,
+.btnSm:hover {
+  border-color: #3d4c68;
+  background: #18223a;
+}
+.btnGo:hover,
+.btnBig:hover {
+  background: #9ff59c;
+}
+.btnGo:disabled,
+.btnSm:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.addOut {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.iconBtn {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: #131b2c;
+  color: #eef2f8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: var(--lime);
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* ---- cards ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.kicker,
+.kickerGold,
+.kickerOn {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kickerGold {
+  color: #ffcf4a;
+}
+.kickerOn {
+  color: var(--lime);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.left,
+.right {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+.right {
+  gap: 30px;
+}
+
+/* friend request */
+.req {
+  border-color: #3a2a10;
+  background: linear-gradient(135deg, #1c160a, var(--card) 60%);
+}
+.reqRow + .reqRow {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2414;
+}
+.reqActs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.req .reqActs > * {
+  flex: 1;
+}
+.lv {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* people */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+.whoText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.whoText b {
+  font-weight: 800;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.whoText small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.on {
+  color: var(--lime) !important;
+}
+.av {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+}
+.av[data-on]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid var(--card);
+}
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+.fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 0 4px;
+  border: 0;
+  border-top: 1px solid #151e2e;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fold span {
+  margin-left: auto;
+}
+.list .cardHead + .people .friend:first-child {
+  padding-top: 4px;
+}
+
+/* people you played with */
+.metList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.metList li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.metWho {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  max-width: 100%;
+}
+.metWho b {
+  font-size: 14px;
+  font-weight: 800;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.metWho small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* new player */
+.bring {
+  text-align: center;
+  padding: 22px 20px;
+  border-color: #2c5a30;
+  background: linear-gradient(160deg, #10261a, var(--card) 70%);
+}
+.bringFaces {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.bringFaces > * + * {
+  margin-left: -12px;
+}
+.bringFaces > :nth-child(2) {
+  z-index: 1;
+}
+.bringTitle {
+  margin: 0;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+.bring .muted {
+  margin: 4px 0 14px;
+  font-size: 14px;
+}
+.nameForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 6px 0 16px;
+  border-radius: 999px;
+  background: #03050a;
+  border: 1px solid var(--line2);
+}
+.nameForm:focus-within {
+  border-color: var(--lime);
+}
+.nameInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #eef2f8;
+  font: inherit;
+  font-size: 16px;
+}
+.nameInput::placeholder {
+  color: #8fa1b8;
+}
+.steps {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.stepN {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #10301a;
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+.steps .whoText b {
+  font-size: 15px;
+  white-space: normal;
+}
+
+/* ---- For you ---- */
+.stack {
+  display: grid;
+  gap: 12px;
+}
+.forYou {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid #2c5a30;
+  background: linear-gradient(120deg, #10261a, var(--card) 70%);
+}
+.mine {
+  border-color: var(--line2);
+  background: var(--card);
+}
+.fyArt {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.fyArt img,
+.tileArt img,
+.chipArt img,
+.againArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fyText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.fyWho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.fyGame {
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.mine .fyGame {
+  font-size: 20px;
+}
+.timer {
+  --left: 360deg;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--lime) 0 var(--left), var(--line) var(--left) 360deg);
+}
+.timer span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0d1626;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mine .reqActs {
+  margin-top: 0;
+}
+
+/* ---- Jump into a game ---- */
+.secHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.secHead .h2 {
+  margin: 0;
+}
+.quiet {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.quiet b {
+  color: #eef2f8;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tile:hover {
+  border-color: var(--line2);
+}
+.tileArt {
+  position: relative;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+}
+.count {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(3, 5, 10, 0.86);
+  color: #eef2f8;
+  font-size: 12px;
+  font-weight: 800;
+}
+.count i {
+  width: 7px;
+  height: 7px;
+}
+.tileBody {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+.tileBody b {
+  font-size: 16px;
+  font-weight: 800;
+}
+.tileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tileRow small {
+  color: var(--muted);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tileGo,
+.tileAct {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 14px;
+}
+.tileAct {
+  color: #c3cddc;
+}
+.post {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.post .whoText small {
+  white-space: normal;
+}
+.chips {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.gameChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: #131b2c;
+  color: #eef2f8;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chipArt {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: none;
+}
+.err {
+  margin: 10px 0 0;
+  color: #ff8b97;
+  font-weight: 600;
+}
+
+/* ---- Play again ---- */
+.again {
+  list-style: none;
+  margin: 0;
+  padding: 6px 18px 8px;
+}
+.againRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+}
+.againRow + .againRow {
+  border-top: 1px solid #151e2e;
+}
+.againRow .whoText {
+  flex: 1;
+}
+.againRow .whoText b {
+  font-size: 15px;
+}
+.againArt {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.with {
+  color: var(--muted);
+  font-weight: 600;
+}
+.won {
+  color: var(--lime);
+  font-weight: 800;
+}
+.lost {
+  color: #ff8b97;
+  font-weight: 800;
+}
+.againAv {
+  display: inline-grid;
+}
+.awayNote {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---- phones' row of faces (computers have the list instead) ---- */
+.faces {
+  display: none;
+}
+.faces ul {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 4px 16px 2px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.faces ul[data-all] {
+  flex-wrap: wrap;
+}
+.face {
+  width: 66px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.face b {
+  font-size: 13px;
+  font-weight: 800;
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.face small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.face .av[data-on]::after {
+  border-color: #03050a;
+}
+.faceAdd {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px dashed #3a4760;
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+}
+
+/* ---- signed out ---- */
+.teaser {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  filter: blur(1.5px);
+  opacity: 0.55;
+}
+.teaserFace {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 64px;
+}
+.teaserFace small {
+  font-size: 12px;
+  font-weight: 800;
+}
+.outCol {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  max-width: 640px;
+}
+.gate {
+  padding: 22px 20px;
+}
+.gateTitle {
+  margin: 0;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+.gate .muted {
+  margin: 4px 0 10px;
+  font-size: 14px;
+}
+.perks {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.perks li {
+  display: flex;
+  gap: 10px;
+  font-weight: 700;
+}
+.perks span {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chips {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 1000px) {
+  .page {
+    padding: 20px 0 40px;
+    gap: 18px;
+  }
+  .h1 {
+    font-size: 32px;
+  }
+  .faces {
+    display: block;
+  }
+  .cols {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+  .secHead {
+    flex-wrap: wrap;
+  }
+  .left,
+  .right {
+    display: contents;
+  }
+  .list {
+    display: none;
+  }
+  /* phone order: request, For you, Jump in, Play again, then people you played with / getting started */
+  .req {
+    order: 1;
+  }
+  .right > * {
+    order: 2;
+  }
+  .met,
+  .bring {
+    order: 1;
+  }
+  .left > :not(.req):not(.bring):not(.met) {
+    order: 3;
+  }
+  .met {
+    order: 3;
+  }
+  .hideNarrow {
+    display: none;
+  }
+  .addBtn {
+    width: 40px;
+    padding: 0;
+  }
+  .forYou {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 12px;
+  }
+  .fyArt {
+    width: 64px;
+    height: 64px;
+  }
+  .fyGame {
+    font-size: 20px;
+  }
+  .forYou .btnBig {
+    flex-basis: 100%;
+  }
+  .againAv {
+    display: none;
+  }
+  .againRow .whoText b,
+  .againRow .whoText small {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 420px) {
+  .h1 {
+    font-size: 30px;
+  }
+}

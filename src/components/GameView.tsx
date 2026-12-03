@@ -214,7 +214,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
 
   return (
     <SiteShell locale={locale} alternates={alternates} compact>
-      <main className={`${s.main} ${s.mainHome}`}>
+      <main className={`${s.main} ${s.mainHome}`} data-gl-game={game.id}>
         <div className={gp.top} data-game-layout>
           {/* first child: TableChat measures it to dock talk games' chat in the side column beside it */}
           <div className={gp.play} data-bleed="">

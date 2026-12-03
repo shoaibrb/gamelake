@@ -54,7 +54,9 @@ export function RematchInbox({ locale }: { locale: Locale }) {
     const connect = () => {
       if (stop || (ws && ws.readyState <= WebSocket.OPEN)) return;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const s = new WebSocket(`${proto}://${location.host}/rt/inbox`, ["gl", tok]);
+      // on a game page, which game (Friends shows "Playing Chess" to friends)
+      const g = document.querySelector("[data-gl-game]")?.getAttribute("data-gl-game") ?? "";
+      const s = new WebSocket(`${proto}://${location.host}/rt/inbox${/^[a-z0-9]{2,24}$/.test(g) ? `?g=${g}` : ""}`, ["gl", tok]);
       ws = s;
       s.onopen = () => {
         tries = 0;

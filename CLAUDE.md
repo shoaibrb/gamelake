@@ -5184,6 +5184,25 @@ garage turntable: leaving it while `compileAsync` was still running freed the pa
 materials on leave should do the same. "Failed to load img/link" entries whose file loads fine are dropped connections or loads
 mid-deploy, not missing files: check the URL before chasing them.
 
+## Friends page redesign (3 Dec 2026)
+Shoaib approved version A of the canvas "GameLake Friends page: improved" (https://claude.ai/artifact/H5Pn8TME48cGgPEfMJSCpP) with
+the Door (option C) for codes; version 2 (streaks, league, feed) was turned down: don't bring it back unasked. No "friend link".
+- `Together.tsx` + `friendsPage.module.css` (Abyss + Limint, capsule buttons, like Me) + words `src/lib/friendsPageStrings.ts`
+  (12 locales). Computers: friends column (request card, Online now with "Playing Chess" + Join = challenge in that game, offline
+  folded, People you played with) | For you (a friend's challenge: countdown ring, head-to-head record) / Jump into a game (4
+  tiles, "Starts now" when someone waits, "Nobody in your game?" chips of your usual games) / Play again (Add friend for people met
+  there). Phones: row of faces with status, the door, then one column. No friends yet: "Bring your friends" (username), people you
+  played with, How it works. Signed out: blurred faces, sign-up card, the door (no account needed to join).
+- The door `DoorCode.tsx` + `doorCode.module.css`: a ring fills a sixth per letter; at six it asks /rt/info and opens on the host's
+  face ("Lina is waiting", game, seats left, Sit down). Container query on `.wrap` (never on the container itself). Only Friends
+  uses it so far; home and the header pop-up keep JoinWithCode until the site-wide Limint release.
+- Server: /rt/info returns `hat` and `left`; the inbox socket carries the game page (`?g=<id>`, tag `g:<id>`, `data-gl-game` on
+  GameView's main) and /rt/online returns `playing` {id: game}; social GET returns `met` (played_with minus friends/blocked) and
+  `h2h` (new D1 table, written by the tables Worker for rounds between exactly two accounts with a winner, kept 1 year, deleted with
+  the account). Privacy page paragraph in 12 languages.
+- Leaderboard podium: no crown coin (it showed LAST week's place beside this board's rank); flags sit above the avatar
+  (`FramedAvatar coin={false}`).
+
 ## Me redesign, release 1a: rewards art (3 Dec 2026)
 Shoaib approved the canvas "GameLake: Me page in Limint" (https://claude.ai/artifact/JbSVwRgBEjxyMjTKw6HbEe; decisions in the project doc
 claude/gamelake-me-redesign.md). Shipping in releases, look first: 1a rewards art (this), 1b the Me page itself in Abyss + Limint (#83ee80,

@@ -430,6 +430,9 @@ export class Table extends DurableObject<Env> {
         away: s.status === "waiting" && this.someoneAway(s),
         status: s.status,
         host: host?.name ?? null,
+        /** for the code box's "Lina is waiting": the host's look and the seats still free */
+        hat: host?.hat ?? "",
+        left: s.seats.filter((x) => !x).length,
         options: s.options,
       });
     }
@@ -806,6 +809,18 @@ export class Table extends DurableObject<Env> {
         )
         .bind(p!.uid, s.game, score, won, day, at, p!.uid);
     });
+    // Head to head (Friends: "you're 2–1 against her"): only a round between exactly two accounts with a winner
+    const accts = people.filter(({ p }) => p!.acct && !p!.fill);
+    if (accts.length === 2 && people.length === 2 && winner !== "draw") {
+      const [x, y] = accts;
+      const xw = wonBy(s.game, winner, x.i, s.options);
+      const yw = wonBy(s.game, winner, y.i, s.options);
+      if (xw !== yw) {
+        const up = "INSERT INTO h2h (a, b, game, w, l, at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(a, b, game) DO UPDATE SET w = w + excluded.w, l = l + excluded.l, at = excluded.at";
+        rows.push(db.prepare(up).bind(x.p!.uid, y.p!.uid, s.game, xw ? 1 : 0, xw ? 0 : 1, at));
+        rows.push(db.prepare(up).bind(y.p!.uid, x.p!.uid, s.game, yw ? 1 : 0, yw ? 0 : 1, at));
+      }
+    }
     this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
   }
 
@@ -1623,9 +1638,14 @@ export class Lobby extends DurableObject<Env> {
     const url = new URL(req.url);
     // The same class also runs each person's inbox ("inbox:<uid>"): their open GameLake tabs keep a socket here
     // (hibernated, so idle ones cost nothing) and rematch requests are pushed to it, or kept a while if no tab is open.
-    if (url.pathname === "/inbox") return this.openInbox();
+    if (url.pathname === "/inbox") return this.openInbox(url.searchParams.get("g"));
     // Friends' dots: an inbox with an open tab means that person has GameLake open now
-    if (url.pathname === "/online") return json({ on: this.ctx.getWebSockets("inbox").length > 0 });
+    if (url.pathname === "/online") {
+      const socks = this.ctx.getWebSockets("inbox");
+      // the game page an open tab is on (its tag "g:<id>"), for "Playing Chess" on Friends
+      const g = socks.flatMap((w) => this.ctx.getTags(w)).find((t) => t.startsWith("g:"))?.slice(2) ?? null;
+      return json({ on: socks.length > 0, game: g });
+    }
     // Open challenges (one object, "challenges"): see the challenge* methods below
     if (url.pathname.startsWith("/ch-")) return this.challenges(url.pathname, (await req.json().catch(() => ({}))) as Record<string, unknown>);
     if (url.pathname === "/push") return this.push(req);
@@ -1806,10 +1826,10 @@ export class Lobby extends DurableObject<Env> {
     return botBoard(this.auto.games, now, (g) => fillable(g) && (metaOf(g as TableGame).kind !== "turn" || typeof (PLUGINS[g as TableGame] as { bot?: unknown }).bot === "function"));
   }
 
-  private async openInbox(): Promise<Response> {
+  private async openInbox(game: string | null): Promise<Response> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
-    this.ctx.acceptWebSocket(server, ["inbox"]);
+    this.ctx.acceptWebSocket(server, game && /^[a-z0-9]{2,24}$/.test(game) ? ["inbox", `g:${game}`] : ["inbox"]);
     // the page pings now and then so networks don't drop an idle socket; answered without waking this object
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
     const now = Date.now();

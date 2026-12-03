@@ -253,7 +253,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
                         {r.rank}
                       </span>
                       <span className={m.podAv}>
-                        <FramedAvatar name={r.name} frame={fr} avatar={parseFlair(fl).avatar} size={i === 0 ? "xl" : "lg"} />
+                        <FramedAvatar name={r.name} frame={fr} avatar={parseFlair(fl).avatar} size={i === 0 ? "xl" : "lg"} coin={false} />
                         <Flag cc={r.country} name={r.country ? country(r.country) : undefined} />
                       </span>
                       <b className={nameClass(fr)} style={{ color: nameColour(fr) }}>

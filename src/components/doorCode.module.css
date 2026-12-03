@@ -1,0 +1,223 @@
+/* "The door": join a friend's table by code (Friends page). Limint #83ee80 on the Abyss look; container query so the same
+   box is a row on computers and a stacked card on phones. */
+.wrap {
+  container-type: inline-size;
+}
+.door {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "ring text slots" "err err err";
+  align-items: center;
+  gap: 8px 22px;
+  padding: 20px 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(circle at 12% 50%, #1d3a26 0, #0b1120 46%);
+  border: 1px solid #1c2638;
+  color: #eef2f8;
+}
+.door[data-open] {
+  grid-template-areas: "ring text acts" "err err err";
+  background: radial-gradient(circle at 12% 50%, #2a5a32 0, #0b1120 50%);
+  border-color: #2c5a30;
+}
+.ring {
+  grid-area: ring;
+  --fill: 0deg;
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#83ee80 0 var(--fill), #1c2638 var(--fill) 360deg);
+  transition: box-shadow 0.3s;
+}
+.ring[data-on] {
+  box-shadow: 0 0 26px rgba(131, 238, 128, 0.33);
+}
+.ringIn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #1d3a26, #03050a);
+}
+.ringIn b {
+  color: #83ee80;
+  font-weight: 800;
+  font-size: 22px;
+}
+.door[data-open] .ringIn {
+  animation: open 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes open {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.text {
+  grid-area: text;
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.sub {
+  margin: 4px 0 0;
+  color: #9aa7bb;
+  font-size: 14px;
+}
+.slots {
+  grid-area: slots;
+  position: relative;
+  display: flex;
+  gap: 8px;
+  cursor: text;
+}
+.slot {
+  width: 46px;
+  height: 58px;
+  border-radius: 12px;
+  background: #03050a;
+  border: 2px solid #2c3850;
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.slot[data-full] {
+  border-color: #83ee80;
+  box-shadow: 0 0 0 4px rgba(131, 238, 128, 0.13);
+  animation: pop 0.2s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+  }
+}
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* no zoom on iPhones */
+  letter-spacing: 46px;
+  cursor: text;
+}
+.slots:focus-within .slot[data-cur] {
+  border-color: #83ee80;
+}
+.slots:focus-within .slot[data-cur]::after {
+  content: "";
+  width: 18px;
+  height: 3px;
+  margin-top: 30px;
+  border-radius: 2px;
+  background: #83ee80;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.acts {
+  grid-area: acts;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #83ee80;
+  color: #06140a;
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(131, 238, 128, 0.13), 0 10px 30px rgba(131, 238, 128, 0.27);
+}
+.sit:hover {
+  background: #9ff59c;
+}
+.again {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #2c3850;
+  background: #131b2c;
+  color: #c3cddc;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.error {
+  grid-area: err;
+  margin: 4px 0 0;
+  color: #ff8b97;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* phones and narrow columns: ring and words on top, the six boxes (or Sit down) under them */
+@container (max-width: 620px) {
+  .door,
+  .door[data-open] {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "ring text" "slots slots" "err err";
+    padding: 16px;
+    gap: 14px;
+  }
+  .door[data-open] {
+    grid-template-areas: "ring text" "acts acts" "err err";
+  }
+  .ring {
+    width: 76px;
+    height: 76px;
+  }
+  .ringIn {
+    width: 64px;
+    height: 64px;
+  }
+  .title {
+    font-size: 19px;
+  }
+  .slots {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .slot {
+    flex: 1;
+    max-width: 52px;
+    height: 50px;
+    font-size: 24px;
+  }
+  .acts .sit {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ringIn,
+  .slot[data-full],
+  .slots:focus-within .slot[data-cur]::after {
+    animation: none !important;
+  }
+}

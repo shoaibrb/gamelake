@@ -29,11 +29,14 @@ export function FramedAvatar({
   frame,
   avatar = "letter",
   size = "md",
+  coin = true,
 }: {
   name: string;
   frame: string;
   avatar?: string;
   size?: "sm" | "md" | "lg" | "xl" | "xxl";
+  /** The crown's coin shows LAST week's place: leave it off where a board shows its own rank beside the avatar. */
+  coin?: boolean;
 }) {
   const uid = useId();
   let h = 0;
@@ -77,7 +80,7 @@ export function FramedAvatar({
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; the drawn crown (public/rewards/crown-<place>.svg) */}
           <img className={m.favCrown} src={`/rewards/crown-${place}.svg`} alt="" />
-          {size !== "sm" && <span className={m.crownCoin}>{place}</span>}
+          {coin && size !== "sm" && <span className={m.crownCoin}>{place}</span>}
         </>
       )}
       {frame === "cane" && <span className={m.favTree}>🎄</span>}
