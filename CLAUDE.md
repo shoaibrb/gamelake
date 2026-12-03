@@ -1159,7 +1159,10 @@ Social (Instagram, Pinterest) is handled in its own chat.
 Shoaib approved the triage of every sitemap URL against 3 months of Search Console data (project doc gamelake-index-triage).
 - `src/data/indexing/plan.json` (generated once by `/home/claude/tools/idx/build.ts` from the triage lists; edit by hand now):
   `merged` (360 guides → a stronger page of the SAME game, never an English how-to-play away, never a page with 30+ impressions:
-  301s written into out/_redirects by `scripts/indexing/redirects.mjs`, which also deletes their built pages; links in guide text
+  301s written into out/_redirects by `scripts/indexing/redirects.mjs`, which also deletes their built pages and moves every
+  splat/placeholder rule (`*`, `:name`) to the END of the file: Cloudflare counts every rule after one as dynamic (max 100) and
+  skips the rest of the file, which kept all 360 merged 301s (and the later public/_redirects lines) off the live site until
+  3 Dec 2026 (Google/Bing reported them as 404s; check the deploy log's "Parsed N valid redirect rules"); links in guide text
   go straight to the target; lists, related guides, search and the sitemap leave them out), `noindex` (permanent: translated
   About/Privacy/Terms/Developers = "utility", couples/party/geography guides = "offtopic"), `steps` (held for now:
   g1–g3 = translated guides with no impressions, 75 a batch, most promising first; then ja, ko, nl, sv = the rest of those
