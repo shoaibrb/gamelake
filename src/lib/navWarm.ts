@@ -122,6 +122,22 @@ function roomy(): boolean {
   return !/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Pinterest|Snapchat|Line\/|MicroMessenger/i.test(navigator.userAgent);
 }
 
+/**
+ * Runs `fn` once the page itself has finished loading and the phone is idle (4 Dec 2026: on a slow phone the home page
+ * fetched seven other pages' data while its own covers and scripts were still coming in, and game pages fetched home and
+ * their category page while the game loaded). A game page waits 4 s more, so the game's own files go first.
+ */
+export function settled(fn: () => void) {
+  const idle = () => {
+    const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(fn, { timeout: 3000 });
+    else window.setTimeout(fn, 200);
+  };
+  const after = () => (document.querySelector("[data-player]") ? window.setTimeout(idle, 4000) : idle());
+  if (document.readyState === "complete") after();
+  else window.addEventListener("load", after, { once: true });
+}
+
 export function watchVisible(el: Element, go: () => void): () => void {
   if (!roomy()) return () => {};
   if (visiblePath !== location.pathname) {
@@ -135,13 +151,17 @@ export function watchVisible(el: Element, go: () => void): () => void {
         if (!p) continue;
         window.clearTimeout(p.t);
         if (e.isIntersecting && visibleUsed < VISIBLE_MAX)
-          p.t = window.setTimeout(() => {
-            if (visibleUsed >= VISIBLE_MAX || !pending.has(e.target)) return;
-            visibleUsed++;
-            pending.delete(e.target);
-            io?.unobserve(e.target);
-            p.go();
-          }, 800);
+          p.t = window.setTimeout(
+            () =>
+              settled(() => {
+                if (visibleUsed >= VISIBLE_MAX || !pending.has(e.target)) return;
+                visibleUsed++;
+                pending.delete(e.target);
+                io?.unobserve(e.target);
+                p.go();
+              }),
+            800,
+          );
       }
     },
     { threshold: 0.6 },

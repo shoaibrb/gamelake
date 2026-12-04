@@ -5422,6 +5422,23 @@ Saved pictures, fonts and 3D files (fixed names) are shown from the worker's cac
 Before, every visit re-fetched every one in the background (~80 covers per home visit). A changed cover can take
 up to 12 h to show for returning visitors.
 
+## Loading speed: CSS and background fetches (4 Dec 2026)
+Measured on a phone profile (390 × 844, 9 Mbps, 80 ms, CPU ×4), first 4 s of a game page:
+- `experimental.cssChunking: false` in next.config.ts. Next's default merged CSS modules across pages into ~100 KB bundles, so
+  Sudoku's page loaded 14 style files (~105 KB gzip) with the couples frame, Me, the Christmas page, Machiavelli, Burraco…; now
+  10 files (~62 KB gzip), first paint ~15–25% sooner. Checked: every page (230, pc + phone) screenshot-diffed against the old
+  build and clicking between games in the site (CSS order) matched. Don't turn it back on. To see what a page's CSS holds:
+  class names are prefixed `<module>_<class>__hash` in out/_next/static/css.
+- Background fetches wait for the page (`settled` in src/lib/navWarm.ts: the load event + idle, game pages 4 s more): links on
+  screen (`watchVisible`) and the game-page frame (`warmShared`, NavProgress). Game pages now load ~38 script files and ~1.1 MB
+  (raw) in their first seconds instead of ~65 and ~2.2 MB. Hover/touch warming (`warmGame`, IntentLink) is unchanged.
+- "Have a code?" on phones (HeaderCodePop): the sheet rests on the keyboard (`--kb` from visualViewport; phones shrink only
+  the visual viewport, so a fixed bottom sheet sat behind the keyboard). While the keyboard is up, a tap on the dim or a swipe
+  down only puts the keyboard away (`useSwipeDown`'s new `stay` argument); the next one closes the box. DoorCode inline (Friends)
+  scrolls itself above the keyboard on focus (`keepInView`).
+- Still to do (proposed to Shoaib): fewer script files on game pages, home cover sizes / lazy covers, Pool's room models after
+  the first shot, real-device timings in the admin (privacy page in 12 languages).
+
 ## Security audit fixes (4 Dec 2026)
 From an audit of the code, git history, D1 and the Cloudflare account (nothing malicious found; no secrets ever committed).
 - Owner names are reserved: owner rights come from the username alone (`ADMIN_USERNAMES`), so `isOwnerName` (server/staff.ts)

@@ -9,9 +9,18 @@ import { useEffect, useRef, type RefObject } from "react";
  * `card`: `ref` is a dimmed layer holding the card as its first child; the swipe moves only the card and fades the
  * layer's dim (`--scrim-k`, 1 → 0) instead of sliding the whole dark layer down with it.
  */
-export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => void, on = true, card = false) {
+export function useSwipeDown(
+  ref: RefObject<HTMLElement | null>,
+  onClose: () => void,
+  on = true,
+  card = false,
+  /** true = the swipe only puts something away (the phone keyboard): the sheet springs back and `onClose` runs at once */
+  stay?: () => boolean,
+) {
   const close = useRef(onClose);
   close.current = onClose;
+  const stayRef = useRef(stay);
+  stayRef.current = stay;
   useEffect(() => {
     const host = ref.current;
     if (!host || !on) return;
@@ -63,7 +72,12 @@ export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => 
       if (!dragging) return;
       const fast = dy / Math.max(1, performance.now() - startT) > 0.6;
       el.style.transition = "transform 0.2s ease";
-      if (dy > 90 || (fast && dy > 30)) {
+      if ((dy > 90 || (fast && dy > 30)) && stayRef.current?.()) {
+        el.style.transform = "";
+        dim(1);
+        window.setTimeout(() => (el.style.transition = ""), 220);
+        close.current();
+      } else if (dy > 90 || (fast && dy > 30)) {
         el.style.transform = card ? `translateY(${window.innerHeight}px)` : "translateY(110%)";
         dim(0);
         window.setTimeout(() => {

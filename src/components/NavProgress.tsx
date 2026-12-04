@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { warmGame, warmShared } from "@/lib/navWarm";
+import { settled, warmGame, warmShared } from "@/lib/navWarm";
 import { startEarlyReplay } from "@/lib/earlyTap";
 import s from "./navProgress.module.css";
 
@@ -60,15 +60,15 @@ export function NavProgress() {
     document.addEventListener("pointerdown", onIntent, { passive: true });
     document.addEventListener("pointerover", onIntent, { passive: true });
     window.addEventListener("gl-nav-start", onProgrammatic);
-    // the game page's frame, once this page has settled
-    const idle = (cb: () => void) =>
-      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 2500);
-    const t = window.setTimeout(() => idle(() => warmShared(document.documentElement.lang || "en")), 1500);
+    // the game page's frame, once this page has loaded and gone idle (settled), never while its own files still come in
+    let gone = false;
+    const t = window.setTimeout(() => settled(() => !gone && warmShared(document.documentElement.lang || "en")), 1500);
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointerdown", onIntent);
       document.removeEventListener("pointerover", onIntent);
       window.removeEventListener("gl-nav-start", onProgrammatic);
+      gone = true;
       window.clearTimeout(t);
       window.clearTimeout(timer.current);
     };

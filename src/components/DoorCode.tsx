@@ -276,6 +276,23 @@ export function DoorCode({
     };
   }, [code, n, t]);
 
+  // Phones (4 Dec 2026): the keyboard opens over the bottom of the screen and covers a door that sits low on the page;
+  // once it's up, the page scrolls just enough to show the letters being typed. (The header's sheet lifts itself.)
+  const box = useRef<HTMLElement>(null);
+  const keepInView = () => {
+    const vv = window.visualViewport;
+    const el = box.current;
+    if (!vv || !el || el.closest('[role="dialog"]')) return;
+    let tries = 0;
+    const look = () => {
+      const r = el.getBoundingClientRect();
+      const bottom = vv.offsetTop + vv.height - 12;
+      if (r.bottom > bottom && r.height < vv.height) window.scrollBy({ top: r.bottom - bottom, behavior: "smooth" });
+      else if (++tries < 4) window.setTimeout(look, 150); // the keyboard may still be on its way up
+    };
+    window.setTimeout(look, 250);
+  };
+
   const sit = () => found && window.location.assign(`/t/${found.code}`);
   const fl = found ? parseFlair(found.hat) : null;
   const who = found?.host || t.friend;
@@ -283,6 +300,7 @@ export function DoorCode({
   return (
     <div className={s.wrap}>
       <section
+        ref={box}
         className={s.door}
         data-open={found ? "" : undefined}
         aria-labelledby="door-title"
@@ -374,6 +392,7 @@ export function DoorCode({
               }}
               onKeyDown={(e) => e.key === "Enter" && found && sit()}
               aria-label={t.label}
+              onFocus={keepInView}
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="characters"

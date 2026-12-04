@@ -71,6 +71,10 @@ const nextConfig: NextConfig = {
   // the build was OOM-killed at "checking validity of types"; without it the build peaks at ~4.9 GB).
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
+  // CSS stays with the code that imports it (4 Dec 2026). Next's default (`cssChunking: true`) merged CSS files across pages into
+  // ~100 KB bundles: Sudoku's page loaded 14 style files (~440 KB, ~107 KB gzip) holding the couples frame, Me, the Christmas
+  // page, two card games… and none of the page can paint until every style file is in.
+  experimental: { cssChunking: false },
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
