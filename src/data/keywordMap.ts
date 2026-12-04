@@ -67,7 +67,7 @@ export const KEYWORD_MAP: Owner[] = [
     note: "Groups of friends (3+). Strangers and matchmaking belong to multiplayer.",
   },
   {
-    id: "multiplayer", path: "/multiplayer-games/", kind: "hub", status: "planned",
+    id: "multiplayer", path: "/multiplayer-games/", kind: "hub", status: "live",
     terms: [
       k("multiplayer games", 35000, 4300, 3700, 2900, 58),
       k("online multiplayer games", 13000, 1900, 900, 1100, 60),
@@ -85,7 +85,7 @@ export const KEYWORD_MAP: Owner[] = [
     terms: [k("card games", 224000, 32000, 14000, 15000, 71)],
   },
   {
-    id: "solitaire", path: "/solitaire-games/", kind: "hub", status: "planned", parent: "cards",
+    id: "solitaire", path: "/solitaire-games/", kind: "hub", status: "live", parent: "cards",
     terms: [
       k("solitaire games", 142000, 3500, 5500, 2700, 83),
       k("free solitaire games", 44000, 4300, 2300, 3100, 82),
@@ -128,7 +128,7 @@ export const KEYWORD_MAP: Owner[] = [
     terms: [k("general knowledge quiz", 4000, 48000, 2300, 6700, 7)],
   },
   {
-    id: "sports", path: "/sports-games/", kind: "hub", status: "planned",
+    id: "sports", path: "/sports-games/", kind: "hub", status: "live",
     terms: [
       k("sports games", 8600, 600, 600, 250, 63),
       k("sports games online", 900, 80, 100, 10, 64),

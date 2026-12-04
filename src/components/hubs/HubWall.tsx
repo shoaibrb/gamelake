@@ -63,8 +63,8 @@ export function HubWall({
   label: string;
   back: string;
   more: string;
-  /** a short wall (4 to 8 games): four columns */
-  four?: boolean;
+  /** a short wall (4 to 8 games): its columns (3 for six games, so no row is left half empty), 0 = the long wall */
+  four?: number;
   /** tiles shown before Show more (0 = all) */
   fold?: number;
   showMore?: string;
@@ -148,7 +148,7 @@ export function HubWall({
           </div>
         </RowX>
       )}
-      <div ref={wallRef} className={`${h.wall} ${four ? h.wall4 : ""} ${folded ? h.folded : ""}`}>
+      <div ref={wallRef} className={`${h.wall} ${four ? h.wall4 : ""} ${folded ? h.folded : ""}`} style={four ? { ["--wc" as string]: four } : undefined}>
         {ordered.map((t, i) => {
           const shown = (on === 0 || t.chips.includes(on)) && !(folded && i >= fold);
           return (

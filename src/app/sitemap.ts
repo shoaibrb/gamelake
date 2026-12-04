@@ -19,6 +19,7 @@ import { twoAlternates } from "@/lib/twoPlayerGames";
 import { idleAlternates } from "@/lib/idleGames";
 import { footballAlternates } from "@/lib/footballHub";
 import { quizAlternates } from "@/lib/quizHub";
+import { NEW_HUB_IDS, newHubAlternates } from "@/lib/hubs/newHubs";
 import { ioAlternates } from "@/lib/ioGames";
 import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
@@ -123,6 +124,7 @@ function allEntries(): MetadataRoute.Sitemap {
     ...partialEntries(idleAlternates, 0.8),
     ...entries(footballAlternates, 0.8),
     ...entries(quizAlternates, 0.8),
+    ...NEW_HUB_IDS.flatMap((id) => entries(newHubAlternates(id), 0.8)),
     ...partialEntries(ioAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),

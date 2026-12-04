@@ -10,9 +10,10 @@ import { dailyHubPath } from "../dailyRoute";
 import { christmasPath, christmasWords } from "../christmas";
 import { newYearPath, newYearWords } from "../newyear";
 import { valentinePath, valentineWords } from "../valentine";
+import { NEW_HUBS, newHubPath } from "./newHubs";
 
 /** Every hub and category page the "Keep exploring" cards can point at: where it is, what it's called, its covers and colour. */
-export type HubLink = "quiz" | "football" | "cards" | "puzzle" | "board" | "word" | "arcade" | "io" | "idle" | "couples" | "two" | "friends" | "parkour" | "daily" | "christmas" | "newyear" | "valentine";
+export type HubLink = "quiz" | "football" | "cards" | "puzzle" | "board" | "word" | "arcade" | "io" | "idle" | "couples" | "two" | "friends" | "parkour" | "daily" | "christmas" | "newyear" | "valentine" | "multi" | "solitaire" | "sports";
 
 type Entry = { path: (l: Locale) => string | undefined; name: (l: Locale) => string; covers: string[]; color: string };
 
@@ -38,5 +39,8 @@ export const HUB_LINKS: Record<HubLink, Entry> = {
   daily: { path: dailyHubPath, name: (l) => getDictionary(l).nav.daily, covers: ["sudoku", "crossword", "wordguess"], color: "#83ee80" },
   christmas: { path: christmasPath, name: (l) => christmasWords[l].nav, covers: ["xmasquiz", "solitaire", "jigsaw"], color: "#e94b4b" },
   newyear: { path: newYearPath, name: (l) => newYearWords[l].nav, covers: ["xmasquiz", "bingo", "wordsearch"], color: "#ffd36b" },
+  multi: { path: (l) => newHubPath("multi", l), name: (l) => NEW_HUBS.multi[l].nav, covers: ["goosquad", "ludo", "hopsketch"], color: "#7cc4ff" },
+  solitaire: { path: (l) => newHubPath("solitaire", l), name: (l) => NEW_HUBS.solitaire[l].nav, covers: ["solitaire", "spider", "freecell"], color: "#83ee80" },
+  sports: { path: (l) => newHubPath("sports", l), name: (l) => NEW_HUBS.sports[l].nav, covers: ["pool", "airhockey", "tabletennis"], color: "#3ecf8e" },
   valentine: { path: valentinePath, name: (l) => valentineWords[l].nav, covers: ["lovetester", "datenight", "drawtogether"], color: "#f59ac8" },
 };

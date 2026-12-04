@@ -6,7 +6,7 @@ import type { HubLink } from "./registry";
  * with its guides. This file says which games and sections each page has; the words for each language are in
  * src/content/hubs/<hub>/<locale>.ts (same order as the arrays here).
  */
-export type HubId = "quiz" | "football" | "cards" | "puzzle";
+export type HubId = "quiz" | "football" | "cards" | "puzzle" | "multi" | "solitaire" | "sports";
 
 /** a section's shape; its words come from the page's text in the same position */
 export type Section =
@@ -15,7 +15,11 @@ export type Section =
   /** today's dailies as ticks (done today) with the clock */
   | { type: "strip"; games: string[] }
   /** big cards that each show three covers fanned out and lead to another page or game */
-  | { type: "fans"; items: { to?: HubLink; game?: string; covers: string[]; color: string }[] }
+  | { type: "fans"; items: { to?: HubLink; game?: string; covers: string[]; color: string }[]; cols?: number }
+  /** games people are waiting in: Take it starts at once (an open challenge), else it posts one (live in the browser) */
+  | { type: "looking"; games: string[] }
+  /** how hard: the solitaire games and their variation pages, a small picture and 1–3 dots each */
+  | { type: "levels"; items: { game?: string; variant?: string; art: "t1" | "t3" | "s1" | "s2" | "s4" | "fc"; dots: 1 | 2 | 3 }[] }
   /** a row of tiles: a cover, a title and a line (scrolls sideways on phones) */
   | { type: "tiles"; games: string[] }
   /** two big cards, each a mood with four covers ("Switch your brain on" / "Switch it off") */
@@ -45,7 +49,8 @@ const RUMMY = ["burraco", "scala40", "machiavelli", "okey101"];
 const FOR_TWO = ["cribbage", "scopa", "briscola", "koikoi", "karuta", "tressette", "truco"];
 const WORLD = ["tarot", "belote", "klaverjassen", "toepen", "plump", "batak", "burraco", "scala40", "briscola", "tressette", "truco", "daifugo", "koikoi", "karuta", "scopa", "machiavelli"];
 
-export const HUBS: Record<HubId, HubDef> = {
+export const HUBS: Record<HubId, HubDef> = {} as Record<HubId, HubDef>;
+Object.assign(HUBS, {
   quiz: {
     id: "quiz",
     games: ["gkquiz", "flags", "mapquiz", "footballquiz", "guessfootballer", "xmasquiz", "footballgrid", "footballbingo"],
@@ -134,6 +139,88 @@ export const HUBS: Record<HubId, HubDef> = {
     more: ["tangram", "applegame", "colorlines", "hidden", "maze", "rivercrossing", "memory", "escaperoom"],
     glow: ["rgba(124,196,255,.16)", "rgba(131,238,128,.10)"],
   },
+} satisfies Partial<Record<HubId, HubDef>>);
+
+HUBS.multi = {
+  id: "multi",
+  games: ["goosquad", "chess", "pool", "ludo", "hopsketch", "minigolf", "escaperoom", "drift", "kitefight", "airhockey", "spades", "battleship"],
+  chips: [
+    ["chess", "pool", "airhockey", "battleship", "escaperoom"],
+    ["ludo", "spades", "hopsketch", "minigolf", "drift"],
+    ["hopsketch", "minigolf", "drift", "ludo"],
+    ["goosquad", "kitefight"],
+    ["escaperoom"],
+    ["airhockey", "drift", "goosquad", "kitefight", "minigolf"],
+  ],
+  caption: "seats",
+  card: { type: "looking", games: ["chess", "pool", "hopsketch", "airhockey", "ludo", "battleship"] },
+  special: [
+    {
+      type: "fans",
+      items: [
+        { to: "two", covers: ["chess", "pool", "connect4"], color: "#83ee80" },
+        { to: "board", covers: ["ludo", "spades", "chinesecheckers"], color: "#f2b84b" },
+        { to: "friends", covers: ["hopsketch", "minigolf", "drift"], color: "#e58fd0" },
+        { to: "io", covers: ["goosquad", "kitefight", "fireflychoir"], color: "#7cc4ff" },
+      ],
+    },
+  ],
+  keep: ["cards", "board", "football", "sports"],
+  more: ["cindercove", "huddleup", "connect4", "crazyeights", "stop", "penalty", "pingpong", "tabletennis"],
+  glow: ["rgba(124,196,255,.16)", "rgba(229,143,208,.12)"],
+};
+HUBS.solitaire = {
+  id: "solitaire",
+  games: SOLO,
+  chips: [["solitaire", "freecell"], ["spider", "freecell"], ["pyramid", "tripeaks", "golf"], "daily"],
+  caption: "genre",
+  card: { type: "strip", games: SOLO },
+  special: [
+    {
+      type: "levels",
+      items: [
+        { game: "solitaire", art: "t1", dots: 1 },
+        { variant: "solitaire-turn-3", art: "t3", dots: 2 },
+        { variant: "spider-1-suit", art: "s1", dots: 1 },
+        { game: "spider", art: "s2", dots: 2 },
+        { variant: "spider-4-suits", art: "s4", dots: 3 },
+        { game: "freecell", art: "fc", dots: 2 },
+      ],
+    },
+  ],
+  keep: ["cards", "puzzle", "daily", "two"],
+  more: ["mahjong", "hearts", "spades", "cribbage", "crazyeights", "klaverjassen", "sudoku", "minesweeper"],
+  glow: ["rgba(30,140,90,.18)", "rgba(230,190,110,.10)"],
+};
+HUBS.sports = {
+  id: "sports",
+  games: ["pool", "penalty", "tabletennis", "airhockey", "minigolf", "streetfootball", "goalkeeper", "pingpong", "footballgrid", "guessfootballer", "footballbingo", "footballquiz"],
+  chips: [
+    ["penalty", "streetfootball", "goalkeeper", "footballgrid", "guessfootballer", "footballbingo", "footballquiz"],
+    ["pool"],
+    ["tabletennis", "pingpong"],
+    ["airhockey"],
+    ["minigolf"],
+    "online",
+  ],
+  caption: "genre",
+  card: { type: "today", games: ["pool", "airhockey", "tabletennis", "pingpong", "minigolf", "penalty"], btn: "invite", cols: 3 },
+  special: [
+    {
+      type: "fans",
+      cols: 5,
+      items: [
+        { to: "football", covers: ["penalty", "streetfootball", "goalkeeper"], color: "#3ecf8e" },
+        { game: "pool", covers: ["pool"], color: "#7cc4ff" },
+        { game: "tabletennis", covers: ["tabletennis", "pingpong"], color: "#e58fd0" },
+        { game: "airhockey", covers: ["airhockey"], color: "#ff9b7a" },
+        { game: "minigolf", covers: ["minigolf", "golf"], color: "#f2b84b" },
+      ],
+    },
+  ],
+  keep: ["football", "two", "multi", "quiz"],
+  more: ["dirtflip", "drift", "goosquad", "kitefight", "connect4", "golf", "battleship", "chess"],
+  glow: ["rgba(62,207,142,.14)", "rgba(124,196,255,.12)"],
 };
 
 /** category pages already on the new layout */

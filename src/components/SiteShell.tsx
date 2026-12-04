@@ -44,6 +44,7 @@ import { parkourPath, parkourWords } from "@/lib/parkour";
 import { twoPath, twoWords } from "@/lib/twoPlayerGames";
 import { footballNav, footballPath } from "@/lib/footballHub";
 import { quizNav, quizPath } from "@/lib/quizHub";
+import { NEW_HUBS, newHubPath } from "@/lib/hubs/newHubs";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
 import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
@@ -207,6 +208,9 @@ export function SiteShell({
               <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
               <Link href={footballPath(locale)}>{footballNav[locale]}</Link>
               <Link href={quizPath(locale)}>{quizNav[locale]}</Link>
+              <Link href={newHubPath("multi", locale)}>{NEW_HUBS.multi[locale].nav}</Link>
+              <Link href={newHubPath("sports", locale)}>{NEW_HUBS.sports[locale].nav}</Link>
+              <Link href={newHubPath("solitaire", locale)}>{NEW_HUBS.solitaire[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
             <nav aria-labelledby="ft-season">

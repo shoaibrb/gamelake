@@ -4,6 +4,7 @@ import { KEYWORD_MAP } from "@/data/keywordMap";
 import { games } from "@/lib/games";
 import { gameName } from "@/lib/gameNames";
 import { gameHref } from "@/lib/gameRoute";
+import { variants, variantHref } from "@/lib/variants";
 import { localizedArticlePath, translationOf } from "@/lib/guides";
 import { categoryPath } from "@/lib/categories";
 import { twoPath } from "@/lib/twoPlayerGames";
@@ -13,6 +14,7 @@ import { quizPath } from "@/lib/quizHub";
 import { footballPath } from "@/lib/footballHub";
 import { couplesPath } from "@/lib/couples";
 import { parkourPath } from "@/lib/parkour";
+import { newHubPath } from "@/lib/hubs/newHubs";
 import { localePath, type Locale } from "@/lib/i18n";
 import s from "./homeCopy.module.css";
 
@@ -38,8 +40,12 @@ const OWNERS: Record<string, (l: Locale) => string | undefined> = {
   arcade: (l) => categoryPath(l, "arcade"),
   io: (l) => categoryPath(l, "io"),
   idle: (l) => categoryPath(l, "idle"),
+  multiplayer: (l) => newHubPath("multi", l),
+  multi: (l) => newHubPath("multi", l),
+  solitaire: (l) => newHubPath("solitaire", l),
+  sports: (l) => newHubPath("sports", l),
 };
-const liveOwner = (id: string) => KEYWORD_MAP.find((o) => o.id === id)?.status === "live";
+const liveOwner = (id: string) => KEYWORD_MAP.find((o) => o.id === (id === "multi" ? "multiplayer" : id))?.status === "live";
 
 const byId = new Map(games.map((g) => [g.id, g]));
 
@@ -52,7 +58,7 @@ function inline(text: string, key: string, locale: Locale): ReactNode[] {
   // **bold** first (the FAQ's questions); links inside it still work
   if (text.includes("**")) {
     const parts = text.split("**");
-    return parts.flatMap((part, n) => (n % 2 ? [<strong key={`${key}-s${n}`}>{inline(part, `${key}-s${n}`, locale)}</strong>] : inline(part, `${key}-t${n}`, locale)));
+    return parts.flatMap((part, n): ReactNode[] => (n % 2 ? [<strong key={`${key}-s${n}`}>{inline(part, `${key}-s${n}`, locale)}</strong>] : inline(part, `${key}-t${n}`, locale)));
   }
   const out: ReactNode[] = [];
   const re = /\[\[([a-z0-9-]+)\]\]|\{\{([a-z0-9-]+)\}\}|\[([^\]]+)\]\(([^)]+)\)/g;
@@ -81,8 +87,10 @@ function inline(text: string, key: string, locale: Locale): ReactNode[] {
         out.push(link(liveOwner(id) ? OWNERS[id]?.(locale) : undefined, words));
       } else if (href.startsWith("#")) {
         // [words](#game): the game's page with other words than its name
+        // [words](#variant-id): a variation page (Solitaire turn 3, Spider 4 suits …)
         const g = byId.get(href.slice(1));
-        out.push(link(g ? gameHref(locale, g) : undefined, words));
+        const v = g ? undefined : variants.find((x) => x.id === href.slice(1));
+        out.push(link(g ? gameHref(locale, g) : v ? variantHref(locale, v) : undefined, words));
       } else if (href.startsWith("guide:")) {
         // [words](guide:english-slug): that guide in this language, plain words where it isn't translated
         const a = translationOf(href.slice(6), locale);

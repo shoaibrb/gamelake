@@ -136,7 +136,7 @@
   margin-top: 8px;
 }
 .wall4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--wc, 4), minmax(0, 1fr));
 }
 .tile {
   position: relative;
@@ -885,5 +885,169 @@
 @container hub (max-width: 760px) {
   .folded .tile[data-late] {
     display: none;
+  }
+}
+
+/* Multiplayer: the people-looking rows are buttons */
+.tdBtn {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tdBtn[aria-busy] {
+  opacity: 0.6;
+}
+.tdImg {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+  background: #1c2638;
+}
+
+/* Solitaire: today's deals as a strip of ticks */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.strip .th {
+  margin: 0;
+}
+.dps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  justify-content: center;
+}
+.dp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #1c2638;
+  border-radius: 999px;
+  padding: 6px 12px 6px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #cfd8e6;
+  background: #0b0f1d;
+  white-space: nowrap;
+}
+.dp:hover {
+  border-color: #415877;
+}
+.dp i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px dashed #3a4a63;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+}
+.dpOk i {
+  background: #83ee80;
+  border-color: #83ee80;
+  color: #06140a;
+}
+
+/* Solitaire: how hard, with a small table picture and 1–3 dots */
+.vz {
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(circle at 50% 40%, #1d5a3e, #0d2c1f);
+}
+.cb,
+.cf {
+  width: 46px;
+  height: 64px;
+  border-radius: 7px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  flex: 0 0 auto;
+}
+.cb {
+  background: repeating-linear-gradient(45deg, #1b2a5a 0 6px, #22346c 6px 12px);
+  border: 3px solid #f4efe2;
+}
+.cf {
+  background: #f8f4ea;
+  color: #1a1d24;
+  font: 800 15px/1 var(--font-sans);
+  padding: 6px;
+}
+.cf + .cf {
+  margin-left: -34px;
+}
+.cfr {
+  color: #c42633;
+}
+.suit {
+  width: 40px;
+  height: 52px;
+  border-radius: 8px;
+  background: #f8f4ea;
+  color: #1a1d24;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.cell {
+  width: 40px;
+  height: 56px;
+  border-radius: 7px;
+  border: 2px dashed rgba(244, 239, 226, 0.45);
+  display: grid;
+  place-items: center;
+  font: 800 13px var(--font-sans);
+  color: #1a1d24;
+}
+.cellOn {
+  background: #f8f4ea;
+  border: 0;
+}
+.dots {
+  display: flex;
+  gap: 4px;
+}
+.dots s {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: #1c2638;
+}
+.dots s[data-on] {
+  background: #83ee80;
+}
+.hubs[style] {
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+}
+.hubs[style] .fan {
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+@container hub (max-width: 760px) {
+  .strip {
+    display: block;
+  }
+  .dps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 14px 0 0;
+  }
+  .dp {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hubs[style] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
