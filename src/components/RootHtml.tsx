@@ -34,6 +34,13 @@ export function RootHtml({
           <link key={l.href} rel="apple-touch-startup-image" href={l.href} media={l.media} />
         ))}
         <meta name="mobile-web-app-capable" content="yes" />
+        {/* An address opened as gamelake.com//games/… (a bad link elsewhere): Next's router reads "//games/…" as
+            another host and its history update throws SecurityError (Firefox, Health 4 Dec 2026). Tidy it first. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=location.pathname;if(/^\\/\\//.test(p))try{history.replaceState(history.state,"",p.replace(/^\\/+/,"/")+location.search+location.hash)}catch(e){}})();`,
+          }}
+        />
         {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
         <script dangerouslySetInnerHTML={{ __html: earlyTapScript + thumbScript + loadScript }} />
