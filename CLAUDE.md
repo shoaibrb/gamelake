@@ -1306,6 +1306,10 @@ submissions); old addresses 301 to each language's home (public/_redirects). Wha
 `src/lib/report.ts` → POST `/api/reports`, kinds bug / correction (translation or rule) / other). Reports still go into the D1
 `contributions` table and are read in Admin › Player reports (tab id and permission keep the old name `contributions`).
 
+## Hard rule: rows never break on phones (Shoaib, 5 Dec 2026)
+A row of chips, tabs or cards that doesn't fit a phone's width never wraps its words or squeezes its items: it stays one line
+(`white-space: nowrap`, items `flex: 0 0 auto`), scrolls sideways with no scrollbar, and shows ‹ › arrow buttons to move it.
+
 ## Hard rule: no numbers about the site (Shoaib, 5 Dec 2026)
 No page says how many games, players, languages, online or daily games we have: no counted badges ("8 GAMES · 6 ONLINE"), no
 "162 games", no stat tiles of counts, in any language. They only make the offering look small. Say what people can do instead
