@@ -333,7 +333,7 @@
 .textLink {
   color: #eef3fa;
   font: 700 15px var(--font-sans);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 /* What are io games */

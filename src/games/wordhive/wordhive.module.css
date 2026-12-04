@@ -355,7 +355,7 @@
   color: var(--wh-gold-hi);
   font: 700 12px inherit;
   font-family: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 .entry {

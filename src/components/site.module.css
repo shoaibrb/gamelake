@@ -1320,7 +1320,7 @@ span.navIcon {
 }
 .footerInner a:hover {
   color: var(--ink);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 .footerInner .footerLogo {
@@ -1396,7 +1396,7 @@ span.navIcon {
   white-space: nowrap;
 }
 .seeAll:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* ListFilter: search + category chips over a long list (guides, developers) */
@@ -1472,7 +1472,7 @@ span.navIcon {
 .catLink {
   color: inherit;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-color: var(--line);
   text-underline-offset: 3px;
 }
@@ -1826,7 +1826,7 @@ span.navIcon {
 }
 .footCols nav button:hover {
   color: var(--ink);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 @media (max-width: 640px) {

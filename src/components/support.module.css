@@ -191,7 +191,7 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   min-height: 44px;
 }

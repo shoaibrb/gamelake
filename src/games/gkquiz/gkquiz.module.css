@@ -198,7 +198,7 @@
   color: var(--muted);
 }
 .way:hover b {
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 .way:disabled {

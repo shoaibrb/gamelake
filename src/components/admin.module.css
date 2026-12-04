@@ -1372,7 +1372,7 @@ button.tr:hover {
   cursor: pointer;
 }
 .linkBtn:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 .todayList {
   display: grid;
@@ -1780,7 +1780,7 @@ button.tr:hover {
   cursor: pointer;
 }
 .noteBtn:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 .iconBtn {
   display: inline-flex;
@@ -3005,7 +3005,7 @@ button.tr:hover {
   font: inherit;
   font-size: 12px;
   color: var(--a-ink, inherit);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
   width: auto;

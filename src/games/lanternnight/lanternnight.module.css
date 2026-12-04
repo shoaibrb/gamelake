@@ -825,7 +825,7 @@
   background: none;
   color: #d2c7b4;
   font: 700 13px system-ui, sans-serif;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
   padding: 4px;
 }

@@ -320,7 +320,7 @@
   background: none;
   color: var(--ink-muted);
   font: 700 13px var(--font-sans);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
 }

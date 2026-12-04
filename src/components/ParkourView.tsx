@@ -1,6 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
-import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -118,7 +117,6 @@ export function ParkourView({ locale }: { locale: Locale }) {
             </nav>
             <div className={x.heroGrid}>
               <div className={x.heroText}>
-                <p className={x.kicker}>{countLine(locale, listed.map((e) => e.game), false)}</p>
                 <h1 id="pk-title" className={x.title}>
                   {w.h1}
                 </h1>

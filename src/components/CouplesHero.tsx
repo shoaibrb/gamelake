@@ -62,7 +62,7 @@ export function CouplesHero({
 }: {
   locale: Locale;
   crumbs: React.ReactNode;
-  kicker: string;
+  kicker?: string;
   title: string;
   intro: React.ReactNode;
   buttons: React.ReactNode;
@@ -87,7 +87,7 @@ export function CouplesHero({
         <div className={x.crumbs}>{crumbs}</div>
         <div className={x.grid}>
           <div className={x.text}>
-            <p className={x.kicker}>{kicker}</p>
+            {kicker ? <p className={x.kicker}>{kicker}</p> : null}
             <h1 id="cp-title" className={x.title}>
               {title}
             </h1>

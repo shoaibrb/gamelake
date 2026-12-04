@@ -347,7 +347,7 @@
   background: none;
   color: var(--soft);
   font: 700 13px var(--font-sans, Figtree, sans-serif);
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 .top {

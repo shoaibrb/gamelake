@@ -69,7 +69,7 @@
 .paths { margin: 0; padding: 0 14px 14px 60px; max-height: 320px; overflow: auto; font-size: 13px; line-height: 1.7; list-style: none; }
 @media (max-width: 640px) { .paths { padding-left: 14px; } }
 .paths a { color: var(--a-ink2); text-decoration: none; word-break: break-all; }
-.paths a:hover { color: var(--a-ink); text-decoration: underline; }
+.paths a:hover { color: var(--a-ink); text-decoration: none; }
 .more { padding: 0 14px 14px 60px; }
 
 /* ---- small forms ---- */

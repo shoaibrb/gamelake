@@ -97,5 +97,5 @@
 @media print {
   .hostList { display: flex !important; background: #fff; color: #000; border: 0; box-shadow: none; }
   .hostA { color: #222; }
-  .hostRight { color: #000; text-decoration: underline; }
+  .hostRight { color: #000; text-decoration: none; }
 }

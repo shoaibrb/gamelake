@@ -243,7 +243,7 @@
   padding: 6px 4px;
   color: #6b3f24;
   font: 700 15px var(--font-sans, Figtree, sans-serif);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
 }

@@ -1,6 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
-import { playersLine } from "@/lib/countLine";
 import type { Game } from "@/lib/games";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { friendsAlternates, friendsGameHref, friendsGroups, friendsPath, friendsWords, type FriendsGame } from "@/lib/friendsGames";
@@ -133,7 +132,6 @@ export function FriendsGamesView({ locale }: { locale: Locale }) {
             </nav>
             <div className={x.heroGrid}>
               <div className={x.heroText}>
-                <p className={x.kicker}>{playersLine(locale, listed.map((f) => f.game))}</p>
                 <h1 id="fr-title" className={x.title}>
                   {w.h1}
                 </h1>

@@ -126,6 +126,7 @@ body {
 
 a {
   color: var(--splash-text);
+  text-decoration: none;
 }
 
 a:focus-visible,

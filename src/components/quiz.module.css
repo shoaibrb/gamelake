@@ -55,7 +55,7 @@
 }
 .crumbs a {
   color: #c3bde6;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 2px;
 }
 .crumbs [aria-current] {

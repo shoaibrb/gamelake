@@ -107,7 +107,7 @@
   background: none;
   color: var(--ink-muted);
   font: 700 14px var(--font-sans);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   min-height: 40px;
   padding: 0 12px;
@@ -311,7 +311,7 @@
   background: none;
   color: var(--ink-muted);
   font: 700 13px var(--font-sans);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
 }
@@ -913,7 +913,7 @@
   background: none;
   color: var(--splash-text);
   font: 700 14px var(--font-sans);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
 }

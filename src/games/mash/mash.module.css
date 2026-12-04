@@ -390,7 +390,7 @@ input.opt:focus {
   font-family: inherit;
   font-size: 18px;
   color: #3b4782;
-  text-decoration: underline;
+  text-decoration: none;
   background: transparent;
 }
 .result {

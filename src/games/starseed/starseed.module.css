@@ -870,7 +870,7 @@
   background: none;
   color: #c3cde3;
   font: 700 13px system-ui, sans-serif;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
   padding: 4px;
 }

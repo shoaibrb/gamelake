@@ -1,6 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
-import { countLine } from "@/lib/countLine";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { clockWords, valentineDay } from "@/lib/occasionClock";
@@ -211,7 +210,6 @@ export function ValentineView({ locale }: { locale: Locale }) {
           </nav>
           <section className={v.hero} aria-labelledby="vl-title">
             <div className={v.heroText}>
-              <p className={v.chip}>{countLine(locale, all.map((e) => e.game), false)}</p>
               <h1 id="vl-title" className={v.title}>
                 <span>{w.h1[0]}</span> <span>{w.h1[1]}</span>
               </h1>

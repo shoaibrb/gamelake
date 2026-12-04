@@ -716,7 +716,7 @@
   background: var(--hs-green);
 }
 .players li.me .pname {
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }

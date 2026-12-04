@@ -521,7 +521,7 @@
   font-size: 15px;
 }
 .sheetRow [data-taker] {
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }

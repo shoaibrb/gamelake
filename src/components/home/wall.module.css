@@ -587,7 +587,7 @@
   white-space: nowrap;
 }
 .seeAll:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 .newBadge {
   flex: 0 0 34px;

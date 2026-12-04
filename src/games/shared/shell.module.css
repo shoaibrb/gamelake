@@ -207,7 +207,7 @@
   white-space: nowrap;
 }
 .coachRules:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 .coachSponsor {
   display: inline-flex;
@@ -333,7 +333,7 @@
   font-weight: 700;
 }
 .endBrand:hover b {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* ---- "See the board" on the end card ---- */

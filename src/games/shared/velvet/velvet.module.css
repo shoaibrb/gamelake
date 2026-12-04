@@ -1117,7 +1117,7 @@
   background: none;
   color: var(--v-panel-ink);
   font: 700 0.9rem/1.3 var(--font-sans, Figtree, system-ui, sans-serif);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 .pairAlone:focus-visible {

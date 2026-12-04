@@ -1,6 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
-import { countLine } from "@/lib/countLine";
 import type { Game } from "@/lib/games";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { twoAlternates, twoGameHref, twoGroups, twoPath, twoSwitcher, twoWords, type TwoGame } from "@/lib/twoPlayerGames";
@@ -125,7 +124,6 @@ export function TwoPlayerGamesView({ locale }: { locale: Locale }) {
             </nav>
             <div className={x.heroGrid}>
               <div className={x.heroText}>
-                <p className={x.kicker}>{countLine(locale, listed.map((f) => f.game), false)}</p>
                 <h1 id="tp-title" className={x.title}>
                   {w.h1}
                 </h1>

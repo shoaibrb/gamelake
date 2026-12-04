@@ -821,7 +821,7 @@
   cursor: pointer;
 }
 .friendsHere:hover span {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* the magnets on the start screen (the game's own ones are the room's floating bar, styled in room.module.css) */

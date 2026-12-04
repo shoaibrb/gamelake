@@ -328,7 +328,7 @@
   background: none;
   color: #3b2a1e;
   font: 600 15px Fredoka, system-ui, sans-serif;
-  text-decoration: underline;
+  text-decoration: none;
   opacity: 0.7;
   cursor: pointer;
 }

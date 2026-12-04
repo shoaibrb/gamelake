@@ -1,6 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
-import { countLine } from "@/lib/countLine";
 import type { Category } from "@/lib/games";
 import {
   CATEGORIES,
@@ -112,7 +111,6 @@ export function CategoryView({
               <span aria-current="page">{t.footer.cats[category]}</span>
             </nav>
           }
-          kicker={countLine(locale, c.list)}
           title={c.h1}
           intro={c.intro}
           ranked={byPopularity(c.list)}

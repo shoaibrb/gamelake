@@ -242,7 +242,7 @@
 }
 .crumbs a:hover {
   color: var(--ink);
-  text-decoration: underline;
+  text-decoration: none;
 }
 .h1 {
   display: flex;

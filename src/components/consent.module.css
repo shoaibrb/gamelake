@@ -24,7 +24,7 @@
 }
 .more {
   color: #83ee80;
-  text-decoration: underline;
+  text-decoration: none;
 }
 .buttons {
   display: flex;
@@ -59,7 +59,7 @@
   padding: 0;
   color: inherit;
   font: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 @media (max-width: 640px) {
@@ -100,7 +100,7 @@
   color: inherit;
   font: inherit;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 .optLink:focus-visible,

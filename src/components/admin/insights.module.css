@@ -1136,7 +1136,7 @@
 }
 .textLink:hover {
   color: var(--splash);
-  text-decoration: underline;
+  text-decoration: none;
 }
 .miniCover {
   flex: none;
@@ -1491,7 +1491,7 @@
   cursor: pointer;
 }
 .rowLink:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 .why {
   display: block;

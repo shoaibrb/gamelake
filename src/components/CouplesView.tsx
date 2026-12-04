@@ -12,7 +12,6 @@ import {
   moodWords,
 } from "@/lib/couples";
 import { CATEGORIES, categoryPath, categoryWords } from "@/lib/categories";
-import { countLine } from "@/lib/countLine";
 import { byPopularity } from "@/lib/popular";
 import { CouplesHero } from "./CouplesHero";
 import { CouplesSeason } from "./CouplesSeason";
@@ -110,7 +109,6 @@ export function CouplesView({ locale }: { locale: Locale }) {
               <span aria-current="page">{w.nav}</span>
             </nav>
           }
-          kicker={countLine(locale, all, false)}
           title={w.h1}
           intro={<Rich text={w.intro} />}
           buttons={

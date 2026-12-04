@@ -283,7 +283,7 @@
 }
 .kana span[data-on][data-kim] {
   color: #8a2f9c;
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }

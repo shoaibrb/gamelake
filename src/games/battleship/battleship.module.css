@@ -288,7 +288,7 @@
   color: var(--brass-l);
   font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
   cursor: pointer;
 }

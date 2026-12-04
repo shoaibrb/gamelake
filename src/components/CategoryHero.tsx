@@ -114,7 +114,7 @@ export function CategoryHero({
   locale: Locale;
   category: Category;
   crumbs: React.ReactNode;
-  kicker: string;
+  kicker?: string;
   title: string;
   intro: string;
   /** the category's games, most played first */
@@ -142,7 +142,7 @@ export function CategoryHero({
         <div className={`${g.crumbs} ${x.crumbs}`}>{crumbs}</div>
         <div className={x.grid}>
           <div className={x.text}>
-            <p className={x.kicker}>{kicker}</p>
+            {kicker ? <p className={x.kicker}>{kicker}</p> : null}
             <h1 id="cat-title" className={x.title}>
               {title}
             </h1>

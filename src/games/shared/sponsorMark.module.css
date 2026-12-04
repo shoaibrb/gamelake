@@ -58,7 +58,7 @@ a.chip:focus-visible {
   padding: 0 12px;
   font: 600 13px var(--font-sans);
   color: #eef3fa;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 .endVisit:hover {
