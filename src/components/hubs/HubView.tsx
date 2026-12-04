@@ -24,7 +24,9 @@ import rowPins from "@/data/rows.json";
 import { rowRule, type RowsSetting } from "@/lib/homeWall";
 import { copyBlocks, copyFaq } from "../HomeCopy";
 import { HubClock, HubWall, RowX, type HubTile } from "./HubWall";
-import { HubLooking, HubStrip } from "./HubLive";
+import { HubLooking, HubQDay, HubStrip, HubWeek } from "./HubLive";
+import { ITEMS as deepquestionsItems } from "@/games/couples/decks/deepquestions.items";
+import { promptOf } from "@/games/couples/engine";
 import { variants, variantHref } from "@/lib/variants";
 import h from "./hub.module.css";
 
@@ -93,6 +95,9 @@ function hubBigs(n: number): number[] {
   return [0, 7, 14].slice(0, pick);
 }
 
+/** A short wall's columns: four, or three where that leaves no row half empty (six covers, or nine cells). */
+const wallCols = (cells: number) => (cells % 4 && cells % 3 === 0 ? 3 : 4);
+
 /** Long walls show four full rows first; the rest behind Show more. */
 function foldAt(n: number, big: Set<number>): number {
   let cells = 0;
@@ -127,7 +132,7 @@ export function HubView({
   const c = hubCommon[locale];
   const home = localePath(locale);
   const list = byPopularity(def.games.flatMap((gid) => (byId.has(gid) ? [byId.get(gid)!] : [])));
-  const big = new Set(hubBigs(list.length));
+  const big = new Set(def.bigs ?? hubBigs(list.length));
   const fold = foldAt(list.length, big);
   const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[g.id]).map((g) => g.id) : ch));
   const tiles: HubTile[] = list.map((g) => {
@@ -320,6 +325,137 @@ export function HubView({
           </div>
         </section>
       );
+    const cardHead = (k: string) => (
+      <div className={h.th}>
+        <div>
+          <h2 id={`${k}-h`}>{t.h2}</h2>
+          {t.sub && <p>{t.sub}</p>}
+        </div>
+      </div>
+    );
+    if (sec.type === "party") {
+      const g = game(sec.game);
+      return (
+        <section key={key} className={`${h.card} ${h.party} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          <div>
+            {cardHead(key)}
+            <ol className={h.steps}>
+              {(t.lines ?? []).map((line, i) => (
+                <li key={i}>
+                  <b>{i + 1}</b>
+                  {line}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={h.ticket}>
+            {t.note && <span>{t.note}</span>}
+            {g && (
+              <Link href={`${gameHref(locale, g)}?play=invite`} data-game={g.id}>
+                {t.btn}
+              </Link>
+            )}
+          </div>
+        </section>
+      );
+    }
+    if (sec.type === "vs")
+      return (
+        <section key={key} className={`${h.card} ${h.vs} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          <span className={h.vp}>
+            <i style={{ background: "#83ee80" }} aria-hidden="true">
+              {(t.items?.[0]?.name ?? "").slice(0, 1)}
+            </i>
+            {t.items?.[0]?.name}
+          </span>
+          <span className={h.vx} aria-hidden="true">
+            vs
+          </span>
+          <span className={h.vp}>
+            <i style={{ background: "#7cc4ff" }} aria-hidden="true">
+              ?
+            </i>
+            {t.items?.[1]?.name}
+          </span>
+          <div>
+            <h2 id={`${key}-h`}>{t.h2}</h2>
+            {t.sub && <p>{t.sub}</p>}
+          </div>
+          <a className={h.vbtn} href="#hub-wall">
+            {t.btn}
+          </a>
+        </section>
+      );
+    if (sec.type === "plan")
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <div className={h.plan}>
+            {sec.games.map((gid, i) => {
+              const g = game(gid);
+              const w = t.items?.[i];
+              return g && w ? (
+                <Link key={gid} href={`${gameHref(locale, g)}?play=invite`} className={h.step} data-game={gid}>
+                  <Cover g={g} size={64} />
+                  <span>
+                    <small>{w.label}</small>
+                    <b>{g.name[locale]}</b>
+                    <span>{w.line}</span>
+                  </span>
+                </Link>
+              ) : null;
+            })}
+          </div>
+        </section>
+      );
+    if (sec.type === "maps") {
+      const g = game(sec.game);
+      if (!g) return null;
+      const href = gameHref(locale, g);
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <div className={h.maps}>
+            {sec.maps.map((src, i) => (
+              <Link key={src} href={href} className={h.map} data-game={g.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                <img src={src} alt="" width={640} height={360} loading="lazy" decoding="async" />
+                <div>
+                  <b>{t.items?.[i]?.name}</b>
+                  <span>{t.items?.[i]?.line}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className={h.runners}>
+            {sec.runners.map((src, i) => (
+              <span key={src} className={h.runner}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                <img src={src} alt="" width={44} height={44} loading="lazy" />
+                <b>{t.items?.[sec.maps.length + i]?.name}</b>
+              </span>
+            ))}
+          </div>
+        </section>
+      );
+    }
+    if (sec.type === "qday") {
+      const g = game(sec.deck);
+      const items = sec.deck === "deepquestions" ? deepquestionsItems : [];
+      if (!g || !items.length) return null;
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-label={t.h2}>
+          <HubQDay qs={items.map((it) => promptOf(it, locale))} deck={sec.deck} kicker={t.h2} sub={t.sub ?? ""} btn={t.btn ?? g.name[locale]} href={gameHref(locale, g)} clock={t.clock ?? ""} />
+        </section>
+      );
+    }
+    if (sec.type === "week")
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <HubWeek locale={locale} words={{ streak: t.lines?.[0] ?? "", shields: t.lines?.[1] ?? "", earn: t.lines?.[2] ?? "" }} />
+        </section>
+      );
     if (sec.type === "tiles")
       return (
         <section key={key} aria-labelledby={`${key}-h`}>
@@ -327,7 +463,7 @@ export function HubView({
             {t.h2}
           </h2>
           <RowX wrap back={c.back} more={c.more}>
-            <div className={h.lvls} data-row="">
+            <div className={h.lvls} data-row="" style={{ ["--n" as string]: Math.min(6, Math.max(4, sec.games.length)) }}>
               {sec.games.map((gid, i) => {
                 const g = game(gid);
                 return g ? (
@@ -417,13 +553,13 @@ export function HubView({
     <div className={h.page} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1] }}>
       <div className={h.in}>
         {head}
-        <div className={h.top}>
+        <div className={h.top} id="hub-wall">
           {crumbNav}
           <div className={h.titlerow}>
             <h1>{name}</h1>
             <p>{tx.lead}</p>
           </div>
-          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8 ? (list.length % 4 && list.length % 3 === 0 ? 3 : 4) : 0} fold={fold} pins={{ key: `hub:${id}`, locale, rule: rowRule(rowPins as RowsSetting, locale, `hub:${id}`), day: BUILD_DAY, bigs: [...big] }} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
+          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8 ? wallCols(list.length + 3 * big.size) : 0} fold={fold} pins={{ key: `hub:${id}`, locale, rule: rowRule(rowPins as RowsSetting, locale, `hub:${id}`), day: BUILD_DAY, bigs: [...big] }} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
         </div>
         {section(def.card, tx.card, "hub-card", true)}
         {def.special.map((sec, i) => section(sec, tx.special[i], `hub-s${i}`, false))}

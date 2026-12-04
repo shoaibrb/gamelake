@@ -1,7 +1,8 @@
+import { HubPage } from "@/components/hubs/HubPage";
 import { CouplesView, couplesMetadata } from "@/components/CouplesView";
 
 export const metadata = couplesMetadata("en");
 
 export default function Page() {
-  return <CouplesView locale="en" />;
+  return <HubPage id="couples" locale="en" />;
 }

@@ -395,7 +395,7 @@ const FRESH = new Set(NEWEST.slice(0, 10));
 /** Each row's automatic order, as the home page builds it: a kind's most played first, then up to two new ones, then the rest. */
 /** the hub pages' walls, pinned in the same panel */
 const HUB_ROWS = (Object.keys(HUBS) as HubId[]).map((h) => `hub:${h}`);
-const HUB_NAMES: Record<HubId, string> = { quiz: "Quiz games", football: "Football games", cards: "Card games", puzzle: "Puzzle games", multi: "Multiplayer games", solitaire: "Solitaire games", sports: "Sports games" };
+const HUB_NAMES: Record<HubId, string> = { quiz: "Quiz games", football: "Football games", cards: "Card games", puzzle: "Puzzle games", multi: "Multiplayer games", solitaire: "Solitaire games", sports: "Sports games", board: "Board games", word: "Word games", arcade: "Arcade games", io: "io games", idle: "Idle games", couples: "Couples games", two: "2 player games", friends: "Games to play with friends", parkour: "Parkour games", daily: "Daily puzzles" };
 const hubOf = (key: string) => (key.startsWith("hub:") ? (key.slice(4) as HubId) : null);
 const autoRow = (key: string): string[] => {
   const hub = hubOf(key);

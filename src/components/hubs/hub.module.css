@@ -616,7 +616,7 @@
 /* tiles with a title and a line (levels, how each one works) */
 .lvls {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
   gap: 12px;
   flex: 1;
   min-width: 0;
@@ -635,6 +635,7 @@
 }
 .lv img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   display: block;
   object-fit: cover;
@@ -1049,5 +1050,313 @@
   }
   .hubs[style] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* io: a party room (steps + ticket) */
+.party {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.steps li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #cfd8e6;
+  font-size: 14px;
+}
+.steps li b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1c2638;
+  color: #83ee80;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+.ticket {
+  border-radius: 18px;
+  background: linear-gradient(135deg, #123b2b, #0b1a2a);
+  border: 1px dashed #3a5a4a;
+  padding: 22px 18px;
+  text-align: center;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.ticket span {
+  color: #cfd8e6;
+  font-size: 14px;
+}
+.ticket a,
+.vbtn,
+.qbtn {
+  display: inline-block;
+  background: #83ee80;
+  color: #06140a;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* 2 player: you vs your friend */
+.vs {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+.vs h2 {
+  margin: 0;
+  color: #eaf1ff;
+  font: 800 22px/1.25 var(--font-display);
+}
+.vs p {
+  margin: 6px 0 0;
+  color: #a0b0c3;
+  font-size: 14px;
+}
+.vp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #cfd8e6;
+  font-size: 13px;
+  font-weight: 700;
+}
+.vp i {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 24px/1 var(--font-display);
+  font-style: normal;
+  color: #06140a;
+}
+.vx {
+  font: 900 24px/1 var(--font-display);
+  color: #5a6b85;
+}
+
+/* friends: a game night */
+.plan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.step {
+  border: 1px solid #1c2638;
+  border-radius: 16px;
+  padding: 12px;
+  background: #0b0f1d;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+}
+.step img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+.step small {
+  display: block;
+  color: #83ee80;
+  font-size: 12px;
+  font-weight: 700;
+}
+.step b {
+  display: block;
+  color: #eaf1ff;
+  font-size: 16px;
+  margin: 2px 0;
+}
+.step > span > span {
+  color: #a0b0c3;
+  font-size: 13px;
+}
+
+/* parkour: maps and runners */
+.maps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.map {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #1c2638;
+  text-decoration: none;
+}
+.map img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.map div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  background: linear-gradient(transparent, rgba(6, 8, 15, 0.92));
+}
+.map b {
+  color: #fff;
+  font-size: 20px;
+  display: block;
+}
+.map span {
+  color: #cfd8e6;
+  font-size: 13px;
+}
+.runners {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.runner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #1c2638;
+  border-radius: 999px;
+  padding: 6px 16px 6px 6px;
+  background: #0b0f1d;
+}
+.runner img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1c2638;
+}
+.runner b {
+  color: #eaf1ff;
+}
+
+/* couples: question of the day */
+.qday {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+.qday small {
+  color: #e58fd0;
+  font-weight: 700;
+  font-size: 13px;
+}
+.qq {
+  margin: 6px 0 8px;
+  color: #eaf1ff;
+  font: 800 24px/1.3 var(--font-display);
+  min-height: 1.3em;
+}
+.qs {
+  margin: 0 0 14px;
+  color: #a0b0c3;
+  font-size: 14px;
+}
+
+/* daily: your week */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.dy {
+  text-align: center;
+  color: #a0b0c3;
+  font-size: 12px;
+  font-weight: 700;
+}
+.dy i {
+  display: grid;
+  place-items: center;
+  margin: 6px auto 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px dashed #3a4a63;
+  font-style: normal;
+  color: #06140a;
+  font-weight: 900;
+}
+.dyOk i {
+  background: #83ee80;
+  border: 0;
+}
+.dySd i {
+  background: #7cc4ff;
+  border: 0;
+}
+.dyNow i {
+  border-color: #83ee80;
+  border-style: solid;
+}
+.sub3 {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.sub3 span {
+  border: 1px solid #2a3850;
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #cfd8e6;
+  font-size: 13px;
+  font-weight: 700;
+  background: #0b0f1d;
+}
+
+@container hub (max-width: 760px) {
+  .party,
+  .qday,
+  .plan,
+  .maps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qday .clock {
+    text-align: left;
+  }
+  .vs {
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+  .vs > div,
+  .vs .vbtn {
+    grid-column: 1 / -1;
+  }
+  .week {
+    gap: 4px;
+  }
+  .dy i {
+    width: 34px;
+    height: 34px;
   }
 }

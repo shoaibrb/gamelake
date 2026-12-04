@@ -6,7 +6,7 @@ import type { HubLink } from "./registry";
  * with its guides. This file says which games and sections each page has; the words for each language are in
  * src/content/hubs/<hub>/<locale>.ts (same order as the arrays here).
  */
-export type HubId = "quiz" | "football" | "cards" | "puzzle" | "multi" | "solitaire" | "sports";
+export type HubId = "quiz" | "football" | "cards" | "puzzle" | "multi" | "solitaire" | "sports" | "board" | "word" | "arcade" | "io" | "idle" | "couples" | "two" | "friends" | "parkour" | "daily";
 
 /** a section's shape; its words come from the page's text in the same position */
 export type Section =
@@ -25,7 +25,19 @@ export type Section =
   /** two big cards, each a mood with four covers ("Switch your brain on" / "Switch it off") */
   | { type: "moods"; items: { games: string[]; tone: "on" | "off" }[] }
   /** card games from around the world: a cover, the country's flag, its name, the game and a line */
-  | { type: "world"; items: { game: string; flag: string }[] };
+  | { type: "world"; items: { game: string; flag: string }[] }
+  /** io: how a party room works (three steps) and a ticket that opens one in `game` */
+  | { type: "party"; game: string }
+  /** 2 player: you vs your friend, and a button down to the wall */
+  | { type: "vs" }
+  /** friends: a game night in three games, each one invites */
+  | { type: "plan"; games: string[] }
+  /** parkour: a game's two maps and two runners (pictures from public/) */
+  | { type: "maps"; game: string; maps: string[]; runners: string[] }
+  /** couples: today's question of a deck (the same for everyone, new at local midnight) */
+  | { type: "qday"; deck: string }
+  /** daily: your last seven days, streak and shields (read in the browser) */
+  | { type: "week" };
 
 export type HubDef = {
   id: HubId;
@@ -39,6 +51,8 @@ export type HubDef = {
   special: Section[];
   keep: HubLink[];
   more: string[];
+  /** which covers on the wall are big (2 × 2), for short walls; else the wall works it out (hubBigs) */
+  bigs?: number[];
   /** the page's two backdrop glows */
   glow: [string, string];
 };
@@ -221,6 +235,204 @@ HUBS.sports = {
   keep: ["football", "two", "multi", "quiz"],
   more: ["dirtflip", "drift", "goosquad", "kitefight", "connect4", "golf", "battleship", "chess"],
   glow: ["rgba(62,207,142,.14)", "rgba(124,196,255,.12)"],
+};
+
+HUBS.board = {
+  id: "board",
+  games: [
+    "chess", "ludo", "checkers", "backgammon", "reversi", "dominoes", "connect4", "battleship", "mancala", "yatzy", "chinesecheckers", "go", "shogi", "janggi",
+    "gomoku", "tictactoe", "dotsandboxes", "isolation", "morris", "yutnori", "goose", "okey", "okey101", "farkle", "shutthebox", "bingo",
+  ],
+  chips: [
+    ["chess", "checkers", "backgammon", "reversi", "go", "dominoes", "connect4"],
+    ["ludo", "yatzy", "goose", "bingo", "yutnori", "chinesecheckers", "battleship", "shutthebox"],
+    ["ludo", "backgammon", "yatzy", "farkle", "shutthebox", "yutnori", "goose"],
+    ["shogi", "go", "janggi", "mancala", "okey", "okey101", "morris", "yutnori"],
+    ["tictactoe", "connect4", "dotsandboxes", "gomoku", "isolation", "reversi"],
+    "online",
+  ],
+  caption: "genre",
+  card: { type: "today", games: ["tictactoe", "connect4", "checkers", "backgammon", "chess", "go"], btn: "play", cols: 3 },
+  special: [{ type: "tiles", games: ["shogi", "go", "janggi", "mancala", "okey", "morris"] }],
+  keep: ["two", "cards", "puzzle", "multi"],
+  more: ["shogi", "gomoku", "janggi", "yutnori", "morris", "tictactoe", "dotsandboxes", "isolation"],
+  glow: ["rgba(210,150,80,.16)", "rgba(124,196,255,.10)"],
+};
+HUBS.word = {
+  id: "word",
+  games: [
+    "wordguess", "crossword", "wordsearch", "wordhive", "wordtiles", "hangman", "wordladder", "groups", "arrowwords", "stop", "scramble", "typing", "wordquad",
+    "lingle", "wordchain", "hopsketch", "twotruths", "gkquiz",
+  ],
+  chips: [
+    "daily",
+    ["wordguess", "wordquad", "lingle", "hangman", "wordladder", "scramble"],
+    ["crossword", "arrowwords"],
+    ["wordsearch", "wordhive", "groups"],
+    ["wordtiles", "stop", "hopsketch", "wordchain", "twotruths"],
+    ["typing"],
+  ],
+  caption: "genre",
+  card: { type: "strip", games: ["wordguess", "crossword", "wordhive", "arrowwords", "typing"] },
+  special: [
+    {
+      type: "fans",
+      items: [
+        { game: "wordguess", covers: ["wordguess", "wordquad", "lingle"], color: "#83ee80" },
+        { game: "crossword", covers: ["crossword", "arrowwords"], color: "#f2b84b" },
+        { game: "wordsearch", covers: ["wordsearch", "wordhive", "groups"], color: "#7cc4ff" },
+        { to: "friends", covers: ["wordtiles", "stop", "hopsketch"], color: "#e58fd0" },
+      ],
+    },
+  ],
+  keep: ["quiz", "puzzle", "daily", "friends"],
+  more: ["wordquad", "lingle", "wordchain", "hopsketch", "gkquiz", "sudoku", "flags", "mapquiz"],
+  glow: ["rgba(201,166,58,.15)", "rgba(90,164,105,.12)"],
+};
+HUBS.arcade = {
+  id: "arcade",
+  games: [
+    "snake", "bubbleshooter", "towerdefense", "dinorun", "hardest", "stickragdoll", "pinball", "armory", "brickbreaker", "rooftop", "spacerocks", "scribble",
+    "whackamole", "riftpatrol", "reaction", "dirtflip", "drift", "huddleup", "threelegged", "airhockey", "pingpong", "tabletennis", "pool", "minigolf", "penalty",
+    "streetfootball", "goalkeeper",
+  ],
+  chips: [
+    ["snake", "bubbleshooter", "pinball", "brickbreaker", "spacerocks", "whackamole", "dinorun"],
+    ["dinorun", "rooftop", "dirtflip", "hardest", "threelegged"],
+    ["hardest", "reaction", "armory", "towerdefense"],
+    ["armory", "riftpatrol", "spacerocks", "bubbleshooter"],
+    ["stickragdoll", "scribble"],
+    "online",
+  ],
+  caption: "genre",
+  card: { type: "today", games: ["dinorun", "reaction", "snake", "whackamole", "hardest", "spacerocks"], btn: "play", cols: 3 },
+  special: [{ type: "tiles", games: ["hardest", "bubbleshooter", "towerdefense", "brickbreaker", "dirtflip", "armory"] }],
+  keep: ["io", "parkour", "sports", "football"],
+  more: ["whackamole", "riftpatrol", "reaction", "airhockey", "minigolf", "penalty", "drift", "dirtflip"],
+  glow: ["rgba(255,110,170,.14)", "rgba(124,196,255,.12)"],
+};
+
+HUBS.io = {
+  id: "io",
+  games: ["goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush"],
+  chips: [["goosquad", "kitefight"], ["fireflychoir", "shadowtag", "dominorush"], ["fireflychoir"], ["goosquad", "kitefight", "dominorush", "shadowtag"]],
+  caption: "seats",
+  bigs: [0],
+  card: { type: "party", game: "goosquad" },
+  special: [{ type: "tiles", games: ["goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush"] }],
+  keep: ["multi", "arcade", "friends", "two"],
+  more: ["rooftop", "minigolf", "drift", "hopsketch", "stop", "huddleup", "ludo", "chinesecheckers"],
+  glow: ["rgba(60,200,120,.16)", "rgba(124,196,255,.14)"],
+};
+HUBS.idle = {
+  id: "idle",
+  games: ["puddle", "starseed", "candycounter", "lanternnight"],
+  chips: [["puddle", "starseed"], ["starseed", "candycounter"], ["lanternnight"]],
+  caption: "genre",
+  bigs: [0, 1, 2, 3],
+  card: { type: "today", games: ["puddle", "starseed", "candycounter", "lanternnight"], btn: "challenge", cols: 2 },
+  special: [{ type: "tiles", games: ["puddle", "starseed", "candycounter", "lanternnight"] }],
+  keep: ["puzzle", "daily", "arcade", "io"],
+  more: ["watersort", "jigsaw", "colorbynumber", "mahjong", "solitaire", "wordsearch", "2048", "fireflychoir"],
+  glow: ["rgba(150,120,255,.16)", "rgba(120,200,255,.12)"],
+};
+const TALK = ["deepquestions", "twentyone", "datenight", "fallinlove", "firstdate", "longdistance", "flirty", "memories", "hottakes", "lovelanguage"];
+const GUESS = ["coupleshow", "compatibility", "thisorthat", "knowme", "mostlikely", "wouldyourather", "neverhaveiever", "redgreen"];
+const SIDE = ["heartstring", "seesaw", "duet", "drawtogether", "cindercove", "minddial"];
+HUBS.couples = {
+  id: "couples",
+  games: [...TALK, ...GUESS, ...SIDE, "lovetester", "mash", "fortune", "truthordare"],
+  chips: [TALK, GUESS, SIDE, ["lovetester", "mash", "fortune", "truthordare", "wouldyourather"], "online"],
+  caption: "genre",
+  card: { type: "qday", deck: "deepquestions" },
+  special: [
+    {
+      type: "fans",
+      items: [
+        { game: "deepquestions", covers: ["twentyone", "deepquestions", "datenight"], color: "#e58fd0" },
+        { game: "coupleshow", covers: ["coupleshow", "compatibility", "thisorthat"], color: "#f2b84b" },
+        { game: "heartstring", covers: ["heartstring", "seesaw", "duet"], color: "#7cc4ff" },
+        { game: "lovetester", covers: ["lovetester", "mash", "wouldyourather"], color: "#ff9b7a" },
+      ],
+    },
+  ],
+  keep: ["two", "valentine", "friends", "quiz"],
+  more: ["twotruths", "escaperoom", "chess", "pool", "connect4", "hopsketch", "minigolf", "battleship"],
+  glow: ["rgba(229,143,208,.18)", "rgba(150,120,255,.12)"],
+};
+HUBS.two = {
+  id: "two",
+  games: ["chess", "pool", "escaperoom", "connect4", "battleship", "cindercove", "tabletennis", "checkers", "stickragdoll", "heartstring", "backgammon", "pingpong", "cribbage", "scopa", "airhockey"],
+  chips: [
+    ["pingpong", "connect4", "chess", "checkers", "backgammon"],
+    ["chess", "pool", "battleship", "tabletennis", "checkers", "backgammon", "pingpong", "stickragdoll", "cribbage", "scopa"],
+    ["escaperoom", "cindercove", "heartstring"],
+    ["chess", "connect4", "battleship", "checkers", "backgammon"],
+    ["cribbage", "scopa"],
+    ["pool", "tabletennis", "pingpong", "stickragdoll", "airhockey"],
+  ],
+  caption: "genre",
+  card: { type: "vs" },
+  special: [
+    {
+      type: "fans",
+      cols: 3,
+      items: [
+        { game: "pingpong", covers: ["pingpong", "connect4", "tictactoe"], color: "#f2b84b" },
+        { game: "chess", covers: ["chess", "pool", "battleship"], color: "#83ee80" },
+        { game: "escaperoom", covers: ["escaperoom", "cindercove", "heartstring"], color: "#e58fd0" },
+      ],
+    },
+  ],
+  keep: ["board", "couples", "multi", "cards"],
+  more: ["reversi", "mancala", "gomoku", "isolation", "dotsandboxes", "tictactoe", "penalty", "threelegged"],
+  glow: ["rgba(131,238,128,.13)", "rgba(124,196,255,.13)"],
+};
+HUBS.friends = {
+  id: "friends",
+  games: ["hopsketch", "stop", "minigolf", "ludo", "drift", "huddleup", "rooftop", "spades", "twotruths", "goosquad", "chinesecheckers", "wordtiles"],
+  chips: [
+    ["hopsketch", "stop", "minigolf", "drift", "rooftop", "twotruths"],
+    ["ludo", "spades", "chinesecheckers", "wordtiles"],
+    ["huddleup"],
+    ["goosquad"],
+    ["ludo", "chinesecheckers", "wordtiles", "huddleup", "hopsketch", "twotruths"],
+  ],
+  caption: "seats",
+  card: { type: "plan", games: ["stop", "huddleup", "minigolf"] },
+  special: [{ type: "today", games: ["hopsketch", "stop", "minigolf", "drift", "rooftop", "twotruths"], btn: "invite", cols: 3 }],
+  keep: ["two", "io", "multi", "cards"],
+  more: ["yutnori", "hearts", "escaperoom", "cindercove", "kitefight", "yatzy", "connect4", "threelegged"],
+  glow: ["rgba(242,184,75,.14)", "rgba(229,143,208,.13)"],
+};
+HUBS.parkour = {
+  id: "parkour",
+  games: ["rooftop", "dinorun", "dirtflip", "stickragdoll", "threelegged", "hardest"],
+  chips: [["rooftop"], ["dinorun", "dirtflip", "threelegged", "hardest"], "online"],
+  caption: "genre",
+  bigs: [0, 1],
+  card: { type: "maps", game: "rooftop", maps: ["/rooftop/map_day.webp", "/rooftop/map_harbour.webp"], runners: ["/rooftop/char_boy.webp", "/rooftop/char_girl.webp"] },
+  special: [{ type: "today", games: ["rooftop", "threelegged", "dirtflip"], btn: "invite", cols: 3 }],
+  keep: ["arcade", "io", "sports", "friends"],
+  more: ["drift", "minigolf", "goosquad", "kitefight", "armory", "riftpatrol", "snake", "spacerocks"],
+  glow: ["rgba(255,155,122,.16)", "rgba(124,196,255,.12)"],
+};
+HUBS.daily = {
+  id: "daily",
+  games: ["wordguess", "crossword", "sudoku", "minesweeper", "jigsaw", "starbattle", "wordhive", "nonograms", "spotdiff", "fruitmerge", "solitaire", "2048", "mancala", "spacerocks", "rivercrossing"],
+  chips: [
+    ["wordguess", "crossword", "wordhive"],
+    ["sudoku", "minesweeper", "starbattle", "nonograms", "2048", "rivercrossing"],
+    ["jigsaw", "spotdiff"],
+    ["fruitmerge", "spacerocks", "mancala"],
+    ["solitaire", "mancala"],
+  ],
+  caption: "genre",
+  card: { type: "strip", games: ["crossword", "wordguess", "sudoku", "solitaire", "2048", "mancala", "spacerocks", "rivercrossing"] },
+  special: [{ type: "week" }],
+  keep: ["puzzle", "word", "quiz", "solitaire"],
+  more: ["hidden", "colorbynumber", "colorlines", "applegame", "maze", "arrowwords", "typing", "footballgrid"],
+  glow: ["rgba(131,238,128,.12)", "rgba(242,184,75,.12)"],
 };
 
 /** category pages already on the new layout */

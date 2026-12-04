@@ -78,3 +78,85 @@ export function HubStrip({ games }: { games: { id: string; name: string; href: s
     </div>
   );
 }
+
+/** Couples › question of the day: one card of a deck a day, the same for everyone, a new one at local midnight (dailyCard). */
+export function HubQDay({ qs, deck, kicker, sub, btn, href, clock }: { qs: string[]; deck: string; kicker: string; sub: string; btn: string; href: string; clock: string }) {
+  const [i, setI] = useState(-1);
+  useEffect(() => {
+    import("@/games/couples/DailyQuestion").then((m) => setI(m.dailyCard(deck, qs.length)));
+  }, [deck, qs.length]);
+  return (
+    <div className={h.qday}>
+      <div>
+        <small>{kicker}</small>
+        <p className={h.qq}>{i >= 0 ? qs[i] : <span className="gl-shimmer" style={{ display: "block", height: 64, borderRadius: 12 }} />}</p>
+        <p className={h.qs}>{sub}</p>
+        <a className={h.qbtn} href={href}>
+          {btn}
+        </a>
+      </div>
+      <HubClockInline label={clock} />
+    </div>
+  );
+}
+
+function untilMidnight() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+function HubClockInline({ label }: { label: string }) {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    setT(untilMidnight());
+    const id = setInterval(() => setT(untilMidnight()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className={h.clock}>
+      <span>{label}</span>
+      <b suppressHydrationWarning>{t || "--:--:--"}</b>
+    </div>
+  );
+}
+
+/** Daily › your week: a tick for each of the last seven days you played a daily, a diamond where a shield saved one. */
+export function HubWeek({ locale, words }: { locale: Locale; words: { streak: string; shields: string; earn: string } }) {
+  const [st, setSt] = useState<null | { days: { key: string; kind: "ok" | "sd" | "now" | "" }[]; streak: number; shields: number; left: number }>(null);
+  useEffect(() => {
+    import("@/games/shared/dailies").then((d) => {
+      const p = loadProfile();
+      const today = d.todayKey();
+      const keys = d.lastDays(7, today);
+      const saved = new Set(p.shd ?? []);
+      const days = keys.map((key) => ({
+        key,
+        kind: (p.dailyDays?.[key] ? "ok" : saved.has(key) ? "sd" : key === today ? "now" : "") as "ok" | "sd" | "now" | "",
+      }));
+      const left = d.DAILY_IDS.filter((id) => !d.isDailyDone(p, id, today)).length;
+      setSt({ days, streak: d.currentStreak(p, today), shields: p.sh ?? 0, left });
+    });
+  }, []);
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  return (
+    <>
+      <div className={h.week}>
+        {(st?.days ?? Array.from({ length: 7 }, (_, k) => ({ key: String(k), kind: "" as const }))).map((x) => (
+          <span key={x.key} className={`${h.dy} ${x.kind === "ok" ? h.dyOk : x.kind === "sd" ? h.dySd : x.kind === "now" ? h.dyNow : ""}`}>
+            {st ? fmt.format(new Date(`${x.key}T12:00:00Z`)) : " "}
+            <i aria-hidden="true">{x.kind === "ok" ? "✓" : x.kind === "sd" ? "◆" : ""}</i>
+          </span>
+        ))}
+      </div>
+      {st && (
+        <div className={h.sub3}>
+          <span>{words.streak.replace("{n}", String(st.streak))}</span>
+          <span>{words.shields.replace("{n}", String(st.shields))}</span>
+          {st.left > 0 && <span>{words.earn.replace("{n}", String(st.left))}</span>}
+        </div>
+      )}
+    </>
+  );
+}

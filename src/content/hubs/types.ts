@@ -11,6 +11,9 @@ export type SectionText = {
   clock?: string;
   /** one line per game (today, tiles) */
   lines?: string[];
+  /** a button's words (party, vs, qday) and a small note (the party ticket) */
+  btn?: string;
+  note?: string;
   /** fans, moods, world: one entry per item */
   items?: { name?: string; label?: string; line?: string; country?: string }[];
 };
