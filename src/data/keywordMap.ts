@@ -3,7 +3,7 @@
  *
  * One term, one page. A new keyword is a new row: if a page here already owns its topic, that page gets
  * stronger (title, copy, links); only a term no page covers can ask for a new page. English volumes are
- * Ahrefs monthly searches in all four English markets (CLAUDE.md "English keywords = US + UK + Canada +
+ * Ahrefs monthly searches in all four English markets (house rule "English keywords = US + UK + Canada +
  * Australia"); KD is the US figure. Volumes checked 4 Dec 2026 (Wojciech workspace).
  *
  * Copy links come from here: when a page's text says one of these terms, it links to its owner with that
@@ -157,7 +157,7 @@ export const KEYWORD_MAP: Owner[] = [
       k("idle games", 30000, 3600, 2900, 2500, 46),
       k("clicker games", 68000, 8900, 5100, 4600, 70),
     ],
-    note: "Clicker moves into the title once the page ranks for idle games (CLAUDE.md idle note).",
+    note: "Clicker moves into the title once the page ranks for idle games (idle page note).",
   },
   {
     id: "daily", path: "/daily/", kind: "hub", status: "live",

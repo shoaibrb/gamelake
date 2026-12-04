@@ -1,0 +1,54 @@
+/* The home page's copy at the foot of the page (approved mockup, 4 Dec 2026). Links are never underlined:
+   Limint at 600 against the grey text (house rule). */
+.copy {
+  max-width: 780px;
+  margin: var(--space-10, 64px) auto 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #b7c3d6;
+}
+.title {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 18px;
+  font-weight: 800;
+}
+.copy h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 40px 0 10px;
+  font-weight: 700;
+}
+.copy p {
+  margin: 0 0 16px;
+}
+.copy ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+.copy li {
+  margin: 6px 0;
+}
+.copy a {
+  color: #83ee80;
+  font-weight: 600;
+  text-decoration: none;
+}
+.copy a:hover {
+  color: #b5f7b3;
+}
+.copy a:focus-visible {
+  outline: 2px solid #83ee80;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+@media (max-width: 640px) {
+  .copy {
+    font-size: 16px;
+  }
+  .title {
+    font-size: 27px;
+  }
+}

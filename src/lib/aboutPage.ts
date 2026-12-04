@@ -2,7 +2,7 @@ import type { Locale } from "./i18n";
 
 /*
  * The About page's words (4 Dec 2026, built to Shoaib's approved mockup "GameLake About page" v4,
- * https://claude.ai/artifact/XNiLSC9Yk2y5CDL7LDFNck). No game counts and no promises about where ads go (Shoaib:
+ * the approved mockup). No game counts and no promises about where ads go (Shoaib:
  * the library is still small, and ads may come to more places later). Written to sound like people, not a brochure:
  * AdSense turned the site down for content that read machine-written. {g} = a game's name, {ch} = a letter.
  */
