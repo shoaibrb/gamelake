@@ -235,7 +235,7 @@ export function SiteShell({
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <AdvertiseLink />
               <SupportLink locale={locale} />
-              <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
+              <Link href={`${localePath(locale, "about/")}#contact`}>{t.footer.contact}</Link>
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
               <CookieSettingsLink locale={locale} />
               <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>

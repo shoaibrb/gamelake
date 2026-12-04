@@ -36,7 +36,7 @@ const tr: LegalSet = {
         heading: "Adil tasarım",
         body: [
           "Belirleyen beceridir. Bulmacalar, dağıtılan kartlar ve bölümler yalnızca oyunun kurallarından gelir, nasıl oynadığından asla değil; hiçbir şey kaybetmen için ayarlanmaz. Takıldın mı? Bana öğret için Hops'a dokun: sonraki hamleyi ve nedenini gösterir.",
-          "Oyunlarda asla reklam yoktur. Bazı rehber sayfalarında olabilir.",
+          "Reklamlar asla bir oyunun içinde ya da ana sayfada görünmez. Rehber sayfalarında ve oyun sayfalarında içeriğin çevresinde Google reklamları gösterilebilir.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const tr: LegalSet = {
       },
       {
         heading: "GameLake'i kim işletiyor?",
+        id: "contact",
         body: [
-          "GameLake bağımsızdır ve kendi oyunlarını yapar. Fikir, hata ya da soru: hello@gamelake.com.",
+          "GameLake bağımsızdır ve kendi oyunlarını yapar. Fikir, hata ya da soru: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "Kısaca",
         body: [
-          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz. Oyunlarda asla reklam gösterilmez; rehber sayfalarımızda Google reklamları gösterilebilir ve bu reklamlar, yasanın gerektirdiği yerlerde çerezleri yalnızca onayınızla kullanır.",
+          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz. Reklamlar asla bir oyunun içinde görünmez; rehber sayfalarında ve oyun sayfalarında içeriğin çevresinde Google reklamları gösterilebilir ve bu reklamlar, yasanın gerektirdiği yerlerde çerezleri yalnızca onayınızla kullanır.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const tr: LegalSet = {
         body: [
           "Strateji rehberlerimizde Google AdSense (Google Ireland Limited ve Google LLC) reklamları gösterilebilir. Oyunların kendisinde ve ana sayfada asla reklam gösterilmez. Oyun sayfalarında oyunun çevresinde (yanında, oyun sırasının altında ve rehberin yanında) reklam gösterilebilir, oyunun içinde asla; bu bölümde rehber sayfaları için söylenen her şey onlar için de geçerlidir. Rehber sayfalarında Google ve reklam ortakları; reklam göstermek, bir reklamı kaç kez gördüğünüzü sınırlamak, reklamları ölçmek, dolandırıcılığı önlemek ve izin verirseniz ilgi alanlarınıza göre reklam seçmek için çerezler ve benzer teknolojiler kullanabilir. Google bu işlemde bağımsız veri sorumlusu olarak hareket eder; Google'ın verileri nasıl kullandığını [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites) adresinde görebilirsiniz.",
           "AB/AEA, Birleşik Krallık ve İsviçre'de onayınızı, amaçları ve reklam ortaklarını listeleyen Google mesajıyla isteriz; kabul edebilir, reddedebilir veya seçim yapabilir, fikrinizi istediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından değiştirebilirsiniz. Reddederseniz rehberlerde, sizi profillemek için çerez kullanmayan temel reklamlar gösterilmeye devam edebilir. Amerika Birleşik Devletleri'nde kişiselleştirilmiş reklamları, Google'ın rehber sayfalarında gösterdiği gizlilik bağlantısıyla veya istediğiniz zaman [myadcenter.google.com](https://myadcenter.google.com) adresinden kapatabilirsiniz.",
+          "Google dahil üçüncü taraf sağlayıcılar, GameLake'e veya başka web sitelerine önceki ziyaretlerinize göre reklam göstermek için çerezler kullanır. Google'ın reklam çerezlerini kullanması, Google'ın ve ortaklarının size GameLake'e ve/veya internetteki başka sitelere yaptığınız ziyaretlere göre reklam göstermesini sağlar. Kişiselleştirilmiş reklamları Google'ın [Reklam Ayarları](https://adssettings.google.com) sayfasından kapatabilir, bazı üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini [aboutads.info](https://www.aboutads.info/choices/) adresinden (Avrupa'da [youronlinechoices.eu](https://www.youronlinechoices.eu)) devre dışı bırakabilirsiniz.",
         ],
       },
       {

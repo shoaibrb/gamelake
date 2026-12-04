@@ -565,6 +565,33 @@ const en: GuideSet = {
         ["Can I play on a phone?", "Yes. Hold the phone sideways and tap to shoot; the Reload button sits at the bottom right."],
       ],
     },
+    scribble: {
+      intro:
+        "Play Scribble Scuffle free online: a drawing game where your doodle fights for you. You get 20 seconds to draw a fighter on paper, and then it comes to life and brawls on its own against a rival doodle. How you draw decides how it fights: closed shapes become a solid body, loose lines become floppy arms and legs, pointy corners hit harder and more ink means more HP but a slower fighter. Beat rivals in a row on the ladder, take on a boss, try the daily drawing or start a party brawl. No download, in your browser on a computer or a phone held sideways.",
+      howTo: [
+        "Press Play. The 20-second clock starts with your first line, so take a look at the empty page before you draw.",
+        "Start with one big closed shape: that is your fighter's body. Add lines for arms and legs, a head on top and anything else you like. Every part has to touch the body, or it falls off when the fight starts.",
+        "Press Ready when you are happy, or wait for the clock. Your doodle wakes up and fights the rival on its own, and the last one standing (or the one with more HP when time runs out) wins.",
+        "During the fight you can still draw on the page to drop scribbles into the arena; the line at the top shows how many you have left. Careful: they can land on your own fighter too.",
+        "Win and the next rival comes in; every few rivals one is a boss. Lose and your streak ends. Every fighter you draw is saved in the stampbook with its wins and losses, so you can send a favourite into a later fight.",
+      ],
+      tips: [
+        "A compact body with short, pointy limbs usually beats one long wobbly line.",
+        "Big flat shapes on the sides become wings. Try them against fighters with no legs.",
+        "More ink gives more HP but makes your doodle slower and heavier. A tiny zippy doodle can dodge a big one.",
+        "Check that every part touches the body before you press Ready: a spike that floats free just falls on the floor.",
+        "Your own spikes can poke you. Keep sharp corners pointing outward, away from the body.",
+        "Stuck for an idea? Tap Hops while you draw for a drawing tip.",
+      ],
+      faq: [
+        ["How does my drawing become a fighter?", "The game reads your strokes and splits them into parts: the biggest closed shape is the body, and lines joined to it become arms, legs, wings, weapons or a head depending on where they sit. Each part swings on its own, but your drawing keeps its shape."],
+        ["Does the size of my drawing matter?", "Yes. Bigger drawings with more ink get more HP and more weight, but they move more slowly. Small drawings are quicker and harder to hit."],
+        ["What is the stampbook?", "Your collection of fighters. Every doodle you draw lands there with its wins and losses, and you can tap a stamp to fight with it again. With a GameLake account it follows you to other devices."],
+        ["What is the daily drawing?", "Each day there is a drawing to try, such as something with wings or something with no legs at all. Draw a fighter that fits and win with it."],
+        ["Can I play with friends?", "Yes. Invite a friend sends a link or a code, and up to six people can draw at the same time and fight it out. Empty seats in a party brawl get a doodle, and the last doodle standing wins."],
+        ["Can I play on my phone?", "Yes. Turn your phone sideways: the paper needs the width. Draw with your finger and use full screen for the most room."],
+      ],
+    },
     hardest: {
       intro:
         "Play The Hardest Game free online: a top-down dodge game where you steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin, rest on the green pads and count your fails across 40 levels in four worlds. Is it the hardest game in the world? Clear the Storm world and tell us. No download, and it plays on a computer or a phone.",

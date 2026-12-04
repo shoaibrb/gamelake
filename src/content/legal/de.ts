@@ -36,7 +36,7 @@ const de: LegalSet = {
         heading: "Fair von Grund auf",
         body: [
           "Es zählt Können. Rätsel, Karten und Level kommen nur aus den Regeln des Spiels, nie daraus, wie du gespielt hast: Nichts ist darauf eingestellt, dass du verlierst. Hängst du fest? Tipp auf Hops für Zeig's mir: Er zeigt den nächsten Zug und warum.",
-          "Spiele zeigen nie Werbung. Manche Ratgeberseiten können welche zeigen.",
+          "Werbung erscheint nie in einem Spiel oder auf der Startseite. Ratgeber und Spielseiten können rund um den Inhalt Anzeigen von Google zeigen.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const de: LegalSet = {
       },
       {
         heading: "Wer hinter GameLake steht",
+        id: "contact",
         body: [
-          "GameLake ist unabhängig und entwickelt seine Spiele selbst. Ideen, Fehler oder Fragen: hello@gamelake.com.",
+          "GameLake ist unabhängig und entwickelt seine Spiele selbst. Ideen, Fehler oder Fragen: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "Kurz gesagt",
         body: [
-          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, und du kannst dein Konto und deine Punkte jederzeit löschen. Spiele zeigen nie Werbung; unsere Ratgeber können Anzeigen von Google zeigen, die Cookies nur mit deiner Einwilligung nutzen, wo das Gesetz es verlangt.",
+          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, und du kannst dein Konto und deine Punkte jederzeit löschen. Werbung erscheint nie in einem Spiel; Ratgeber und Spielseiten können rund um den Inhalt Anzeigen von Google zeigen, die Cookies nur mit deiner Einwilligung nutzen, wo das Gesetz es verlangt.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const de: LegalSet = {
         body: [
           "Unsere Strategie-Ratgeber können Anzeigen von Google AdSense (Google Ireland Limited und Google LLC) zeigen. Die Spiele selbst und die Startseite zeigen nie Werbung. Spielseiten können Anzeigen rund um das Spiel zeigen (daneben, unter der Spielereihe und neben der Anleitung), nie im Spiel selbst; alles in diesem Abschnitt über Ratgeberseiten gilt auch für sie. In den Ratgebern können Google und seine Werbepartner Cookies und ähnliche Technologien nutzen, um Anzeigen auszuliefern, zu begrenzen, wie oft du sie siehst, sie zu messen und Betrug zu verhindern, und, wenn du es erlaubst, Anzeigen nach deinen Interessen auszuwählen. Google ist dafür eigenständig verantwortlich; wie Google Daten nutzt, erfährst du unter [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragen wir mit der Einwilligungsabfrage von Google, die die Zwecke und Werbepartner auflistet; du kannst zustimmen, ablehnen oder auswählen und deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern. Wenn du ablehnst, können Ratgeber weiterhin einfache Anzeigen zeigen, die keine Cookies für ein Profil von dir nutzen. In den USA kannst du personalisierte Anzeigen über den Datenschutz-Link abschalten, den Google in den Ratgebern zeigt, oder jederzeit unter [myadcenter.google.com](https://myadcenter.google.com).",
+          "Drittanbieter, darunter Google, verwenden Cookies, um Anzeigen auf Grundlage deiner früheren Besuche auf GameLake oder anderen Websites auszuliefern. Mit Werbe-Cookies können Google und seine Partner dir Anzeigen auf Grundlage deiner Besuche auf GameLake und/oder anderen Websites im Internet zeigen. Personalisierte Werbung kannst du in Googles [Anzeigeneinstellungen](https://adssettings.google.com) deaktivieren, und Cookies mancher Drittanbieter für personalisierte Werbung unter [aboutads.info](https://www.aboutads.info/choices/) (in Europa unter [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

@@ -56,7 +56,7 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
           )}
           {page.sections.map((sec) => {
             const el = (
-              <section key={sec.heading}>
+              <section key={sec.heading} id={sec.id}>
                 <h2>{fill(sec.heading)}</h2>
                 {sec.body.map((p) => (
                   <p key={p}>{withLinks(fill(p))}</p>
@@ -71,16 +71,19 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
   );
 }
 
-/** Turns "[text](https://…)" in legal copy into a link. */
+/** Turns "[text](https://…)" and "[text](mailto:…)" in legal copy into a link (web links open in a new tab). */
 function withLinks(text: string) {
-  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/).map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-    return m ? (
-      <a key={i} href={m[2]} target="_blank" rel="noopener">
+  return text.split(/(\[[^\]]+\]\((?:https?:\/\/|mailto:)[^)\s]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)$/);
+    if (!m) return part;
+    return m[2].startsWith("mailto:") ? (
+      <a key={i} href={m[2]}>
         {m[1]}
       </a>
     ) : (
-      part
+      <a key={i} href={m[2]} target="_blank" rel="noopener">
+        {m[1]}
+      </a>
     );
   });
 }

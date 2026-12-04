@@ -36,7 +36,7 @@ const nl: LegalSet = {
         heading: "Eerlijk van opzet",
         body: [
           "Vaardigheid beslist. Puzzels, kaarten en levels komen alleen uit de regels van het spel, nooit uit hoe je speelt: niets is zo afgesteld dat je verliest. Vast? Tik op Hops voor Leer het me: hij laat de volgende zet zien en waarom.",
-          "Spellen tonen nooit advertenties. Sommige uitlegpagina's wel.",
+          "Advertenties verschijnen nooit in een spel of op de homepage. Uitlegpagina's en spelpagina's kunnen advertenties van Google rond de inhoud tonen.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const nl: LegalSet = {
       },
       {
         heading: "Wie GameLake runt",
+        id: "contact",
         body: [
-          "GameLake is onafhankelijk en maakt zijn eigen spellen. Ideeën, bugs of vragen: hello@gamelake.com.",
+          "GameLake is onafhankelijk en maakt zijn eigen spellen. Ideeën, bugs of vragen: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "De korte versie",
         body: [
-          "GameLake verzamelt zo weinig mogelijk. Je hoeft ons je naam of e-mailadres niet te geven om te spelen. We verkopen je gegevens niet en je kunt je account en scores op elk moment verwijderen. Spellen tonen nooit advertenties; onze uitlegpagina's kunnen advertenties van Google tonen, die alleen cookies gebruiken met je toestemming waar de wet dat vereist.",
+          "GameLake verzamelt zo weinig mogelijk. Je hoeft ons je naam of e-mailadres niet te geven om te spelen. We verkopen je gegevens niet en je kunt je account en scores op elk moment verwijderen. Advertenties verschijnen nooit in een spel; uitlegpagina's en spelpagina's kunnen advertenties van Google rond de inhoud tonen, die alleen cookies gebruiken met je toestemming waar de wet dat vereist.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const nl: LegalSet = {
         body: [
           "Onze strategie-uitleg kan advertenties van Google AdSense (Google Ireland Limited en Google LLC) tonen. De spellen zelf en de homepage tonen nooit advertenties. Spelpagina's kunnen ze rond het spel tonen (ernaast, onder de rij spellen en naast de uitleg), nooit in het spel; alles wat dit deel over gidspagina's zegt, geldt ook voor hen. Op uitlegpagina's kunnen Google en zijn advertentiepartners cookies en vergelijkbare technieken gebruiken om advertenties te tonen, te beperken hoe vaak je ze ziet, ze te meten en fraude te voorkomen, en, als je dat toestaat, advertenties te kiezen op basis van je interesses. Google is hiervoor zelf verwerkingsverantwoordelijke; hoe Google gegevens gebruikt, lees je op [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "In de EU/EER, het VK en Zwitserland vragen we je toestemming met het bericht van Google, dat de doelen en advertentiepartners noemt; je kunt accepteren, weigeren of kiezen, en je keuze altijd wijzigen via \"Cookie-instellingen\" onderaan de pagina. Als je weigert, kunnen uitlegpagina's nog eenvoudige advertenties tonen die geen cookies gebruiken om een profiel van je te maken. In de Verenigde Staten kun je gepersonaliseerde advertenties uitzetten via de privacylink die Google op uitlegpagina's toont, of altijd via [myadcenter.google.com](https://myadcenter.google.com).",
+          "Externe leveranciers, waaronder Google, gebruiken cookies om advertenties te tonen op basis van je eerdere bezoeken aan GameLake of andere websites. Met advertentiecookies kunnen Google en zijn partners je advertenties tonen op basis van je bezoeken aan GameLake en/of andere sites op internet. Je kunt gepersonaliseerde advertenties uitzetten in de [Advertentie-instellingen](https://adssettings.google.com) van Google, en cookies van sommige externe leveranciers voor gepersonaliseerde advertenties uitzetten op [aboutads.info](https://www.aboutads.info/choices/) (in Europa [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

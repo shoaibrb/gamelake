@@ -36,7 +36,7 @@ const pl: LegalSet = {
         heading: "Uczciwie z założenia",
         body: [
           "Decydują umiejętności. Łamigłówki, rozdania i poziomy wynikają tylko z zasad gry, nigdy z tego, jak grasz, więc nic nie jest ustawione tak, żebyś przegrał. Utknąłeś? Dotknij Hopsa, żeby wybrać Naucz mnie: pokaże następny ruch i wyjaśni dlaczego.",
-          "Gry nigdy nie pokazują reklam. Mogą się pojawić na niektórych stronach poradników.",
+          "Reklamy nigdy nie pojawiają się w grze ani na stronie głównej. Poradniki i strony gier mogą wyświetlać reklamy Google wokół treści.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const pl: LegalSet = {
       },
       {
         heading: "Kto prowadzi GameLake",
+        id: "contact",
         body: [
-          "GameLake jest niezależny i sam tworzy swoje gry. Pomysły, błędy lub pytania: hello@gamelake.com.",
+          "GameLake jest niezależny i sam tworzy swoje gry. Pomysły, błędy lub pytania: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "W skrócie",
         body: [
-          "GameLake zbiera jak najmniej danych. Do gry nie musisz podawać nam imienia ani adresu e-mail. Nie sprzedajemy twoich danych, a konto i wyniki możesz usunąć w każdej chwili. Gry nigdy nie wyświetlają reklam; nasze poradniki mogą wyświetlać reklamy Google, które używają plików cookie tylko za twoją zgodą tam, gdzie wymaga tego prawo.",
+          "GameLake zbiera jak najmniej danych. Do gry nie musisz podawać nam imienia ani adresu e-mail. Nie sprzedajemy twoich danych, a konto i wyniki możesz usunąć w każdej chwili. Reklamy nigdy nie pojawiają się w grze; poradniki i strony gier mogą wyświetlać reklamy Google wokół treści, które używają plików cookie tylko za twoją zgodą tam, gdzie wymaga tego prawo.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const pl: LegalSet = {
         body: [
           "Nasze poradniki mogą wyświetlać reklamy Google AdSense (Google Ireland Limited i Google LLC). Same gry i strona główna nigdy nie wyświetlają reklam. Strony gier mogą je pokazywać wokół gry (obok niej, pod rzędem gier i obok poradnika), nigdy w samej grze; wszystko, co ta sekcja mówi o poradnikach, dotyczy też ich. W poradnikach Google i jego partnerzy reklamowi mogą używać plików cookie i podobnych technologii, aby wyświetlać reklamy, ograniczać liczbę ich wyświetleń, mierzyć je i zapobiegać oszustwom, a jeśli się zgodzisz, dobierać reklamy do twoich zainteresowań. Google działa tu jako odrębny administrator danych; jak Google wykorzystuje dane, sprawdzisz na [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "W UE/EOG, Wielkiej Brytanii i Szwajcarii prosimy o zgodę w komunikacie Google, który wymienia cele i partnerów reklamowych; możesz się zgodzić, odmówić albo wybrać i w każdej chwili zmienić decyzję w \"Ustawienia cookies\" w stopce. Jeśli odmówisz, poradniki mogą nadal wyświetlać proste reklamy, które nie używają plików cookie do tworzenia twojego profilu. W Stanach Zjednoczonych możesz wyłączyć reklamy spersonalizowane linkiem prywatności, który Google pokazuje w poradnikach, albo w każdej chwili na [myadcenter.google.com](https://myadcenter.google.com).",
+          "Zewnętrzni dostawcy, w tym Google, używają plików cookie, aby wyświetlać reklamy na podstawie twoich wcześniejszych wizyt w GameLake lub na innych stronach. Pliki cookie reklamowe pozwalają Google i jego partnerom wyświetlać ci reklamy na podstawie twoich wizyt w GameLake i/lub na innych stronach w internecie. Reklamy spersonalizowane możesz wyłączyć w [Ustawieniach reklam](https://adssettings.google.com) Google, a pliki cookie niektórych zewnętrznych dostawców do reklam spersonalizowanych na stronie [aboutads.info](https://www.aboutads.info/choices/) (w Europie [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

@@ -4508,6 +4508,13 @@ reopens Google's message (`googlefc.showRevocationMessage`). Türkiye and Brazil
 published the European regulations message in AdSense › Privacy & messaging. Privacy page section "Ads on guide pages" (11 languages,
 text in `/home/claude/tools/ads/privacy_text.py`). CSP report-only lists Google's ad and consent hosts. Test:
 `/home/claude/tests/ads/play.py` (serve `out/` on 8790; uses host gamelake.test because local hosts never show the banner).
+AdSense rejection fixes (4 Dec 2026; the account page only said "meet the program policies"): the privacy page's ads section now has
+the disclosure AdSense's policies require (third-party vendors incl. Google use cookies to serve ads based on prior visits; Ads Settings
+and aboutads.info / youronlinechoices.eu opt-outs), and About + the privacy summary say the same thing as the ads section: never inside a
+game or on the home page, guide pages and game pages may show Google ads around the content. Keep the three in step. The footer's
+Contact goes to About#contact (`LegalSection.id`; legal copy takes `[text](mailto:…)` links). Cloudflare's Email Obfuscation (Scrape
+Shield) rewrote every hello@gamelake.com into a /cdn-cgi/ link that robots.txt blocks, so crawlers saw "[email protected]": keep it OFF
+for gamelake.com. Scribble Scuffle (indexed in English) got its English page guide.
 
 ## Admin › Inbox: hello@gamelake.com (18 Nov 2026)
 Built to Shoaib's approved canvas "GameLake admin Inbox mockup" (https://claude.ai/artifact/796VsXf4M6qvuW2kB1sv9j). Mail lives
