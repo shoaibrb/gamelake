@@ -3,7 +3,7 @@
  * green, bridge, mill and log is where the ball meets it. Game coordinates (x, y = forward, h = height)
  * map to three.js as (x, h, -y).
  */
-import { releaseGL } from "@/games/shared/gl";
+import { quietShaders, releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import ClipperLib from "clipper-lib";
 import {
@@ -259,6 +259,7 @@ export class LakeScene {
     this.floorY = neon ? -5 : canyon ? -9 : garden ? -3 : WATER_Y;
     this.quality = 2;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
+    quietShaders(this.renderer);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;

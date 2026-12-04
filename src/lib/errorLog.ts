@@ -148,9 +148,9 @@ export function installErrorLog() {
     const r = e.reason as unknown;
     // a promise rejected with a bare event ({"isTrusted":true} told us nothing): say which event, on what
     if (typeof Event !== "undefined" && r instanceof Event) {
-      const t = r.target as (HTMLElement & { src?: string; url?: string }) | null;
+      const t = r.target as (HTMLElement & { src?: string; url?: string; href?: string }) | null;
       const what = t ? (t.tagName?.toLowerCase() ?? t.constructor?.name ?? "") : "";
-      const url = (t?.src || t?.url || "").replace(location.origin, "").replace(/[?#].*$/, "").slice(0, 120);
+      const url = (t?.src || t?.url || t?.href || "").replace(location.origin, "").replace(/[?#].*$/, "").slice(0, 120);
       send("error", `Unhandled ${r.type} event${what ? ` on ${what}` : ""}${url ? ` ${url}` : ""}`, url, "");
       return;
     }

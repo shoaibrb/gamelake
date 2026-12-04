@@ -13,7 +13,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { releaseGL } from "../../shared/gl";
+import { quietShaders, releaseGL } from "../../shared/gl";
 import { isMuted, sfxOut, unlock } from "../../shared/sfx";
 
 const BASE = "/streetfootball/";
@@ -59,6 +59,7 @@ export function mountStreet(root, host) {
 
   // ---------- renderer / scene
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+  quietShaders(renderer);
   const DPR = Math.min(devicePixelRatio || 1, tier >= 2 ? 1.5 : tier === 1 ? 1.25 : 1);
   renderer.setPixelRatio(DPR);
   renderer.toneMapping = THREE.AgXToneMapping;

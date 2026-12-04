@@ -9,7 +9,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
-import { releaseGL } from "../shared/gl";
+import { quietShaders, releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { tdSound } from "./audio";
 import {
@@ -227,6 +227,7 @@ export function prepUnit(g: { scene: THREE.Group; animations: THREE.AnimationCli
 
 export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   const renderer = new THREE.WebGLRenderer({ antialias: host.tier > 0, powerPreference: "high-performance" });
+  quietShaders(renderer);
   const maxRatio = host.tier === 2 ? 2 : host.tier === 1 ? 1.5 : 1;
   let ratio = Math.min(window.devicePixelRatio || 1, maxRatio, host.touch ? 1.75 : 2);
   renderer.setPixelRatio(ratio);

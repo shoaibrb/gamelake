@@ -6,7 +6,7 @@
  * Nothing here imports another game or site code.
  */
 import * as THREE from "three";
-import { releaseGL } from "../shared/gl";
+import { quietShaders, releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { ALIGN_S, COMET_LIFE, R_MAX, WORLDS, hash, type WorldId } from "./engine";
 
@@ -131,6 +131,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none";
   root.prepend(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: "high-performance" });
+  quietShaders(renderer);
   let ratio = Math.min(window.devicePixelRatio || 1, tier === 2 ? 2 : 1.5);
   renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;

@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { releaseGL } from "../shared/gl";
+import { quietShaders, releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import type { SightId } from "./engine";
 import { makeCreatures, thingW } from "./creatures";
@@ -379,6 +379,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none";
   root.prepend(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: "high-performance" });
+  quietShaders(renderer);
   let ratio = Math.min(window.devicePixelRatio || 1, tier === 2 ? 2 : host.phone ? 1.5 : 1.5);
   renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;

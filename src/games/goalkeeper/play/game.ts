@@ -9,7 +9,7 @@ import { Actor } from "./actor";
 import { Keeper, type Plan } from "./keeper";
 import { Kicker } from "./kicker";
 import { buildStadium } from "./stadium";
-import { releaseGL } from "../../shared/gl";
+import { quietShaders, releaseGL } from "../../shared/gl";
 import type { Tier } from "../../shared/gpuTier";
 import { gkSfx } from "../audio";
 import { shotFor } from "../engine";
@@ -66,6 +66,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
   const look = LOOK.clone();
   const tier = host.tier;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: "high-performance" });
+  quietShaders(renderer);
   let ratio = Math.min(window.devicePixelRatio, tier === 0 ? 1 : host.small || tier === 1 ? 1.5 : 2);
   const minRatio = Math.min(ratio, Math.max(0.75, ratio * 0.7));
   renderer.setPixelRatio(ratio);

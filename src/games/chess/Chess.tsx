@@ -1423,7 +1423,8 @@ export function Chess({ locale }: { locale: Locale }) {
                 {viewGrade?.best && bad(viewGrade.grade) && <Arrow from={disp(viewGrade.best.from)} to={disp(viewGrade.best.to)} color="#5fcf6a" />}
               </svg>
             )}
-            {drag && (
+            {/* the board can change mid-drag (Hops moves, Undo, an online update): an empty square drew /chess/celtic/wundefined.svg */}
+            {drag && board.b[drag.from] && (
               <span className={s.ghost} style={{ left: drag.x, top: drag.y }}>
                 <Piece p={board.b[drag.from]} />
               </span>

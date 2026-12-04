@@ -1,6 +1,6 @@
 "use client";
 
-import { releaseGL } from "@/games/shared/gl";
+import { quietShaders, releaseGL } from "@/games/shared/gl";
 import { useEffect, useRef, useState } from "react";
 import { Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SphereGeometry, SRGBColorSpace, Texture, Vector3, WebGLRenderer, MathUtils } from "three";
 
@@ -79,6 +79,7 @@ export function Pano({ src, layers, spots, onSpot, look, onLook, className, glin
     let renderer: WebGLRenderer;
     try {
       renderer = new WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+      quietShaders(renderer);
     } catch {
       setFailed(true);
       return;

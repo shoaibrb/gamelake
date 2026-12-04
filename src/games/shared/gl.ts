@@ -23,3 +23,12 @@ export function releaseGL(r: Renderer) {
     }
   }, 0);
 }
+
+/**
+ * Live builds skip three.js's shader error check (three's own advice for production). When the graphics driver resets, the
+ * browser loses the WebGL context a moment before it says so; a shader compiled in that moment hands three a null error log
+ * and the check crashed on `.trim()` (Health, 4 Dec 2026: Rooftop Scramble, 15 times on one Windows PC). Dev builds keep it.
+ */
+export function quietShaders(r: { debug: { checkShaderErrors: boolean } }) {
+  if (process.env.NODE_ENV === "production") r.debug.checkShaderErrors = false;
+}
