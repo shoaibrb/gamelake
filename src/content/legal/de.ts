@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const de: LegalSet = {
   updatedLabel: "Zuletzt aktualisiert",
-  about: {
-    title: "Über GameLake",
-    description: "GameLake ist eine kostenlose Browserspiele-Seite: {games} Spiele für allein, mit Freunden online oder an einem Gerät, in 12 Sprachen.",
-    sections: [
-      {
-        heading: "Was GameLake ist",
-        body: [
-          "GameLake ist eine kostenlose Spieleseite, die im Browser auf Handy, Tablet oder Computer läuft. Es gibt {games} Spiele, alle von uns gemacht, jedes mit eigenem Look und Sound.",
-          "Kategorien: Kartenspiele, Brettspiele, Denkspiele, Wortspiele, Arcade, io-Spiele und Idle-Spiele, dazu Spiele für Paare und Partys.",
-        ],
-      },
-      {
-        heading: "Zusammen spielen",
-        body: [
-          "{online} Spiele lassen sich online spielen. Schick einem Freund einen Link oder einen Code aus sechs Buchstaben, stell eine offene Herausforderung ein oder spielt an einem Gerät. Kommt niemand, setzt sich Hops auf den freien Platz.",
-          "Mit einem Konto kannst du Freunde hinzufügen, sehen, wer online ist, und an privaten Tischen chatten (ab 13).",
-        ],
-      },
-      {
-        heading: "Jeden Tag etwas Neues",
-        body: [
-          "{daily} Spiele haben ein Tagesrätsel, an diesem Tag für alle gleich. Halte deine Serie, steig im Level auf, sammle Belohnungen und klettere in den Bestenlisten.",
-        ],
-      },
-      {
-        heading: "Zwölf Sprachen",
-        body: [
-          "Englisch, Spanisch, Portugiesisch, Türkisch, Französisch, Deutsch, Polnisch, Italienisch, Niederländisch, Schwedisch, Japanisch und Koreanisch. Wortspiele nutzen echte Wortlisten jeder Sprache: Ein deutsches Kreuzworträtsel ist wirklich deutsch.",
-        ],
-      },
-      {
-        heading: "Fair von Grund auf",
-        body: [
-          "Es zählt Können. Rätsel, Karten und Level kommen nur aus den Regeln des Spiels, nie daraus, wie du gespielt hast: Nichts ist darauf eingestellt, dass du verlierst. Hängst du fest? Tipp auf Hops für Zeig's mir: Er zeigt den nächsten Zug und warum.",
-          "Werbung erscheint nie in einem Spiel oder auf der Startseite. Ratgeber und Spielseiten können rund um den Inhalt Anzeigen von Google zeigen.",
-        ],
-      },
-      {
-        heading: "Wie du willst",
-        body: [
-          "Spiel als Gast, ohne etwas auszufüllen. Ein Konto braucht nur Benutzername und Passwort, keine E-Mail, und hält deinen Fortschritt auf allen Geräten. Jedes Spiel lässt sich zum Offline-Spielen speichern.",
-        ],
-      },
-      {
-        heading: "Wer hinter GameLake steht",
-        id: "contact",
-        body: [
-          "GameLake ist unabhängig und entwickelt seine Spiele selbst. Ideen, Fehler oder Fragen: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Open-Source-Hinweise",
-        body: [
-          "Die Wortlisten nutzen Daten aus wordfreq von Robyn Speer und Mitwirkenden (CC BY-SA 4.0). Die Partieanalyse im Schach nutzt [Stockfish](https://stockfishchess.org) (GNU GPL v3; [Lizenz und Quellcode](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",

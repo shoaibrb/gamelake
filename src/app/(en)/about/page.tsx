@@ -1,10 +1,10 @@
 import { textViewport } from "@/lib/seo";
-import { LegalView, legalMetadata } from "@/components/LegalView";
+import { AboutView, aboutMetadata } from "@/components/about/AboutView";
 
-export const metadata = legalMetadata("en", "about");
+export const metadata = aboutMetadata("en");
 
 export default function AboutPage() {
-  return <LegalView locale="en" kind="about" />;
+  return <AboutView locale="en" />;
 }
 
 export const viewport = textViewport;

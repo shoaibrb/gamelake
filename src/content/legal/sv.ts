@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const sv: LegalSet = {
   updatedLabel: "Senast uppdaterad",
-  about: {
-    title: "Om GameLake",
-    description: "GameLake är en gratis sajt med webbläsarspel: {games} spel att spela själv, med vänner online eller på en enhet, på 12 språk.",
-    sections: [
-      {
-        heading: "Vad GameLake är",
-        body: [
-          "GameLake är en gratis spelsajt som körs i webbläsaren på mobil, surfplatta eller dator. Här finns {games} spel, alla gjorda av oss, vart och ett med eget utseende och ljud.",
-          "Kategorier: kortspel, brädspel, pusselspel, ordspel, arkadspel, io-spel och idle-spel, plus spel för par och fester.",
-        ],
-      },
-      {
-        heading: "Spela tillsammans",
-        body: [
-          "{online} spel kan spelas online. Skicka en länk eller en kod på sex bokstäver till en vän, lägg upp en öppen utmaning eller spela på samma enhet. Kommer ingen tar Hops den tomma platsen.",
-          "Med ett konto kan du lägga till vänner, se vem som är online och chatta vid privata bord (13+).",
-        ],
-      },
-      {
-        heading: "Något nytt varje dag",
-        body: [
-          "{daily} spel har en daglig utmaning, samma för alla den dagen. Håll din svit, gå upp i nivå, tjäna belöningar och klättra på topplistorna.",
-        ],
-      },
-      {
-        heading: "Tolv språk",
-        body: [
-          "Engelska, spanska, portugisiska, turkiska, franska, tyska, polska, italienska, nederländska, svenska, japanska och koreanska. Ordspelen använder riktiga ordlistor för varje språk: ett svenskt korsord är verkligen svenskt.",
-        ],
-      },
-      {
-        heading: "Rättvist från grunden",
-        body: [
-          "Skicklighet avgör. Pussel, given och banor kommer bara från spelets regler, aldrig från hur du har spelat, så inget är inställt för att du ska förlora. Fast? Tryck på Hops för Lär mig: han visar nästa drag och varför.",
-          "Annonser visas aldrig i ett spel eller på startsidan. Guider och spelsidor kan visa annonser från Google runt innehållet.",
-        ],
-      },
-      {
-        heading: "Spela som du vill",
-        body: [
-          "Spela som gäst utan att fylla i något. Ett konto kräver bara användarnamn och lösenord, ingen e-post, och sparar dina framsteg på alla enheter. Alla spel kan sparas för att spelas offline.",
-        ],
-      },
-      {
-        heading: "Vem som driver GameLake",
-        id: "contact",
-        body: [
-          "GameLake är oberoende och gör sina egna spel. Idéer, buggar eller frågor: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Öppen källkod",
-        body: [
-          "Ordlistorna använder data från wordfreq av Robyn Speer med flera (CC BY-SA 4.0). Partianalysen i Schack använder [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licens och källkod](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",

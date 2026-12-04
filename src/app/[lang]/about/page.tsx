@@ -1,6 +1,6 @@
 import { textViewport } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { LegalView, legalMetadata } from "@/components/LegalView";
+import { AboutView, aboutMetadata } from "@/components/about/AboutView";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
 
 type Params = Promise<{ lang: string }>;
@@ -13,13 +13,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { lang } = await params;
-  return isLocale(lang) ? legalMetadata(lang, "about") : {};
+  return isLocale(lang) ? aboutMetadata(lang) : {};
 }
 
 export default async function LocaleAboutPage({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return <LegalView locale={lang} kind="about" />;
+  return <AboutView locale={lang} />;
 }
 
 export const viewport = textViewport;

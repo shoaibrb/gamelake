@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const pl: LegalSet = {
   updatedLabel: "Ostatnia aktualizacja",
-  about: {
-    title: "O GameLake",
-    description: "GameLake to darmowa strona z grami w przeglądarce: {games} gier do grania w pojedynkę, ze znajomymi online lub na jednym urządzeniu, w 12 językach.",
-    sections: [
-      {
-        heading: "Czym jest GameLake",
-        body: [
-          "GameLake to darmowa strona z grami, która działa w przeglądarce na telefonie, tablecie i komputerze. Jest tu {games} gier, wszystkie zrobione przez nas, każda z własnym wyglądem i dźwiękiem.",
-          "Kategorie: gry karciane, planszowe, logiczne, słowne, zręcznościowe, gry io i gry idle, a do tego gry dla par i na imprezy.",
-        ],
-      },
-      {
-        heading: "Grajcie razem",
-        body: [
-          "W {online} gier można grać online. Wyślij znajomemu link albo sześcioliterowy kod, opublikuj otwarte wyzwanie lub grajcie na jednym urządzeniu. Jeśli nikt nie dołączy, wolne miejsce zajmie Hops.",
-          "Z kontem możesz dodawać znajomych, widzieć, kto jest online, i czatować przy prywatnych stołach (13+).",
-        ],
-      },
-      {
-        heading: "Codziennie coś nowego",
-        body: [
-          "{daily} gier ma codzienne wyzwanie, tego dnia takie samo dla wszystkich. Utrzymuj serię, zdobywaj poziomy i nagrody, pnij się w rankingach.",
-        ],
-      },
-      {
-        heading: "Dwanaście języków",
-        body: [
-          "Angielski, hiszpański, portugalski, turecki, francuski, niemiecki, polski, włoski, niderlandzki, szwedzki, japoński i koreański. Gry słowne korzystają z prawdziwych list słów każdego języka: polska krzyżówka jest naprawdę po polsku.",
-        ],
-      },
-      {
-        heading: "Uczciwie z założenia",
-        body: [
-          "Decydują umiejętności. Łamigłówki, rozdania i poziomy wynikają tylko z zasad gry, nigdy z tego, jak grasz, więc nic nie jest ustawione tak, żebyś przegrał. Utknąłeś? Dotknij Hopsa, żeby wybrać Naucz mnie: pokaże następny ruch i wyjaśni dlaczego.",
-          "Reklamy nigdy nie pojawiają się w grze ani na stronie głównej. Poradniki i strony gier mogą wyświetlać reklamy Google wokół treści.",
-        ],
-      },
-      {
-        heading: "Graj po swojemu",
-        body: [
-          "Graj jako gość, niczego nie wypełniając. Konto wymaga tylko nazwy użytkownika i hasła, bez e-maila, i zachowuje postępy na wszystkich urządzeniach. Każdą grę można zapisać do grania offline.",
-        ],
-      },
-      {
-        heading: "Kto prowadzi GameLake",
-        id: "contact",
-        body: [
-          "GameLake jest niezależny i sam tworzy swoje gry. Pomysły, błędy lub pytania: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Informacje o open source",
-        body: [
-          "Listy słów korzystają z danych wordfreq autorstwa Robyn Speer i współtwórców (CC BY-SA 4.0). Analiza partii w Szachach korzysta ze [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licencja i kod](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",

@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const pt: LegalSet = {
   updatedLabel: "Última atualização",
-  about: {
-    title: "Sobre o GameLake",
-    description: "O GameLake é um site de jogos grátis no navegador: {games} jogos para jogar sozinho, com amigos online ou no mesmo aparelho, em 12 idiomas.",
-    sections: [
-      {
-        heading: "O que é o GameLake",
-        body: [
-          "O GameLake é um site de jogos grátis que roda no navegador do celular, tablet ou computador. São {games} jogos, todos feitos por nós, cada um com seu próprio visual e som.",
-          "Categorias: jogos de cartas, de tabuleiro, de quebra-cabeça, de palavras, arcade, io e idle, além de jogos para casais e festas.",
-        ],
-      },
-      {
-        heading: "Jogue junto",
-        body: [
-          "{online} jogos podem ser jogados online. Mande para um amigo um link ou um código de seis letras, publique um desafio aberto ou jogue no mesmo aparelho. Se ninguém entrar, o Hops ocupa o lugar vazio.",
-          "Com uma conta você adiciona amigos, vê quem está online e conversa em mesas privadas (13+).",
-        ],
-      },
-      {
-        heading: "Novidade todo dia",
-        body: [
-          "{daily} jogos têm um desafio diário, igual para todos naquele dia. Mantenha a sequência, suba de nível, ganhe recompensas e suba nos rankings.",
-        ],
-      },
-      {
-        heading: "Doze idiomas",
-        body: [
-          "Inglês, espanhol, português, turco, francês, alemão, polonês, italiano, holandês, sueco, japonês e coreano. Os jogos de palavras usam listas reais de cada idioma: uma cruzadinha em português é uma cruzadinha em português.",
-        ],
-      },
-      {
-        heading: "Justo de verdade",
-        body: [
-          "Quem decide é a habilidade. Quebra-cabeças, cartas e fases vêm só das regras do jogo, nunca do seu jeito de jogar, então nada é ajustado para você perder. Travou? Toque no Hops para Me ensina: ele mostra a próxima jogada e o porquê.",
-          "Os anúncios nunca aparecem dentro de um jogo nem na página inicial. Os guias e as páginas de jogos podem mostrar anúncios da Google ao redor do conteúdo.",
-        ],
-      },
-      {
-        heading: "Do seu jeito",
-        body: [
-          "Jogue como convidado sem preencher nada. Uma conta pede só nome de usuário e senha, sem e-mail, e guarda seu progresso em todos os aparelhos. Qualquer jogo pode ser salvo para jogar offline.",
-        ],
-      },
-      {
-        heading: "Quem faz o GameLake",
-        id: "contact",
-        body: [
-          "O GameLake é independente e cria os próprios jogos. Ideias, bugs ou perguntas: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Avisos de código aberto",
-        body: [
-          "As listas de palavras usam dados do wordfreq, de Robyn Speer e colaboradores (CC BY-SA 4.0). A análise de partidas do Xadrez usa o [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licença e código](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Política de Privacidade",
     description: "O que o GameLake armazena no seu dispositivo e nos servidores, por quê, por quanto tempo, suas opções e direitos, e como apagar.",

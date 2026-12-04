@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const it: LegalSet = {
   updatedLabel: "Ultimo aggiornamento",
-  about: {
-    title: "Chi siamo",
-    description: "GameLake è un sito di giochi gratis nel browser: {games} giochi da fare da soli, con gli amici online o sullo stesso dispositivo, in 12 lingue.",
-    sections: [
-      {
-        heading: "Cos'è GameLake",
-        body: [
-          "GameLake è un sito di giochi gratis che funziona nel browser di telefono, tablet o computer. Ci sono {games} giochi, tutti fatti da noi, ognuno con il suo stile e i suoi suoni.",
-          "Categorie: giochi di carte, da tavolo, rompicapo, di parole, arcade, io e idle, più giochi per coppie e per le feste.",
-        ],
-      },
-      {
-        heading: "Giocare insieme",
-        body: [
-          "{online} giochi si giocano online. Manda a un amico un link o un codice di sei lettere, pubblica una sfida aperta o giocate sullo stesso dispositivo. Se non arriva nessuno, il posto libero lo prende Hops.",
-          "Con un account puoi aggiungere amici, vedere chi è online e chattare ai tavoli privati (13+).",
-        ],
-      },
-      {
-        heading: "Qualcosa di nuovo ogni giorno",
-        body: [
-          "{daily} giochi hanno una sfida del giorno, uguale per tutti quel giorno. Mantieni la serie, sali di livello, guadagna ricompense e scala le classifiche.",
-        ],
-      },
-      {
-        heading: "Dodici lingue",
-        body: [
-          "Inglese, spagnolo, portoghese, turco, francese, tedesco, polacco, italiano, olandese, svedese, giapponese e coreano. I giochi di parole usano vere liste di parole di ogni lingua: un cruciverba in italiano è davvero in italiano.",
-        ],
-      },
-      {
-        heading: "Onesto per scelta",
-        body: [
-          "Conta l'abilità. Rompicapo, mani di carte e livelli nascono solo dalle regole del gioco, mai da come hai giocato: niente è regolato per farti perdere. Bloccato? Tocca Hops per Insegnami: ti mostra la mossa successiva e il perché.",
-          "La pubblicità non compare mai dentro un gioco né nella home page. Le guide e le pagine dei giochi possono mostrare annunci di Google intorno ai contenuti.",
-        ],
-      },
-      {
-        heading: "A modo tuo",
-        body: [
-          "Gioca come ospite senza compilare nulla. Un account chiede solo nome utente e password, niente email, e tiene i tuoi progressi su ogni dispositivo. Ogni gioco si può salvare per giocare offline.",
-        ],
-      },
-      {
-        heading: "Chi gestisce GameLake",
-        id: "contact",
-        body: [
-          "GameLake è indipendente e crea i propri giochi. Idee, bug o domande: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Note open source",
-        body: [
-          "Le liste di parole usano dati di wordfreq di Robyn Speer e collaboratori (CC BY-SA 4.0). L'analisi delle partite di Scacchi usa [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licenza e sorgenti](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",

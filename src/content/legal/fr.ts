@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const fr: LegalSet = {
   updatedLabel: "Dernière mise à jour",
-  about: {
-    title: "À propos de GameLake",
-    description: "GameLake est un site de jeux gratuits dans le navigateur : {games} jeux à jouer seul, avec des amis en ligne ou sur un même appareil, en 12 langues.",
-    sections: [
-      {
-        heading: "Ce qu'est GameLake",
-        body: [
-          "GameLake est un site de jeux gratuits qui tourne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Il propose {games} jeux, tous faits par nous, chacun avec son style et ses sons.",
-          "Catégories : jeux de cartes, jeux de société, jeux de réflexion, jeux de lettres, arcade, jeux io et jeux idle, plus des jeux pour couples et entre amis.",
-        ],
-      },
-      {
-        heading: "Jouer ensemble",
-        body: [
-          "{online} jeux se jouent en ligne. Envoyez à un ami un lien ou un code de six lettres, publiez un défi ouvert ou jouez sur un même appareil. Si personne ne vient, Hops prend la place libre.",
-          "Avec un compte, vous ajoutez des amis, voyez qui est en ligne et discutez aux tables privées (13 ans et plus).",
-        ],
-      },
-      {
-        heading: "Du nouveau chaque jour",
-        body: [
-          "{daily} jeux ont un défi du jour, le même pour tout le monde ce jour-là. Gardez votre série, montez de niveau, gagnez des récompenses et grimpez dans les classements.",
-        ],
-      },
-      {
-        heading: "Douze langues",
-        body: [
-          "Anglais, espagnol, portugais, turc, français, allemand, polonais, italien, néerlandais, suédois, japonais et coréen. Les jeux de lettres utilisent de vraies listes de mots pour chaque langue : des mots croisés en français sont vraiment en français.",
-        ],
-      },
-      {
-        heading: "Équitable par principe",
-        body: [
-          "C'est l'habileté qui compte. Puzzles, donnes et niveaux viennent uniquement des règles du jeu, jamais de votre façon de jouer : rien n'est réglé pour vous faire perdre. Bloqué ? Touchez Hops pour Apprends-moi : il montre le coup suivant et explique pourquoi.",
-          "Les publicités n'apparaissent jamais dans un jeu ni sur la page d'accueil. Les guides et les pages de jeu peuvent afficher des annonces Google autour du contenu.",
-        ],
-      },
-      {
-        heading: "À votre façon",
-        body: [
-          "Jouez en invité sans rien remplir. Un compte ne demande qu'un nom d'utilisateur et un mot de passe, sans e-mail, et garde votre progression sur tous vos appareils. Chaque jeu peut être enregistré pour jouer hors ligne.",
-        ],
-      },
-      {
-        heading: "Qui gère GameLake",
-        id: "contact",
-        body: [
-          "GameLake est indépendant et crée ses propres jeux. Idées, bugs ou questions : [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Mentions open source",
-        body: [
-          "Les listes de mots utilisent les données de wordfreq de Robyn Speer et ses contributeurs (CC BY-SA 4.0). L'analyse de parties des Échecs utilise [Stockfish](https://stockfishchess.org) (GNU GPL v3 ; [licence et code source](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",

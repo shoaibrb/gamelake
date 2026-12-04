@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const en: LegalSet = {
   updatedLabel: "Last updated",
-  about: {
-    title: "About GameLake",
-    description: "GameLake is a free browser games site: {games} games to play alone, with friends online or on one device, in 12 languages.",
-    sections: [
-      {
-        heading: "What GameLake is",
-        body: [
-          "GameLake is a free games site that runs in your browser on a phone, tablet or computer. There are {games} games, all built by us, each with its own look and sound.",
-          "Categories: card games, board games, puzzle games, word games, arcade games, io games and idle games, plus games for couples and parties.",
-        ],
-      },
-      {
-        heading: "Play together",
-        body: [
-          "{online} games can be played online. Send a friend a link or a six-letter code, post an open challenge, or play on one device. If nobody joins, Hops takes the empty seat.",
-          "With an account you can add friends, see who is online and chat at private tables (13+).",
-        ],
-      },
-      {
-        heading: "Something new every day",
-        body: [
-          "{daily} games have a daily puzzle, the same for everyone that day. Keep a streak, level up, earn rewards and climb the leaderboards.",
-        ],
-      },
-      {
-        heading: "Twelve languages",
-        body: [
-          "English, Spanish, Portuguese, Turkish, French, German, Polish, Italian, Dutch, Swedish, Japanese and Korean. Word games use real word lists for each language, so a Korean crossword is a Korean crossword.",
-        ],
-      },
-      {
-        heading: "Fair by design",
-        body: [
-          "Skill decides. Puzzles, deals and levels come only from the game's own rules, never from how you've played, so nothing is tuned to make you lose. Stuck? Tap Hops for Teach me: he shows the next move and why.",
-          "Ads never appear inside a game or on the home page. Guide pages and game pages may show ads from Google around the content.",
-        ],
-      },
-      {
-        heading: "Play your way",
-        body: [
-          "Play as a guest with nothing to fill in. An account needs only a username and password, no email, and keeps your progress on every device. Any game can be saved for offline play.",
-        ],
-      },
-      {
-        heading: "Who runs GameLake",
-        id: "contact",
-        body: [
-          "GameLake is independent and makes its own games. Ideas, bugs or questions: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Open-source notices",
-        body: [
-          "Word lists use data from wordfreq by Robyn Speer and contributors (CC BY-SA 4.0). The Chess game review uses [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licence and source](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",

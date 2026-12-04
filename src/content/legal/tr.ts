@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const tr: LegalSet = {
   updatedLabel: "Son güncelleme",
-  about: {
-    title: "GameLake hakkında",
-    description: "GameLake ücretsiz bir tarayıcı oyunları sitesidir: tek başına, arkadaşlarınla çevrim içi ya da aynı cihazda oynayabileceğin {games} oyun, 12 dilde.",
-    sections: [
-      {
-        heading: "GameLake nedir?",
-        body: [
-          "GameLake; telefon, tablet ya da bilgisayarda tarayıcıda çalışan ücretsiz bir oyun sitesidir. Hepsi bizim yaptığımız, her biri kendi görünüşü ve sesiyle {games} oyun var.",
-          "Kategoriler: kart oyunları, masa oyunları, bulmaca oyunları, kelime oyunları, arcade, io ve idle oyunları; ayrıca çiftler ve partiler için oyunlar.",
-        ],
-      },
-      {
-        heading: "Birlikte oyna",
-        body: [
-          "{online} oyun çevrim içi oynanabilir. Arkadaşına bir bağlantı ya da altı harfli bir kod gönder, açık bir meydan okuma paylaş ya da aynı cihazda oynayın. Kimse katılmazsa boş koltuğa Hops oturur.",
-          "Hesapla arkadaş ekleyebilir, kimin çevrim içi olduğunu görebilir ve özel masalarda sohbet edebilirsin (13+).",
-        ],
-      },
-      {
-        heading: "Her gün yeni bir şey",
-        body: [
-          "{daily} oyunun günlük bir bulmacası var, o gün herkes için aynı. Serini sürdür, seviye atla, ödüller kazan ve sıralamalarda yüksel.",
-        ],
-      },
-      {
-        heading: "On iki dil",
-        body: [
-          "İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca, Almanca, Lehçe, İtalyanca, Felemenkçe, İsveççe, Japonca ve Korece. Kelime oyunları her dilin gerçek kelime listelerini kullanır: Türkçe bulmaca gerçekten Türkçedir.",
-        ],
-      },
-      {
-        heading: "Adil tasarım",
-        body: [
-          "Belirleyen beceridir. Bulmacalar, dağıtılan kartlar ve bölümler yalnızca oyunun kurallarından gelir, nasıl oynadığından asla değil; hiçbir şey kaybetmen için ayarlanmaz. Takıldın mı? Bana öğret için Hops'a dokun: sonraki hamleyi ve nedenini gösterir.",
-          "Reklamlar asla bir oyunun içinde ya da ana sayfada görünmez. Rehber sayfalarında ve oyun sayfalarında içeriğin çevresinde Google reklamları gösterilebilir.",
-        ],
-      },
-      {
-        heading: "Nasıl istersen",
-        body: [
-          "Hiçbir şey doldurmadan misafir olarak oyna. Hesap için yalnızca kullanıcı adı ve şifre yeter, e-posta gerekmez; ilerlemen her cihazda saklanır. Her oyun çevrim dışı oynamak için kaydedilebilir.",
-        ],
-      },
-      {
-        heading: "GameLake'i kim işletiyor?",
-        id: "contact",
-        body: [
-          "GameLake bağımsızdır ve kendi oyunlarını yapar. Fikir, hata ya da soru: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Açık kaynak bildirimleri",
-        body: [
-          "Kelime listeleri Robyn Speer ve katkıda bulunanların wordfreq verilerini kullanır (CC BY-SA 4.0). Satranç oyun analizi [Stockfish](https://stockfishchess.org) kullanır (GNU GPL v3; [lisans ve kaynak](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",

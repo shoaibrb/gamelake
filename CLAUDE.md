@@ -1284,6 +1284,16 @@ before launch (`LAUNCH_DAY` 5 Nov 2026). Shoaib (1 Dec 2026): Updated moves forw
 day the page first went up (Google compares dates with when it first saw a page). /admin/guides.json rows carry `b` = each page's
 file dates. Test: `/home/claude/tests/dates/play.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=tester`, login.py first).
 
+## About page redesign (4 Dec 2026, branch hub-revamp, NOT live)
+Shoaib approved the mockup "GameLake About page" v4 (https://claude.ai/artifact/XNiLSC9Yk2y5CDL7LDFNck). The About page is no longer
+a legal page: `src/components/about/AboutView.tsx` (server: JSON-LD AboutPage + orgGraph, game lists) + `AboutStage.tsx` (client) +
+`about.module.css`, words `src/lib/aboutPage.ts` (12 locales). Letter tiles from ten games that flip (sizes from the longest word,
+words wrap), floating pieces and tilt driven by `--mx`/`--my` CSS variables (no re-render per pointer move), Start playing = a random
+solo game, Invite a friend = one of this week's most played online games with `?play=invite`, Hops to poke, mood chips that deal
+four games, a die that picks one, the house rules written in chalk, the address that copies itself (`#contact`, the footer's Contact).
+Fonts `/fonts/about.css` (Fraunces, Lilita One, Share Tech Mono, Patrick Hand). Rules for its copy (Shoaib): no game counts, no
+promises about where ads go, never speak ill of other sites. `about` left LegalSet; LegalView is privacy/terms only.
+
 ## About page, and no Contribute page (27 Nov 2026)
 The About page (`about` in `src/content/legal/<locale>.ts`, 12 languages, rendered by `LegalView.tsx`) says what GameLake is: categories,
 online play, dailies, the 12 languages, fair play and Teach me, playing as a guest or offline, who runs it, and a one-line open-source

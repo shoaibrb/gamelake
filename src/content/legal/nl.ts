@@ -2,64 +2,6 @@ import type { LegalSet } from "./types";
 
 const nl: LegalSet = {
   updatedLabel: "Laatst bijgewerkt",
-  about: {
-    title: "Over GameLake",
-    description: "GameLake is een gratis site met browsergames: {games} spellen om alleen, online met vrienden of op één apparaat te spelen, in 12 talen.",
-    sections: [
-      {
-        heading: "Wat GameLake is",
-        body: [
-          "GameLake is een gratis spellensite die in je browser draait op telefoon, tablet of computer. Er zijn {games} spellen, allemaal door ons gemaakt, elk met een eigen look en geluid.",
-          "Categorieën: kaartspellen, bordspellen, puzzelspellen, woordspellen, arcade, io-spellen en idle-spellen, plus spellen voor stellen en feestjes.",
-        ],
-      },
-      {
-        heading: "Samen spelen",
-        body: [
-          "{online} spellen kun je online spelen. Stuur een vriend een link of een code van zes letters, plaats een open uitdaging of speel samen op één apparaat. Komt er niemand, dan neemt Hops de lege plek.",
-          "Met een account voeg je vrienden toe, zie je wie online is en chat je aan privétafels (13+).",
-        ],
-      },
-      {
-        heading: "Elke dag iets nieuws",
-        body: [
-          "{daily} spellen hebben een dagelijkse puzzel, die dag voor iedereen hetzelfde. Hou je reeks vast, stijg in level, verdien beloningen en klim in de ranglijsten.",
-        ],
-      },
-      {
-        heading: "Twaalf talen",
-        body: [
-          "Engels, Spaans, Portugees, Turks, Frans, Duits, Pools, Italiaans, Nederlands, Zweeds, Japans en Koreaans. Woordspellen gebruiken echte woordenlijsten per taal: een Nederlandse kruiswoordpuzzel is echt Nederlands.",
-        ],
-      },
-      {
-        heading: "Eerlijk van opzet",
-        body: [
-          "Vaardigheid beslist. Puzzels, kaarten en levels komen alleen uit de regels van het spel, nooit uit hoe je speelt: niets is zo afgesteld dat je verliest. Vast? Tik op Hops voor Leer het me: hij laat de volgende zet zien en waarom.",
-          "Advertenties verschijnen nooit in een spel of op de homepage. Uitlegpagina's en spelpagina's kunnen advertenties van Google rond de inhoud tonen.",
-        ],
-      },
-      {
-        heading: "Speel zoals jij wilt",
-        body: [
-          "Speel als gast zonder iets in te vullen. Een account vraagt alleen een gebruikersnaam en wachtwoord, geen e-mail, en bewaart je voortgang op al je apparaten. Elk spel kun je opslaan om offline te spelen.",
-        ],
-      },
-      {
-        heading: "Wie GameLake runt",
-        id: "contact",
-        body: [
-          "GameLake is onafhankelijk en maakt zijn eigen spellen. Ideeën, bugs of vragen: [hello@gamelake.com](mailto:hello@gamelake.com).",
-        ],
-      },
-      {
-        heading: "Open-source-vermeldingen",
-        body: [
-          "Woordenlijsten gebruiken gegevens van wordfreq door Robyn Speer en bijdragers (CC BY-SA 4.0). De partij-analyse bij Schaken gebruikt [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licentie en broncode](https://gamelake.com/stockfish/README.txt)).",
-        ],
-      },
-    ],
-  },
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
