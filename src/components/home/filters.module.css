@@ -1,0 +1,398 @@
+/* The home page's filter panel (5 Dec 2026, approved boards "Filters, computer/tablet/phone: open"): frosted glass that drops
+   from the header's filter icon; a bottom sheet on phones. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 5, 10, 0.3);
+}
+.panel {
+  position: fixed;
+  z-index: 61;
+  top: var(--pt, 96px);
+  right: var(--pr, 32px);
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--pt, 96px) - 16px);
+  display: flex;
+  flex-direction: column;
+  color: #eef3fa;
+  background: linear-gradient(rgba(16, 22, 40, 0.62), rgba(8, 11, 22, 0.7));
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: drop 0.18s ease-out;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.arrow {
+  position: absolute;
+  top: -8px;
+  left: var(--ax, 50%);
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  background: rgba(16, 22, 40, 0.78);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.grab {
+  display: none;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px 6px;
+}
+.head h2 {
+  margin: 0;
+  font: 800 20px/1.2 var(--font-display);
+  color: #eef3fa;
+}
+.count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(131, 238, 128, 0.14);
+  color: #83ee80;
+  font: 700 12px/16px var(--font-sans);
+}
+.x {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: #1a2438;
+  color: #eef3fa;
+  cursor: pointer;
+}
+.body {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 24px;
+  padding: 14px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.colA,
+.colB {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+}
+.h3 h3 {
+  margin: 0;
+  font: 700 14px/1.2 var(--font-sans);
+  color: #eef3fa;
+}
+.clear {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #83ee80;
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+/* players: three equal tiles with a person icon over the word */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 72px;
+  padding: 0;
+  min-width: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eef3fa;
+  font: 700 13.5px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.seat span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+.seat[aria-pressed="true"] {
+  background: rgba(131, 238, 128, 0.1);
+  border: 1.5px solid #83ee80;
+  color: #83ee80;
+}
+.seat[aria-pressed="true"] span {
+  color: #eef3fa;
+}
+/* how you play: two tiles with a line under the name */
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.way {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eef3fa;
+  text-align: left;
+  cursor: pointer;
+}
+.way[aria-pressed="true"] {
+  background: rgba(131, 238, 128, 0.1);
+  border: 1.5px solid #83ee80;
+}
+.wayIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.wayText {
+  min-width: 0;
+}
+.wayText b {
+  display: block;
+  font: 700 14px var(--font-sans);
+}
+.wayText span {
+  display: block;
+  color: #a0b0c3;
+  font: 500 12px var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #83ee80;
+}
+.select {
+  position: relative;
+  display: block;
+}
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 46px;
+  padding: 0 40px 0 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eef3fa;
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.select select option {
+  background: #0b0f1d;
+}
+.select svg {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: #a0b0c3;
+  pointer-events: none;
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.kindTile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eef3fa;
+  font: 700 13.5px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kindTile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kindTile[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  border: 1.5px solid var(--k);
+}
+.occs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.occ {
+  flex: 1 1 auto;
+  height: 46px;
+  min-width: 0;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eef3fa;
+  font: 700 13.5px var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.occ[aria-pressed="true"] {
+  background: rgba(131, 238, 128, 0.1);
+  border: 1.5px solid #83ee80;
+}
+.seat:focus-visible,
+.way:focus-visible,
+.kindTile:focus-visible,
+.occ:focus-visible,
+.x:focus-visible,
+.clearAll:focus-visible,
+.show:focus-visible,
+.select select:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.clearAll {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #eef3fa;
+  font: 700 15px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.show {
+  flex: 1;
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #83ee80;
+  color: #06140a;
+  font: 800 15px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* tablets in portrait: a little narrower left column */
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+}
+/* phones: a bottom sheet, one column */
+@media (max-width: 640px) {
+  .scrim {
+    background: rgba(3, 5, 10, 0.35);
+  }
+  .panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 86dvh;
+    border-radius: 24px 24px 0 0;
+    border-width: 1px 0 0;
+    background: linear-gradient(rgba(16, 22, 40, 0.66), rgba(8, 11, 22, 0.78));
+    animation: rise 0.22s ease-out;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+  }
+  .arrow {
+    display: none;
+  }
+  .grab {
+    display: block;
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: #2a3850;
+    margin: 10px auto 0;
+    flex: 0 0 auto;
+  }
+  .head {
+    padding: 8px 16px 6px;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 4px 16px 12px;
+  }
+  .colA,
+  .colB {
+    display: contents;
+  }
+  .ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .colA > .genreSec {
+    order: 5;
+  }
+  .colB > section:first-child {
+    order: 3;
+  }
+  .colB > section:nth-child(2) {
+    order: 4;
+  }
+  .foot {
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+}

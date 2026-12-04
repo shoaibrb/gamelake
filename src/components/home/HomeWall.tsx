@@ -2,8 +2,8 @@
 
 /*
  * The home page (29 Nov 2026, built to Shoaib's approved canvas "GameLake homepage: filters"): a wall of covers first,
- * a slim filter bar that folds away (Solo / Duo / 3+, Online / Same device, More filters: kinds of game, genre,
- * occasion), then "New on GameLake" and one row per kind of game, each with Show more / Show less. Nothing picked = every
+ * filters behind the header's filter icon (5 Dec 2026: a glass panel, a bottom sheet on phones; FilterPanel.tsx) with a
+ * summary chip over the wall while any are on, then "New on GameLake" and one row per kind of game, each with Show more / Show less. Nothing picked = every
  * game. Every tile is rendered with the page (all game links are in the HTML); Show more only lifts a CSS limit.
  * A cover plays its short clip on hover (computers) or when it rests mid-screen (phones), when one exists in
  * /previews/; without one it slowly zooms. Filters live in the address (?players=solo,duo&online=1&cat=io,arcade).
@@ -14,10 +14,12 @@ import { useRowsConfig, useWallConfig } from "@/lib/siteConfig";
 import type { Category } from "@/lib/gameCovers";
 import type { Locale } from "@/lib/i18n";
 import { wallStrings } from "@/lib/wallStrings";
-import { useSwipeDown } from "@/lib/useSwipeDown";
 import { IntentLink } from "../IntentLink";
 import { GameTagBadge } from "../GameTagBadge";
 import { KIND_ACCENT, KindBadge, KindGlyph } from "./KindIcon";
+import { FilterPanel } from "./FilterPanel";
+import { filterWords } from "@/lib/filterWords";
+import { FILTERS_STATE, FILTERS_TOGGLE } from "../header/HeaderCapsule";
 import w from "./wall.module.css";
 
 export type WallGame = {
@@ -50,7 +52,6 @@ export type WallKind = { kind: Category; name: string; count: number; href: stri
 /** a hub page linked from the "More ways to play" strip (football, 2 player, parkour, daily) */
 export type WallHub = { id: string; name: string; line: string; href: string; cover: string; alt: string; accent: string };
 export type WallOccasion = { id: string; label: string; order: string[] };
-type Players = "solo" | "duo" | "group";
 type F = { solo: boolean; duo: boolean; group: boolean; online: boolean; local: boolean; cats: Category[]; genre: string | null; occ: string | null };
 /** covers on the wall (the rest of the games are in the rows below it) */
 const WALL_SIZE = 60;
@@ -273,12 +274,10 @@ export function HomeWall({
 }) {
   const t = wallStrings[locale];
   const [f, setF] = useState<F>(EMPTY);
-  const [bar, setBar] = useState(true);
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
   // this week's ranking and the year's plays, fresher than the build's (cached an hour at the edge)
   const [live, setLive] = useState<{ ids: string[]; plays: Record<string, number> } | null>(null);
   useEffect(() => {
@@ -328,36 +327,21 @@ export function HomeWall({
     return () => window.removeEventListener("popstate", read);
   }, [kinds, genres, occasions]);
 
-  // the bar sticks under the header where the header sticks (computers); phones scroll the header away
-  useEffect(() => {
-    const hdr = document.querySelector("header");
-    const set = () => {
-      const sticky = hdr && getComputedStyle(hdr).position === "sticky";
-      rootRef.current?.style.setProperty("--wall-top", `${sticky ? hdr!.getBoundingClientRect().height : 0}px`);
-    };
-    set();
-    window.addEventListener("resize", set);
-    return () => window.removeEventListener("resize", set);
-  }, []);
-
   const update = useCallback((next: F, toTop = false) => {
     setF(next);
     writeUrl(next);
     if (toTop) requestAnimationFrame(() => barRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
   // Online and Same device are two different ways to play: picking one drops the other
-  const flip = (k: Players | "online" | "local") =>
-    update({ ...f, [k]: !f[k], ...(k === "online" && !f.online ? { local: false } : {}), ...(k === "local" && !f.local ? { online: false } : {}) });
   const flipCat = (c: Category, toTop = false) => update({ ...f, cats: f.cats.includes(c) ? f.cats.filter((x) => x !== c) : [...f.cats, c] }, toTop);
 
   const closeMore = useCallback(() => setMore(false), []);
-  useSwipeDown(panelRef, closeMore, more);
+  // the header's filter icon opens and closes the panel; the icon shows whether it's open and whether anything is picked
   useEffect(() => {
-    if (!more) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && setMore(false);
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [more]);
+    const toggle = () => setMore((m) => !m);
+    window.addEventListener(FILTERS_TOGGLE, toggle);
+    return () => window.removeEventListener(FILTERS_TOGGLE, toggle);
+  }, []);
 
   const pass = useCallback(
     (g: WallGame) => {
@@ -374,6 +358,9 @@ export function HomeWall({
   );
   const picked = (f.solo ? 1 : 0) + (f.duo ? 1 : 0) + (f.group ? 1 : 0) + (f.online ? 1 : 0) + (f.local ? 1 : 0) + f.cats.length + (f.genre ? 1 : 0) + (f.occ ? 1 : 0);
   const filtered = picked > 0;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(FILTERS_STATE, { detail: { open: more, n: picked } }));
+  }, [more, picked]);
   const results = useMemo(() => {
     const out = all.filter(pass);
     const order = occasions.find((o) => o.id === f.occ)?.order;
@@ -464,12 +451,6 @@ export function HomeWall({
     };
   }, [filtered]);
 
-  const chip = (k: Players | "online" | "local", label: string) => (
-    <button key={k} type="button" className={w.chip} aria-pressed={f[k]} onClick={() => flip(k)}>
-      <Svg>{ICON[k]}</Svg>
-      {label}
-    </button>
-  );
   const kindCard = (k: WallKind, small = false) => (
     <button
       key={k.kind}
@@ -486,7 +467,6 @@ export function HomeWall({
       <KindBadge kind={k.kind} size={small ? 36 : 46} />
       <span className={w.kindText}>
         <span className={w.kindTitle}>{k.name}</span>
-        <span className={w.kindCount}>{t.games(k.count)}</span>
       </span>
     </button>
   );
@@ -514,65 +494,24 @@ export function HomeWall({
     <div className={w.head}>
       <KindBadge kind={k.kind} size={34} />
       <h2 className={w.title}>{k.name}</h2>
-      <span className={w.count}>{t.games(k.count)}</span>
       <IntentLink href={k.href} className={w.seeAll}>
         {t.seeAll}
       </IntentLink>
     </div>
   );
-  const pickedKinds = f.cats.map((c) => kindOf.get(c)).filter((k): k is WallKind => !!k);
-
-  const filterBody = (
-    <>
-      <div className={w.panelPhone}>
-        <span className={w.cap}>{t.players}</span>
-        <div className={w.chips}>
-          {chip("solo", t.solo)}
-          {chip("duo", t.duo)}
-          {chip("group", t.group)}
-          {chip("online", t.online)}
-          {chip("local", t.local)}
-        </div>
-      </div>
-      <span className={w.cap}>{t.kinds}</span>
-      <div className={w.panelKinds}>{kinds.map((k) => kindCard(k, true))}</div>
-      <div className={w.panelRow}>
-        <div>
-          <span className={w.cap}>{t.genre}</span>
-          <div className={w.chips}>
-            {Object.entries(genres)
-              .filter(([g]) => g === f.genre || ((!f.cats.length || f.cats.includes(genreKind[g])) && games.some((x) => x.genre === g && !x.only)))
-              .map(([g, name]) => (
-                <button key={g} type="button" className={w.chip} aria-pressed={f.genre === g} onClick={() => update({ ...f, genre: f.genre === g ? null : g })}>
-                  {name}
-                </button>
-              ))}
-          </div>
-        </div>
-        {occasions.length > 0 && (
-          <div>
-            <span className={w.cap}>{t.occasion}</span>
-            <div className={w.chips}>
-              {occasions.map((o) => (
-                <button key={o.id} type="button" className={w.chip} aria-pressed={f.occ === o.id} onClick={() => update({ ...f, occ: f.occ === o.id ? null : o.id })}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-      <div className={w.panelFoot}>
-        <button type="button" className={w.clear} onClick={() => update(EMPTY)}>
-          {t.clearAll}
-        </button>
-        <button type="button" className={w.done} onClick={() => setMore(false)}>
-          {filtered ? t.showGames(results.length) : t.done}
-        </button>
-      </div>
-    </>
+  const fw = filterWords[locale];
+  // the summary chip over the wall: what's picked, in words
+  const summary = [
+    ...(["solo", "duo", "group"] as const).filter((k) => f[k]).map((k) => (k === "group" ? fw.group : t[k])),
+    ...(f.online ? [t.online] : []),
+    ...(f.local ? [t.local] : []),
+    ...f.cats.map((c) => kindOf.get(c)?.name ?? c),
+    ...(f.genre ? [genres[f.genre]] : []),
+    ...(f.occ ? [occasions.find((o) => o.id === f.occ)?.label ?? ""] : []),
+  ].join(" · ");
+  const genreList = Object.entries(genres).filter(
+    ([g]) => g === f.genre || ((!f.cats.length || f.cats.includes(genreKind[g])) && games.some((x) => x.genre === g && !x.only)),
   );
-
   const catSections = rows.sections.filter((s) => kindOf.has(s.kind));
   return (
     <div ref={rootRef} className={w.root}>
@@ -585,62 +524,32 @@ export function HomeWall({
           </linearGradient>
         </defs>
       </svg>
-      <div ref={barRef} className={w.barWrap} data-open={bar ? "" : undefined}>
-        {bar ? (
-          <div className={w.barRow}>
-            <div className={w.barScroll}>
-              <button type="button" className={`${w.chip} ${w.moreBtn}`} aria-expanded={more} aria-haspopup="dialog" onClick={() => setMore(!more)}>
-                <Svg>{ICON.more}</Svg>
-                <span className={w.moreLong}>{t.more}</span>
-                <span className={w.moreShort}>{t.filters}</span>
-                {picked > 0 && <span className={w.badge}>{picked}</span>}
-              </button>
-              <span className={`${w.cap} ${w.barCap}`}>{t.players}</span>
-              {chip("solo", t.solo)}
-              {chip("duo", t.duo)}
-              {chip("group", t.group)}
-              <span className={w.sep} aria-hidden="true" />
-              {chip("online", t.online)}
-              {chip("local", t.local)}
-              {pickedKinds.map((k) => (
-                <button key={k.kind} type="button" className={`${w.chip} ${w.kindChip}`} aria-pressed="true" onClick={() => flipCat(k.kind)}>
-                  <KindBadge kind={k.kind} size={24} />
-                  {k.name}
-                  {XIcon}
-                </button>
-              ))}
-              {filtered && (
-                <button type="button" className={w.clearLink} onClick={() => update(EMPTY)}>
-                  {t.clearAll}
-                </button>
-              )}
-            </div>
-            <button type="button" className={w.fold} aria-expanded="true" aria-label={t.hide} title={t.hide} onClick={() => (setBar(false), setMore(false))}>
-              <Chev up />
-            </button>
-          </div>
-        ) : (
-          <div className={w.tabRow}>
-            <button type="button" className={w.unfold} aria-expanded="false" onClick={() => setBar(true)}>
+      {more && (
+        <FilterPanel
+          locale={locale}
+          f={f}
+          update={update}
+          kinds={kinds}
+          genres={genreList}
+          occasions={occasions}
+          picked={picked}
+          close={closeMore}
+        />
+      )}
+      <div ref={barRef} />
+      {filtered && (
+        <div className={w.sumRow}>
+          <div className={w.summary}>
+            <button type="button" className={w.sumEdit} aria-label={`${fw.edit}: ${summary}`} onClick={() => setMore(true)}>
               <Svg>{ICON.more}</Svg>
-              {t.filters}
-              {picked > 0 && <span className={w.badge}>{picked}</span>}
-              <Chev />
+              <span>{summary}</span>
+            </button>
+            <button type="button" className={w.sumX} aria-label={fw.clearAll} onClick={() => update(EMPTY)}>
+              {XIcon}
             </button>
           </div>
-        )}
-        {more && (
-          <>
-            <div className={w.scrim} onClick={() => setMore(false)} aria-hidden="true" />
-            <div ref={panelRef} className={w.panel} role="dialog" aria-label={t.filters}>
-              <div className={w.handle} aria-hidden="true">
-                <span />
-              </div>
-              {filterBody}
-            </div>
-          </>
-        )}
-      </div>
+        </div>
+      )}
 
       {filtered ? (
         <section className={w.results} aria-live="polite">

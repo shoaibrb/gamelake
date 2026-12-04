@@ -1,7 +1,7 @@
-import { QuizGamesView, quizMetadata } from "@/components/QuizGamesView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
 
-export const metadata = quizMetadata("en");
+export const metadata = hubMetadata("quiz", "en");
 
 export default function Page() {
-  return <QuizGamesView locale="en" />;
+  return <HubPage id="quiz" locale="en" />;
 }

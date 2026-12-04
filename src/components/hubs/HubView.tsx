@@ -1,0 +1,358 @@
+import type { ReactNode } from "react";
+import { IntentLink as Link } from "@/components/IntentLink";
+import { games, type Game } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
+import { gameHref } from "@/lib/gameRoute";
+import { genreOf } from "@/lib/categories";
+import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
+import { hreflang, localePath, type Locale } from "@/lib/i18n";
+import { orgRef } from "@/lib/orgSchema";
+import { siteUrl } from "@/lib/seo";
+import { byPopularity } from "@/lib/popular";
+import { isNewGame } from "@/lib/newGames";
+import { bigFor } from "@/lib/footballHub";
+import { LOCAL_PLAY } from "@/lib/localPlay";
+import { TWO_PLUS } from "@/lib/homeSpotlight";
+import { TABLE_GAMES } from "@/games/shared/tableProtocol";
+import { HUBS, type HubId, type Section } from "@/lib/hubs/defs";
+import { HUB_LINKS } from "@/lib/hubs/registry";
+import { hubCommon } from "@/lib/hubs/common";
+import { hubText } from "@/content/hubs";
+import type { SectionText } from "@/content/hubs/types";
+import previews from "@/data/previews.json";
+import { copyBlocks, copyFaq } from "../HomeCopy";
+import { HubClock, HubWall, RowX, type HubTile } from "./HubWall";
+import h from "./hub.module.css";
+
+const CLIPS = new Set<string>((previews as { ids: string[] }).ids);
+const byId = new Map(games.map((g) => [g.id, g]));
+const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
+
+const seatsOf = (g: Game) => {
+  const online = !!tables[g.id];
+  const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
+  const max = Math.max(online ? tables[g.id].seats.max : 1, local ? 2 : 1);
+  const min = g.category === "couples" || TWO_PLUS.has(g.id) ? 2 : 1;
+  return [min, max] as const;
+};
+
+function Cover({ g, size = 720 }: { g: Game; size?: number }) {
+  const src = coverUrl(g.art);
+  // eslint-disable-next-line @next/next/no-img-element -- static export
+  return src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" data-thumb="" /> : null;
+}
+
+/**
+ * A hub or category page in the 5 Dec 2026 layout (approved canvas "GameLake hub and category pages"). Everything is
+ * server-rendered: crawlers and answer engines read the copy as HTML; only the chips, the clips and the clock run in the page.
+ */
+export function HubView({
+  locale,
+  id,
+  name,
+  url,
+  crumbs,
+  head,
+}: {
+  locale: Locale;
+  id: HubId;
+  /** the page's h1 (the market's own words, from the page's SEO words) */
+  name: string;
+  /** this page's path */
+  url: string;
+  /** extra crumbs between GameLake and this page */
+  crumbs?: { name: string; href: string }[];
+  /** anything the page shows above the title (a season's banner) */
+  head?: ReactNode;
+}) {
+  const def = HUBS[id];
+  const tx = hubText(id, locale);
+  const c = hubCommon[locale];
+  const home = localePath(locale);
+  const list = byPopularity(def.games.flatMap((gid) => (byId.has(gid) ? [byId.get(gid)!] : [])));
+  const big = new Set(bigFor(list.length));
+  const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[g.id]).map((g) => g.id) : ch));
+  const tiles: HubTile[] = list.map((g, i) => {
+    const [min, max] = seatsOf(g);
+    const tags: HubTile["tags"] = [];
+    if (g.daily) tags.push({ kind: "d", text: c.daily });
+    if (tables[g.id]) tags.push({ kind: "o", text: c.online });
+    if (!g.daily && isNewGame(g.id)) tags.push({ kind: "n", text: c.newTag });
+    return {
+      id: g.id,
+      href: gameHref(locale, g),
+      img: coverUrl(g.art),
+      alt: coverAlt(locale, g.name[locale]),
+      name: g.name[locale],
+      line: def.caption === "seats" ? c.seats(min, max) : genreOf(g.id).name[locale],
+      big: big.has(i),
+      tags: tags.slice(0, 2),
+      chips: chipSets.flatMap((set, k) => (set.has(g.id) ? [k + 1] : [])),
+      ...(CLIPS.has(g.id) ? { clip: `/previews/${g.id}.mp4` } : {}),
+    };
+  });
+
+  const game = (gid: string) => byId.get(gid);
+  const section = (sec: Section, t: SectionText | undefined, key: string, first: boolean) => {
+    if (!t) return null;
+    if (sec.type === "today") {
+      const btn = sec.btn === "invite" ? c.invite : sec.btn === "challenge" ? c.challenge : c.play;
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          <div className={h.th}>
+            <div>
+              <h2 id={`${key}-h`}>{t.h2}</h2>
+              {t.sub && <p>{t.sub}</p>}
+            </div>
+            {sec.clock && t.clock && <HubClock label={t.clock} />}
+          </div>
+          <div className={h.tds} style={{ ["--cols" as string]: sec.cols ?? 4 }}>
+            {sec.games.map((gid, i) => {
+              const g = game(gid);
+              if (!g) return null;
+              const href = gameHref(locale, g) + (sec.btn === "invite" ? "?play=invite" : sec.btn === "challenge" ? "?play=match" : "");
+              return (
+                <Link key={gid} href={href} className={h.td} data-game={gid}>
+                  <Cover g={g} size={96} />
+                  <span>
+                    <b>{g.name[locale]}</b>
+                    <i>{t.lines?.[i] ?? ""}</i>
+                  </span>
+                  <em>{btn}</em>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      );
+    }
+    if (sec.type === "world")
+      return (
+        <section key={key} aria-labelledby={`${key}-h`}>
+          <h2 id={`${key}-h`} className={h.sh}>
+            {t.h2}
+          </h2>
+          <RowX wrap back={c.back} more={c.more}>
+            <div className={h.world} data-row="">
+              {sec.items.map((it, i) => {
+                const g = game(it.game);
+                const w = t.items?.[i];
+                if (!g || !w) return null;
+                return (
+                  <Link key={it.game} href={gameHref(locale, g)} className={h.wc} data-game={g.id}>
+                    <Cover g={g} />
+                    <div>
+                      <span className={h.fl}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                        <img src={`/flags/${it.flag}.svg`} alt="" width={18} height={13} loading="lazy" />
+                        {w.country}
+                      </span>
+                      <b>{g.name[locale]}</b>
+                      <i>{w.line}</i>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </RowX>
+        </section>
+      );
+    if (sec.type === "moods")
+      return (
+        <section key={key} aria-labelledby={`${key}-h`}>
+          <h2 id={`${key}-h`} className={h.sh}>
+            {t.h2}
+          </h2>
+          <div className={h.moods}>
+            {sec.items.map((it, i) => (
+              <div key={i} className={`${h.mood} ${it.tone === "on" ? h.moodOn : h.moodOff}`}>
+                <b>{t.items?.[i]?.name}</b>
+                <span>{t.items?.[i]?.line}</span>
+                <div className={h.mg}>
+                  {it.games.map((gid) => {
+                    const g = game(gid);
+                    return g ? (
+                      <Link key={gid} href={gameHref(locale, g)} data-game={gid}>
+                        <Cover g={g} size={240} />
+                        <i>{g.name[locale]}</i>
+                      </Link>
+                    ) : null;
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    if (sec.type === "fans")
+      return (
+        <section key={key} aria-labelledby={`${key}-h`}>
+          <h2 id={`${key}-h`} className={h.sh}>
+            {t.h2}
+          </h2>
+          <div className={h.hubs}>
+            {sec.items.map((it, i) => {
+              const href = it.to ? HUB_LINKS[it.to].path(locale) : it.game && game(it.game) ? gameHref(locale, game(it.game)!) : undefined;
+              const w = t.items?.[i];
+              if (!href || !w) return null;
+              return <Fan key={i} href={href} name={w.name ?? ""} label={w.label} covers={it.covers} color={it.color} />;
+            })}
+          </div>
+        </section>
+      );
+    if (sec.type === "tiles")
+      return (
+        <section key={key} aria-labelledby={`${key}-h`}>
+          <h2 id={`${key}-h`} className={h.sh}>
+            {t.h2}
+          </h2>
+          <RowX wrap back={c.back} more={c.more}>
+            <div className={h.lvls} data-row="">
+              {sec.games.map((gid, i) => {
+                const g = game(gid);
+                return g ? (
+                  <Link key={gid} href={gameHref(locale, g)} className={h.lv} data-game={gid}>
+                    <Cover g={g} />
+                    <div>
+                      <b>{t.items?.[i]?.name ?? g.name[locale]}</b>
+                      <i>{t.items?.[i]?.line ?? t.lines?.[i]}</i>
+                    </div>
+                  </Link>
+                ) : null;
+              })}
+            </div>
+          </RowX>
+        </section>
+      );
+    return null;
+  };
+
+  function Fan({ href, name, label, covers, color }: { href: string; name: string; label?: string; covers: string[]; color: string }) {
+    return (
+      <Link href={href} className={h.hub} style={{ ["--c" as string]: color }}>
+        <span className={h.fan} aria-hidden="true">
+          {covers.map((gid, k) => {
+            const g = game(gid);
+            const src = g ? coverUrl(g.art) : null;
+            // eslint-disable-next-line @next/next/no-img-element -- static export
+            return src ? <img key={gid} src={src} alt="" width={168} height={168} loading="lazy" decoding="async" style={{ ["--k" as string]: k }} /> : null;
+          })}
+        </span>
+        <span className={h.hl}>
+          {label && <span>{label}</span>}
+          <b>{name}</b>
+        </span>
+      </Link>
+    );
+  }
+
+  const keep = def.keep.flatMap((k) => {
+    const e = HUB_LINKS[k];
+    const href = e.path(locale);
+    return href ? [{ k, href, name: e.name(locale), covers: e.covers, color: e.color }] : [];
+  });
+  const more = def.more.flatMap((gid) => (game(gid) ? [game(gid)!] : []));
+  const guides = list
+    .flatMap((g) => localizedArticlesForGame(locale, g.id))
+    .filter((a, i, all) => all.findIndex((b) => b.slug === a.slug) === i)
+    .slice(0, 6);
+  const faq = copyFaq(tx.md, locale);
+  const trail = [{ name: "GameLake", href: home }, ...(crumbs ?? []), { name, href: url }];
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name,
+      description: tx.lead,
+      url: `${siteUrl}${url}`,
+      inLanguage: hreflang[locale],
+      publisher: orgRef,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: list.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${siteUrl}${gameHref(locale, g)}`, name: g.name[locale] })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${siteUrl}${x.href}` })),
+    },
+    ...(faq.length
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]
+      : []),
+  ];
+  const crumbNav = (
+    <nav className={h.crumb} aria-label={c.breadcrumb}>
+      {trail.slice(0, -1).map((x) => (
+        <span key={x.href}>
+          <Link href={x.href}>{x.name}</Link>
+          <i aria-hidden="true">›</i>
+        </span>
+      ))}
+      <span aria-current="page">{name}</span>
+    </nav>
+  );
+
+  return (
+    <div className={h.page} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1] }}>
+      <div className={h.in}>
+        {head}
+        <div className={h.top}>
+          {crumbNav}
+          <div className={h.titlerow}>
+            <h1>{name}</h1>
+            <p>{tx.lead}</p>
+          </div>
+          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8} />
+        </div>
+        {section(def.card, tx.card, "hub-card", true)}
+        {def.special.map((sec, i) => section(sec, tx.special[i], `hub-s${i}`, false))}
+        {keep.length > 0 && (
+          <section aria-labelledby="hub-keep">
+            <h2 id="hub-keep" className={h.sh}>
+              {c.keep}
+            </h2>
+            <div className={h.hubs}>
+              {keep.map((x) => (
+                <Fan key={x.k} href={x.href} name={x.name} covers={x.covers} color={x.color} />
+              ))}
+            </div>
+          </section>
+        )}
+        {more.length > 0 && (
+          <section aria-labelledby="hub-more">
+            <h2 id="hub-more" className={h.sh}>
+              {tx.moreH2}
+            </h2>
+            <div className={h.more}>
+              {more.map((g) => (
+                <Link key={g.id} href={gameHref(locale, g)} className={h.mt} data-game={g.id}>
+                  <Cover g={g} size={240} />
+                  <b>{g.name[locale]}</b>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+      <article className={h.copy} lang={locale}>
+        {crumbNav}
+        {copyBlocks(tx.md, locale, "hub-copy")}
+        {guides.length > 0 && (
+          <>
+            <h3>{tx.guidesH2}</h3>
+            <div className={h.guides}>
+              {guides.map((a) => (
+                <Link key={a.slug} href={localizedArticlePath(a)} className={h.gd}>
+                  <b>{a.title}</b>
+                  <span>{c.guide}</span>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+      </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    </div>
+  );
+}

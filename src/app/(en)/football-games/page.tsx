@@ -1,7 +1,7 @@
-import { FootballGamesView, footballMetadata } from "@/components/FootballGamesView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
 
-export const metadata = footballMetadata("en");
+export const metadata = hubMetadata("football", "en");
 
 export default function Page() {
-  return <FootballGamesView locale="en" />;
+  return <HubPage id="football" locale="en" />;
 }

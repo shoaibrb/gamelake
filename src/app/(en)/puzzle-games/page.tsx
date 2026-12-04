@@ -1,7 +1,7 @@
-import { CategoryView, categoryMetadata } from "@/components/CategoryView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
 
-export const metadata = categoryMetadata("en", "puzzle");
+export const metadata = hubMetadata("puzzle", "en");
 
 export default function Page() {
-  return <CategoryView locale="en" category="puzzle" />;
+  return <HubPage id="puzzle" locale="en" />;
 }

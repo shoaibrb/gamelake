@@ -4,6 +4,7 @@ import { IntentLink as Link } from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { CrownIcon, FriendsIcon, HomeIcon } from "./header/icons";
 import s from "./site.module.css";
 
 /** Phone-only bottom navigation, like a native app's tab bar. */
@@ -35,37 +36,30 @@ export function TabBar({ locale }: { locale: Locale }) {
       href: home,
       label: t.tabs.home,
       active: isHome,
-      icon: <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" />,
+      icon: <HomeIcon size={24} />,
     },
     {
       href: localePath(locale, "together/"),
       label: t.tabs.together,
       active: path.replace(/\/$/, "").endsWith("/together"),
-      icon: (
-        <>
-          <circle cx="9" cy="8.5" r="3.2" />
-          <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
-          <circle cx="16.5" cy="9" r="2.6" />
-          <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
-        </>
-      ),
+      icon: <FriendsIcon size={24} />,
     },
     {
       href: localePath(locale, "leaderboard/"),
       label: t.tabs.leaderboard,
       active: path.replace(/\/$/, "").endsWith("/leaderboard"),
-      icon: <path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5v3h-5z" />,
+      icon: <CrownIcon size={24} />,
     },
     {
       href: localePath(locale, "me/"),
       label: t.tabs.me,
       active: path.replace(/\/$/, "").endsWith("/me"),
       icon: (
-        <>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="10" r="3" />
           <path d="M6.5 18.2c1.3-2.1 3.2-3.2 5.5-3.2s4.2 1.1 5.5 3.2" />
-        </>
+        </svg>
       ),
     },
   ];
@@ -79,19 +73,7 @@ export function TabBar({ locale }: { locale: Locale }) {
           className={s.tab}
           aria-current={it.active ? "page" : undefined}
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {it.icon}
-          </svg>
+          {it.icon}
           {it.href.endsWith("me/") && <span className={s.meDot} aria-hidden="true" />}
           {it.href.endsWith("together/") && <span className={s.frBadge} aria-hidden="true" />}
           {it.label}

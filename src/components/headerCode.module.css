@@ -2,23 +2,29 @@
 .wrap {
   position: relative;
 }
+/* the capsule's only labelled button (5 Dec 2026, Shoaib: an icon alone means nothing to a new player) */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
+  gap: 7px;
+  height: 38px;
+  margin: 0 2px;
+  padding: 0 14px 0 10px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-raised);
-  color: var(--ink);
-  font: 600 14px/20px var(--font-sans);
+  border: 1px solid rgba(131, 238, 128, 0.35);
+  background: rgba(131, 238, 128, 0.08);
+  color: #eef3fa;
+  font: 700 13.5px/20px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
 }
 .btn:hover,
 .btn[aria-expanded="true"] {
-  border-color: #415877;
+  border-color: #83ee80;
+  background: rgba(131, 238, 128, 0.14);
+}
+.short {
+  display: none;
 }
 .btn:focus-visible {
   outline: 3px solid var(--splash);
@@ -42,15 +48,16 @@
 .card > div {
   margin-top: 0;
 }
-@media (max-width: 1100px) {
+@media (max-width: 640px) {
   .label {
     display: none;
   }
+  .short {
+    display: inline;
+  }
   .btn {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
+    height: 40px;
+    padding: 0 12px 0 8px;
   }
 }
 @media (max-width: 640px) {

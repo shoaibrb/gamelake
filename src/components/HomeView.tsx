@@ -145,7 +145,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, order: o.ids() }));
 
   return (
-    <SiteShell locale={locale} alternates={alternates}>
+    <SiteShell locale={locale} alternates={alternates} filters>
       <main className={`${s.main} ${s.mainHome}`}>
         <PageTracker page="home" locale={locale} />
         <script

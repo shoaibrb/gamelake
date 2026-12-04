@@ -20,9 +20,9 @@ import { IoGamesView, ioMetadata } from "@/components/IoGamesView";
 import { ioLocales, ioSegment } from "@/lib/ioGames";
 import { twoLocales, twoSegment } from "@/lib/twoPlayerGames";
 import { IdleGamesView, idleMetadata } from "@/components/IdleGamesView";
-import { FootballGamesView, footballMetadata } from "@/components/FootballGamesView";
 import { footballSegment } from "@/lib/footballHub";
-import { QuizGamesView, quizMetadata } from "@/components/QuizGamesView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
+import { isHubCategory } from "@/lib/hubs/defs";
 import { quizSegment } from "@/lib/quizHub";
 import { idleLocales, idleSegment } from "@/lib/idleGames";
 import { dailySegment } from "@/lib/dailyRoute";
@@ -120,9 +120,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "two") return twoMetadata(r.lang);
   if (r.page === "io") return ioMetadata(r.lang);
   if (r.page === "idle") return idleMetadata(r.lang);
-  if (r.page === "football") return footballMetadata(r.lang);
-  if (r.page === "quiz") return quizMetadata(r.lang);
-  if (r.page === "category") return categoryMetadata(r.lang, r.category);
+  if (r.page === "football" || r.page === "quiz") return hubMetadata(r.page, r.lang);
+  if (r.page === "category") return isHubCategory(r.category) ? hubMetadata(r.category, r.lang) : categoryMetadata(r.lang, r.category);
   return partialMetadata({
     locale: r.lang,
     ...guidesIndexMeta(r.lang),
@@ -143,9 +142,9 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   if (r.page === "two") return <TwoPlayerGamesView locale={r.lang} />;
   if (r.page === "io") return <IoGamesView locale={r.lang} />;
   if (r.page === "idle") return <IdleGamesView locale={r.lang} />;
-  if (r.page === "football") return <FootballGamesView locale={r.lang} />;
-  if (r.page === "quiz") return <QuizGamesView locale={r.lang} />;
-  if (r.page === "category") return <CategoryView locale={r.lang} category={r.category} />;
+  if (r.page === "football" || r.page === "quiz") return <HubPage id={r.page} locale={r.lang} />;
+  if (r.page === "category")
+    return isHubCategory(r.category) ? <HubPage id={r.category} locale={r.lang} /> : <CategoryView locale={r.lang} category={r.category} />;
   return r.page === "daily" ? (
     <DailyHubView locale={r.lang} />
   ) : (

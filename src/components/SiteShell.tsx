@@ -13,7 +13,6 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
-import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { NoticeWatch } from "./notices/NoticeWatch";
@@ -23,9 +22,10 @@ import { ErrorLogger } from "./ErrorLogger";
 import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./OfflineWatcher";
 import { AppLinks } from "./AppMode";
-import { HeaderSearch } from "./HeaderSearch";
-import { HeaderCode } from "./HeaderCode";
-import { headerCodeWords } from "@/lib/headerCodeWords";
+import { HeaderCapsule } from "./header/HeaderCapsule";
+import { headerCodeShort, headerCodeWords } from "@/lib/headerCodeWords";
+import { wallStrings } from "@/lib/wallStrings";
+import h from "./header/header.module.css";
 import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
@@ -65,6 +65,12 @@ const landmarks: Record<Locale, { home: string; main: string; footer: string }> 
   ko: { home: "GameLake 홈", main: "메인 메뉴", footer: "바닥글" },
 };
 
+/** "Close", for the header's search. */
+const closeWords: Record<Locale, string> = {
+  en: "Close search", es: "Cerrar búsqueda", pt: "Fechar busca", tr: "Aramayı kapat", fr: "Fermer la recherche", de: "Suche schließen",
+  it: "Chiudi la ricerca", pl: "Zamknij wyszukiwanie", nl: "Zoeken sluiten", sv: "Stäng sökningen", ja: "検索を閉じる", ko: "검색 닫기",
+};
+
 /** "Language", in each language (the language menu's name for screen readers). */
 const LANGUAGE_LABEL: Record<Locale, string> = {
   en: "Language",
@@ -92,6 +98,8 @@ type ShellProps = {
   compact?: boolean;
   /** Occasion pages only (16 Nov 2026): the header and footer take the page's own look (eventShell.module.css). */
   look?: "xmas" | "ny" | "val";
+  /** the home page: the header's capsule gets the filter button */
+  filters?: boolean;
   children: ReactNode;
 };
 
@@ -112,6 +120,7 @@ export function SiteShell({
   alternates,
   compact,
   look,
+  filters,
   children,
 }: ShellProps) {
   const t = getDictionary(locale);
@@ -119,70 +128,47 @@ export function SiteShell({
     <>
       <OfflineWatcher locale={locale} />
       <AppLinks browserPaths={APP_BROWSER_PATHS} />
-      <header
-        className={`${s.header} ${compact ? s.headerCompact : ""} ${look ? `${ev.hdr} ${ev[look]}` : ""}`}
-      >
-        <Link
-          href={localePath(locale)}
-          className={s.logo}
-          aria-label={landmarks[locale].home}
-        >
+      <header className={`${h.bar} ${compact ? h.game : ""}`} data-site-header="">
+        <Link href={localePath(locale)} className={h.logo} aria-label={landmarks[locale].home}>
           <LogoMark />
-          <span className={s.wordmark}>gamelake</span>
+          <span className={h.wordmark}>gamelake</span>
         </Link>
-        <HeaderSearch
-          locale={locale}
-          action={localePath(locale)}
-          t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
-        />
-        {!compact && (
-          <div className={s.codeSlot}>
-            <HeaderCode locale={locale} label={headerCodeWords[locale]} />
-          </div>
-        )}
-        <nav className={s.nav} aria-label={landmarks[locale].main}>
-          {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
-              Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}
-          <Link href={localePath(locale, "together/")} className={s.navItem} style={{ position: "relative" }}>
-            <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="9" cy="8.5" r="3.2" />
-              <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
-              <circle cx="16.5" cy="9" r="2.6" />
-              <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
-            </svg>
-            <span className={s.frBadge} aria-hidden="true" />
-            <span className={s.navLabel}>{t.nav.together}</span>
-          </Link>
-          {christmasSeason() && (
-            <Link href={christmasPath(locale)} className={`${s.navCouples} ${s.navXmas} ${s.xmasOnly}`}>
-              <span aria-hidden="true">🎄</span>
-              <span className={s.navLabel}>{christmasWords[locale].link}</span>
-            </Link>
-          )}
-          {christmasSeason() && (
-            <Link href={newYearPath(locale)} className={`${s.navCouples} ${s.navNye} ${s.nyeOnly}`}>
-              <span aria-hidden="true">🎆</span>
-              <span className={s.navLabel}>{newYearWords[locale].link}</span>
-            </Link>
-          )}
-          {/* Couples left the header on 17 Nov 2026 (Shoaib): only seasonal pills join Play together, Leaderboard and Me.
-              Valentine's (15 Jan – 15 Feb, pt 20 May – 13 Jun) is marked by seasonScript as <html data-val>. */}
-          <Link href={valentinePath(locale)} className={`${s.navCouples} ${s.valOnly}`}>
-            <CouplesHeart size={16} />
-            <span className={s.navLabel}>{valentineWords[locale].nav}</span>
-          </Link>
-          <Link href={localePath(locale, "leaderboard/")} className={s.navItem}>
-            <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
-              <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" />
-            </svg>
-            <span className={s.navLabel}>{t.tabs.leaderboard}</span>
-          </Link>
-          <Link href={localePath(locale, "me/")} className={s.navItem} style={{ position: "relative" }}>
-            <HeaderMe className={s.navIcon} />
-            <span className={s.meDot} aria-hidden="true" />
-            <span className={s.navLabel}>{t.tabs.me}</span>
-          </Link>
+        <span className={h.spacer} />
+        <nav aria-label={landmarks[locale].main} style={{ display: "contents" }}>
+          <HeaderCapsule
+            locale={locale}
+            home={localePath(locale)}
+            filters={filters}
+            w={{
+              search: t.searchLabel,
+              searchPlaceholder: t.searchPlaceholder,
+              searchT: t.search,
+              close: closeWords[locale],
+              friends: t.nav.together,
+              leaderboard: t.tabs.leaderboard,
+              me: t.tabs.me,
+              filters: wallStrings[locale].filters,
+              code: headerCodeWords[locale],
+              codeShort: headerCodeShort[locale],
+            }}
+            season={
+              <>
+                {christmasSeason() && (
+                  <Link href={christmasPath(locale)} className={`${h.icon} ${h.wide} ${h.xOnly}`} aria-label={christmasWords[locale].link} data-tip={christmasWords[locale].link}>
+                    <span className={h.seasonIcon} aria-hidden="true">🎄</span>
+                  </Link>
+                )}
+                {christmasSeason() && (
+                  <Link href={newYearPath(locale)} className={`${h.icon} ${h.wide} ${h.nOnly}`} aria-label={newYearWords[locale].link} data-tip={newYearWords[locale].link}>
+                    <span className={h.seasonIcon} aria-hidden="true">🎆</span>
+                  </Link>
+                )}
+                <Link href={valentinePath(locale)} className={`${h.icon} ${h.wide} ${h.vOnly}`} aria-label={valentineWords[locale].nav} data-tip={valentineWords[locale].nav}>
+                  <CouplesHeart size={18} />
+                </Link>
+              </>
+            }
+          />
         </nav>
       </header>
       <ServiceWorker />

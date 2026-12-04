@@ -15,3 +15,19 @@ export const headerCodeWords: Record<Locale, string> = {
   ja: "コードをお持ちですか？",
   ko: "코드가 있나요?",
 };
+
+/** The same button's one word on phones (5 Dec 2026): it has to fit beside the logo, search and filters. */
+export const headerCodeShort: Record<Locale, string> = {
+  en: "Code",
+  es: "Código",
+  pt: "Código",
+  tr: "Kod",
+  fr: "Code",
+  de: "Code",
+  it: "Codice",
+  pl: "Kod",
+  nl: "Code",
+  sv: "Kod",
+  ja: "コード",
+  ko: "코드",
+};

@@ -4,6 +4,7 @@ import { KEYWORD_MAP } from "@/data/keywordMap";
 import { games } from "@/lib/games";
 import { gameName } from "@/lib/gameNames";
 import { gameHref } from "@/lib/gameRoute";
+import { localizedArticlePath, translationOf } from "@/lib/guides";
 import { categoryPath } from "@/lib/categories";
 import { twoPath } from "@/lib/twoPlayerGames";
 import { friendsPath } from "@/lib/friendsGames";
@@ -43,10 +44,16 @@ const liveOwner = (id: string) => KEYWORD_MAP.find((o) => o.id === id)?.status =
 const byId = new Map(games.map((g) => [g.id, g]));
 
 /**
- * Tiny markdown: "# " title, "## " headings, "- " lists, [words](/path/) or [words](@owner) links, [[game]] = the game's
- * name in this language linked to its page, {{game}} = the name alone.
+ * Tiny markdown: "# " title, "## " headings, "- " lists, [words](/path/) or [words](@owner) links, [words](#game) = that
+ * game's page, [words](guide:slug) = that guide in this language, [[game]] = the game's name in this language linked to its
+ * page, {{game}} = the name alone, **bold**.
  */
 function inline(text: string, key: string, locale: Locale): ReactNode[] {
+  // **bold** first (the FAQ's questions); links inside it still work
+  if (text.includes("**")) {
+    const parts = text.split("**");
+    return parts.flatMap((part, n) => (n % 2 ? [<strong key={`${key}-s${n}`}>{inline(part, `${key}-s${n}`, locale)}</strong>] : inline(part, `${key}-t${n}`, locale)));
+  }
   const out: ReactNode[] = [];
   const re = /\[\[([a-z0-9-]+)\]\]|\{\{([a-z0-9-]+)\}\}|\[([^\]]+)\]\(([^)]+)\)/g;
   let at = 0;
@@ -72,12 +79,53 @@ function inline(text: string, key: string, locale: Locale): ReactNode[] {
       if (href.startsWith("@")) {
         const id = href.slice(1);
         out.push(link(liveOwner(id) ? OWNERS[id]?.(locale) : undefined, words));
+      } else if (href.startsWith("#")) {
+        // [words](#game): the game's page with other words than its name
+        const g = byId.get(href.slice(1));
+        out.push(link(g ? gameHref(locale, g) : undefined, words));
+      } else if (href.startsWith("guide:")) {
+        // [words](guide:english-slug): that guide in this language, plain words where it isn't translated
+        const a = translationOf(href.slice(6), locale);
+        out.push(link(a ? localizedArticlePath(a) : undefined, words));
       } else out.push(link(NOT_LIVE.has(href) ? undefined : href, words));
     }
     at = m.index + m[0].length;
   }
   if (at < text.length) out.push(text.slice(at));
   return out;
+}
+
+/** Tiny markdown to blocks (no wrapper): "# " = h2 (with `titleId`), "## " = h3, "- " lists, paragraphs. */
+export function copyBlocks(md: string, locale: Locale, titleId?: string): ReactNode[] {
+  return md
+    .trim()
+    .split(/\n\n+/)
+    .map((b, n) => {
+      const k = `b${n}`;
+      if (b.startsWith("# ")) return <h2 key={k} id={titleId}>{inline(b.slice(2), k, locale)}</h2>;
+      if (b.startsWith("## ")) return <h3 key={k}>{inline(b.slice(3), k, locale)}</h3>;
+      if (b.startsWith("- "))
+        return (
+          <ul key={k}>
+            {b.split("\n").map((l, j) => (
+              <li key={j}>{inline(l.replace(/^- /, ""), `${k}-${j}`, locale)}</li>
+            ))}
+          </ul>
+        );
+      // a question with its answer on the next line: the line break stays
+      const lines = b.split("\n");
+      return <p key={k}>{lines.flatMap((l, j) => (j ? [<br key={`${k}-br${j}`} />, ...inline(l, `${k}-${j}`, locale)] : inline(l, `${k}-${j}`, locale)))}</p>;
+    });
+}
+
+/** Questions in the copy written as "**Question?** Answer." (for FAQPage data). */
+export function copyFaq(md: string, locale: Locale): [string, string][] {
+  const plain = (t: string) => t.replace(/\[\[([a-z0-9-]+)\]\]|\{\{([a-z0-9-]+)\}\}/g, (_m, a, b) => gameName(a ?? b, locale)).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  return md
+    .split(/\n\n+/)
+    .map((b) => /^\*\*(.+?\?)\*\*\s+([\s\S]+)$/.exec(b.trim()))
+    .filter((m): m is RegExpExecArray => !!m)
+    .map((m) => [plain(m[1]), plain(m[2])]);
 }
 
 /** The home page's long copy, under the games (server-rendered: crawlers and answer engines read it as HTML). */

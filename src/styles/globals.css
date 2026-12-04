@@ -76,16 +76,16 @@ html[lang="ko"] {
   box-sizing: border-box;
 }
 
-/* --header-h: height of the sticky site header (kept up to date by the header search box;
-   0 on phones, where the header scrolls away). In-page anchors land just below it. */
+/* --header-h: height of the sticky site header (kept up to date by the header's capsule; 0 on game pages, where the header
+   scrolls away). In-page anchors land just below it. */
 :root {
-  --header-h: 0px;
+  --header-h: 68px;
   /* gap between the header and the first heading of text pages */
   --page-top: var(--space-8);
 }
 @media (min-width: 641px) {
   :root {
-    --header-h: 76px;
+    --header-h: 88px;
   }
 }
 
