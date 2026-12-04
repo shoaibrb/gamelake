@@ -20,7 +20,7 @@ import { dailyHubPath } from "@/lib/dailyRoute";
 import { DAILY_IDS } from "@/games/shared/dailies";
 import { homeIntro } from "@/lib/homeIntro";
 import { HomeCopy } from "./HomeCopy";
-import { homeCopyEn } from "@/content/home/en";
+import { homeCopy } from "@/content/home";
 import { wallStrings } from "@/lib/wallStrings";
 import { categoryPath, GENRES } from "@/lib/categories";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
@@ -195,16 +195,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           }
         />
 
-        {/* The words go under the games (Shoaib, 4 Dec 2026): English has its 1,000-word copy; the other languages keep the
-            short paragraph until theirs is written with each market's own terms. */}
-        {locale === "en" ? (
-          <HomeCopy md={homeCopyEn} />
-        ) : (
-          <section className={s.homeAbout} aria-labelledby="home-about">
-            <h2 id="home-about">{homeIntro[locale].title}</h2>
-            <p>{homeIntro[locale].text(games.length)}</p>
-          </section>
-        )}
+        {/* The words go under the games (Shoaib, 4 Dec 2026): each language's own 1,000-word copy, written for its market. */}
+        <HomeCopy md={homeCopy[locale]} locale={locale} />
 
         <div className={s.installSlot} data-app-hide>
           <InstallCard t={t.install} />
