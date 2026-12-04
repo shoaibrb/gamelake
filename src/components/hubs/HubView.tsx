@@ -1,3 +1,4 @@
+import { wallStrings } from "@/lib/wallStrings";
 import type { ReactNode } from "react";
 import { IntentLink as Link } from "@/components/IntentLink";
 import { games, type Game } from "@/lib/games";
@@ -10,7 +11,6 @@ import { orgRef } from "@/lib/orgSchema";
 import { siteUrl } from "@/lib/seo";
 import { byPopularity } from "@/lib/popular";
 import { isNewGame } from "@/lib/newGames";
-import { bigFor } from "@/lib/footballHub";
 import { LOCAL_PLAY } from "@/lib/localPlay";
 import { TWO_PLUS } from "@/lib/homeSpotlight";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
@@ -46,6 +46,23 @@ function Cover({ g, size = 720 }: { g: Game; size?: number }) {
  * A hub or category page in the 5 Dec 2026 layout (approved canvas "GameLake hub and category pages"). Everything is
  * server-rendered: crawlers and answer engines read the copy as HTML; only the chips, the clips and the clock run in the page.
  */
+/** Two big covers at most (three on long walls), placed so the six-column rows end full. */
+function hubBigs(n: number): number[] {
+  if (n <= 8) return [];
+  const pick = [2, 1, 3].find((b) => (n + 3 * b) % 6 === 0) ?? 2;
+  return [0, 7, 14].slice(0, pick);
+}
+
+/** Long walls show four full rows first; the rest behind Show more. */
+function foldAt(n: number, big: Set<number>): number {
+  let cells = 0;
+  for (let i = 0; i < n; i++) {
+    cells += big.has(i) ? 4 : 1;
+    if (cells >= 24) return n - i - 1 >= 4 ? i + 1 : 0;
+  }
+  return 0;
+}
+
 export function HubView({
   locale,
   id,
@@ -70,7 +87,8 @@ export function HubView({
   const c = hubCommon[locale];
   const home = localePath(locale);
   const list = byPopularity(def.games.flatMap((gid) => (byId.has(gid) ? [byId.get(gid)!] : [])));
-  const big = new Set(bigFor(list.length));
+  const big = new Set(hubBigs(list.length));
+  const fold = foldAt(list.length, big);
   const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[g.id]).map((g) => g.id) : ch));
   const tiles: HubTile[] = list.map((g, i) => {
     const [min, max] = seatsOf(g);
@@ -303,7 +321,7 @@ export function HubView({
             <h1>{name}</h1>
             <p>{tx.lead}</p>
           </div>
-          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8} />
+          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8} fold={fold} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
         </div>
         {section(def.card, tx.card, "hub-card", true)}
         {def.special.map((sec, i) => section(sec, tx.special[i], `hub-s${i}`, false))}

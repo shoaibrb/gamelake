@@ -856,3 +856,25 @@
     font-size: 16px;
   }
 }
+
+/* Show more under a long wall */
+.foldRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.fold {
+  min-height: 44px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid #2a3550;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e8eefc;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fold:hover {
+  border-color: #83ee80;
+  color: #83ee80;
+}

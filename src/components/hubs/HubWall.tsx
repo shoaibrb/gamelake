@@ -50,6 +50,9 @@ export function HubWall({
   back,
   more,
   four,
+  fold = 0,
+  showMore,
+  showLess,
 }: {
   tiles: HubTile[];
   /** chip names, "All" first */
@@ -59,8 +62,14 @@ export function HubWall({
   more: string;
   /** a short wall (4 to 8 games): four columns */
   four?: boolean;
+  /** tiles shown before Show more (0 = all) */
+  fold?: number;
+  showMore?: string;
+  showLess?: string;
 }) {
   const [on, setOn] = useState(0);
+  const [open, setOpen] = useState(false);
+  const folded = fold > 0 && on === 0 && !open;
   const wallRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = wallRef.current;
@@ -122,7 +131,7 @@ export function HubWall({
       )}
       <div ref={wallRef} className={`${h.wall} ${four ? h.wall4 : ""}`}>
         {tiles.map((t, i) => {
-          const shown = on === 0 || t.chips.includes(on);
+          const shown = (on === 0 || t.chips.includes(on)) && !(folded && i >= fold);
           return (
             <Link
               key={t.id}
@@ -155,6 +164,13 @@ export function HubWall({
           );
         })}
       </div>
+      {fold > 0 && on === 0 && (
+        <div className={h.foldRow}>
+          <button type="button" className={h.fold} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? showLess : showMore}
+          </button>
+        </div>
+      )}
     </>
   );
 }

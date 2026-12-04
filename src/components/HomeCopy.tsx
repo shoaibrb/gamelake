@@ -13,7 +13,7 @@ import { quizPath } from "@/lib/quizHub";
 import { footballPath } from "@/lib/footballHub";
 import { couplesPath } from "@/lib/couples";
 import { parkourPath } from "@/lib/parkour";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import s from "./homeCopy.module.css";
 
 /** Pages the copy may link to that aren't built yet (and the home page itself): their words show as plain text. */
@@ -87,7 +87,8 @@ function inline(text: string, key: string, locale: Locale): ReactNode[] {
         // [words](guide:english-slug): that guide in this language, plain words where it isn't translated
         const a = translationOf(href.slice(6), locale);
         out.push(link(a ? localizedArticlePath(a) : undefined, words));
-      } else out.push(link(NOT_LIVE.has(href) ? undefined : href, words));
+      } else if (href === "/") out.push(link(localePath(locale), words));
+      else out.push(link(NOT_LIVE.has(href) ? undefined : href, words));
     }
     at = m.index + m[0].length;
   }
