@@ -171,7 +171,7 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
   }
   if (r.kind === "rink") {
     // Air Hockey's rink: a little table with its centre line and both mallets
-    const l = RINK_LOOK[r.id] ?? RINK_LOOK.arcade;
+    const l = RINK_LOOK[r.id] ?? RINK_LOOK.arena;
     return (
       <span className={m.rwRink} style={{ width: 64 * size, height: 40 * size, background: l.ice, ["--line" as string]: l.line, ["--a" as string]: l.a, ["--b" as string]: l.b }}>
         <i />

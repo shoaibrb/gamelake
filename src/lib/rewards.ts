@@ -55,14 +55,10 @@ export const SPOT_LOOK: Record<string, { bg: string; line: string; c: [string, s
   clay: { bg: "#ffe9d6", line: "transparent", c: ["#ff8a73", "#7d8ae0"], ring: "#2bb39a" },
 };
 
-/** Air Hockey's rinks (Shoaib picked Neon Arcade and Arena Ice of the "Air Hockey: revamp" canvas, 3 Dec 2026): looks only. */
-export const RINKS: Reward[] = [
-  { id: "arcade", kind: "rink", unlock: { start: true } },
-  { id: "arena", kind: "rink", unlock: { level: 8 }, tier: "r" },
-];
+/** Air Hockey's rinks: Arena Ice only since 4 Dec 2026 (Shoaib removed Neon Arcade), so nothing to pick in Rewards. */
+export const RINKS: Reward[] = [];
 /** How each rink shows in the Rewards sheet: its ice, the centre line and the two mallets. */
 export const RINK_LOOK: Record<string, { ice: string; line: string; a: string; b: string }> = {
-  arcade: { ice: "radial-gradient(circle at 50% 50%,#12304f,#0b1a2e 60%,#050b16)", line: "#bfe0ff", a: "#83ee80", b: "#ff5aa8" },
   arena: { ice: "radial-gradient(circle at 50% 50%,#f6fbff,#dfeaf6 60%,#bfd3e8)", line: "#c8102e", a: "#1f6fe0", b: "#e0332e" },
 };
 
@@ -120,7 +116,7 @@ export type Reward = {
 
 export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string; spot: string; hidden: string; rink: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink", hidden: "sticker", rink: "arcade" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink", hidden: "sticker", rink: "arena" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {

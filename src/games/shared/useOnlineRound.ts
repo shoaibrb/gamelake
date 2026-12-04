@@ -11,6 +11,11 @@ import type { Profile } from "./profile";
 import { haptic, sfx } from "./sfx";
 import type { TableApi } from "./useTable";
 import { finishVs } from "./vs";
+import { browserOnline } from "@/lib/boardGames";
+
+/** Games whose browser posts its own Online board for its rival matches: the table writes its real ones, so the page keeps
+ *  those off its own queue (no double count). */
+const BROWSER_ONLINE = new Set<string>(browserOnline);
 
 type Opts = {
   table: TableApi;
@@ -88,7 +93,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     recorded.current = `${v.code}|${v.round}`;
     const w = v.winner;
     const result: "won" | "lost" | "draw" = together || w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you, v.options) ? "won" : "lost";
-    const r = finishVs(game, "online", result, profile);
+    const r = finishVs(game, "online", result, profile, BROWSER_ONLINE.has(game));
     setProfile(r.profile);
     const wname = typeof w === "number" ? nameOf(w) : "";
     const race = v.race;

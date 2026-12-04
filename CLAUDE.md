@@ -3884,11 +3884,25 @@ cards cover the column under the word bar (`overlayCol`), never only the canvas.
 in a comic panel, no words). Tests `/home/claude/tests/hopsketch/play.py` (phone, desktop, phone full screen: 2 players to the end card
 with a right guess) and `net.py` (two browsers on wrangler dev + pages dev: invite, a right guess, both screens).
 
+## Air Hockey: Play is instant, one rink (4 Dec 2026)
+Shoaib: "pressing play takes way too long", "can't hit the puck", "shots laggy", "input delay", "unplayable", "keep only the ice
+map". Every Play match was a quick table with a filler played on the tables server, so each hit crossed the network
+(split-authority netcode) and the start waited 2–4 s. Now Play starts at once against a rival played ON THIS DEVICE:
+`matchRival` (streetfootball/rivals.ts) gives a persona with a level from this browser's record, its play is
+`botForBand(rivalBand(level))` (ai.ts: easy / easy+medium / medium / medium+hard / hard), Rematch keeps them, New opponent
+draws another; results go to the Online board (`airhockey` in `browserOnline`). No internet or an embed = Hops at Easy
+(practice). People meet people only through the friend code and challenges (the live netcode below is unchanged).
+useOnlineRound records real online rounds of `browserOnline` games as practice (the table writes their board; the browser used
+to post them a second time). Neon Arcade is gone: draw.ts draws Arena Ice only, the rink chip and the `rink` rewards are removed
+(`RINKS` is empty, `NO_EQUIP.rink` "arena"). Test `/tmp`-free: serve out/ on 8791, route `/rt/status` to `{online:true}` so
+the page thinks the tables are up, press Play (force: it bobs), move the real mouse into the puck.
+
 ## Air Hockey revamp: the rink is the frame (3 Dec 2026)
 Shoaib approved the canvas "Air Hockey: revamp" (https://claude.ai/artifact/e9a64b73-28a1-45bb-8e7f-c3e35e37b95b; rinks Neon Arcade and
 Arena Ice only, Lava Forge turned down). HARD RULE for this game (Shoaib: "trace the mockups, don't create something you didn't show"):
 every icon, position and screen is traced from those boards (the SVG paths in AirHockey.tsx, sizes and colours in
 airhockey.module.css); change them only from a new approved board.
+- (4 Dec 2026: Play no longer uses quick tables, and Neon Arcade is gone: see "Air Hockey: Play is instant" above.)
 - Room `flat` + `floatBar` + `hopInGame`, and the room's own bar is HIDDEN (airhockey.module.css): the rink draws its own round glass
   buttons (Menu = the hidden room Menu, sound = AudioMenu's new `icon` prop, full screen = edgeFrame `toggleFull`). The rink is 8:5
   on computers, 5:8 on phones (`aspect-ratio`), full screen fills the room; the walls sit on the frame's edges (`fitView`, no pad).

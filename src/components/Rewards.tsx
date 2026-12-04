@@ -29,7 +29,7 @@ import r from "./rewardsSheet.module.css";
  * It opens on the kind that was tapped (a frame on the Reward Road opens Frames).
  */
 export type LockerKind = "avatar" | "frame" | "title" | "back" | "ball" | "looks" | "event" | "trophies";
-const LOOKS: RewardKind[] = [...(POOL_LIVE ? (["table"] as const) : []), "sort", "memory", "spot", "hidden", "rink"];
+const LOOKS: RewardKind[] = [...(POOL_LIVE ? (["table"] as const) : []), "sort", "memory", "spot", "hidden"];
 const PREVIEWED: RewardKind[] = ["avatar", "frame", "title"];
 type Filter = "all" | "yours" | "get";
 type Sponsored = { id: string; kind: "back" | "ball"; name: string; sponsor: string; src?: string; color?: string; glow?: string; owned: boolean; how: string; pr: number | null };

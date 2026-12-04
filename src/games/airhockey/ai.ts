@@ -84,6 +84,27 @@ export const BOT: Record<Level, BotParams> = {
   },
 };
 
+/** A rival's play by the band of the level on their badge (shared/band.ts): the in-between bands sit halfway. */
+export function botForBand(band: number): BotParams {
+  const at = (a: BotParams, b: BotParams, k: number): BotParams => ({
+    speed: a.speed + (b.speed - a.speed) * k,
+    react: a.react + (b.react - a.react) * k,
+    err: a.err + (b.err - a.err) * k,
+    guard: a.guard + (b.guard - a.guard) * k,
+    attack: a.attack + (b.attack - a.attack) * k,
+    banks: k < 0.5 ? a.banks : b.banks,
+    drive: a.drive + (b.drive - a.drive) * k,
+    dream: a.dream + (b.dream - a.dream) * k,
+    reads: Math.round(a.reads + (b.reads - a.reads) * k),
+    miss: a.miss + (b.miss - a.miss) * k,
+  });
+  if (band <= 0) return BOT.easy;
+  if (band === 1) return at(BOT.easy, BOT.medium, 0.5);
+  if (band === 2) return BOT.medium;
+  if (band === 3) return at(BOT.medium, BOT.hard, 0.5);
+  return BOT.hard;
+}
+
 export type Bot = {
   seat: 0 | 1;
   p: BotParams;

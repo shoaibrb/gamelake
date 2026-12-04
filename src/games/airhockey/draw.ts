@@ -45,13 +45,9 @@ export const THEMES: Record<RinkId, Theme> = {
     goalFx: ["#ffffff", "#d7e8ff"],
   },
 };
-let TH: Theme = THEMES.arcade;
-let rinkId: RinkId = "arcade";
-/** Which rink to draw (the player's worn look). */
-export function setRink(id: string) {
-  rinkId = id === "arena" ? "arena" : "arcade";
-  TH = THEMES[rinkId];
-}
+/** One rink since 4 Dec 2026: Arena Ice (Shoaib removed Neon Arcade). */
+const TH: Theme = THEMES.arena;
+const rinkId: RinkId = "arena";
 export const seatColour = (seat: 0 | 1) => TH.seat[seat].c;
 
 export type Fx = {

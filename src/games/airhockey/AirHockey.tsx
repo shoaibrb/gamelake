@@ -15,13 +15,15 @@ import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
 import { vsStrings } from "../shared/gameStrings";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { equip, equippedOf, levelFromXp, loadProfile, type Profile } from "../shared/profile";
+import { levelFromXp, loadProfile, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { ahSfx, airMusic } from "./audio";
 import { finishVs } from "../shared/vs";
-import { BOT, botTarget, newBot, type Bot } from "./ai";
+import { BOT, botForBand, botTarget, newBot, type Bot } from "./ai";
+import { matchRival, type Rival } from "../streetfootball/rivals";
+import { rivalBand } from "../shared/rivalSkill";
 import { aim, goalsToWin, H, HAND_SPEED, HZ, KEY_SPEED, KMH, MALLET_R, malletBounds, newGame, PUCK_CAP, PUCK_R, step, stepMallets, W, type State } from "./engine";
-import { drawFrame, fitView, goalFx, hitFx, setRink, stepFx, toWorld, type Fx } from "./draw";
+import { drawFrame, fitView, goalFx, hitFx, stepFx, toWorld, type Fx } from "./draw";
 import { airHockeyStrings } from "./strings";
 import { ahUi } from "./ui";
 import s from "./airhockey.module.css";
@@ -41,8 +43,6 @@ import { AudioMenu } from "../shared/AudioMenu";
 import type { RoomStartApi } from "../shared/cardroom/RoomFrame";
 import { FRIEND_WORDS, useFriendCode } from "../shared/friendCode";
 import { hopsRival } from "../shared/hopsRoom";
-import { owns, RINKS } from "@/lib/rewards";
-import { useRewardsWords } from "@/lib/rewardsWordsLazy";
 
 type Status = "demo" | "ready" | "playing" | "paused" | "over";
 /** play = against an opponent on this device (Hops, when there's no table server); 2p = two people on one device. */
@@ -130,8 +130,10 @@ export function AirHockey({ locale }: { locale: Locale }) {
   /** Bumped to ask the room for its start screen again (Menu, Leave, Cancel). */
   const [ask, setAsk] = useState(0);
 
-  const rink = profile ? equippedOf(profile).rink : "arcade";
-  setRink(rink);
+  // one rink: Arena Ice (Shoaib, 4 Dec 2026: Neon Arcade removed)
+  const rink = "arena";
+  /** Play's opponent: a rival who looks like any other player (played here, so no network between you), or Hops offline. */
+  const rivalRef = useRef<Rival | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -217,12 +219,14 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const startDemoRef = useRef(startDemo);
   startDemoRef.current = startDemo;
 
-  /** A match on this device: against Hops at Easy (`play`), or two people (`2p`). */
+  /** A match on this device: against the rival (`play`: Hops at Easy offline), or two people (`2p`). */
   const beginLocal = (k: "play" | "2p") => {
     const gg = g.current;
     gg.kind = k;
-    reset(newGame(k === "play" ? "easy" : "medium", 0, { seed: Math.floor(Math.random() * 2e9) + 1, to: gg.to }));
-    gg.bots = [null, k === "play" ? newBot(1, BOT.easy) : null];
+    const r = rivalRef.current;
+    const hops = !r || !!r.hops;
+    reset(newGame(k === "play" && hops ? "easy" : "medium", 0, { seed: Math.floor(Math.random() * 2e9) + 1, to: gg.to }));
+    gg.bots = [null, k === "play" ? newBot(1, hops ? BOT.easy : botForBand(rivalBand(r.level))) : null];
     gg.status = "playing";
     gg.last = performance.now();
     gg.acc = 0;
@@ -294,29 +298,23 @@ export function AirHockey({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Play: find an opponent (a quick table), or Hops at Easy when the tables can't be reached. */
+  /**
+   * Play: straight into a match (Shoaib, 4 Dec 2026: "instant like penalty or drift"). The opponent is a rival who looks like
+   * any other player, with a level from this browser's record, played on this device: no network between you, so no lag.
+   * No internet or an embed: Hops at Easy (practice). People play each other through the friend code and challenges.
+   */
   const startMatch = () => {
     unlock();
     setEnd(null);
     setExtra(null);
-    if (!embedded && table.available !== false) {
-      if (table.view || table.phase !== "idle") table.leave();
-      g.current.kind = "online";
-      g.current.live = null;
-      g.current.liveRound = "";
-      setKind("online");
-      // the rink waits, still, while it looks (the demo stops)
-      reset(newGame("medium", 0, { to: g.current.to }));
-      g.current.bots = [null, null];
-      g.current.status = "ready";
-      setStatus("ready");
-      setFinding(Date.now());
-      table.setProblem(null);
-      void table.quickMatch(false, 2, { to: String(g.current.to) });
-    } else {
-      setRival({ name: hopsRival(locale).name });
-      beginLocal("play");
-    }
+    setFinding(null);
+    if (table.view || table.phase !== "idle") table.leave();
+    g.current.live = null;
+    g.current.liveRound = "";
+    const r = matchRival(locale, rivalRef.current?.name, "airhockey", embedded || table.available === false);
+    rivalRef.current = r;
+    setRival(r.hops ? { name: r.name } : { name: r.name, lv: r.level, cc: r.cc });
+    beginLocal("play");
   };
   const startTwo = () => {
     unlock();
@@ -437,8 +435,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
     setStatus("over");
     const twoP = gg.kind === "2p";
     const won = st.winner === 0;
-    // against Hops (no table server): Easy, and practice (never the Online board)
-    const r = finishVs("airhockey", twoP ? "2p" : "easy", twoP || won ? "won" : "lost", profile, !twoP);
+    // a rival counts on the Online board (`browserOnline`); Hops (no internet) is Easy practice
+    const hops = !rivalRef.current || !!rivalRef.current.hops;
+    const r = finishVs("airhockey", twoP ? "2p" : hops ? "easy" : "online", twoP || won ? "won" : "lost", profile, !twoP && hops);
     setProfile(r.profile);
     if (won || twoP) {
       setTimeout(() => {
@@ -899,9 +898,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     g.current.to = m;
     writeNum(PICK_KEY, m);
   };
-  const rw = useRewardsWords(locale);
-  const earned = profile ? { level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev } : { level: 1, ach: {} };
-  const rinkList = RINKS.map((r) => ({ id: r.id, name: rw?.names[r.id] ?? r.id, locked: owns(r, earned) ? null : "level" in r.unlock ? u.level(r.unlock.level) : "—" }));
 
   // reactions (online, no chat): one round button opens the row; theirs pop up by their tag
   const [emoteOpen, setEmoteOpen] = useState(false);
@@ -960,9 +956,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
         onTo={pick}
         touch={touch}
         full={full}
-        rink={rink}
-        rinks={rinkList}
-        onRink={(id) => setProfile(equip("rink", id))}
         onMount={() => {
           if (!inMatch) startDemoRef.current();
         }}
@@ -1327,9 +1320,6 @@ function AhStart({
   onTo,
   touch,
   full,
-  rink,
-  rinks,
-  onRink,
   onMount,
   onPlay,
   onTwo,
@@ -1344,9 +1334,6 @@ function AhStart({
   onTo: (n: number) => void;
   touch: boolean;
   full: boolean;
-  rink: string;
-  rinks: { id: string; name: string; locked: string | null }[];
-  onRink: (id: string) => void;
   onMount: () => void;
   onPlay: () => void;
   onTwo: () => void;
@@ -1371,8 +1358,6 @@ function AhStart({
   // the two words of the name, each in its player's colour ("AIR" / "HOCKEY")
   const words = title.split(/\s+/);
   const cut = Math.max(1, Math.ceil(words.length / 2));
-  const cur = rinks.find((r) => r.id === rink);
-  const next = rinks.find((r) => r.id !== rink);
   return (
     <section className={s.start} aria-label={title}>
       <button type="button" className={s.rb} data-at="menu" aria-label={c.menu} disabled>
@@ -1424,18 +1409,6 @@ function AhStart({
           <button type="button" className={s.chip} data-desk="" onClick={() => setControls((x) => !x)} aria-expanded={controls}>
             <KeysIcon /> {u.controls}
           </button>
-          {cur && (
-            <button
-              type="button"
-              className={s.chip}
-              aria-label={`${u.rink}: ${cur.name}`}
-              onClick={() => next && !next.locked && onRink(next.id)}
-              title={next?.locked ? `${next.name} · ${next.locked}` : next?.name}
-            >
-              {u.rink} · {cur.name}
-              {next?.locked && <small className={s.chipNote}>{`${next.name} · ${next.locked}`}</small>}
-            </button>
-          )}
         </div>
         {controls && <p className={s.controls}>{touch ? u.controlsTouch : u.controlsKeys}</p>}
       </div>
