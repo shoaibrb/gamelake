@@ -1505,6 +1505,8 @@ Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
   kinds plus / minus / times on the start card, `gl-cbn-sums`, words in `mathStrings.ts`); sums show from 24 px a square and small screens
   start zoomed to 32 px; gallery pictures painted there are practice (off the time boards), the Daily still counts. Variant + guide + quick
   start written by `/home/claude/tools/cbn/mathvariant.py`. Test `/home/claude/tests/cbn/math.py`.
+- pics.json is fetched with retries (`loadFileRetry`, 1 s → 15 s): a failed download used to stay cached, so Play filled for ever
+  and no picture showed (4 Dec 2026, a Polish tablet report). Any game loading its data with `fileP ??= import(...)` needs the same.
 - Guide how-to-play-color-by-number (all 12 languages). Cover `/home/claude/tools/cbn/cover/make.py`. Tests `/home/claude/tools/cbn/plugsim.ts`,
   `/home/claude/tests/cbn/play.py` (desktop drags + phone taps a whole Easy picture to the end card, then the Daily; out/ on 8791),
   `sizes.py` (Hard/Normal on phone and 1920, full screen), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards

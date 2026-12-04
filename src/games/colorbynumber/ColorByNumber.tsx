@@ -69,7 +69,25 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 
 let fileP: Promise<PicFile> | null = null;
-const loadFile = () => (fileP ??= import("./pics.json").then((m) => (m.default ?? m) as unknown as PicFile));
+// A failed download is forgotten and tried again (1 s, 2 s, 4 s …): a dropped connection used to keep the rejected promise for
+// good, so Play filled for ever and no picture showed (player report, Polish tablet, 4 Dec 2026).
+const loadFile = (): Promise<PicFile> =>
+  (fileP ??= import("./pics.json").then(
+    (m) => (m.default ?? m) as unknown as PicFile,
+    (e: unknown) => {
+      fileP = null;
+      throw e;
+    },
+  ));
+const loadFileRetry = async (): Promise<PicFile> => {
+  for (let wait = 1000; ; wait = Math.min(wait * 2, 15000)) {
+    try {
+      return await loadFile();
+    } catch {
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+};
 
 /** A colour mixed toward the paper: the tint of the squares still waiting for the picked colour. */
 function tint(hex: string, k: number): string {
@@ -180,7 +198,7 @@ export function ColorByNumber({ locale, math = false }: { locale: Locale; math?:
       const k = store<Sums>(SUMS_KEY);
       if (k && SUMS.includes(k)) setSums(k);
     }
-    void loadFile().then(setFile);
+    void loadFileRetry().then(setFile);
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       setPhase("play");
