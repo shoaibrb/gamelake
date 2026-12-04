@@ -36,7 +36,7 @@ const fr: LegalSet = {
         heading: "Équitable par principe",
         body: [
           "C'est l'habileté qui compte. Puzzles, donnes et niveaux viennent uniquement des règles du jeu, jamais de votre façon de jouer : rien n'est réglé pour vous faire perdre. Bloqué ? Touchez Hops pour Apprends-moi : il montre le coup suivant et explique pourquoi.",
-          "Les jeux n'affichent jamais de publicité. Certaines pages de guides peuvent en afficher.",
+          "Les publicités n'apparaissent jamais dans un jeu ni sur la page d'accueil. Les guides et les pages de jeu peuvent afficher des annonces Google autour du contenu.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const fr: LegalSet = {
       },
       {
         heading: "Qui gère GameLake",
+        id: "contact",
         body: [
-          "GameLake est indépendant et crée ses propres jeux. Idées, bugs ou questions : hello@gamelake.com.",
+          "GameLake est indépendant et crée ses propres jeux. Idées, bugs ou questions : [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "En bref",
         body: [
-          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre e-mail pour jouer. Nous ne vendons pas vos données et vous pouvez supprimer votre compte et vos scores à tout moment. Les jeux n'affichent jamais de publicité ; nos guides peuvent afficher des annonces Google, qui n'utilisent des cookies qu'avec votre consentement lorsque la loi l'exige.",
+          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre e-mail pour jouer. Nous ne vendons pas vos données et vous pouvez supprimer votre compte et vos scores à tout moment. Les publicités n'apparaissent jamais dans un jeu ; les guides et les pages de jeu peuvent afficher des annonces Google autour du contenu, qui n'utilisent des cookies qu'avec votre consentement lorsque la loi l'exige.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const fr: LegalSet = {
         body: [
           "Nos guides de stratégie peuvent afficher des annonces de Google AdSense (Google Ireland Limited et Google LLC). Les jeux eux-mêmes et la page d'accueil n'affichent jamais de publicité. Les pages de jeu peuvent en afficher autour du jeu (à côté, sous la rangée de jeux et à côté du guide), jamais dans le jeu ; tout ce que cette section dit des guides s'applique aussi à elles. Sur les guides, Google et ses partenaires publicitaires peuvent utiliser des cookies et technologies similaires pour afficher des annonces, limiter le nombre de fois où vous les voyez, les mesurer et prévenir la fraude, et, si vous l'acceptez, choisir des annonces selon vos centres d'intérêt. Google agit en tant que responsable de traitement distinct ; vous pouvez voir comment Google utilise les données sur [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "Dans l'UE/EEE, au Royaume-Uni et en Suisse, nous demandons votre consentement avec le message de Google, qui liste les finalités et les partenaires publicitaires ; vous pouvez accepter, refuser ou choisir, et changer d'avis à tout moment via \"Réglages des cookies\" en bas de page. Si vous refusez, les guides peuvent continuer d'afficher des annonces simples qui n'utilisent pas de cookies pour établir votre profil. Aux États-Unis, vous pouvez désactiver les annonces personnalisées avec le lien de confidentialité que Google affiche sur les guides, ou à tout moment sur [myadcenter.google.com](https://myadcenter.google.com).",
+          "Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur GameLake ou sur d'autres sites. Les cookies publicitaires permettent à Google et à ses partenaires de vous proposer des annonces en fonction de vos visites sur GameLake et/ou sur d'autres sites internet. Vous pouvez désactiver la publicité personnalisée dans les [Paramètres des annonces](https://adssettings.google.com) de Google, et désactiver les cookies de certains fournisseurs tiers utilisés pour la publicité personnalisée sur [aboutads.info](https://www.aboutads.info/choices/) (en Europe, [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

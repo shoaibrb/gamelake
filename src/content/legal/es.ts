@@ -36,7 +36,7 @@ const es: LegalSet = {
         heading: "Justo por diseño",
         body: [
           "Decide la habilidad. Los puzles, repartos y niveles salen solo de las reglas del juego, nunca de cómo has jugado, así que nada está ajustado para que pierdas. ¿Atascado? Toca a Hops para Enséñame: te muestra la siguiente jugada y por qué.",
-          "Los juegos nunca muestran anuncios. Algunas guías pueden mostrarlos.",
+          "Los anuncios nunca aparecen dentro de un juego ni en la página de inicio. Las guías y las páginas de juego pueden mostrar anuncios de Google alrededor del contenido.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const es: LegalSet = {
       },
       {
         heading: "Quién está detrás",
+        id: "contact",
         body: [
-          "GameLake es independiente y crea sus propios juegos. Ideas, errores o preguntas: hello@gamelake.com.",
+          "GameLake es independiente y crea sus propios juegos. Ideas, errores o preguntas: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "En resumen",
         body: [
-          "GameLake recopila lo mínimo posible. No necesitas darnos tu nombre ni tu correo electrónico para jugar. No vendemos tus datos y puedes eliminar tu cuenta y tus puntuaciones en cualquier momento. Los juegos nunca muestran anuncios; nuestras guías pueden mostrar anuncios de Google, que solo usan cookies con tu consentimiento cuando la ley lo exige.",
+          "GameLake recopila lo mínimo posible. No necesitas darnos tu nombre ni tu correo electrónico para jugar. No vendemos tus datos y puedes eliminar tu cuenta y tus puntuaciones en cualquier momento. Los anuncios nunca aparecen dentro de un juego; las guías y las páginas de juego pueden mostrar anuncios de Google alrededor del contenido, que solo usan cookies con tu consentimiento cuando la ley lo exige.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const es: LegalSet = {
         body: [
           "Nuestras guías de estrategia pueden mostrar anuncios de Google AdSense (Google Ireland Limited y Google LLC). Los juegos en sí y la página de inicio nunca muestran anuncios. Las páginas de juego pueden mostrarlos alrededor del juego (al lado, bajo la fila de juegos y junto a su guía), nunca dentro de él; todo lo que esta sección dice de las guías se aplica también a ellas. En las guías, Google y sus socios publicitarios pueden usar cookies y tecnologías similares para mostrar anuncios, limitar cuántas veces los ves, medirlos y evitar el fraude y, si lo permites, elegir anuncios según tus intereses. Google actúa como responsable independiente de este tratamiento; puedes ver cómo usa los datos en [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "En la UE/EEE, el Reino Unido y Suiza te pedimos el consentimiento con el mensaje de Google, que enumera las finalidades y los socios publicitarios; puedes aceptar, rechazar o elegir, y cambiar de opinión cuando quieras en \"Ajustes de cookies\", al pie de la página. Si rechazas, las guías pueden seguir mostrando anuncios básicos que no usan cookies para crear un perfil tuyo. En Estados Unidos puedes desactivar los anuncios personalizados con el enlace de privacidad que Google muestra en las guías o en cualquier momento en [myadcenter.google.com](https://myadcenter.google.com).",
+          "Terceros proveedores, entre ellos Google, usan cookies para mostrar anuncios basados en tus visitas anteriores a GameLake o a otros sitios web. El uso de cookies publicitarias permite a Google y a sus socios mostrarte anuncios basados en tus visitas a GameLake y/o a otros sitios de internet. Puedes desactivar la publicidad personalizada en la [Configuración de anuncios](https://adssettings.google.com) de Google, y desactivar las cookies de algunos terceros proveedores para publicidad personalizada en [aboutads.info](https://www.aboutads.info/choices/) (en Europa, [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

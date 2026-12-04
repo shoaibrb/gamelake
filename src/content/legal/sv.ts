@@ -36,7 +36,7 @@ const sv: LegalSet = {
         heading: "Rättvist från grunden",
         body: [
           "Skicklighet avgör. Pussel, given och banor kommer bara från spelets regler, aldrig från hur du har spelat, så inget är inställt för att du ska förlora. Fast? Tryck på Hops för Lär mig: han visar nästa drag och varför.",
-          "Spelen visar aldrig reklam. Vissa guidesidor kan göra det.",
+          "Annonser visas aldrig i ett spel eller på startsidan. Guider och spelsidor kan visa annonser från Google runt innehållet.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const sv: LegalSet = {
       },
       {
         heading: "Vem som driver GameLake",
+        id: "contact",
         body: [
-          "GameLake är oberoende och gör sina egna spel. Idéer, buggar eller frågor: hello@gamelake.com.",
+          "GameLake är oberoende och gör sina egna spel. Idéer, buggar eller frågor: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "Kort version",
         body: [
-          "GameLake samlar in så lite som möjligt. Du behöver inte ge oss ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, och du kan radera ditt konto och dina poäng när du vill. Spelen visar aldrig reklam; våra guider kan visa annonser från Google, som bara använder kakor med ditt samtycke där lagen kräver det.",
+          "GameLake samlar in så lite som möjligt. Du behöver inte ge oss ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, och du kan radera ditt konto och dina poäng när du vill. Annonser visas aldrig i ett spel; guider och spelsidor kan visa annonser från Google runt innehållet, som bara använder kakor med ditt samtycke där lagen kräver det.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const sv: LegalSet = {
         body: [
           "Våra strategiguider kan visa annonser från Google AdSense (Google Ireland Limited och Google LLC). Själva spelen och startsidan visar aldrig reklam. Spelsidor kan visa annonser runt spelet (bredvid, under raden med spel och bredvid guiden), aldrig i spelet; allt det här avsnittet säger om guidesidor gäller även dem. I guiderna kan Google och dess annonspartner använda kakor och liknande tekniker för att visa annonser, begränsa hur ofta du ser dem, mäta dem och förhindra bedrägerier, och om du tillåter det välja annonser efter dina intressen. Google är självständigt personuppgiftsansvarigt för detta; hur Google använder uppgifter kan du läsa på [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "I EU/EES, Storbritannien och Schweiz ber vi om ditt samtycke med Googles meddelande, som listar ändamålen och annonspartnerna; du kan godkänna, avvisa eller välja, och ändra dig när som helst via \"Cookie-inställningar\" längst ner på sidan. Om du avvisar kan guiderna fortfarande visa enkla annonser som inte använder kakor för att skapa en profil av dig. I USA kan du stänga av anpassade annonser via integritetslänken som Google visar i guiderna, eller när som helst på [myadcenter.google.com](https://myadcenter.google.com).",
+          "Tredjepartsleverantörer, däribland Google, använder kakor för att visa annonser utifrån dina tidigare besök på GameLake eller andra webbplatser. Googles annonskakor gör att Google och dess partner kan visa dig annonser utifrån dina besök på GameLake och/eller andra webbplatser. Du kan stänga av anpassade annonser i Googles [annonsinställningar](https://adssettings.google.com) och stänga av vissa tredjepartsleverantörers kakor för anpassade annonser på [aboutads.info](https://www.aboutads.info/choices/) (i Europa [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {

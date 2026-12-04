@@ -36,7 +36,7 @@ const en: LegalSet = {
         heading: "Fair by design",
         body: [
           "Skill decides. Puzzles, deals and levels come only from the game's own rules, never from how you've played, so nothing is tuned to make you lose. Stuck? Tap Hops for Teach me: he shows the next move and why.",
-          "Games never show ads. Some guide pages may.",
+          "Ads never appear inside a game or on the home page. Guide pages and game pages may show ads from Google around the content.",
         ],
       },
       {
@@ -47,8 +47,9 @@ const en: LegalSet = {
       },
       {
         heading: "Who runs GameLake",
+        id: "contact",
         body: [
-          "GameLake is independent and makes its own games. Ideas, bugs or questions: hello@gamelake.com.",
+          "GameLake is independent and makes its own games. Ideas, bugs or questions: [hello@gamelake.com](mailto:hello@gamelake.com).",
         ],
       },
       {
@@ -62,12 +63,12 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     sections: [
       {
         heading: "The short version",
         body: [
-          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, and you can delete your account and scores at any time. Games never show ads; our guide pages may show ads from Google, which use cookies only with your consent where the law requires it.",
+          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, and you can delete your account and scores at any time. Ads never appear inside a game; guide pages and game pages may show ads from Google around the content, which use cookies only with your consent where the law requires it.",
         ],
       },
       {
@@ -161,6 +162,7 @@ const en: LegalSet = {
         body: [
           "Our strategy guides may show ads from Google AdSense (Google Ireland Limited and Google LLC). Games themselves and the home page never show ads. Game pages may show them around the game (beside it, under the row of games and beside its guide), never inside it; everything in this section about guide pages applies to them too. On guide pages, Google and its ad partners may use cookies and similar technologies to show ads, limit how often you see them, measure them and prevent fraud, and, if you allow it, to choose ads based on your interests. Google acts as a separate controller for this; you can read how Google uses data at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
           "In the EU/EEA, the UK and Switzerland we ask for your consent with Google's consent message, which lists the purposes and ad partners; you can accept, refuse or choose, and change your mind at any time with \"Cookie settings\" in the footer. If you refuse, guide pages may still show basic ads that don't use cookies to profile you. In the United States you can turn off personalised ads with the privacy link Google shows on guide pages, or at any time at [myadcenter.google.com](https://myadcenter.google.com).",
+          "Third-party vendors, including Google, use cookies to serve ads based on your prior visits to GameLake or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to GameLake and/or other sites on the internet. You can opt out of personalised advertising in Google's [Ads Settings](https://adssettings.google.com), and opt out of some third-party vendors' cookies for personalised advertising at [aboutads.info](https://www.aboutads.info/choices/) (in Europe, [youronlinechoices.eu](https://www.youronlinechoices.eu)).",
         ],
       },
       {
