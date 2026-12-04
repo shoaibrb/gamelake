@@ -1306,6 +1306,21 @@ submissions); old addresses 301 to each language's home (public/_redirects). Wha
 `src/lib/report.ts` → POST `/api/reports`, kinds bug / correction (translation or rule) / other). Reports still go into the D1
 `contributions` table and are read in Admin › Player reports (tab id and permission keep the old name `contributions`).
 
+## Hard rule: links are never underlined (Shoaib, 4 Dec 2026)
+No hyperlink anywhere on the site is underlined, in copy, menus or games (49 CSS files still set `text-decoration: underline`:
+remove them in the hub-revamp release). Links show by colour and weight instead; in body text they use Limint (#83ee80) at 600
+so they still stand apart from the grey text (WCAG 1.4.1 asks 3:1 against the text around them when there is no underline).
+
+## Hard rule: English keywords = US + UK + Canada + Australia (Shoaib, 4 Dec 2026)
+Every English keyword check covers all four markets in Ahrefs (US, GB, CA, AU), and English volume is their sum: the 900 rule,
+title choices and every SEO note use the total (write the split next to it, e.g. "football games 233K US + 61K UK + …"). Each
+market's own words count too (UK "general knowledge quiz", "football" = soccer in UK/AU). Never judge an English term on US alone.
+
+## Hard rule: pages with text have at least 1,000 words (Shoaib, 4 Dec 2026)
+Any page we add written text to (hubs, categories, home, About, guides, game pages' guides) carries no less than 1,000 words of
+real, hand-written copy in that language: specific to its games, no templated sections repeated across pages, no filler (AdSense
+rejected the site on 4 Dec 2026 for thin, AI-sounding content). Games and covers stay above the copy; the words sit under them.
+
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
