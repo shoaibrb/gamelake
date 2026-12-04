@@ -21,7 +21,7 @@ Non c'è nessuno in giro? I [giochi multiplayer](@multiplayer) ti trovano qualcu
 
 A mezzanotte esce una nuova infornata di [sfide del giorno](@daily): un {{crossword}}, [[wordguess]], un [[sudoku]], una mano di {{solitaire}}, una griglia di {{2048}}, un problema di {{mancala}}, una partita ad {{spacerocks}} e un livello di {{rivercrossing}}. Quel giorno tutti giocano le stesse, così puoi confrontare i tempi con gli amici o litigarci sopra nel gruppo WhatsApp.
 
-Giocane una al giorno e la tua serie cresce. Se le fai tutte e otto in un giorno, ti guadagni uno scudo per la serie, che te la salva la prossima volta che salti un giorno. E nessuno ti mette fretta mentre pensi: le sfide di oggi restano aperte fino a mezzanotte.
+Giocane una al giorno e la tua serie cresce. Se le fai tutte in un giorno, ti guadagni uno scudo per la serie, che te la salva la prossima volta che salti un giorno. E nessuno ti mette fretta mentre pensi: le sfide di oggi restano aperte fino a mezzanotte.
 
 ## Carte e giochi da tavolo
 
@@ -33,7 +33,7 @@ I [giochi da tavolo](@board) vanno da [[chess]], {{checkers}} e {{reversi}} fino
 
 Se ti piace spremerti le meningi, parti dai [giochi di logica](@puzzle): {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} e i disegni di {{colorbynumber}}. E sono onesti. Certi giochi di puzzle guardano come giochi e ti danno i pezzi peggiori per farti perdere. Noi non lo facciamo: le regole sono le stesse per tutti e ogni puzzle ha una soluzione.
 
-I [giochi di parole](@word) ci sono in tutte e dodici le lingue del sito. Abbiamo costruito una lista di parole per ogni lingua da zero, quindi {{wordguess}} in italiano usa parole italiane vere. Se preferisci le risposte giuste o sbagliate, tra i [quiz](@quiz) trovi un quiz di cultura generale ogni giorno, bandiere e capitali e domande sul calcio.
+I [giochi di parole](@word) ci sono in tutte le lingue del sito. Abbiamo costruito una lista di parole per ogni lingua da zero, quindi {{wordguess}} in italiano usa parole italiane vere. Se preferisci le risposte giuste o sbagliate, tra i [quiz](@quiz) trovi un quiz di cultura generale ogni giorno, bandiere e capitali e domande sul calcio.
 
 ## Arcade, io e idle
 

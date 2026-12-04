@@ -21,7 +21,7 @@ Nikogo nie ma pod ręką? [Gry multiplayer](@multiplayer) znajdą ci kogoś na t
 
 O północy wpada nowa porcja [łamigłówek dnia](@daily): {{crossword}}, [[wordguess]], [[sudoku]], rozdanie pasjansa, plansza {{2048}}, zadanie z gry {{mancala}}, runda gry {{spacerocks}} i poziom gry {{rivercrossing}}. Tego dnia wszyscy grają w te same, więc możesz porównać czasy ze znajomymi albo pokłócić się o nie na grupie.
 
-Graj w jedną dziennie, a twoja seria rośnie. Jeśli zrobisz wszystkie osiem w jeden dzień, dostajesz tarczę serii, która uratuje ci serię, gdy następnym razem przegapisz dzień. I nikt cię nie pogania, kiedy myślisz: dzisiejsze łamigłówki są otwarte do północy.
+Graj w jedną dziennie, a twoja seria rośnie. Jeśli zrobisz wszystkie w jeden dzień, dostajesz tarczę serii, która uratuje ci serię, gdy następnym razem przegapisz dzień. I nikt cię nie pogania, kiedy myślisz: dzisiejsze łamigłówki są otwarte do północy.
 
 ## Karty i planszówki
 
@@ -33,7 +33,7 @@ Lubisz karty? W [grach karcianych](@cards) są te spokojne do grania w pojedynk�
 
 Jeśli lubisz pogłówkować, zacznij od [gier logicznych](@puzzle). Masz tu {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}}, obrazki z gry {{colorbynumber}} i nasze ulubione [[colorlines]]. I są uczciwe. Niektóre gry logiczne patrzą, jak grasz, i podsuwają ci gorsze klocki, żebyś przegrał. My tak nie robimy: zasady są dla wszystkich takie same i każda łamigłówka ma rozwiązanie.
 
-[Gry słowne](@word) są we wszystkich dwunastu językach strony. Listę słów dla każdego języka zbudowaliśmy od zera, więc {{wordguess}} po polsku używa prawdziwych polskich słów, z ą, ę i całą resztą. Jeśli wolisz pytania z dobrą albo złą odpowiedzią, w dziale [quizy](@quiz) czeka codzienny quiz wiedzy ogólnej, flagi i stolice oraz pytania o piłkę.
+[Gry słowne](@word) są w każdym języku strony. Listę słów dla każdego języka zbudowaliśmy od zera, więc {{wordguess}} po polsku używa prawdziwych polskich słów, z ą, ę i całą resztą. Jeśli wolisz pytania z dobrą albo złą odpowiedzią, w dziale [quizy](@quiz) czeka codzienny quiz wiedzy ogólnej, flagi i stolice oraz pytania o piłkę.
 
 ## Zręcznościówki, io i idle
 

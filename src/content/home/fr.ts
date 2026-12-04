@@ -21,7 +21,7 @@ Personne sous la main ? Les [jeux multijoueurs](@multiplayer) te trouvent quelqu
 
 À minuit, une nouvelle fournée de [défis du jour](@daily) arrive : des {{crossword}}, un [[wordguess]], un [[sudoku]], une donne de {{solitaire}}, une grille de {{2048}}, un problème de {{mancala}}, une partie de {{spacerocks}} et un niveau de {{rivercrossing}}. Tout le monde joue les mêmes ce jour-là, donc tu peux comparer tes temps avec tes potes ou en débattre dans le groupe.
 
-Joue-en un par jour et ta série grimpe. Si tu fais les huit dans la journée, tu gagnes un bouclier de série, qui sauve ta série la prochaine fois que tu oublies un jour. Et personne ne te presse pour réfléchir : les défis du jour restent ouverts jusqu'à minuit.
+Joue-en un par jour et ta série grimpe. Si tu les fais tous dans la journée, tu gagnes un bouclier de série, qui sauve ta série la prochaine fois que tu oublies un jour. Et personne ne te presse pour réfléchir : les défis du jour restent ouverts jusqu'à minuit.
 
 ## Cartes et jeux de société
 
@@ -33,7 +33,7 @@ Dans les [jeux de société](@board), tu trouves [[chess]], {{checkers}} et {{re
 
 Si tu aimes te creuser la tête, commence par les [jeux de réflexion](@puzzle) : {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} et les dessins de {{colorbynumber}}. Et ils sont réglo. Certains jeux de puzzle regardent comment tu joues et te refilent de mauvaises pièces pour que tu perdes. Nous, on ne fait pas ça : les règles sont les mêmes pour tout le monde et chaque puzzle a une solution.
 
-Les [jeux de mots](@word) existent dans les douze langues du site. On a fait une liste de mots pour chaque langue à partir de zéro, donc {{wordguess}} en français utilise de vrais mots français. Si tu préfères les bonnes et les mauvaises réponses, côté [quiz](@quiz) il y a un quiz de culture générale chaque jour, les drapeaux et les capitales, et des questions de foot.
+Les [jeux de mots](@word) existent dans toutes les langues du site. On a fait une liste de mots pour chaque langue à partir de zéro, donc {{wordguess}} en français utilise de vrais mots français. Si tu préfères les bonnes et les mauvaises réponses, côté [quiz](@quiz) il y a un quiz de culture générale chaque jour, les drapeaux et les capitales, et des questions de foot.
 
 ## Arcade, io et idle
 

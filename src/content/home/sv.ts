@@ -21,7 +21,7 @@ Ingen i närheten? Våra [multiplayer-spel](@multiplayer) letar upp någon på d
 
 Vid midnatt kommer en ny omgång [dagens pussel](@daily): ett {{crossword}}, [[wordguess]], [[sudoku]], en giv {{solitaire}}, en bräda {{2048}}, ett {{mancala}}-problem, en runda {{spacerocks}} och en nivå av {{rivercrossing}}. Den dagen spelar alla samma, så du kan jämföra tider med kompisarna eller tjafsa om dem i gruppchatten.
 
-Spela ett om dagen så växer din svit. Klarar du alla åtta på en dag får du en svitsköld, som räddar din svit nästa gång du missar en dag. Och ingen stressar dig medan du tänker: dagens pussel är öppna ända till midnatt.
+Spela ett om dagen så växer din svit. Klarar du alla på en dag får du en svitsköld, som räddar din svit nästa gång du missar en dag. Och ingen stressar dig medan du tänker: dagens pussel är öppna ända till midnatt.
 
 ## Kortspel och brädspel
 
@@ -33,7 +33,7 @@ Gillar du kort? Bland [kortspelen](@cards) finns de lugna att spela själv, [pat
 
 Gillar du att klura, börja med [pusselspelen](@puzzle): {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} och bilderna i {{colorbynumber}}. Och de är schyssta. Vissa pusselspel kollar hur du spelar och ger dig sämre bitar så att du förlorar. Det gör inte vi: reglerna är samma för alla och varje pussel går att lösa.
 
-Våra [ordspel](@word) finns på alla tolv språk på sajten. Vi byggde ordlistan för varje språk från grunden, så {{wordguess}} på svenska använder riktiga svenska ord, med å, ä och ö som egna bokstäver. Föredrar du frågor med rätt eller fel svar har [quiz](@quiz)-hörnan ett dagligt allmänbildningsquiz, flaggor och huvudstäder, och fotbollsfrågor.
+Våra [ordspel](@word) finns på alla språk på sajten. Vi byggde ordlistan för varje språk från grunden, så {{wordguess}} på svenska använder riktiga svenska ord, med å, ä och ö som egna bokstäver. Föredrar du frågor med rätt eller fel svar har [quiz](@quiz)-hörnan ett dagligt allmänbildningsquiz, flaggor och huvudstäder, och fotbollsfrågor.
 
 ## Arkad, io och idle
 

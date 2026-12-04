@@ -21,7 +21,7 @@ Kimse yok mu ortalıkta? [Çok oyunculu oyunlar](@multiplayer) sana kendi seviye
 
 Gece yarısı yeni [günlük oyunlar](@daily) çıkıyor: bir {{crossword}}, [[wordguess]], [[sudoku]], bir el {{solitaire}}, bir {{2048}} tahtası, bir {{mancala}} bulmacası, bir {{spacerocks}} turu ve bir {{rivercrossing}} bölümü. O gün herkes aynılarını oynuyor, yani arkadaşlarınla süre karşılaştırabilir ya da WhatsApp grubunda tartışabilirsin.
 
-Her gün bir tane oyna, serin büyüsün. Bir günde sekizini birden bitirirsen seri kalkanı kazanıyorsun, bir gün unutursan serini o kurtarıyor. Düşündüğün için kimse seni sıkıştırmıyor da: bugünün bulmacaları gece yarısına kadar açık.
+Her gün bir tane oyna, serin büyüsün. Bir günde hepsini birden bitirirsen seri kalkanı kazanıyorsun, bir gün unutursan serini o kurtarıyor. Düşündüğün için kimse seni sıkıştırmıyor da: bugünün bulmacaları gece yarısına kadar açık.
 
 ## Kart oyunları ve masa oyunları
 
@@ -33,7 +33,7 @@ Kartla aran iyi mi? [Kart oyunları](@cards) arasında tek başına sakin sakin 
 
 Kafa yormayı seviyorsan [zeka oyunları](@puzzle) ile başla: {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} ve {{colorbynumber}} resimleri. Üstelik adiller. Bazı bulmaca oyunları nasıl oynadığına bakıp kaybetmen için sana kötü parça veriyor. Biz bunu yapmıyoruz: kurallar herkes için aynı ve her bulmacanın bir çözümü var.
 
-[Kelime oyunları](@word) sitenin on iki dilinin hepsinde var. Her dil için kelime listesini sıfırdan hazırladık, yani Türkçe {{wordguess}} gerçek Türkçe kelimelerle oynanıyor, ğ'siyle ş'siyle. Doğru ya da yanlış cevabı olan bir şey istersen [bilgi yarışması](@quiz) bölümünde günlük genel kültür testi, bayraklar ve başkentler, bir de futbol soruları var.
+[Kelime oyunları](@word) sitenin bütün dillerinde var. Her dil için kelime listesini sıfırdan hazırladık, yani Türkçe {{wordguess}} gerçek Türkçe kelimelerle oynanıyor, ğ'siyle ş'siyle. Doğru ya da yanlış cevabı olan bir şey istersen [bilgi yarışması](@quiz) bölümünde günlük genel kültür testi, bayraklar ve başkentler, bir de futbol soruları var.
 
 ## Arcade, io ve idle oyunlar
 

@@ -23,7 +23,7 @@ Nobody around? Our [multiplayer games](/multiplayer-games/) find you someone at 
 
 At midnight a fresh batch of [daily games](/daily/) goes up: a [Crossword](/games/crossword/), [Word Guess](/games/word-guess/), [Sudoku](/games/sudoku/), a Solitaire deal, a 2048 board, a Mancala puzzle, a Space Rocks run and a River Crossing level. Everyone in the world gets the same ones that day. That makes it easy to compare times with a friend or argue about it in the group chat.
 
-Play one a day and your streak goes up. Do all eight in a day and you get a streak shield, which saves your streak the next time you miss a day. No one's timing you for thinking, either. Today's dailies stay open until midnight.
+Play one a day and your streak goes up. Do all of them in a day and you get a streak shield, which saves your streak the next time you miss a day. No one's timing you for thinking, either. Today's dailies stay open until midnight.
 
 ## Card games and board games
 
@@ -35,7 +35,7 @@ Our [classic board games](/board-games/) go from [Chess](/games/chess/), Checker
 
 If you like a good think, start with the [puzzle games](/puzzle-games/): Sudoku, Nonograms, Star Battle, Tangram, Water Sort and the Color by Number pictures. They're fair, too. Some puzzle games watch how you play and hand you a worse piece so you lose. We don't do that. The rules are the same for everybody, and every puzzle can be solved.
 
-Our [word games](/word-games/) are in all twelve of our languages. We built a word list for each language from scratch, so a Turkish Word Guess uses real Turkish words. If you'd rather have right and wrong answers, the [quiz games](/quiz-games/) have a daily general knowledge quiz, flags and capitals, and football questions.
+Our [word games](/word-games/) are in every language on the site. We built a word list for each language from scratch, so a Turkish Word Guess uses real Turkish words. If you'd rather have right and wrong answers, the [quiz games](/quiz-games/) have a daily general knowledge quiz, flags and capitals, and football questions.
 
 ## Arcade, io and idle games
 

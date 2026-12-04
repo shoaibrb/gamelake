@@ -21,7 +21,7 @@ Gerade keiner da? Unsere [Multiplayer-Spiele](@multiplayer) suchen dir jemanden 
 
 Um Mitternacht kommt eine frische Runde [tägliche Rätsel](@daily): ein {{crossword}}, [[wordguess]], [[sudoku]], eine Partie {{solitaire}}, ein {{2048}}-Brett, eine {{mancala}}-Aufgabe, ein Durchgang {{spacerocks}} und ein Level {{rivercrossing}}. An dem Tag spielen alle dieselben. Du kannst also deine Zeiten mit Freunden vergleichen oder in der WhatsApp-Gruppe drüber streiten.
 
-Spiel jeden Tag eins und deine Serie wächst. Schaffst du an einem Tag alle acht, bekommst du ein Serien-Schild, das deine Serie rettet, wenn du mal einen Tag verpasst. Und keiner hetzt dich beim Nachdenken: Die Rätsel von heute bleiben bis Mitternacht offen.
+Spiel jeden Tag eins und deine Serie wächst. Schaffst du an einem Tag alle, bekommst du ein Serien-Schild, das deine Serie rettet, wenn du mal einen Tag verpasst. Und keiner hetzt dich beim Nachdenken: Die Rätsel von heute bleiben bis Mitternacht offen.
 
 ## Kartenspiele und Brettspiele
 
@@ -33,7 +33,7 @@ Bei den [Brettspielen](@board) reicht es von [[chess]], {{checkers}} und {{rever
 
 Wenn du gern knobelst, fang mit den [Denkspielen](@puzzle) an: {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} und die Bilder bei {{colorbynumber}}. Und die sind fair. Manche Puzzlespiele schauen sich an, wie du spielst, und geben dir extra schlechte Teile, damit du verlierst. Das machen wir nicht: Die Regeln sind für alle gleich und jedes Rätsel ist lösbar.
 
-Unsere [Wortspiele](@word) gibt es in allen zwölf Sprachen der Seite. Für jede Sprache haben wir die Wortliste von Grund auf neu gebaut, deshalb spielst du {{wordguess}} auf Deutsch mit echten deutschen Wörtern, Umlaute inklusive. Wenn dir Fragen mit richtig oder falsch lieber sind, findest du beim [Quiz](@quiz) ein tägliches Allgemeinwissen-Quiz, Flaggen und Hauptstädte und Fußballfragen.
+Unsere [Wortspiele](@word) gibt es in jeder Sprache der Seite. Für jede Sprache haben wir die Wortliste von Grund auf neu gebaut, deshalb spielst du {{wordguess}} auf Deutsch mit echten deutschen Wörtern, Umlaute inklusive. Wenn dir Fragen mit richtig oder falsch lieber sind, findest du beim [Quiz](@quiz) ein tägliches Allgemeinwissen-Quiz, Flaggen und Hauptstädte und Fußballfragen.
 
 ## Arcade, io und Idle
 

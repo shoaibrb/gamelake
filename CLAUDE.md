@@ -1306,6 +1306,11 @@ submissions); old addresses 301 to each language's home (public/_redirects). Wha
 `src/lib/report.ts` → POST `/api/reports`, kinds bug / correction (translation or rule) / other). Reports still go into the D1
 `contributions` table and are read in Admin › Player reports (tab id and permission keep the old name `contributions`).
 
+## Hard rule: no numbers about the site (Shoaib, 5 Dec 2026)
+No page says how many games, players, languages, online or daily games we have: no counted badges ("8 GAMES · 6 ONLINE"), no
+"162 games", no stat tiles of counts, in any language. They only make the offering look small. Say what people can do instead
+("New every day", "Play a friend"). Counts already on hubs and categories come off in the hub revamp.
+
 ## Hard rule: links are never underlined (Shoaib, 4 Dec 2026)
 No hyperlink anywhere on the site is underlined, in copy, menus or games (49 CSS files still set `text-decoration: underline`:
 remove them in the hub-revamp release). Links show by colour and weight instead; in body text they use Limint (#83ee80) at 600

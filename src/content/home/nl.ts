@@ -21,7 +21,7 @@ Niemand in de buurt? De [multiplayer spelletjes](@multiplayer) zoeken iemand van
 
 Om middernacht komt er een nieuwe lading [dagelijkse puzzels](@daily) online: een {{crossword}}, [[wordguess]], [[sudoku]], een spelletje {{solitaire}}, een {{2048}}-bord, een {{mancala}}-puzzel, een rondje {{spacerocks}} en een level {{rivercrossing}}. Die dag speelt iedereen dezelfde, dus je kunt je tijden vergelijken met vrienden of er in de groepsapp over bakkeleien.
 
-Speel er elke dag één en je reeks groeit. Doe je ze alle acht op één dag, dan krijg je een reeksschild dat je reeks redt als je een keer een dag mist. En niemand jaagt je op tijdens het nadenken: de puzzels van vandaag blijven tot middernacht open.
+Speel er elke dag één en je reeks groeit. Doe je ze allemaal op één dag, dan krijg je een reeksschild dat je reeks redt als je een keer een dag mist. En niemand jaagt je op tijdens het nadenken: de puzzels van vandaag blijven tot middernacht open.
 
 ## Kaartspellen en bordspellen
 
@@ -33,7 +33,7 @@ De [bordspellen](@board) gaan van [[chess]], {{checkers}} en {{reversi}} tot {{g
 
 Hou je van puzzelen, begin dan met de [puzzelspellen](@puzzle): {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} en de tekeningen van {{colorbynumber}}. En ze zijn eerlijk. Sommige puzzelspellen kijken hoe je speelt en geven je expres slechtere stukjes, zodat je verliest. Dat doen wij niet: de regels zijn voor iedereen hetzelfde en elke puzzel is op te lossen.
 
-Onze [woordspellen](@word) zijn er in alle twaalf talen van de site. Voor elke taal hebben we de woordenlijst vanaf nul opgebouwd, dus {{wordguess}} in het Nederlands gebruikt echte Nederlandse woorden. Heb je liever vragen met een goed of fout antwoord, dan heeft de [quiz](@quiz)-hoek een dagelijkse algemene-kennisquiz, vlaggen en hoofdsteden, en voetbalvragen.
+Onze [woordspellen](@word) zijn er in elke taal van de site. Voor elke taal hebben we de woordenlijst vanaf nul opgebouwd, dus {{wordguess}} in het Nederlands gebruikt echte Nederlandse woorden. Heb je liever vragen met een goed of fout antwoord, dan heeft de [quiz](@quiz)-hoek een dagelijkse algemene-kennisquiz, vlaggen en hoofdsteden, en voetbalvragen.
 
 ## Arcade, io en idle
 

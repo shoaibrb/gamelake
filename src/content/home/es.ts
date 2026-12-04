@@ -21,7 +21,7 @@ Mucho de lo que hacemos está pensado para dos. Le das a Jugar con un amigo, le 
 
 A medianoche sale una tanda nueva de [retos diarios](@daily): un {{crossword}}, [[wordguess]], [[sudoku]], una mano de {{solitaire}}, un tablero de {{2048}}, un problema de {{mancala}}, una partida de {{spacerocks}} y un nivel de {{rivercrossing}}. Todo el mundo juega los mismos ese día, así que puedes comparar tiempos con tus amigos o discutirlo en el grupo de WhatsApp.
 
-Juega uno al día y tu racha sube. Si haces los ocho en un día, te ganas un escudo de racha, que te la salva la próxima vez que se te pase un día. Y nadie te mete prisa por pensar: los retos de hoy están abiertos hasta medianoche.
+Juega uno al día y tu racha sube. Si los haces todos en un día, te ganas un escudo de racha, que te la salva la próxima vez que se te pase un día. Y nadie te mete prisa por pensar: los retos de hoy están abiertos hasta medianoche.
 
 ## Cartas y juegos de mesa
 
@@ -33,7 +33,7 @@ Los [juegos de mesa](@board) van desde [[chess]], {{checkers}} y {{reversi}} has
 
 Si te gusta darle al coco, empieza por los [juegos de lógica](@puzzle): {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} y los dibujos de {{colorbynumber}}. Y son justos. Hay juegos de puzles que miran cómo juegas y te dan peores piezas para que pierdas. Aquí no hacemos eso: las reglas son las mismas para todos y todos los puzles tienen solución.
 
-Los [juegos de palabras](@word) están en los doce idiomas de la web. Hicimos una lista de palabras para cada idioma desde cero, así que {{wordguess}} en español usa palabras españolas de verdad, con su ñ y todo. Si prefieres respuestas que están bien o mal, en [quiz y trivial](@quiz) tienes un quiz diario de cultura general, banderas y capitales, y preguntas de fútbol.
+Los [juegos de palabras](@word) están en todos los idiomas de la web. Hicimos una lista de palabras para cada idioma desde cero, así que {{wordguess}} en español usa palabras españolas de verdad, con su ñ y todo. Si prefieres respuestas que están bien o mal, en [quiz y trivial](@quiz) tienes un quiz diario de cultura general, banderas y capitales, y preguntas de fútbol.
 
 ## Arcade, io e idle
 

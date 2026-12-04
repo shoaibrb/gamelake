@@ -21,7 +21,7 @@ Ninguém por perto? Os [jogos multiplayer](@multiplayer) acham alguém do seu n�
 
 À meia-noite sai uma leva nova de [desafios diários](@daily): {{crossword}}, [[wordguess]], [[sudoku]], uma rodada de {{solitaire}}, um tabuleiro de {{2048}}, um problema de {{mancala}}, uma partida de {{spacerocks}} e uma fase de {{rivercrossing}}. Todo mundo joga os mesmos naquele dia, então dá pra comparar o tempo com os amigos ou discutir no grupo do zap.
 
-Jogue um por dia e sua sequência aumenta. Se fizer os oito no mesmo dia, você ganha um escudo de sequência, que salva sua sequência na próxima vez que você esquecer um dia. E ninguém fica te apressando pra pensar: os desafios de hoje ficam abertos até a meia-noite.
+Jogue um por dia e sua sequência aumenta. Se fizer todos no mesmo dia, você ganha um escudo de sequência, que salva sua sequência na próxima vez que você esquecer um dia. E ninguém fica te apressando pra pensar: os desafios de hoje ficam abertos até a meia-noite.
 
 ## Cartas e jogos de tabuleiro
 
@@ -33,7 +33,7 @@ Os [jogos de tabuleiro](@board) vão de [[chess]], {{checkers}} e {{reversi}} at
 
 Se você gosta de queimar a mufa, comece pelos [jogos de quebra-cabeça](@puzzle): {{sudoku}}, {{nonograms}}, {{starbattle}}, {{tangram}}, {{watersort}} e os desenhos de {{colorbynumber}}. E eles são justos. Tem jogo de quebra-cabeça que fica de olho em como você joga e te dá as piores peças pra você perder. A gente não faz isso: as regras são iguais pra todo mundo e todo quebra-cabeça tem solução.
 
-Os [jogos de palavras](@word) estão nos doze idiomas do site. A gente montou uma lista de palavras pra cada idioma do zero, então o {{wordguess}} em português usa palavras de verdade em português, com acento e tudo. Se você prefere perguntas com resposta certa ou errada, os [jogos de quiz](@quiz) têm um quiz diário de conhecimentos gerais, bandeiras e capitais, e perguntas de futebol.
+Os [jogos de palavras](@word) estão em todos os idiomas do site. A gente montou uma lista de palavras pra cada idioma do zero, então o {{wordguess}} em português usa palavras de verdade em português, com acento e tudo. Se você prefere perguntas com resposta certa ou errada, os [jogos de quiz](@quiz) têm um quiz diário de conhecimentos gerais, bandeiras e capitais, e perguntas de futebol.
 
 ## Arcade, io e idle
 
