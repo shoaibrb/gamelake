@@ -341,7 +341,7 @@ $('invite').onclick = () => { SFX.unlock(); if (FRAMED) window.parent.postMessag
 if (FRAMED) $('lCopy').classList.add('hide');
 relabel();
 // the language's words arrived (i18n.js): buttons and the ink swatches take them
-function relabelAll() { relabel(); netLabels(); if ($('sw').children.length) buildSwatches(); if (S.mode === 'result') $('again').textContent = Lx(!S.party && S.winner === 0 ? 'nextRival' : 'again'); }
+function relabelAll() { relabel(); if (typeof netLabels === 'function') netLabels(); if ($('sw').children.length) buildSwatches(); if (S.mode === 'result') $('again').textContent = Lx(!S.party && S.winner === 0 ? 'nextRival' : 'again'); }
 $('copy').onclick = () => { if (FRAMED) { S.seats = Math.max(3, S.seats); goLobby(); } else copyInvite(false); };
 $('lCopy').onclick = () => copyInvite(false);
 $('lBack').onclick = goStart;
@@ -349,4 +349,6 @@ $('lLess').onclick = () => { S.seats = Math.max(2, S.seats - 1); };
 $('lMore').onclick = () => { S.seats = Math.min(6, S.seats + 1); };
 $('lGo').onclick = () => { SFX.unlock(); S.party = S.seats > 2 ? S.seats : 0; beginDraw(); };
 goStart();
-requestAnimationFrame(frame);
+// The first frame waits for every script (net.js loads after this file): a frame drawn in between hit NET / drawNetHud
+// before they existed ("NET is not defined", seen on phones).
+addEventListener('DOMContentLoaded', () => requestAnimationFrame(frame), { once: true });
