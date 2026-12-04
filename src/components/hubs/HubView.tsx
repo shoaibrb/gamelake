@@ -20,6 +20,8 @@ import { hubCommon } from "@/lib/hubs/common";
 import { hubText } from "@/content/hubs";
 import type { SectionText } from "@/content/hubs/types";
 import previews from "@/data/previews.json";
+import rowPins from "@/data/rows.json";
+import { rowRule, type RowsSetting } from "@/lib/homeWall";
 import { copyBlocks, copyFaq } from "../HomeCopy";
 import { HubClock, HubWall, RowX, type HubTile } from "./HubWall";
 import h from "./hub.module.css";
@@ -46,6 +48,8 @@ function Cover({ g, size = 720 }: { g: Game; size?: number }) {
  * A hub or category page in the 5 Dec 2026 layout (approved canvas "GameLake hub and category pages"). Everything is
  * server-rendered: crawlers and answer engines read the copy as HTML; only the chips, the clips and the clock run in the page.
  */
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
+
 /** Two big covers at most (three on long walls), placed so the six-column rows end full. */
 function hubBigs(n: number): number[] {
   if (n <= 8) return [];
@@ -90,7 +94,7 @@ export function HubView({
   const big = new Set(hubBigs(list.length));
   const fold = foldAt(list.length, big);
   const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[g.id]).map((g) => g.id) : ch));
-  const tiles: HubTile[] = list.map((g, i) => {
+  const tiles: HubTile[] = list.map((g) => {
     const [min, max] = seatsOf(g);
     const tags: HubTile["tags"] = [];
     if (g.daily) tags.push({ kind: "d", text: c.daily });
@@ -102,8 +106,7 @@ export function HubView({
       img: coverUrl(g.art),
       alt: coverAlt(locale, g.name[locale]),
       name: g.name[locale],
-      line: def.caption === "seats" ? c.seats(min, max) : genreOf(g.id).name[locale],
-      big: big.has(i),
+      line: def.caption === "seats" || genreOf(g.id).name[locale] === g.name[locale] ? c.seats(min, max) : genreOf(g.id).name[locale],
       tags: tags.slice(0, 2),
       chips: chipSets.flatMap((set, k) => (set.has(g.id) ? [k + 1] : [])),
       ...(CLIPS.has(g.id) ? { clip: `/previews/${g.id}.mp4` } : {}),
@@ -321,7 +324,7 @@ export function HubView({
             <h1>{name}</h1>
             <p>{tx.lead}</p>
           </div>
-          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8} fold={fold} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
+          <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8} fold={fold} pins={{ key: `hub:${id}`, locale, rule: rowRule(rowPins as RowsSetting, locale, `hub:${id}`), day: BUILD_DAY, bigs: [...big] }} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
         </div>
         {section(def.card, tx.card, "hub-card", true)}
         {def.special.map((sec, i) => section(sec, tx.special[i], `hub-s${i}`, false))}

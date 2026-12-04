@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { buildRow, rowRule, type WallRule } from "@/lib/homeWall";
+import { useRowsConfig } from "@/lib/siteConfig";
+import type { Locale } from "@/lib/i18n";
 import { IntentLink as Link } from "@/components/IntentLink";
 import h from "./hub.module.css";
 
@@ -11,7 +14,6 @@ export type HubTile = {
   alt: string;
   name: string;
   line: string;
-  big: boolean;
   /** tag words: daily, online, new */
   tags: { kind: "d" | "o" | "n"; text: string }[];
   /** which chips (their index, 1 = the first after All) show this tile */
@@ -53,6 +55,7 @@ export function HubWall({
   fold = 0,
   showMore,
   showLess,
+  pins,
 }: {
   tiles: HubTile[];
   /** chip names, "All" first */
@@ -66,7 +69,23 @@ export function HubWall({
   fold?: number;
   showMore?: string;
   showLess?: string;
+  /** Admin pins (Admin › Home spotlight › Home rows, key "hub:<id>"): the build's, then the latest for today. */
+  pins?: { key: string; locale: Locale; rule: WallRule | null; day: string; bigs: number[] };
 }) {
+  const live = useRowsConfig(!!pins);
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+  const ordered = useMemo(() => {
+    if (!pins) return tiles;
+    const rule = live ? rowRule(live, pins.locale, pins.key) : pins.rule;
+    const byId = new Map(tiles.map((t) => [t.id, t]));
+    return buildRow(
+      tiles.map((t) => t.id),
+      rule,
+      live && today ? today : pins.day,
+    ).flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []));
+  }, [tiles, pins, live, today]);
+  const bigs = new Set(pins?.bigs ?? []);
   const [on, setOn] = useState(0);
   const [open, setOpen] = useState(false);
   const folded = fold > 0 && on === 0 && !open;
@@ -129,8 +148,8 @@ export function HubWall({
           </div>
         </RowX>
       )}
-      <div ref={wallRef} className={`${h.wall} ${four ? h.wall4 : ""}`}>
-        {tiles.map((t, i) => {
+      <div ref={wallRef} className={`${h.wall} ${four ? h.wall4 : ""} ${folded ? h.folded : ""}`}>
+        {ordered.map((t, i) => {
           const shown = (on === 0 || t.chips.includes(on)) && !(folded && i >= fold);
           return (
             <Link
@@ -138,8 +157,9 @@ export function HubWall({
               href={t.href}
               data-game={t.id}
               data-clip={t.clip}
-              className={`${h.tile} ${t.big && on === 0 ? h.big : ""}`}
+              className={`${h.tile} ${bigs.has(i) && on === 0 ? h.big : ""}`}
               hidden={!shown}
+              data-late={folded && i >= 8 ? "" : undefined}
               style={{ ["--i" as string]: Math.min(i, 14) }}
               aria-label={`${t.name}, ${t.line}`}
             >

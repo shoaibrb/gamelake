@@ -11,6 +11,7 @@ import { categoryNames, games, type Game } from "@/lib/games";
 import { BIG_AT, ROW_SPOTS, WALL_LOCALES, WALL_SPOTS, buildRow, buildWall, type RowsSetting, type WallRule, type WallSetting, type WallSpot } from "@/lib/homeWall";
 import { newGameIds } from "@/lib/newGames";
 import { byPopularity } from "@/lib/popular";
+import { HUBS, type HubId } from "@/lib/hubs/defs";
 import w from "./wall.module.css";
 
 /**
@@ -392,14 +393,28 @@ const ROW_KINDS: Category[] = ["io", "arcade", "idle", "puzzle", "cards", "word"
 const NEWEST = newGameIds();
 const FRESH = new Set(NEWEST.slice(0, 10));
 /** Each row's automatic order, as the home page builds it: a kind's most played first, then up to two new ones, then the rest. */
+/** the hub pages' walls, pinned in the same panel */
+const HUB_ROWS = (Object.keys(HUBS) as HubId[]).map((h) => `hub:${h}`);
+const HUB_NAMES: Record<HubId, string> = { quiz: "Quiz games", football: "Football games", cards: "Card games", puzzle: "Puzzle games" };
+const hubOf = (key: string) => (key.startsWith("hub:") ? (key.slice(4) as HubId) : null);
 const autoRow = (key: string): string[] => {
+  const hub = hubOf(key);
+  if (hub) return byPopularity(HUBS[hub].games.flatMap((id) => (BY_ID.has(id) ? [BY_ID.get(id)!] : []))).map((g) => g.id);
   if (key === "new") return NEWEST.filter((id) => BY_ID.has(id));
   const r = byPopularity(MAIN.filter((g) => g.category === key));
   const fresh = r.slice(1).filter((g) => FRESH.has(g.id)).slice(0, 2);
   return [...r.slice(0, 1), ...fresh, ...r.filter((g, i) => i > 0 && !fresh.includes(g))].map((g) => g.id);
 };
-const rowPool = (key: string) => (key === "new" ? SORTED : SORTED.filter((g) => g.category === key));
-const rowName = (key: string) => (key === "new" ? "New on GameLake" : categoryNames[key as Category].en);
+const rowPool = (key: string) => {
+  const hub = hubOf(key);
+  if (hub) return SORTED.filter((g) => HUBS[hub].games.includes(g.id));
+  return key === "new" ? SORTED : SORTED.filter((g) => g.category === key);
+};
+const rowName = (key: string) => {
+  const hub = hubOf(key);
+  if (hub) return `${HUB_NAMES[hub]} page`;
+  return key === "new" ? "New on GameLake" : categoryNames[key as Category].en;
+};
 
 const F_ERRORS: Record<string, string> = {
   bad_game: "The category page's game must belong to its category.",
@@ -475,7 +490,7 @@ export function RowsPanel() {
     <div className={w.root}>
       <HeadBar lang={lang} setLang={setLang} own={(l) => !!set.rules[l]} save={save} dirty={!!dirty.rows || !!dirty.feat} />
       <div className={w.rowTabs} role="tablist" aria-label="Rows">
-        {["new", ...ROW_KINDS].map((k) => (
+        {["new", ...ROW_KINDS, ...HUB_ROWS].map((k) => (
           <button key={k} type="button" role="tab" className={w.seg} aria-selected={row === k} aria-pressed={row === k} onClick={() => setRow(k)}>
             {rowName(k)}
             {pinsIn(k) > 0 && <span className={w.pinCount}>{pinsIn(k)}</span>}
@@ -497,7 +512,13 @@ export function RowsPanel() {
         pool={rowPool(row)}
         grid={`${w.wall} ${w.rowGrid}`}
         scope="row"
-        legend={row === "new" ? "Automatic: the newest games. Any game can be pinned here." : 'Above "Show more": up to 10 covers on a wide computer, 6 on a phone.'}
+        legend={
+          row === "new"
+            ? "Automatic: the newest games. Any game can be pinned here."
+            : hubOf(row)
+              ? "The first covers of this page's wall. Automatic: most played this week. Only this page's games can be pinned."
+              : 'Above "Show more": up to 10 covers on a wide computer, 6 on a phone.'
+        }
         inherited={!own && lang !== "*" && set.rules["*"]?.[row] ? `${LANG_NAME[lang]} uses Every language's picks for this row. A change here gives it its own.` : null}
         forget={own && lang !== "*" ? forget : null}
       />
