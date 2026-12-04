@@ -71,6 +71,34 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState("");
   const cardRef = useRef<HTMLDivElement | null>(null);
+  // the friend ticket sits under the HUD's round buttons, measured (they grow with the court, the start screen with the box):
+  // 4 Dec 2026 they covered its Send on a phone on its side
+  useEffect(() => {
+    const box = boxRef.current, root = rootRef.current;
+    if (!box || !root) return;
+    let tr: Element | null = null;
+    const place = () => {
+      tr ??= root.querySelector(".tr");
+      if (!tr) return;
+      const b = box.getBoundingClientRect(), r = tr.getBoundingClientRect();
+      if (r.height) box.style.setProperty("--trb", `${Math.round(r.bottom - b.top + 8)}px`);
+    };
+    const ro = new ResizeObserver(place);
+    ro.observe(box);
+    const mo = new MutationObserver(() => {
+      if (!tr && root.querySelector(".tr")) {
+        place();
+        if (tr) ro.observe(tr);
+      }
+    });
+    mo.observe(root, { childList: true, subtree: true });
+    place();
+    if (tr) ro.observe(tr);
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, []);
   const full = useFull();
   const fullRef = useRef(full);
   fullRef.current = full;

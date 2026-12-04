@@ -380,7 +380,9 @@ html[data-app] [data-app-hide] {
 /* A start card drawn on the server shows before its game's code has arrived: until GameShell marks the game live, its
    Play button ([data-gl-play]) fills with what has downloaded (--gl-load on <html>, written by loadScript in earlyTap.ts from <head>). A press meanwhile is
    kept (earlyTap) and played once the game runs. */
-[data-gl-game]:not([data-gl-live]) [data-gl-play] {
+/* :where() = no weight: a game's own Play placement (absolute in a corner) always wins (4 Dec 2026: this rule pulled Street
+   Football's Play out of its corner onto the left edge) */
+:where([data-gl-game]:not([data-gl-live]) [data-gl-play]) {
   position: relative;
   overflow: hidden;
   cursor: progress;

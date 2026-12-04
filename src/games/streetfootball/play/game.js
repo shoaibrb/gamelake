@@ -395,6 +395,7 @@ export function mountStreet(root, host) {
   const remote = { l: 0, r: 0, c: { j: 0, k: 0, s: 0, h: 0 }, pj: 0, pk: 0, ps: 0, ph: 0 };
   function takeRemote(m) {
     if (!m) return;
+    if (opt.role === "host") hostHear(m);
     remote.l = m.l ? 1 : 0;
     remote.r = m.r ? 1 : 0;
     const c = m.c || {};
@@ -1116,6 +1117,7 @@ export function mountStreet(root, host) {
     P[1].ai = opt.role === "local";
     for (const e of ["j", "k", "s", "h"]) { myCount[e] = 0; remote.c[e] = 0; }
     remote.l = remote.r = 0; remote.pj = remote.pk = remote.ps = remote.ph = 0;
+    net.reset();
     clock = opt.len;
     $("half").textContent = t.street;
     setNames();
@@ -1149,6 +1151,63 @@ export function mountStreet(root, host) {
   }
 
   // ---------- online: the host's state out, the guest's keys in
+  // Latency (4 Dec 2026, Shoaib: "in 1v1s one player always gets the jitter and lag spikes": always the guest). The guest used
+  // to draw the host's ball and player where they were one trip ago and pull them back there 30 times a second, and its own
+  // kicks only counted once its keys had crossed to the host and the result had come back (a full round trip of input delay).
+  // Now: (1) each side measures the trip by echoing the other's send time (no clocks needed), (2) the guest moves what the host
+  // sends forward by half a round trip before easing towards it, and (3) the guest's own touches on the ball are its own: the
+  // guest sends the ball as its kick left it, the host takes it (moved on by the trip) and the guest keeps its ball until the
+  // host's state says it got that kick.
+  const net = {
+    rtt: 0, // smoothed round trip, ms (0 = not measured yet)
+    echo: null, // [their send time, when it arrived here] to send back
+    kseq: 0, // guest: kicks sent; host: last guest kick taken
+    kUntil: 0, // guest: hold our own ball until the host acks kseq, or until this time
+    ak: 0, // guest: the host's last ack
+    noHit: 0, // guest: ball.noHit after the last step (a rise = we touched it)
+    reset() { this.rtt = 0; this.echo = null; this.kseq = 0; this.kUntil = 0; this.ak = 0; this.noHit = 0; },
+    sample(e) {
+      // e = [our send time, how long they held it]: one round trip
+      if (!Array.isArray(e) || e.length !== 2) return;
+      const r = performance.now() - (+e[0] || 0) - (+e[1] || 0);
+      if (!(r > 0 && r < 3000)) return;
+      // fast down, slow up: one late message doesn't make everything run ahead
+      this.rtt = !this.rtt ? r : r < this.rtt ? this.rtt + (r - this.rtt) * 0.3 : this.rtt + (r - this.rtt) * 0.06;
+    },
+    heard(ts) { if (typeof ts === "number" && Number.isFinite(ts)) this.echo = [ts, performance.now()]; },
+    back() { return this.echo ? [this.echo[0], Math.round(performance.now() - this.echo[1])] : undefined; },
+    /** one way, in seconds, capped */
+    ow() { return Math.min(0.25, this.rtt / 2000); },
+  };
+  /** The ball moved on by t seconds in flight (no players, no sounds): the same air, floor and walls as stepBall. */
+  function ahead(b, t) {
+    const o = { x: b[0], y: b[1], vx: b[2], vy: b[3] };
+    for (let left = t; left > 1e-4; left -= STEP) {
+      const dt = Math.min(STEP, left);
+      o.vy -= G_B * dt; o.vx *= 1 - 0.08 * dt; o.x += o.vx * dt; o.y += o.vy * dt;
+      if (o.y < BR) { o.y = BR; if (o.vy < 0) { o.vy = -o.vy * 0.66; if (Math.abs(o.vy) < 0.6) o.vy = 0; } o.vx *= 1 - 1.6 * dt; }
+      if (o.y > 9) { o.y = 9; o.vy = -Math.abs(o.vy) * 0.5; }
+      if (o.x > WALL - BR) { o.x = WALL - BR; o.vx = -Math.abs(o.vx) * 0.5; }
+      if (o.x < -WALL + BR) { o.x = -WALL + BR; o.vx = Math.abs(o.vx) * 0.5; }
+    }
+    return o;
+  }
+  /** host: the guest's message; a kick in it puts the ball where the guest's kick sent it, moved on by the trip */
+  function hostHear(m) {
+    net.heard(m.pt);
+    net.sample(m.e);
+    const kb = m.kb;
+    if (!Array.isArray(kb) || kb.length < 7 || !(+m.ks > net.kseq) || !running || pause > 0) return;
+    if (kb.slice(0, 5).some((v) => typeof v !== "number" || !Number.isFinite(v))) return;
+    // a friend's table: trust the guest's touch, but only near where the ball really is (no teleports)
+    if (Math.hypot(kb[0] - ball.x, kb[1] - ball.y) > 3) { net.far = (net.far || 0) + 1; return; }
+    net.kseq = +m.ks;
+    const o = ahead(kb, net.ow());
+    ball.x = o.x; ball.y = o.y; ball.vx = o.vx; ball.vy = o.vy; ball.spin = kb[4]; ball.fire = Math.max(0, +kb[5] || 0); ball.last = 1; ball.noHit = Math.max(0, +kb[6] || 0);
+    ball.px = ball.x; ball.py = ball.y;
+    // the kick's presses already acted on the guest's page: don't let them kick again here
+    remote.pk = remote.ps = remote.ph = 0;
+  }
   let lastSend = 0, sentSeq = 0;
   function num(v, d = 1000) { return Math.round(v * d) / d; }
   function sendState(now) {
@@ -1164,52 +1223,82 @@ export function mountStreet(root, host) {
       p: pl,
       w: { l: w0.l ? 1 : 0, r: w0.r ? 1 : 0, c: { ...myCount } },
       sc: score, ko: kickoffs, run: running ? 1 : 0, ps: num(pause, 100), gt: num(goalTimer, 100), clk: Math.ceil(clock), gl: golden ? 1 : 0, ov: over ? 1 : 0,
+      pt: Math.round(ts), e: net.back(), ak: net.kseq,
     });
   }
-  let lastInput = "", lastInputAt = 0;
+  let lastInput = "", lastInputAt = 0, kickOut = null;
+  /** guest: after each physics step, a fresh touch of ours on the ball goes to the host at once */
+  function guestTouch() {
+    const touched = ball.last === 1 && ball.noHit > net.noHit + 0.01;
+    net.noHit = ball.noHit;
+    if (!touched) return;
+    net.kseq++;
+    net.kUntil = performance.now() + Math.max(350, net.rtt * 2 + 150);
+    kickOut = [num(ball.x), num(ball.y), num(ball.vx), num(ball.vy), num(ball.spin, 10), num(ball.fire, 100), num(ball.noHit, 100)];
+  }
   function sendInput() {
     const w = P[1].want || {};
     const msg = { k: "i", l: w.l ? 1 : 0, r: w.r ? 1 : 0, c: { ...myCount } };
     const key = JSON.stringify(msg);
     const ts = performance.now();
-    if (key === lastInput && ts - lastInputAt < 200) return;
+    if (!kickOut && key === lastInput && ts - lastInputAt < 200) return;
     lastInput = key; lastInputAt = ts;
+    msg.pt = Math.round(ts);
+    msg.e = net.back();
+    if (kickOut) { msg.kb = kickOut; msg.ks = net.kseq; kickOut = null; }
     host.send(msg);
   }
   let gotSeq = 0, guestKo = -1, guestScore = [0, 0];
   function applyState(st) {
     if (!st || !P.length || opt.role !== "guest" || (st.n && st.n <= gotSeq)) return;
     gotSeq = st.n || gotSeq;
+    net.heard(st.pt);
+    net.sample(st.e);
+    if (+st.ak > net.ak) net.ak = +st.ak;
     takeRemote(st.w);
+    let kicked = false;
     if (st.ko !== guestKo) {
       // the host kicked off again (after a goal, or a new match)
       const first = guestKo < 0;
       guestKo = st.ko;
       if (!first || st.ps > 0) resetPositions(0);
       kickoffs = st.ko;
+      kicked = true;
+      net.kUntil = 0;
     }
     if (st.sc && (st.sc[0] !== guestScore[0] || st.sc[1] !== guestScore[1])) {
       const team = st.sc[0] > guestScore[0] ? 0 : 1;
       guestScore = [st.sc[0], st.sc[1]];
       score = [st.sc[0], st.sc[1]];
       goalFx(team);
+      net.kUntil = 0;
     }
     running = !!st.run; pause = st.ps || 0; goalTimer = st.gt || 0; clock = st.clk; golden = !!st.gl;
     if (st.ov && !over) { over = true; running = false; root.classList.remove("playing"); }
-    // the ball: the host's word, eased in when close so it doesn't jump
-    const b = st.b, d = Math.hypot(b[0] - ball.x, b[1] - ball.y);
-    const k = d > 1.2 ? 1 : 0.35;
-    ball.x += (b[0] - ball.x) * k; ball.y += (b[1] - ball.y) * k; ball.vx = b[2]; ball.vy = b[3]; ball.spin = b[4]; ball.fire = b[5]; ball.last = b[6];
-    // the players: the other one follows the host closely, my own only when we really disagree (I was knocked down, or far off)
+    // the host's word is one trip old: move it on by that much before easing towards it
+    const lag = running && pause <= 0 ? net.ow() : 0;
+    // the ball: ours while the host hasn't seen our last kick yet, else the host's, eased in when close so it doesn't jump
+    const mine = net.ak < net.kseq && performance.now() < net.kUntil && !kicked;
+    if (!mine) {
+      const b = st.b, o = ahead(b, lag), d = Math.hypot(o.x - ball.x, o.y - ball.y);
+      const k = d > 1.6 ? 1 : d > 0.5 ? 0.5 : 0.3;
+      ball.x += (o.x - ball.x) * k; ball.y += (o.y - ball.y) * k; ball.vx = o.vx; ball.vy = o.vy; ball.spin = b[4]; ball.fire = b[5]; ball.last = b[6];
+    }
+    // the players: the other one follows the host (moved on by the trip), my own only when we really disagree (knocked down, or far off)
     st.p.forEach((q, i) => {
       const p = P[i];
       const own = i === 1;
       if ((q[7] || 0) !== (p.fouls || 0)) { const was = p.fouls || 0; p.fouls = q[7]; if (q[7] >= 2 && q[7] > was) cardShow(p, q[7] >= 3); else showCards(); }
       p.super = q[8];
       if (q[6] > 0.2 && p.stun <= 0 && performance.now() - (p.knockAt || 0) > 1500) knock(p, { stun: q[6], vx: q[2], vy: Math.max(q[3], 2), face: q[4], flew: q[6] > 1 ? 1 : 0, speed: 1.6, from: 0.22 });
-      const ex = q[0] - p.x;
-      if (own) { if (Math.abs(ex) > 0.9) p.x += ex * 0.5; }
-      else { p.x += ex * (Math.abs(ex) > 1.5 ? 1 : 0.3); if (Math.abs(q[1] - p.y) > 0.8) p.y = q[1]; }
+      if (own) { const ex = q[0] - p.x; if (Math.abs(ex) > 1.2) p.x += ex * 0.5; }
+      else {
+        const tx = Math.max(-WALL + 0.3, Math.min(WALL - 0.3, q[0] + (q[2] || 0) * lag));
+        const ty = Math.max(0, q[1] + (q[5] ? (q[3] || 0) * lag - 0.5 * G_P * lag * lag : 0));
+        const ex = tx - p.x;
+        p.x += ex * (Math.abs(ex) > 1.8 ? 1 : 0.35);
+        if (Math.abs(ty - p.y) > 0.8) p.y = ty;
+      }
       const em = q[9] === 1 ? "dance" : q[9] === 2 ? "defeat" : null;
       if (em !== (p.emote || null)) p.emote = em;
     });
@@ -1244,11 +1333,13 @@ export function mountStreet(root, host) {
             P.forEach((p) => { p.headCD = (p.headCD || 0) - STEP; stepPlayer(p, STEP); });
             stepPlayers();
             stepBall(STEP);
+            if (guest) guestTouch();
             if (!guest) {
               const inL = ball.x < -GX - BR * 0.4 && ball.y < roofAt(ball.x) && ball.legal && ball.legal[-1], inR = ball.x > GX + BR * 0.4 && ball.y < roofAt(ball.x) && ball.legal && ball.legal[1];
               if (inL || inR) { goal(inR ? 0 : 1); break; }
             }
           }
+          if (guest && kickOut) sendInput(); // our kick goes now, not a frame later
           if (!guest && running) {
             clock -= dt;
             if (clock <= 0) {
@@ -1316,7 +1407,7 @@ export function mountStreet(root, host) {
 
   if (window.__GL_TEST__) {
     window.__st = {
-      THREE, play, scene, camera, ball, P, opt, start,
+      THREE, play, scene, camera, ball, P, opt, start, net,
       get pause() { return pause; }, set pause(v) { pause = v; },
       get score() { return score; }, get running() { return running; }, get over() { return over; },
       endNow() { over = true; end(); },

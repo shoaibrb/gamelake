@@ -495,7 +495,10 @@ export function GameShell(props: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   // the game's code is running (hydrated): the start button stops showing the load fill (GameLoading, globals.css [data-gl-play])
   useEffect(() => {
-    rootRef.current?.setAttribute("data-gl-live", "");
+    const el = rootRef.current;
+    el?.setAttribute("data-gl-live", "");
+    // GameView's <main data-gl-game> is an [data-gl-game] too: without the mark there, the load fill never left a Play button
+    el?.parentElement?.closest("[data-gl-game]")?.setAttribute("data-gl-live", "");
   }, []);
   useEffect(() => {
     const el = rootRef.current;
