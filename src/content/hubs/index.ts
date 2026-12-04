@@ -53,6 +53,12 @@ import football_ko from "./football/ko";
 import friends_en from "./friends/en";
 import idle_en from "./idle/en";
 import io_en from "./io/en";
+import io_es from "./io/es";
+import io_pt from "./io/pt";
+import io_tr from "./io/tr";
+import io_fr from "./io/fr";
+import io_de from "./io/de";
+import io_it from "./io/it";
 import multi_en from "./multi/en";
 import multi_es from "./multi/es";
 import multi_pt from "./multi/pt";
@@ -138,7 +144,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   football: { en: football_en, es: football_es, pt: football_pt, tr: football_tr, fr: football_fr, de: football_de, it: football_it, pl: football_pl, nl: football_nl, sv: football_sv, ja: football_ja, ko: football_ko },
   friends: { en: friends_en },
   idle: { en: idle_en },
-  io: { en: io_en },
+  io: { en: io_en, es: io_es, pt: io_pt, tr: io_tr, fr: io_fr, de: io_de, it: io_it },
   multi: { en: multi_en, es: multi_es, pt: multi_pt, tr: multi_tr, fr: multi_fr, de: multi_de, it: multi_it, pl: multi_pl, nl: multi_nl, sv: multi_sv, ja: multi_ja, ko: multi_ko },
   parkour: { en: parkour_en },
   puzzle: { en: puzzle_en, es: puzzle_es, pt: puzzle_pt, tr: puzzle_tr, fr: puzzle_fr, de: puzzle_de, it: puzzle_it, pl: puzzle_pl, nl: puzzle_nl, sv: puzzle_sv, ja: puzzle_ja, ko: puzzle_ko },
