@@ -6,7 +6,7 @@
  * Look: a walnut tournament table under a three-shade lamp in a dim lounge (Poly Haven CC0 textures, models
  * and the billiard_hall HDRI for reflections), glossy phenolic balls with clearcoat, a procedural cue.
  */
-import { releaseGL } from "@/games/shared/gl";
+import { quietShaders, releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
@@ -300,6 +300,7 @@ export class PoolScene {
     this.tier = opts.tier ?? 2;
     this.lite = this.tier === 0;
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    quietShaders(r);
     this.ratio = Math.min(window.devicePixelRatio, this.tier === 2 ? 2 : 1.5);
     r.setPixelRatio(this.ratio);
     r.outputColorSpace = THREE.SRGBColorSpace;

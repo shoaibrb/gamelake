@@ -1327,7 +1327,8 @@ How (the 3D recipe, from what Pool, Rooftop and Drift taught us):
    `LoadRing`); a press before it's ready is kept and plays as soon as it is (Pool's `queued`). The playable part first, scenery,
    rooms and HDR after (`DefaultLoadingManager.onLoad` or 6 s, like Pool's room).
 2. Import `three` and only the exact `three/examples/jsm/…` files used; add the game's folder to the three chunk's name in next.config.ts.
-   Nothing in `src/games/shared/` or `src/lib/` imports three (only `gl.ts` / `No3d`); use `releaseGL` and `No3d`.
+   Nothing in `src/games/shared/` or `src/lib/` imports three (only `gl.ts` / `No3d`); use `releaseGL` and `No3d`, and call
+   `quietShaders(renderer)` right after `new WebGLRenderer` (live builds skip three's shader check, which crashed on a driver reset).
 3. Phones from day one: half-size textures through `texPath` + `python3 -I scripts/textures/phone.py`; pixel ratio ≤ 2 (≤ 1.5 on
    phones); one shadow-casting light, shadow map ≤ 2048 (1024 on phones); the quality level is picked BEFORE play (GPU guess + the saved
    level, like Drift's `quality.ts`); during play the frame-time watch may only lower the resolution, never swap materials or levels

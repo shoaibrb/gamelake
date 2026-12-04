@@ -3,7 +3,7 @@
  * plank, girder and obstacle drawn here is one the runners can hit. Sections are built as runners reach them
  * and removed behind the last runner.
  */
-import { releaseGL } from "@/games/shared/gl";
+import { quietShaders, releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, groundY, zipAt, type Hazard, type Power, type Throw, type Tile } from "./engine";
@@ -904,6 +904,7 @@ export class World {
     this.map = map;
     // edge smoothing always on (on phones' tiled GPUs it costs little; without it everything shimmers like sand)
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    quietShaders(r);
     // phones: 2× on full quality (iPhones), 1.5× on light; the frame-time watch below can step down, never under 1×
     const phone = matchMedia("(pointer: coarse)").matches;
     // iPhones and iPads keep the sky reflections (their GPUs manage them easily; without them steel, glass and paint

@@ -14,7 +14,7 @@ import { makeBall } from "./ball";
 import { hud, fill } from "./hud";
 import type { PenaltyText } from "../strings";
 import type { Tier } from "../../shared/gpuTier";
-import { releaseGL } from "../../shared/gl";
+import { quietShaders, releaseGL } from "../../shared/gl";
 import { AUDIO_EVENT } from "../../shared/sfx";
 
 /** What the page hands the game: the table, and the frame's buttons. */
@@ -83,6 +83,7 @@ const W = (ex: number, ey: number, ez: number, v = new THREE.Vector3()) => v.set
 
 const canvas = root.querySelector("[data-pk=c]") as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+quietShaders(renderer);
 // speed budgets: phones draw at ≤ 1.5× with plain PCF shadows (soft shadows cost the most per pixel)
 // the graphics level is picked before play (host.tier): 0 = no shadows at 1×, 1 = plain shadows at ≤ 1.5×, 2 = soft shadows at ≤ 2×
 const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;

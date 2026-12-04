@@ -7,7 +7,7 @@
  */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { releaseGL } from "../shared/gl";
+import { quietShaders, releaseGL } from "../shared/gl";
 import { buildCar, type CarLook, type CarMesh } from "./car";
 import { loadCarModels } from "./modelCars";
 
@@ -43,6 +43,7 @@ export class Turntable {
       alpha: true,
       powerPreference: "low-power",
     });
+    quietShaders(this.r);
     this.r.setClearColor(0x000000, 0);
     this.r.toneMapping = THREE.ACESFilmicToneMapping;
     this.r.outputColorSpace = THREE.SRGBColorSpace;

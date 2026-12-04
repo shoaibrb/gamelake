@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
-import { releaseGL } from "../../shared/gl";
+import { quietShaders, releaseGL } from "../../shared/gl";
 import { MAPS, endlessWave, type Kind, type Look, type MapDef, type RiftDef, type Spawn, type Stop } from "./level";
 import { Rift } from "./rift";
 import { rpSfx } from "../audio";
@@ -167,6 +167,7 @@ const BURST: Record<Look | "boss", string[]> = {
 
 export function mountRiftPatrol(canvas: HTMLCanvasElement, overlay: HTMLCanvasElement, host: RpHost): RpApi {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+  quietShaders(renderer);
   renderer.setPixelRatio(1);
   ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   renderer.outputColorSpace = THREE.SRGBColorSpace;

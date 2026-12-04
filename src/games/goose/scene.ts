@@ -10,7 +10,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { releaseGL } from "../shared/gl";
+import { quietShaders, releaseGL } from "../shared/gl";
 import { GEESE, SPECIALS, type Special } from "./engine";
 
 export const ART = ["/goose/nature.glb", "/goose/village.glb", "/goose/goose.glb"];
@@ -192,6 +192,7 @@ export async function createBoard(host: HTMLElement, o: Opts): Promise<Board> {
   await document.fonts.load("700 40px Fredoka").catch(() => undefined);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  quietShaders(renderer);
   const baseRatio = Math.min(window.devicePixelRatio || 1, o.tier === 0 ? 1 : o.touch ? 1.5 : 2);
   let ratio = baseRatio;
   renderer.setPixelRatio(ratio);
