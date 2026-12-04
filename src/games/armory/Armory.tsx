@@ -161,6 +161,28 @@ export function Armory({ locale }: { locale: Locale }) {
     toFrame({ armoryFull: ctl.full });
   }, [ctl.full, toFrame]);
 
+  // the notch and home bar, sent into the frame: the range fills the screen under them, the game's HUD stays inside them
+  const safeRef = useRef<HTMLSpanElement>(null);
+  const sendInsets = useCallback(() => {
+    const el = safeRef.current;
+    if (!el) return toFrame({ armoryInsets: [0, 0, 0, 0] });
+    const cs = getComputedStyle(el);
+    const px = (v: string) => Math.round(parseFloat(v) || 0);
+    toFrame({ armoryInsets: [px(cs.paddingTop), px(cs.paddingRight), px(cs.paddingBottom), px(cs.paddingLeft)] });
+  }, [toFrame]);
+  useEffect(() => {
+    sendInsets();
+    const el = safeRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(sendInsets);
+    ro.observe(el);
+    window.addEventListener("orientationchange", sendInsets);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("orientationchange", sendInsets);
+    };
+  }, [ctl.full, sendInsets]);
+
   const endSkin = useMemo(() => cozyEnd({ kicker: t.title }), [t.title]);
   const src = locale === "en" ? "/armory-range/index.html" : `/armory-range/index.html?l=${locale}`;
 
@@ -199,6 +221,7 @@ export function Armory({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={s.root}>
         {/* the page's full-screen exit goes here and stays hidden: the game's own button (and Escape) leave full screen */}
         <span data-player-tools className={s.tools} />
+        {ctl.full && <span ref={safeRef} className={s.safe} aria-hidden="true" />}
         <iframe
           ref={frame}
           className={s.frame}
@@ -207,6 +230,7 @@ export function Armory({ locale }: { locale: Locale }) {
           allow="autoplay"
           onLoad={() => {
             toFrame({ armoryFull: ctl.full, armoryOnline: canRace });
+            sendInsets();
             void pull();
           }}
         />

@@ -60,8 +60,14 @@
 }
 :global(html.gl-full) .root {
   height: 100%;
-  /* the canvas sits in a frame, which gets no safe areas of its own: keep its HUD clear of the notch and the home bar */
-  box-sizing: border-box;
+}
+/* the safe areas, read by Armory.tsx and sent into the frame (a frame gets no env() of its own): the range runs under the notch and
+   the home bar edge to edge and the game keeps its HUD inside them (4 Dec 2026: padding here left bars on both sides) */
+.safe {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 .tools {

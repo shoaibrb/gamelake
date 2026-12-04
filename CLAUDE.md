@@ -2277,6 +2277,9 @@ genre `shooting` (the FPS joins it later)). Shoaib's brief: a game like Poki's S
 that sounds like a rip-off), first person with just the gun and the hand, an adult look (the toy/robot looks were rejected). A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from
 `src/games/armory/Armory.tsx` inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle:
 `{armory:"full"}` → the frame's full screen, `{armory:"round", won, mission}` → `recordGame`; the page sends `{armoryFull}` back.
+Full screen is edge to edge (4 Dec 2026, Shoaib: side bars): no padding on the root; Armory.tsx reads the safe areas off a hidden
+`.safe` span and sends `{armoryInsets: [t, r, b, l]}`, and game.js lays the HUD out inside them (`IN`, W/H = the safe area, drawing
+shifted by `base()`, pointer `pos` too) while the range plate, bar, dock, panel and menu backdrops run under them (`L.F`, `L.rangeX`).
 The frame itself is noindex + no-cache in public/_headers.
 - Guns: 16 models (Pip, Warden, Six-Shot, Buzz, Hornet, Wasp, Thumper, Breacher, Ranger, Marshal, Viper, Hawkeye, Longshot, Anvil,
   Reaper, Spinner) × three series (Field, Mk II black + gold ring, Mk III gunmetal/carbon/lit + cyan ring) = 48 art tiers, then tiers go
@@ -2444,6 +2447,13 @@ free goal). Inputs are latched. Test hooks `window.__st` (sim, endNow, running, 
   (tape, scoreboard, stat tiles you red / them teal, XP, Rematch / New opponent / Menu / share); phones on their side get a smaller size.
 - Online 1v1 with a friend: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay; friendsOnly, no table fillers): seat 0 runs the
   match and sends state ~30/s, seat 1 sends its keys as counters; score, cards and clock are the host's.
+  Latency (4 Dec 2026, Shoaib: "one player always gets the jitter and lag spikes": the guest): `net` in play/game.js. Each side
+  measures the round trip by echoing the other's send time (`pt` out, `e: [pt, held]` back; no clocks), the guest moves the host's
+  ball and player on by half a trip (`ahead()`, capped 250 ms) before easing in, and the guest's own touches are its own: a fresh
+  touch (`guestTouch`: ball.last 1 and noHit rose) goes out at once as `kb` + `ks`; the host takes it within 3 m of its ball, moved on
+  by the trip, eats the guest's pending presses so they don't kick twice, and acks with `ak`; the guest keeps its own ball until that
+  ack (or `kUntil`). `__st.net` in tests. The start screen's friend ticket sits under the round buttons (`--trb`, measured from `.tr`
+  by StreetFootball.tsx), or under Controls when the box is ≤1060 px wide; Play and the ticket keep clear of the notch.
 - SEO (Ahrefs, Wojciech workspace, 29 Nov 2026; Shoaib: gather the audience for the stadium game): the street-football names have
   no searches of their own (US 300; FR "foot de rue" is the cartoon Foot 2 Rue; BR "x1 futebol" the real sport), so en is
   /games/1v1-soccer/ on "1 on 1 soccer" 1.9K KD 0 + "1v1 soccer" 800 KD 0 (old /games/street-football/ 301s), and every other
@@ -2670,6 +2680,9 @@ into an empty gap. Every new game (and every revamp) ships with all four:
 2. **The Play button fills with real progress.** Start-card Play buttons carry `data-gl-play` (CozyStart and RoomFrame already do):
    until GameShell is live in the browser (`data-gl-live` on its root) the button fills from `--gl-load` on <html>, written from <head>
    by `loadScript` (earlyTap.ts: the page's own script files that have arrived; no React code runs before hydration).
+   GameShell marks GameView's `<main data-gl-game>` live too (4 Dec 2026: without it the fill and `position: relative` stayed on
+   every Play button for good, and pulled Street Football's corner Play onto the left edge); the rule is in `:where()`, so a
+   game's own Play placement always wins.
    Data a game loads after that (pictures, word banks, levels, 3D scenes) keeps it filling: CozyStart `loading={ready ? null :
    (useLoadProgress({ game: "<id>", on: !ready }) ?? 0.06)}`; own start cards use `.gl-fill` + `--p` (Pool, Rooftop, Drift, Penalty).
 3. **A press before it's ready is kept** and plays the moment it is (Color by Number's `queued`, Stop!'s `loadBank().then(begin)`,
