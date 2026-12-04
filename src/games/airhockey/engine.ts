@@ -50,6 +50,10 @@ const E_MALLET = 0.88;
 const E_WALL = 0.9;
 /** Gentle air drag: the puck keeps gliding but slowly settles. Per second. */
 const DRAG = 0.22;
+/** exp(-DRAG / HZ) and exp(-SPIN_FADE / HZ) written out: Math.exp may differ in the last digit between JS
+ * engines, and online every browser must step the match exactly alike (rollback.ts). */
+const DRAG_TICK = 0.9981683461956866;
+const FADE_TICK = 0.973685749353145;
 /**
  * Spin from a mallet's sweep across the puck (rad/s per unit/s), its cap and how fast it fades. Kept small
  * (12 Nov 2026): a big curve made shots go anywhere but where they were aimed. A hard sideways swipe still
@@ -241,7 +245,9 @@ export function aim(st: State, seat: 0 | 1, x: number, y: number) {
   m.ty = clamp(y, b.y0, b.y1);
 }
 
-export const speedOf = (p: { vx: number; vy: number }) => Math.hypot(p.vx, p.vy);
+/** Plain square root, never Math.hypot: online the same match runs in two browsers and on the table
+ * (rollback.ts), and Math.hypot / Math.exp may differ in the last digit between JS engines. sqrt is exact. */
+export const speedOf = (p: { vx: number; vy: number }) => Math.sqrt(p.vx * p.vx + p.vy * p.vy);
 
 /** Is x inside the mouth of the goal on side `goalSeat` (0: bottom)? */
 export const inMouth = (st: { goalW: [number, number] } | null, x: number, goalSeat: 0 | 1) =>
@@ -269,6 +275,7 @@ export function step(st: State) {
   if (st.rest > 0) {
     st.rest--;
     for (const seat of [0, 1] as const) moveMallet(st, seat, dt);
+    keepOff(st);
     if (st.rest === 0) serve(st);
     return;
   }
@@ -486,10 +493,9 @@ function movePuck(
   }
   if (wallHit && wallHit.power > 60) st.ev.push({ k: "wall", ...wallHit });
 
-  const drag = Math.exp(-DRAG * dt);
-  p.vx *= drag;
-  p.vy *= drag;
-  p.spin *= Math.exp(-SPIN_FADE * dt);
+  p.vx *= DRAG_TICK;
+  p.vy *= DRAG_TICK;
+  p.spin *= FADE_TICK;
   if (Math.abs(p.spin) < 0.02) p.spin = 0;
   if (p.power > 0) p.power--;
   return null;
@@ -585,7 +591,7 @@ function moveMallet(st: State, seat: 0 | 1, dt: number) {
   const ty = clamp(m.ty, b.y0, b.y1);
   const dx = tx - m.x;
   const dy = ty - m.y;
-  const d = Math.hypot(dx, dy);
+  const d = Math.sqrt(dx * dx + dy * dy);
   const max = m.speed * dt;
   const k = d > max ? max / d : 1;
   const nx = m.x + dx * k;
@@ -628,10 +634,30 @@ function serve(st: State) {
   // never drop the puck onto a mallet
   const m = st.m[st.serveTo];
   let x = sp.x;
-  if (Math.hypot(m.x - x, m.y - sp.y) < PUCK_R + MALLET_R + 6) x = m.x < W / 2 ? sp.x + 90 : sp.x - 90;
+  const ex = m.x - x;
+  const ey = m.y - sp.y;
+  if (ex * ex + ey * ey < (PUCK_R + MALLET_R + 6) * (PUCK_R + MALLET_R + 6)) x = m.x < W / 2 ? sp.x + 90 : sp.x - 90;
   st.puck = newPuck(x, sp.y);
   st.idle = 0;
   st.ev.push({ k: "serve", seat: st.serveTo });
+}
+
+/** While the puck waits for the serve it stands still and solid: a mallet stops at its edge. */
+export function keepOff(st: State) {
+  const p = st.puck;
+  for (const seat of [0, 1] as const) {
+    const m = st.m[seat];
+    const dx = m.x - p.x;
+    const dy = m.y - p.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    const R = MALLET_R + PUCK_R;
+    if (d >= R) continue;
+    const nx = d > 1e-3 ? dx / d : 0;
+    const ny = d > 1e-3 ? dy / d : m.y > p.y ? 1 : -1;
+    const b = malletBounds(seat);
+    m.x = Math.min(b.x1, Math.max(b.x0, p.x + nx * R));
+    m.y = Math.min(b.y1, Math.max(b.y0, p.y + ny * R));
+  }
 }
 
 /** Move only the mallets one tick (online: while the other player's browser runs the puck). */
@@ -717,5 +743,6 @@ export function clone(st: State): State {
     goalW: [st.goalW[0], st.goalW[1]],
     wide: [st.wide[0], st.wide[1]],
     shield: [st.shield[0], st.shield[1]],
+    hitAt: st.hitAt ? [st.hitAt[0], st.hitAt[1]] : undefined,
   };
 }

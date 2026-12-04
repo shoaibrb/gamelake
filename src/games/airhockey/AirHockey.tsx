@@ -22,7 +22,7 @@ import { finishVs } from "../shared/vs";
 import { BOT, botForBand, botTarget, newBot, type Bot } from "./ai";
 import { matchRival, type Rival } from "../streetfootball/rivals";
 import { rivalBand } from "../shared/rivalSkill";
-import { aim, goalsToWin, H, HAND_SPEED, HZ, KEY_SPEED, KMH, MALLET_R, malletBounds, newGame, PUCK_CAP, PUCK_R, step, stepMallets, W, type State } from "./engine";
+import { aim, goalsToWin, H, HAND_SPEED, HZ, KEY_SPEED, KMH, MALLET_R, malletBounds, newGame, PUCK_CAP, PUCK_R, step, W, type State } from "./engine";
 import { drawFrame, fitView, goalFx, hitFx, stepFx, toWorld, type Fx } from "./draw";
 import { airHockeyStrings } from "./strings";
 import { ahUi } from "./ui";
@@ -37,7 +37,7 @@ import { isMuted, setMuted } from "../shared/sfx";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { useOnlineRound } from "../shared/useOnlineRound";
-import type { AhLiveClient, LiveOut } from "./live";
+import type { RbClient, RbOut } from "./rollback";
 import { COZY } from "../shared/cozy/Cozy";
 import { AudioMenu } from "../shared/AudioMenu";
 import type { RoomStartApi } from "../shared/cardroom/RoomFrame";
@@ -51,23 +51,6 @@ type Tag = { name: string; lv?: number; cc?: string };
 
 const STEP_MS = 1000 / HZ;
 /** A resting puck (waiting for the serve) is solid: a mallet that would sit on it stops at its edge. */
-function keepOff(st: State) {
-  const p = st.puck;
-  for (const seat of [0, 1] as const) {
-    const m = st.m[seat];
-    const dx = m.x - p.x;
-    const dy = m.y - p.y;
-    const d = Math.hypot(dx, dy);
-    const R = MALLET_R + PUCK_R;
-    if (d >= R) continue;
-    const nx = d > 1e-3 ? dx / d : 0;
-    const ny = d > 1e-3 ? dy / d : m.y > p.y ? 1 : -1;
-    const b = malletBounds(seat);
-    m.x = Math.min(b.x1, Math.max(b.x0, p.x + nx * R));
-    m.y = Math.min(b.y1, Math.max(b.y0, p.y + ny * R));
-  }
-}
-
 /** A finger steers the mallet from just behind it, so the mallet sits above the fingertip, never under it. */
 const TOUCH_LIFT = 48;
 /** Hits in a rally that make the rink as hot as it gets. */
@@ -146,10 +129,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
     status: "demo" as Status,
     bots: [null, null] as [Bot | null, Bot | null],
     flash: null as { seat: 0 | 1; t: number } | null,
-    live: null as AhLiveClient | null,
+    live: null as RbClient | null,
     /** The table and round the live match belongs to ("CODE|round"): a new table starts at round 1 again. */
     liveRound: "",
-    liveSc: "0|0",
     acc: 0,
     last: 0,
     ptr: new Map<number, { seat: 0 | 1; x: number; y: number; touch: boolean }>(),
@@ -245,7 +227,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       if (seat !== table.view?.you) ahSfx.token();
       window.dispatchEvent(new CustomEvent("gl-ah-emote", { detail: { seat, id } }));
     },
-    onLive: (d) => g.current.live?.onMsg(d as LiveOut, performance.now()),
+    onLive: (d) => g.current.live?.onMsg(d as RbOut, performance.now()),
   });
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
@@ -281,8 +263,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
     narrate: false,
   });
 
-  const liveMod = useRef<Promise<typeof import("./live")> | null>(null);
-  const loadLive = () => (liveMod.current ??= import("./live"));
+  const liveMod = useRef<Promise<typeof import("./rollback")> | null>(null);
+  const loadLive = () => (liveMod.current ??= import("./rollback"));
+  const rbMod = useRef<typeof import("./rollback") | null>(null);
   useEffect(() => {
     if (online) void loadLive();
   }, [online]);
@@ -373,7 +356,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     const seat = view.you === 1 ? 1 : 0;
     gg.live = null;
     void loadLive().then((m) => {
-      if (g.current.liveRound === key) g.current.live = new m.AhLiveClient(seat);
+      rbMod.current = m;
+      if (g.current.liveRound === key) g.current.live = new m.RbClient(seat);
     });
     const n = goalsToWin(Number(view.options?.to ?? gg.to));
     gg.to = n;
@@ -381,7 +365,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     reset(newGame("medium", 0, { to: n }));
     gg.st.cap = PUCK_CAP.medium;
     gg.bots = [null, null];
-    gg.liveSc = "0|0";
     gg.kind = "online";
     gg.status = "playing";
     gg.last = performance.now();
@@ -394,7 +377,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (online && view?.status === "over") {
       const lc = g.current.live;
-      if (lc?.snap) {
+      if (lc?.table) {
         const fin = lc.myScore();
         g.current.st.score = fin;
         setScore(fin);
@@ -610,98 +593,50 @@ export function AirHockey({ locale }: { locale: Locale }) {
         aim(st, seat, p.x, p.y);
       } else if (!used[seat]) aim(st, seat, st.m[seat].x, st.m[seat].y);
     }
-    if (gg.kind === "online" && gg.live) {
-      const opp = gg.live.oppMallet();
-      if (opp) {
-        st.m[1].speed = 6000;
-        aim(st, 1, opp.x, opp.y);
-      }
-    }
   };
   const steerRef = useRef(steer);
   steerRef.current = steer;
 
-  /** One frame of a live online match: my half runs here, the other half glides from the last report. */
+  /**
+   * One frame of an online match (rollback.ts): my copy of the match catches up with the clock using my
+   * wish for my mallet and its guess of theirs, rolling back when their real moves arrive. The picture is
+   * that copy, turned round for seat 1, with any rollback's jump sliding away over a few frames.
+   */
   const onlineFrame = (now: number) => {
     const gg = g.current;
     const lc = gg.live;
-    const st = gg.st;
-    if (!lc) return;
-    lc.tick(now);
-    const snap = lc.snap;
+    if (!lc || !rbMod.current) return;
+    const rb = rbMod.current;
     const dt = Math.min(100, now - gg.last);
     gg.last = now;
-    const coming = !lc.own && (lc.base?.vy ?? 0) > 0;
-    const rate = lc.pace(dt, coming);
-    gg.acc += dt * (lc.own ? rate : 1);
-    let n = 0;
-    while (gg.acc >= STEP_MS && n < 12) {
-      gg.acc -= STEP_MS;
-      n++;
-      steerRef.current(st);
-      if (lc.load) {
-        const b = lc.load;
-        st.puck = { x: b.x, y: b.y, vx: b.vx, vy: b.vy, spin: b.spin, power: 0 };
-        lc.load = null;
-      }
-      if (lc.own && snap?.ph === "play") {
-        const before: [number, number] = [st.score[0], st.score[1]];
-        step(st);
-        let goal = false;
-        for (const ev of st.ev) {
-          if (ev.k === "hit" && ev.seat === 0) {
-            lc.mallet(now, st.m[0].x, st.m[0].y, true);
-            lc.report(now, st.puck, true);
-          }
-          if (ev.k === "goal") goal = true;
-        }
-        st.ev = st.ev.filter((e) => e.k !== "goal" && e.k !== "over" && e.k !== "serve");
-        if (st.ev.length) reactRef.current(st);
-        if (goal) {
-          lc.conceded();
-          st.score = before;
-          st.winner = null;
-          st.rest = 0;
-        } else if (st.puck.y < H / 2 && (st.puck.vy < 0 || st.puck.y < H / 2 - 60)) lc.handover(now, st.puck);
-        else lc.report(now, st.puck, false);
-      } else {
-        stepMallets(st);
-        const f = lc.follow(now, st.m[0]);
-        if (f) {
-          st.puck = { x: f.x, y: f.y, vx: f.vx, vy: f.vy, spin: f.spin, power: 0 };
-          if (f.takeover && snap?.ph === "play") lc.own = true;
-        }
-        // waiting for the serve, the puck stands still and solid: my mallet stops at its edge
-        if (snap?.ph !== "play") keepOff(st);
-      }
-    }
-    if (n >= 12) gg.acc = 0;
-    for (const h of lc.oppHits) {
-      gg.fx.push(...hitFx(h.x, h.y, h.power, false, h.power > PUCK_CAP.medium * 0.86, 1));
-      ahSfx.hit(h.power / PUCK_CAP.medium, h.power > PUCK_CAP.medium * 0.86);
-      gg.squash.m[1] = 1;
-      gg.rally++;
-      if (gg.rally > gg.longest) gg.longest = gg.rally;
-    }
-    lc.oppHits.length = 0;
-    lc.mallet(now, st.m[0].x, st.m[0].y);
+    // my wish, read off the steering as in a match on this device (my side is always at the bottom here)
+    const cur = gg.st;
+    steerRef.current(cur);
+    const w = cur.m[0];
+    const tw = lc.seat === 0 ? { x: w.tx, y: w.ty } : { x: W - w.tx, y: H - w.ty };
+    const wish = rb.ownIn(lc.seat, tw.x, tw.y, w.speed);
+    const st = wish ? lc.frame(now, wish) : null;
     for (const d of lc.out) sendRef.current({ t: "live", d });
     lc.out.length = 0;
-    if (snap) {
-      const key = `${snap.sc[0]}|${snap.sc[1]}`;
-      if (key !== gg.liveSc) {
-        gg.liveSc = key;
-        const [mine, theirs] = lc.myScore();
-        const scorer: 0 | 1 = snap.last === lc.seat ? 0 : 1;
-        st.score = [mine, theirs];
-        st.ev = [{ k: "goal", seat: scorer, x: st.puck.x, extra: false }];
-        reactRef.current(st);
-        st.ev = [];
-      }
-    }
-    const sp = Math.hypot(st.puck.vx, st.puck.vy);
+    if (!st) return;
+    const v = lc.seat === 1 ? rb.turnState(st) : rb.clone(st);
+    // the slide after a rollback (in my view's coordinates)
+    const k = lc.seat === 1 ? -1 : 1;
+    v.puck.x += lc.corr.px * k;
+    v.puck.y += lc.corr.py * k;
+    v.m[1].x += lc.corr.mx * k;
+    v.m[1].y += lc.corr.my * k;
+    lc.fade(dt);
+    // the score is the confirmed one (a guessed goal waits for the other player's moves)
+    v.score = lc.myScore();
+    v.ev = lc.events.map((e) => (lc.seat === 1 ? rb.turnEv(e) : e));
+    lc.events.length = 0;
+    gg.st = v;
+    if (v.ev.length) reactRef.current(v);
+    v.ev = [];
+    const sp = Math.hypot(v.puck.vx, v.puck.vy);
     if (sp > 450) {
-      gg.trail.push({ x: st.puck.x, y: st.puck.y });
+      gg.trail.push({ x: v.puck.x, y: v.puck.y });
       if (gg.trail.length > 9) gg.trail.shift();
     } else gg.trail.shift();
   };
@@ -745,7 +680,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
           n++;
           steerRef.current(st);
           step(st);
-          if (st.rest > 0) keepOff(st);
           if (st.ev.length) reactRef.current(st);
           if (st.winner !== null) break;
         }
@@ -845,9 +779,13 @@ export function AirHockey({ locale }: { locale: Locale }) {
     if (!w.__GL_TEST__) return;
     w.__ah = () => {
       const gg = g.current;
-      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to, own: gg.live?.own, ph: gg.live?.snap?.ph, lag: gg.live?.lag, resyncs: gg.live?.resyncs };
+      return { status: gg.status, kind: gg.kind, score: gg.st.score, puck: gg.st.puck, m: gg.st.m, winner: gg.st.winner, landscape: gg.landscape, rest: gg.st.rest, to: gg.st.to, rb: gg.live ? { ...gg.live.stats, pf: gg.live.pf, cf: gg.live.cf, lead: gg.live.lead, rtt: gg.live.rtt, table: gg.live.table } : null };
     };
     w.__ahSet = (f) => f(g.current.st);
+    // online tests: Hops' brain steers my mallet (it sends inputs as a mouse would)
+    (w as unknown as { __ahBot?: (lv?: "easy" | "medium" | "hard") => void }).__ahBot = (lv = "hard") => {
+      g.current.bots = [newBot(0, BOT[lv]), null];
+    };
   }, []);
 
   /* ---------- pointer ---------- */

@@ -342,12 +342,35 @@ export class Table extends DurableObject<Env> {
     }, 1000 / plug.hz);
   }
 
+  /** Send what a live game wants out straight away (its `drain`), each message to its seat's sockets. */
+  private liveDrain(s: State, plug: LivePlugin<unknown>) {
+    const msgs = plug.drain?.(s.g) ?? [];
+    if (!msgs.length) return;
+    const bySeat = new Map<number, string[]>();
+    for (const { seat, d } of msgs) {
+      const list = bySeat.get(seat) ?? [];
+      list.push(JSON.stringify({ t: "live", d } satisfies ServerMsg));
+      bySeat.set(seat, list);
+    }
+    for (const ws of this.ctx.getWebSockets()) {
+      const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
+      const list = bySeat.get(seat);
+      if (!list) continue;
+      try {
+        for (const m of list) ws.send(m);
+      } catch {
+        /* socket went away */
+      }
+    }
+  }
+
   /** One step of a live game: tick, send every seat its snapshot (if it has one), save when it changed. */
   private liveStep(s: State) {
     const plug = this.livePlugin(s);
     const now = Date.now();
     this.lastLiveStep = now;
     const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
+    if (plug.drain) this.liveDrain(s, plug);
     for (const ws of this.ctx.getWebSockets()) {
       const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
       if (seat < 0) continue;
@@ -970,6 +993,7 @@ export class Table extends DurableObject<Env> {
         const plug = this.livePlugin(s);
         const reply = plug.input(s.g, seat, m.d, Date.now());
         if (reply) send({ t: "live", d: reply });
+        if (plug.drain) this.liveDrain(s, plug);
         // a game without a clock answers everyone at once; a clocked one may answer a press straight away
         if (!plug.hz) this.liveStep(s);
         else if (plug.instant && Date.now() - this.lastLiveStep >= plug.instant) this.liveStep(s);

@@ -3971,13 +3971,30 @@ without a new hit. Touches within `RATTLE_T` ticks that are gentle or against a 
 `/home/claude/tools/airhockey/hit.ts` (swings through a resting puck: multi-hits and turn after the hit) and `bots.ts` (Hops vs Hops,
 old engine with `OLD=1`).
 
-## Air Hockey online
-Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
-on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report
-from the half the puck is on, hits near that player's mallet history and glides that match the physics; a goal counts on the
-defender's `goal` message or after `GRACE_MS` of the table's own glide going in. Aim (12 Nov 2026): a hit takes part of the mallet's sideways sweep (`GRIP`), so the puck goes where you swing; spin is
-small and fades fast (`SPIN_K`, `SPIN_MAX`, `SPIN_FADE`, shared by `predict` and `glide`). Test protocol changes with a two-client latency
-simulation (bots, 1–200 ms) before shipping.
+## Air Hockey online: rollback (4 Dec 2026, branch `rollback-airhockey`, for the next release)
+Replaced the split-halves netcode (live.ts, deleted; its fillers in liveBots.ts too). `src/games/airhockey/rollback.ts` is shared by
+the page and the table plugin (`tables/src/plugins/airhockey.ts`):
+- Both browsers and the table step the SAME match with engine.ts, one input per frame (`FRAME_TICKS` 2 = 60 frames a second;
+  input = [x, y, speed] whole numbers through `ownIn`/`cleanIn`). engine.ts must step exactly alike in every JS engine: no
+  Math.hypot / exp / sin / cos / pow in `step` or anything it calls (sqrt and + − × ÷ only; the drag factors are written out as
+  literals). Party mode still uses them: it never runs online. `clone` copies `hitAt` (a shared array broke the ring).
+- The browser (`RbClient`) applies my input at once, guesses theirs (last input carried on `PRED_MAX` 2 frames), keeps a ring of
+  `RING` 90 states and rolls back when their real input differs; a rollback's jump slides away (`corr`, faded in `fade`).
+  It runs ahead of the table's clock by about its one-way delay (`lead`), so each player pays for their own connection.
+  Goals and the score come from the confirmed frame (both inputs known); sounds play once (`played`).
+- The table (`RbMatch`) steps only with inputs it has, relays each input to the other seat at once (new LivePlugin hook `drain`,
+  sent by `liveDrain` in tables/src/index.ts), fills an input later than `GRACE_MS` 160 with the seat's last one and tells
+  everyone, and plays Hops' seats with ai.ts (`botForBand` by the seat's band). Its state decides the score and the winner;
+  snapshots (`RB_HZ` 30) carry its frame, score and a hash. A browser that disagrees, starts, or slept past 45 frames asks for
+  `full` (the whole state + inputs it holds).
+- The page draws the confirmed-score copy turned round for seat 1 (`turnState`, `turnEv`).
+- Checks: `/home/claude/tools/ahrb/sim.ts <lagA> <lagB> <jitter> <secs> [bot]` (two clients + the table over a fake network; must
+  print agree yes/yes, mismatches 0; `SLEEP=start:ms` sleeps seat 1), `/home/claude/tests/ahrb/net.py <base> <secs> <lagA> <lagB>
+  <jitter>` (two browsers on wrangler dev 8788 + pages dev 8790, `lag.js` delays the sockets in the page, `__ahBot('hard'|'easy')`
+  lets Hops' brain steer each mallet). 4 Dec: 30/120 ms each way + 25 jitter (B's round trip 255 ms) played to 6–0 with copies
+  agreeing; the picture slid > 40 px on 4–7% of frames. Safari/Firefox not tested here (no download): the hash check covers drift.
+- Ping Pong and Table Tennis 3D still use their own split netcode (pingpong/live.ts, tabletennis/live.ts + liveBots.ts):
+  the same rollback would suit them next.
 
 ## Screen-reader labels (20 Nov 2026)
 Labels nobody sees are still read aloud, so they follow the page's language too: a game board's `aria-label` is
