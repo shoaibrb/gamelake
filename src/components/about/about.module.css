@@ -3,7 +3,9 @@
   --mx: 0;
   --my: 0;
   --lime: #83ee80;
-  background: #070a14;
+  /* the site's navy, and up behind the see-through header so its glow has no seam under it (5 Dec 2026) */
+  margin-top: calc(-1 * var(--header-h, 88px));
+  padding-top: var(--header-h, 88px);
   color: #eef2f8;
   font-family: Figtree, system-ui, sans-serif;
   font-size: 18px;

@@ -22,7 +22,9 @@
   font-family: Figtree, var(--font-sans), sans-serif;
   /* nothing of Me's backdrop may reach above the page into the site header (the aurora and abyss covered the
      search box on phones): clip at the page's top edge only, sideways and below stay open */
-  clip-path: inset(0 -100vw -400px -100vw);
+  /* the glow runs up behind the see-through header (5 Dec 2026: clipping at the page's top left a seam under it); the header
+     sits above it (z-index 30), so its search and menus stay on top */
+  clip-path: inset(calc(-1 * var(--header-h, 88px) - 40px) -100vw -400px -100vw);
 }
 /* Abyss behind the whole page, edge to edge, fading into the site's navy at the top and bottom */
 .page::before {

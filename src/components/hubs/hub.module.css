@@ -137,6 +137,12 @@
   gap: 12px;
   margin-top: 8px;
 }
+/* home's width needs more columns, so covers stay the size they are on home (a folded wall's 24 cells still end in full rows) */
+@container hub (min-width: 1400px) {
+  .wall {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
 .wall4 {
   grid-template-columns: repeat(var(--wc, 4), minmax(0, 1fr));
 }

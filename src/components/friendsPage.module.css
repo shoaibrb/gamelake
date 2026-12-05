@@ -19,7 +19,9 @@
   --line2: #2c3850;
   --muted: #9aa7bb;
   /* the backdrop never reaches up into the site header */
-  clip-path: inset(0 -100vw -400px -100vw);
+  /* the glow runs up behind the see-through header (5 Dec 2026: clipping at the page's top left a seam under it); the header
+     sits above it (z-index 30), so its search and menus stay on top */
+  clip-path: inset(calc(-1 * var(--header-h, 88px) - 40px) -100vw -400px -100vw);
 }
 .page::before {
   content: "";
