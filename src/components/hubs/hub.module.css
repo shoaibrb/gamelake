@@ -1570,3 +1570,9 @@
     font-size: 24px;
   }
 }
+
+/* season pages: the content sits over the moving backdrop (SeasonDeco) */
+.page[data-season] .in {
+  position: relative;
+  z-index: 1;
+}

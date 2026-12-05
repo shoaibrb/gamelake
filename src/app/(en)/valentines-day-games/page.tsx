@@ -1,3 +1,7 @@
-import { ValentineView, valentineMetadata } from "@/components/ValentineView";
-export const metadata = valentineMetadata("en");
-export default function Page() { return <ValentineView locale="en" />; }
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
+
+export const metadata = hubMetadata("valentine", "en");
+
+export default function Page() {
+  return <HubPage id="valentine" locale="en" />;
+}

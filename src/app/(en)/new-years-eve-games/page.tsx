@@ -1,7 +1,7 @@
-import { NewYearView, newYearMetadata } from "@/components/NewYearView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
 
-export const metadata = newYearMetadata("en");
+export const metadata = hubMetadata("newyear", "en");
 
 export default function Page() {
-  return <NewYearView locale="en" />;
+  return <HubPage id="newyear" locale="en" />;
 }

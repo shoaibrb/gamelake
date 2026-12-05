@@ -1,0 +1,156 @@
+/* the season pages' backdrop: a layer over the page's top, behind its content, never catching taps */
+.deco {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
+/* snow */
+.flakes {
+  position: absolute;
+  inset: 0;
+}
+.flakes i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+}
+.flakes i:nth-child(1) {
+  top: -220px;
+  background-image: radial-gradient(#fff 1.4px, transparent 2px);
+  background-size: 90px 110px;
+  background-position: 10px 20px;
+  opacity: 0.6;
+  animation: fall1 9s linear infinite;
+}
+.flakes i:nth-child(2) {
+  top: -380px;
+  background-image: radial-gradient(#fff 2.2px, transparent 2.8px);
+  background-size: 170px 190px;
+  background-position: 60px 80px;
+  opacity: 0.65;
+  animation: fall2 13s linear infinite;
+}
+.flakes i:nth-child(3) {
+  top: -140px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1.6px);
+  background-size: 60px 70px;
+  background-position: 30px 0;
+  opacity: 0.5;
+  animation: fall3 11s linear infinite;
+}
+@keyframes fall1 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-90px, 220px); }
+}
+@keyframes fall2 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(170px, 380px); }
+}
+@keyframes fall3 {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, 140px); }
+}
+
+/* string lights along the top */
+.lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+}
+.lights svg {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 56px;
+}
+.lights i {
+  position: absolute;
+  width: 10px;
+  height: 15px;
+  margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: 0 0 12px 3px currentColor;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.lights i::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #2a3a2a;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  45% { opacity: 0.35; box-shadow: 0 0 4px 1px currentColor; filter: brightness(0.8); }
+}
+
+/* New Year: sparkles and slow bursts */
+.sparks {
+  position: absolute;
+  inset: 0;
+}
+.sparks i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffe7a6;
+  box-shadow: 0 0 8px 2px rgba(255, 211, 107, 0.6);
+  animation: spark 4s ease-in-out infinite;
+}
+@keyframes spark {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: burst 4.2s ease-out infinite;
+}
+.burst span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 70px;
+  margin-left: -1px;
+  transform-origin: 1px 0;
+  background: linear-gradient(currentColor, transparent);
+  border-radius: 2px;
+}
+@keyframes burst {
+  0% { opacity: 0; scale: 0.2; }
+  12% { opacity: 1; }
+  60% { opacity: 0.6; scale: 1; }
+  100% { opacity: 0; scale: 1.15; }
+}
+
+/* Valentine's: hearts drifting up */
+.hearts {
+  position: absolute;
+  inset: 0;
+}
+.hearts svg {
+  position: absolute;
+  bottom: -40px;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  from { transform: translate(0, 0) rotate(-8deg); }
+  50% { transform: translate(18px, -460px) rotate(8deg); }
+  to { transform: translate(-10px, -960px) rotate(-6deg); }
+}

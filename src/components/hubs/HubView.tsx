@@ -584,7 +584,8 @@ export function HubView({
   const keep = def.keep.flatMap((k) => {
     const e = HUB_LINKS[k];
     const href = e.path(locale);
-    return href ? [{ k, href, name: e.name(locale), covers: e.covers, color: e.color }] : [];
+    // never a link to this page itself (Turkey's New Year page is its Christmas page)
+    return href && href !== url ? [{ k, href, name: e.name(locale), covers: e.covers, color: e.color }] : [];
   });
   const more = def.more.flatMap((gid) => (game(gid) ? [game(gid)!] : []));
   const guides = list

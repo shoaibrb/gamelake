@@ -1,7 +1,7 @@
-import { ChristmasView, christmasMetadata } from "@/components/ChristmasView";
+import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
 
-export const metadata = christmasMetadata("en");
+export const metadata = hubMetadata("christmas", "en");
 
 export default function Page() {
-  return <ChristmasView locale="en" />;
+  return <HubPage id="christmas" locale="en" />;
 }

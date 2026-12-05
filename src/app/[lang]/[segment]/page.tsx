@@ -5,11 +5,8 @@ import { DevelopersView, developersMetadata } from "@/components/DevelopersView"
 import { developersSegment } from "@/lib/developerStrings";
 import { CouplesView, couplesMetadata } from "@/components/CouplesView";
 import { couplesSegment } from "@/lib/couples";
-import { ChristmasView, christmasMetadata } from "@/components/ChristmasView";
 import { christmasSegment } from "@/lib/christmas";
-import { NewYearView, newYearMetadata } from "@/components/NewYearView";
 import { newYearSegment } from "@/lib/newyear";
-import { ValentineView, valentineMetadata } from "@/components/ValentineView";
 import { valentineSegment } from "@/lib/valentine";
 import { ParkourView, parkourMetadata } from "@/components/ParkourView";
 import { parkourSegment } from "@/lib/parkour";
@@ -117,9 +114,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "daily") return dailyMetadata(r.lang);
   if (r.page === "developers") return developersMetadata(r.lang);
   if (r.page === "couples") return couplesMetadata(r.lang);
-  if (r.page === "christmas") return christmasMetadata(r.lang);
-  if (r.page === "newyear") return newYearMetadata(r.lang);
-  if (r.page === "valentine") return valentineMetadata(r.lang);
+  if (r.page === "christmas" || r.page === "newyear" || r.page === "valentine") return hubMetadata(r.page, r.lang);
   if (r.page === "parkour") return parkourMetadata(r.lang);
   if (r.page === "friends") return friendsMetadata(r.lang);
   if (r.page === "two") return twoMetadata(r.lang);
@@ -140,9 +135,7 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   if (!r) notFound();
   if (r.page === "developers") return <DevelopersView locale={r.lang} />;
   if (r.page === "couples") return onHub("couples", r.lang) ? <HubPage id="couples" locale={r.lang} /> : <CouplesView locale={r.lang} />;
-  if (r.page === "christmas") return <ChristmasView locale={r.lang} />;
-  if (r.page === "newyear") return <NewYearView locale={r.lang} />;
-  if (r.page === "valentine") return <ValentineView locale={r.lang} />;
+  if (r.page === "christmas" || r.page === "newyear" || r.page === "valentine") return <HubPage id={r.page} locale={r.lang} />;
   if (r.page === "parkour") return onHub("parkour", r.lang) ? <HubPage id="parkour" locale={r.lang} /> : <ParkourView locale={r.lang} />;
   if (r.page === "friends") return onHub("friends", r.lang) ? <HubPage id="friends" locale={r.lang} /> : <FriendsGamesView locale={r.lang} />;
   if (r.page === "two") return onHub("two", r.lang) ? <HubPage id="two" locale={r.lang} /> : <TwoPlayerGamesView locale={r.lang} />;
