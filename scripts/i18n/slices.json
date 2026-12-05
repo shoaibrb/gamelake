@@ -145,6 +145,9 @@
   "src/games/escaperoom/music.ts": [
    "TUNE"
   ],
+  "src/games/escaperoom/uiA.ts": [
+   "ALL"
+  ],
   "src/games/farkle/strings.ts": [
    "farkleStrings"
   ],
