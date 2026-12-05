@@ -122,12 +122,13 @@ const SEASON: Partial<Record<HubId, Record<string, string>>> = {
 };
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 
-/** Up to four big covers, placed so the rows end full: at 6 and 8 columns both when the cells can make 24 (wide screens show
- *  8 columns), else at 6. Spread through the wall. */
+/** Big covers placed so the rows end full: four first ones when that makes 24 cells (full rows at 8 and 6 columns, 12 covers),
+ *  else two or three spread out for 6 columns. */
 function hubBigs(n: number): number[] {
   if (n <= 8) return [];
-  const pick = [1, 2, 3, 4].find((b) => (n + 3 * b) % 24 === 0) ?? [2, 1, 3].find((b) => (n + 3 * b) % 6 === 0) ?? 2;
-  return pick === 4 ? Array.from({ length: 4 }, (_, i) => Math.round((i * n) / 4)) : [0, 7, 14].slice(0, pick);
+  const pick = (n + 12) % 24 === 0 ? 4 : ([2, 1, 3].find((b) => (n + 3 * b) % 6 === 0) ?? 2);
+  // four bigs tile only as the first four (2 × 2 each fill the top two rows at 8 columns, three of them at 6 then one more)
+  return pick === 4 ? [0, 1, 2, 3] : [0, 7, 14].slice(0, pick);
 }
 
 /** A short wall's columns: four, or three where that leaves no row half empty (six covers, or nine cells). */
