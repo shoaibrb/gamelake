@@ -1,6 +1,6 @@
 import type { HubText } from "../types";
 
-/** valentine hub, tr (982 words of copy). */
+/** valentine hub, tr (1005 words of copy). */
 const text: HubText = {
   ...{
   "lead": "Birbirinize soracağınız sorular, yan yana oynanan oyunlar ve aşk temalı bulmacalar. Tek telefonda ya da iki telefonda.",
@@ -100,7 +100,7 @@ Her soru oyununun bir günün sorusu var ve bütün çiftlere aynı soru gelir. 
 
 ## Uzaktan oynamak
 
-Uzak mesafe ilişkiniz varsa Sevgililer Günü en zor gün olabilir. Bu oyunlar işe yarar. Birlikte oynanan oyunlardan birini aç, başlangıç ekranında bir kod hazır bekliyor olacak. Onu sevgiline gönder, o açtığı anda aynı oyunda olursunuz. Görüntülü görüşmeyi açın, farklı ülkelerde olsanız bile gerçek bir buluşma olur. Karşı tarafın hesap açmasına ya da bir şey kurmasına gerek yok.
+Uzak mesafe ilişkiniz varsa Sevgililer Günü en zor gün olabilir. Bu oyunlar işe yarar. Birlikte oynanan oyunlardan birini aç, başlangıç ekranında bir kod hazır bekliyor olacak. Onu sevgiline gönder, o açtığı anda aynı oyunda olursunuz. Görüntülü görüşmeyi açın, farklı ülkelerde olsanız bile gerçek bir buluşma olur. Birlikte [[heartstring]] ile tırmanabilir ya da [[drawtogether]] ile aynı sayfaya çizebilirsiniz. Karşı tarafın hesap açmasına ya da bir şey kurmasına gerek yok.
 
 ## Geri sayım
 
@@ -108,7 +108,7 @@ Bu sayfadaki saat on dört şubata kalan süreyi sayar. O gün geldiğinde size 
 
 ## Evde bir Sevgililer Günü akşamı
 
-Evde geçecek bir akşam için basit bir plan. Birlikte bir şey pişirin ya da en sevdiğiniz yemeği sipariş edin. Yemekte günün çikolatasını açın ve sorusunu cevaplayın. Sonra [[coupleshow]] oynayın, kim diğerini daha iyi tanıyor görün, kaybeden bulaşıkları yıkasın. Kanepeye geçince [[deepquestions]] sorularını sırayla sorun ya da ikiniz de elinizde bir oyun olsun istiyorsanız [[heartstring]] oynayın. Akşamı [[fortune]] ile, birbirinize fal yazarak bitirin.
+Evde geçecek bir akşam için basit bir plan. Birlikte bir şey pişirin ya da en sevdiğiniz yemeği sipariş edin. Yemekte günün çikolatasını açın ve sorusunu cevaplayın. Sonra [[coupleshow]] oynayın, kim diğerini daha iyi tanıyor görün, kaybeden bulaşıkları yıkasın. Kanepeye geçince [[deepquestions]] sorularını sırayla sorun ya da ikiniz de elinizde bir oyun olsun istiyorsanız [[heartstring]] oynayın. Akşamı [[fortune]] ile, birbirinize fal yazarak bitirin. Gece hâlâ bitmediyse en sevdiğiniz şarkıyı açıp mutfakta yavaş bir dans edin.
 
 ## Arkadaşlarla Sevgililer Günü
 
