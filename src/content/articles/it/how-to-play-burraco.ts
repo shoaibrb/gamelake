@@ -4,103 +4,32 @@ const article: TranslatedArticle = {
   "slug": "come-si-gioca-a-burraco",
   "source": "how-to-play-burraco",
   "game": "burraco",
-  "title": "Come si gioca a Burraco: guida semplice per due giocatori",
-  "seoTitle": "Come si gioca a Burraco: guida per 2 giocatori | GameLake",
-  "description": "Come si gioca a Burraco in due: distribuzione, pesca, scale e tris, burraco da 7 carte, pozzetto e chiusura. Passo dopo passo, con le immagini.",
+  "title": "Come si gioca a Burraco: la prima partita in due, turno per turno",
+  "seoTitle": "Come si gioca a Burraco: prima partita in due | GameLake",
+  "description": "Impara il Burraco giocando: le carte date, la prima scala, un tris, come prendere gli scarti, il burraco pulito, il pozzetto e la chiusura. Turno per turno.",
   "published": "2026-11-08",
-  "updated": "2026-11-08",
-  "answer": "**Il Burraco è un gioco di carte della famiglia del ramino: al tuo turno peschi una carta (o prendi gli scarti), cali le combinazioni e scarti una carta.** Una combinazione è fatta di 3 o più carte dello stesso valore, oppure dello stesso seme in sequenza. Una **combinazione di 7 carte è un burraco**, che dà un bel bonus. Svuota la mano, prendi il tuo secondo gruppo di 11 carte (il pozzetto) e chiudi con un burraco in tavola per finire la smazzata. Vince chi arriva per primo a 2005 punti.",
+  "updated": "2026-12-05",
+  "answer": "**Il Burraco si impara meglio giocando una smazzata.** In due ricevete 13 carte a testa e un pozzetto da 11 messo da parte. Al tuo turno peschi una carta (o prendi gli scarti, se la carta in cima ti serve subito), cali le combinazioni che hai e scarti una carta. Una combinazione di 7 carte è un **burraco**; per chiudere ti servono un burraco in tavola e il pozzetto già preso. Qui sotto giochiamo insieme i primi turni di una partita vera.",
   "sections": [
     {
-      "heading": "Cosa serve",
+      "heading": "Le carte date",
       "blocks": [
         {
           "type": "p",
-          "text": "Il Burraco si gioca con **due mazzi e quattro jolly: 108 carte**. Nel Burraco in due ogni giocatore riceve **13 carte**. Due mucchietti extra da **11 carte** (i *pozzetti*, al singolare *pozzetto*) vengono messi da parte, uno per giocatore. Una carta viene girata per iniziare gli scarti e il resto forma il mazzo."
+          "text": "Si gioca con **due mazzi e quattro jolly, 108 carte**. Ognuno riceve **13 carte**, poi si mettono da parte due mucchietti da **11 carte**, i **pozzetti**, uno a testa. Una carta girata apre gli scarti, il resto è il mazzo. In questa partita gli scarti si aprono con il 6♥."
         },
         {
           "type": "p",
-          "text": "Lo scopo è fare punti calando combinazioni e poi chiudere. Si gioca a **2005 punti** (oppure a 1005 per una partita veloce). Puoi provare entrambe le modalità a [Burraco](/it/giochi/burraco/) contro Hops."
+          "text": "La tua mano: 4♥ 5♥ 7♥, 9♠ 9♦, K♣ K♥, 2♦, A♠, 3♣, 6♣, J♦ e Q♠. Prima di toccare il mazzo, cerca le combinazioni quasi pronte: tre cuori vicini, due 9 e due re. Il 2♦ è una **matta** (come i jolly): può sostituire una carta qualsiasi, ma una combinazione ne può contenere una sola."
         }
       ]
     },
     {
-      "heading": "Un turno in tre passi",
-      "blocks": [
-        {
-          "type": "ol",
-          "items": [
-            "**Pesca.** Prendi la prima carta del mazzo, oppure prendi **tutti gli scarti** se la carta in cima si può usare subito in una combinazione.",
-            "**Cala (facoltativo).** Metti in tavola nuove combinazioni dalla tua mano, oppure attacca carte a quelle che hai già dalla tua parte del tavolo.",
-            "**Scarta.** Metti una carta scoperta sugli scarti. Il tuo turno finisce qui."
-          ]
-        },
-        {
-          "type": "tip",
-          "text": "Se prendi gli scarti, devi usare la carta in cima in una combinazione nello stesso turno. Tutte le altre carte del mucchio vanno nella tua mano."
-        }
-      ]
-    },
-    {
-      "heading": "Cos'è una combinazione",
+      "heading": "Turno 1: la prima scala",
       "blocks": [
         {
           "type": "p",
-          "text": "Una combinazione è fatta di **tre o più carte**. Ce ne sono di due tipi:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "**Un tris:** carte dello stesso valore, di semi qualsiasi (per esempio tre re).",
-            "**Una scala:** carte dello stesso seme in sequenza (per esempio 4♥ 5♥ 6♥). L'asso può valere uno (A-2-3) oppure stare in cima (Q-K-A)."
-          ]
-        },
-        {
-          "type": "diagrams",
-          "items": [
-            {
-              "diagram": {
-                "kind": "cards",
-                "columns": [
-                  {
-                    "up": [
-                      "K♠",
-                      "K♥",
-                      "K♦"
-                    ]
-                  }
-                ]
-              },
-              "alt": "Tre re: un tris.",
-              "caption": "Un tris di re."
-            },
-            {
-              "diagram": {
-                "kind": "cards",
-                "columns": [
-                  {
-                    "up": [
-                      "4♥",
-                      "5♥",
-                      "6♥",
-                      "7♥"
-                    ]
-                  }
-                ]
-              },
-              "alt": "Dal quattro al sette di cuori: una scala.",
-              "caption": "Una scala di cuori."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "Le matte: jolly e 2",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "**I jolly e i 2 sono matte** (le *pinelle*). Una matta può sostituire qualsiasi carta, ma una combinazione può contenere **una sola matta**. Un 2 che sta al suo posto in una scala del suo stesso seme (il 2♥ tra l'A♥ e il 3♥) è una carta normale, non una matta."
+          "text": "Il 6♥ in cima agli scarti chiude il buco tra il tuo 5♥ e il 7♥. Puoi prendere gli scarti **solo se la carta in cima la usi subito**, ed è così: prendi il 6♥ e cala la scala 4♥ 5♥ 6♥ 7♥. Poi scarti una carta che non ti serve, la Q♠."
         },
         {
           "type": "diagram",
@@ -109,46 +38,178 @@ const article: TranslatedArticle = {
             "columns": [
               {
                 "up": [
-                  "4♠",
-                  "5♠",
-                  "2♦",
-                  "7♠"
+                  "4♥",
+                  "5♥",
+                  "6♥",
+                  "7♥"
                 ]
               }
             ]
           },
-          "alt": "Quattro e cinque di picche, un due di quadri al posto del sei, poi il sette.",
-          "caption": "Il 2♦ sostituisce il 6♠. Questa scala è \"sporca\": contiene una matta."
+          "alt": "Dal quattro al sette di cuori in tavola.",
+          "caption": "La tua prima scala, pulita: niente matte."
+        },
+        {
+          "type": "p",
+          "text": "L'avversario pesca dal mazzo, non cala niente e scarta il 9♥."
         }
       ]
     },
     {
-      "heading": "Il burraco: la combinazione da 7 carte",
+      "heading": "Turno 2: un tris dal mazzo",
       "blocks": [
         {
           "type": "p",
-          "text": "Quando una combinazione arriva a **7 carte** è un **burraco**. Prendi un bonus: **+200 se non ha matte (burraco pulito)** e **+100 se ne ha una (burraco sporco)**. Puoi continuare ad attaccare carte a una scala fino a 14."
+          "text": "Il 9♥ ti farebbe un tris di 9, ma prendendolo ti porteresti in mano anche la Q♠ che hai appena buttato: per ora lascialo lì. Peschi dal mazzo e arriva il K♦: con il K♣ e il K♥ fai un **tris di re** e lo cali. Scarti il 3♣."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "cards",
+            "columns": [
+              {
+                "up": [
+                  "K♣",
+                  "K♥",
+                  "K♦"
+                ]
+              }
+            ]
+          },
+          "alt": "Re di fiori, di cuori e di quadri.",
+          "caption": "Un tris: tre carte dello stesso valore."
         },
         {
           "type": "p",
-          "text": "Se puoi, tieni i burraco puliti. Un burraco pulito vale il doppio di uno sporco."
+          "text": "L'avversario pesca, cala un tris di 5 e scarta l'8♥."
         }
       ]
     },
     {
-      "heading": "Il pozzetto e la chiusura",
+      "heading": "Turno 3: prendere tutti gli scarti",
       "blocks": [
         {
           "type": "p",
-          "text": "La prima volta che la tua mano resta vuota (calando o scartando l'ultima carta) prendi il tuo **pozzetto** (11 carte) e continui a giocare. Se la smazzata finisce e non l'hai mai preso, **perdi 100 punti**."
+          "text": "Ora in cima c'è l'**8♥**, che si attacca alla tua scala di cuori. Prendendolo ti porti in mano **tutto il mucchio**: la Q♠, il 9♥, il 3♣ e l'8♥. Attacca l'8♥ e il 9♥ alla scala, che arriva a sei carte: 4♥ 5♥ 6♥ 7♥ 8♥ 9♥."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "cards",
+            "columns": [
+              {
+                "up": [
+                  "4♥",
+                  "5♥",
+                  "6♥",
+                  "7♥",
+                  "8♥",
+                  "9♥"
+                ]
+              }
+            ]
+          },
+          "alt": "Dal quattro al nove di cuori.",
+          "caption": "Sei carte: ne manca una per il burraco."
         },
         {
           "type": "p",
-          "text": "Per **chiudere** davvero ti servono il **pozzetto già preso e almeno un burraco** in tavola. Poi cala o scarta l'ultima carta: ottieni **+100** e la smazzata viene conteggiata. Le carte rimaste nella mano dell'avversario contano contro di lui."
+          "text": "Qui arriva la tentazione: il 2♦ messo come 10♥ farebbe subito un burraco. Ma con una matta è un **burraco sporco** (+100); senza è **pulito** (+200). Hai ancora tante carte in mano, quindi conviene aspettare il 3♥ o il 10♥. Scarti il 3♣ che ti è tornato in mano."
         },
         {
           "type": "tip",
-          "text": "Non sai che mossa fare? Premi **Insegnami** nel gioco: Hops ti mostra se pescare o prendere gli scarti, quali carte calare e quale buttare."
+          "text": "Prima di prendere un mucchio grande, conta: ti dà carte utili, ma ti riempie anche la mano. Se le carte servono a poco, pesca dal mazzo."
+        }
+      ]
+    },
+    {
+      "heading": "Turno 4: il burraco pulito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Peschi dal mazzo e arriva il **3♥**: va in fondo alla scala, che diventa di **sette carte senza matte**. È un burraco pulito, +200 a fine smazzata. Già che ci sei, attacca i due 9 di mano a un nuovo tris con il 2♦ come matta: 9♠ 9♦ 2♦."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "cards",
+            "columns": [
+              {
+                "up": [
+                  "3♥",
+                  "4♥",
+                  "5♥",
+                  "6♥",
+                  "7♥",
+                  "8♥",
+                  "9♥"
+                ]
+              }
+            ]
+          },
+          "alt": "Dal tre al nove di cuori, sette carte.",
+          "caption": "Un burraco pulito."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "cards",
+            "columns": [
+              {
+                "up": [
+                  "9♠",
+                  "9♦",
+                  "2♦"
+                ]
+              }
+            ]
+          },
+          "alt": "Nove di picche, nove di quadri e il due di quadri.",
+          "caption": "Un tris \"sporco\": il 2♦ fa da terzo 9."
+        }
+      ]
+    },
+    {
+      "heading": "Il pozzetto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Continui così: peschi, cali, scarti. La prima volta che la mano ti resta **vuota** (calando o scartando l'ultima carta) prendi il tuo **pozzetto** di 11 carte e vai avanti con quelle. Se la smazzata finisce senza che tu l'abbia preso, **perdi 100 punti**: per questo conviene svuotare la mano presto."
+        }
+      ]
+    },
+    {
+      "heading": "La chiusura",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hai il pozzetto e un burraco in tavola, quindi puoi **chiudere**: quando ti restano poche carte, cali tutto quello che puoi e scarti l'ultima. Chiudere vale **+100** e la smazzata finisce. Le carte rimaste in mano all'avversario contano contro di lui, quindi chiudere quando lui ha ancora la mano piena fa male."
+        },
+        {
+          "type": "p",
+          "text": "Poi ognuno somma le carte in tavola e i bonus e toglie le carte rimaste in mano. La partita va avanti fino a **2005 punti** (1005 in quella veloce). Il conto carta per carta è nel [punteggio del Burraco](/it/guide/punteggio-burraco/), e le regole complete (matte, asso alto e basso, quando finisce il mazzo) sono nelle [regole del Burraco](/it/guide/regole-burraco/)."
+        }
+      ]
+    },
+    {
+      "heading": "Ogni turno in tre domande",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "La carta in cima agli scarti la uso subito? Se sì, posso prendere il mucchio; se il mucchio mi serve a poco, pesco dal mazzo.",
+            "Cosa posso calare o attaccare senza sprecare matte?",
+            "Quale carta scarto che non serva all'avversario?"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Gioca la tua prima partita",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A [Burraco su GameLake](/it/giochi/burraco/) giochi in due contro Hops, a 2005 o 1005 punti. Quando non sai cosa fare premi **Insegnami**: Hops ti mostra se pescare o prendere gli scarti, cosa calare e cosa buttare, con il motivo. Quando hai preso la mano, leggi [come vincere a Burraco](/it/guide/come-vincere-a-burraco/)."
         }
       ]
     }

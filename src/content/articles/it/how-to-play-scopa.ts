@@ -4,33 +4,19 @@ const article: TranslatedArticle = {
   "slug": "come-si-gioca-a-scopa",
   "source": "how-to-play-scopa",
   "game": "scopa",
-  "title": "Come si gioca a Scopa: carte date e prime mani",
-  "seoTitle": "Come si gioca a Scopa: carte e prime mani | GameLake",
-  "description": "Come si gioca a scopa passo dopo passo: quante carte si danno, come si prende dal tavolo, cos'è una scopa e come giocare online o in coppia.",
+  "title": "Come si gioca a Scopa: la prima partita, mano per mano",
+  "seoTitle": "Come si gioca a Scopa: prima partita passo passo | GameLake",
+  "description": "Impara la Scopa giocando una partita: le carte date, la prima presa, una presa per somma, una scopa e i punti a fine smazzata. Ogni mossa con le carte.",
   "published": "2026-11-09",
-  "updated": "2026-11-09",
-  "answer": "**A Scopa si danno 3 carte a testa da un mazzo di 40 e 4 carte vengono scoperte sul tavolo.** Al tuo turno giochi una carta: se sul tavolo ce n'è una dello stesso valore devi prenderla, altrimenti prendi le carte del tavolo che sommate fanno il suo valore, altrimenti la tua carta resta sul tavolo. **Libera il tavolo per fare scopa e segna punti per le carte, i denari, il settebello e la primiera.**",
+  "updated": "2026-12-05",
+  "answer": "**Il modo più veloce per imparare la Scopa è giocare una smazzata.** Tu e l'avversario ricevete 3 carte da un mazzo italiano da 40, e 4 carte vanno scoperte in tavola. Al tuo turno giochi una carta: se in tavola c'è una carta dello stesso valore la prendi, se alcune carte sommano il suo valore prendi quelle, altrimenti la tua carta resta in tavola. Prendere tutte le carte della tavola è una **scopa** e vale un punto. Qui sotto giochiamo insieme i primi turni di una partita vera.",
   "sections": [
     {
-      "heading": "Quante carte si danno a Scopa?",
+      "heading": "Le carte date",
       "blocks": [
         {
           "type": "p",
-          "text": "**3 a testa**, dal mazzo italiano da 40 carte, più **4 scoperte** sul tavolo. Quando le mani sono finite, se ne danno altre 3 a testa, finché il mazzo non finisce. In quattro si gioca a coppie, 2 contro 2, con il compagno seduto di fronte."
-        }
-      ]
-    },
-    {
-      "heading": "I tuoi primi turni",
-      "blocks": [
-        {
-          "type": "ol",
-          "items": [
-            "Guarda il tavolo e somma quello che puoi prendere.",
-            "Se una carta della tua mano è uguale a una del tavolo, prendila: è la **presa più semplice** (ed è obbligata).",
-            "Se no, cerca le **somme**: un 7 prende un 3 e un 4.",
-            "Se non funziona niente, **posa la carta** che aiuta meno l'avversario: una carta bassa che non sia un denaro o un 7."
-          ]
+          "text": "Due giocatori, un mazzo italiano da 40 carte (dall'Asso al 7, poi il Fante che vale 8, il Cavallo 9 e il Re 10, nei quattro semi denari, coppe, spade e bastoni). Ognuno riceve **3 carte** e **4 vanno scoperte** in tavola. In questa partita in tavola ci sono il 2 di coppe, il 5 di bastoni, il 6 di spade e il Re di denari."
         },
         {
           "type": "diagram",
@@ -38,71 +24,35 @@ const article: TranslatedArticle = {
             "kind": "briscola",
             "cards": [
               {
-                "code": "7s",
-                "tag": "la tua mano"
+                "code": "2c"
               },
               {
-                "code": "3b",
-                "ring": "lime",
-                "tag": "3"
+                "code": "5b"
               },
               {
-                "code": "4c",
-                "ring": "lime",
-                "tag": "+ 4"
+                "code": "6s"
               },
               {
                 "code": "10d"
               }
             ],
-            "note": "3 + 4 = 7: prendi entrambe con il 7"
+            "note": "La tavola all'inizio"
           },
-          "alt": "Un 7 di spade prende il 3 di bastoni e il 4 di coppe.",
-          "caption": "3 + 4 = 7: una presa con la somma."
-        }
-      ]
-    },
-    {
-      "heading": "Come si prendono le carte",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Prendi sempre con la carta che hai giocato, e la tua carta e quelle che hai preso vanno nel tuo mazzetto **a faccia in giù**. Le figure si sommano come 8, 9 e 10, quindi un **Re (10) può prendere un 3 e un 7**, oppure un Fante e un 2, oltre a un altro Re."
+          "alt": "La tavola iniziale: 2 di coppe, 5 di bastoni, 6 di spade, Re di denari.",
+          "caption": "Quattro carte scoperte per cominciare."
         },
         {
-          "type": "diagram",
-          "diagram": {
-            "kind": "briscola",
-            "cards": [
-              {
-                "code": "7s",
-                "tag": "la tua mano"
-              },
-              {
-                "code": "7c",
-                "ring": "lime",
-                "tag": "devi prenderla"
-              },
-              {
-                "code": "3b"
-              },
-              {
-                "code": "4d"
-              }
-            ],
-            "note": "Una carta dello stesso valore va presa: non il 3 + 4"
-          },
-          "alt": "Un 7 di spade deve prendere il 7 di coppe invece del 3 e del 4.",
-          "caption": "Se c'è una carta uguale, devi prenderla."
+          "type": "p",
+          "text": "In mano hai il **7 di denari**, il 4 di coppe e il Fante di spade. Il 7 di denari è il **settebello**: chi lo ha a fine smazzata fa un punto. Per questo, se può prendere qualcosa, è la prima carta da giocare."
         }
       ]
     },
     {
-      "heading": "Cos'è una scopa?",
+      "heading": "Turno 1: una presa per somma",
       "blocks": [
         {
           "type": "p",
-          "text": "Se prendi **tutto quello che c'è sul tavolo**, hai fatto **scopa** e segni 1 punto. Non vale quando giochi l'ultima carta della smazzata. Attento all'avversario: lasciare poche carte sul tavolo gli dà l'occasione di fare scopa."
+          "text": "In tavola non c'è nessun 7, quindi cerca carte che **sommano** 7: il 2 e il 5. Gioca il 7 di denari e prendile entrambe. Il tuo 7 e le carte prese vanno coperte nel tuo mazzetto, e il settebello è tuo."
         },
         {
           "type": "diagram",
@@ -111,43 +61,174 @@ const article: TranslatedArticle = {
             "cards": [
               {
                 "code": "7d",
-                "tag": "la tua mano"
+                "tag": "giochi"
               },
               {
-                "code": "3b",
-                "ring": "lime"
+                "code": "2c",
+                "ring": "lime",
+                "tag": "2"
               },
               {
-                "code": "4c",
-                "ring": "lime"
+                "code": "5b",
+                "ring": "lime",
+                "tag": "+ 5"
               }
             ],
-            "note": "Sul tavolo restano solo il 3 e il 4: il 7 le prende entrambe e libera il tavolo. Scopa!"
+            "note": "2 + 5 = 7: il 7 di denari le prende entrambe"
           },
-          "alt": "Un 7 di denari prende il 3 e il 4, le ultime carte sul tavolo.",
-          "caption": "Una scopa."
+          "alt": "Il 7 di denari prende il 2 di coppe e il 5 di bastoni.",
+          "caption": "La prima presa, e il settebello è al sicuro."
+        },
+        {
+          "type": "p",
+          "text": "L'avversario ha un 6 e prende il 6 di spade. Una carta dello stesso valore va sempre presa così, quindi non poteva usarla per una somma. In tavola resta solo il Re di denari."
         }
       ]
     },
     {
-      "heading": "Giocare a Scopa online",
+      "heading": "Turno 2: quando non prendi niente",
       "blocks": [
         {
           "type": "p",
-          "text": "In [Scopa su GameLake](/it/giochi/scopa/) puoi giocare contro Hops in modalità Facile, Media o Difficile, oppure aprire un **tavolo online** per sfidare un amico (2 giocatori) o giocare in 4 a coppie: condividi il link d'invito e Hops occupa i posti vuoti. Tocca una carta per giocarla; se può prendere in più modi, tocca le carte del tavolo che vuoi. Premi **Insegnami** per vedere la mossa migliore e il perché. Per i dettagli leggi le [regole](/it/guide/regole-scopa/)."
+          "text": "Il tuo 4 e il tuo Fante non prendono un Re, quindi una delle due carte va in tavola. Prima di calare, somma quello che resterebbe: Re e 4 fanno 14, Re e Fante fanno 18. Nessuna carta vale più di 10, quindi **nessuno dei due totali si può spazzare**. Cala il 4 di coppe: è basso e non è un denaro, quindi regala poco."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "briscola",
+            "cards": [
+              {
+                "code": "10d"
+              },
+              {
+                "code": "4c",
+                "ring": "orange",
+                "tag": "cali"
+              }
+            ],
+            "note": "10 + 4 = 14: troppo per una carta sola"
+          },
+          "alt": "Il Re di denari con accanto il 4 di coppe appena calato.",
+          "caption": "Una carta sicura da lasciare in tavola."
+        },
+        {
+          "type": "p",
+          "text": "L'avversario gioca un 4 e prende il tuo 4 di coppe. Il Re di denari è ancora lì."
         }
       ]
     },
     {
-      "heading": "Errori comuni",
+      "heading": "Turno 3: un denaro perso",
       "blocks": [
+        {
+          "type": "p",
+          "text": "Ti resta solo il Fante di spade e lo cali. L'avversario risponde con un Re e prende il Re di denari: un denaro per il suo mazzetto. I denari contano perché chi ne ha **di più** a fine smazzata fa un punto. Il tuo Fante resta da solo in tavola e le mani sono vuote, così ognuno riceve **3 carte nuove**."
+        }
+      ]
+    },
+    {
+      "heading": "Turno 4: la tua prima scopa",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La nuova mano è il Fante di coppe, il 3 di denari e l'Asso di spade. In tavola c'è una sola carta, il tuo Fante di spade. Gioca il Fante di coppe: lo prende e la tavola resta **vuota**. È una **scopa** e vale un punto a fine smazzata. Si segna lasciando scoperta nel mazzetto la carta che l'ha fatta."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "briscola",
+            "cards": [
+              {
+                "code": "8c",
+                "tag": "giochi"
+              },
+              {
+                "code": "8s",
+                "ring": "lime",
+                "tag": "la prende"
+              }
+            ],
+            "note": "La tavola è vuota: scopa!"
+          },
+          "alt": "Il Fante di coppe prende il Fante di spade, l'unica carta in tavola.",
+          "caption": "Spazzare la tavola è una scopa."
+        },
+        {
+          "type": "p",
+          "text": "Ora l'avversario deve calare una carta sulla tavola vuota. Mette giù il 5 di coppe."
+        }
+      ]
+    },
+    {
+      "heading": "Turno 5: tieni il denaro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Il 3 e l'Asso non prendono un 5. Qualunque carta cali, la tavola farà 10 o meno (5 + 3 = 8, oppure 5 + 1 = 6), e l'avversario con la carta giusta farebbe scopa. Quando ogni scelta lascia un totale basso, tieni la carta che fa punti: cala l'**Asso di spade** e tieniti il 3 di denari."
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "kind": "briscola",
+            "cards": [
+              {
+                "code": "5c"
+              },
+              {
+                "code": "1s",
+                "ring": "orange",
+                "tag": "cali"
+              }
+            ],
+            "note": "5 + 1 = 6: un rischio, ma il denaro resta in mano"
+          },
+          "alt": "Il 5 di coppe con accanto l'Asso di spade appena calato.",
+          "caption": "Ogni scelta era un rischio, quindi tieni il denaro."
+        }
+      ]
+    },
+    {
+      "heading": "Come si contano i punti",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si continua a tre carte alla volta finché il mazzo non finisce. Chi ha preso per ultimo si prende le carte rimaste in tavola. Poi ognuno conta fino a quattro punti, più uno per ogni scopa:"
+        },
         {
           "type": "ul",
           "items": [
-            "Lasciare sul tavolo un totale di 10 o meno, che regala una scopa.",
-            "Posare un 7 o un denaro, che l'avversario prende.",
-            "Dimenticare che una carta dello stesso valore va presa."
+            "**Le carte:** 1 punto a chi ne ha di più.",
+            "**I denari:** 1 punto a chi ne ha di più.",
+            "**Il settebello** (7 di denari): 1 punto.",
+            "**La primiera:** 1 punto per la migliore combinazione di una carta per seme, con valori speciali in cui i 7 valgono di più."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Dopo cinque turni hai già il settebello e una scopa: due punti in tasca. Di solito si gioca a 11 punti su più smazzate. Le [regole della Scopa](/it/guide/regole-scopa/) spiegano per intero i valori della primiera e i pareggi."
+        }
+      ]
+    },
+    {
+      "heading": "Ogni turno in quattro domande",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "C'è in tavola una carta uguale alla mia? Allora devo prenderla.",
+            "Alcune carte sommano il valore della mia? Posso prendere quelle.",
+            "Posso prendere tutta la tavola? È scopa.",
+            "Se non prendo niente, che totale lascio e quale carta mi costa meno calare?"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Gioca la tua prima partita",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In [Scopa su GameLake](/it/giochi/scopa/) puoi giocare contro Hops in modalità Facile, Media o Difficile, oppure aprire un **tavolo online** per un amico (2 giocatori) o per 4 a coppie. Tocca una carta per giocarla e, se può prendere in più modi, tocca le carte della tavola che vuoi. Premi **Insegnami** quando hai un dubbio e Hops ti mostra la mossa migliore e perché. Quando hai preso la mano, la [strategia della Scopa](/it/guide/strategia-scopa/) spiega come contare le carte e preparare le scope."
         }
       ]
     }
