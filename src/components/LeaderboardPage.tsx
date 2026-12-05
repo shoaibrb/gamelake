@@ -1099,6 +1099,11 @@ function CrownsTab({ locale, t, words, online }: { locale: Locale; t: LeagueWord
   const recent = useRecent();
   const [crowns, setCrowns] = useState<Crown[] | null>(null);
   const [pick, setPick] = useState<string>("");
+  // a game page's "See the full leaderboard" link opens this tab with its game picked (?game=<id>#crowns)
+  useEffect(() => {
+    const g = new URLSearchParams(location.search).get("game");
+    if (g) setPick(g);
+  }, []);
   const asked = useRef(false);
   useEffect(() => {
     if (online) void playHistory().then(setHist).catch(() => setHist({ recent: [], totals: [] } as unknown as History));

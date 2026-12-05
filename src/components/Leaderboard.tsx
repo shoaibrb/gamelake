@@ -21,8 +21,6 @@ import { DAILY_BITS } from "@/games/shared/dailies";
 import { BOARD_TABS, NO_ONLINE_BOARD, type BoardTab } from "@/lib/boardModes";
 import s from "./account.module.css";
 
-type Period = "today" | "week" | "all";
-
 
 export function Leaderboard({
   locale,
@@ -51,18 +49,18 @@ export function Leaderboard({
   const first = vs && ids.includes("hard") ? "hard" : ids.includes("medium") ? "medium" : ids[0] ?? "medium";
   const [mode, setMode] = useState<string>(fixedMode ?? first);
   const guest = !getAccount()?.user.claimed;
-  const [period, setPeriod] = useState<Period>("week");
   const [board, setBoard] = useState<Board | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "offline">("loading");
 
   const load = useCallback(() => {
-    leaderboard(game, mode, mode === "daily" ? "today" : period, todayKey())
+    // all time only (Shoaib, 5 Dec 2026: Today and This week boards look empty and make a game seem dead); a daily's board is its day's
+    leaderboard(game, mode, mode === "daily" ? "today" : "all", todayKey())
       .then((b) => {
         setBoard(b);
         setState("ok");
       })
       .catch(() => setState("offline"));
-  }, [game, mode, period]);
+  }, [game, mode]);
 
   useEffect(() => {
     load();
@@ -108,21 +106,6 @@ export function Leaderboard({
           ))}
         </div>}
       </div>
-      {mode !== "daily" && !fixedMode && (
-        <div className={s.periods} role="group">
-          {(["today", "week", "all"] as Period[]).map((p) => (
-            <button
-              key={p}
-              type="button"
-              className={s.period}
-              aria-pressed={period === p}
-              onClick={() => setPeriod(p)}
-            >
-              {p === "today" ? t.today : p === "week" ? t.week : t.allTime}
-            </button>
-          ))}
-        </div>
-      )}
       {state === "loading" ? (
         <p className={s.note}>{t.loading}</p>
       ) : state === "offline" ? (
@@ -131,7 +114,7 @@ export function Leaderboard({
         <p className={s.note}>{t.empty}</p>
       ) : (
         <ol className={s.rows}>
-          {board.rows.slice(0, 10).map((r) => (
+          {board.rows.slice(0, bare ? 10 : 5).map((r) => (
             <li key={r.rank} className={`${s.row} ${r.me ? s.rowMe : ""}`}>
               <span className={s.rank}>
                 {r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}
@@ -167,6 +150,11 @@ export function Leaderboard({
             t.notRanked
           )}
         </p>
+      )}
+      {!bare && state === "ok" && !!board?.rows.length && (
+        <Link className={s.boardFull} href={`${localePath(locale, "leaderboard/")}?game=${game}#crowns`}>
+          {t.full}
+        </Link>
       )}
     </section>
   );

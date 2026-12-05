@@ -15,17 +15,12 @@
   margin: 0;
   font: 800 20px var(--font-display);
 }
-.pills,
-.periods {
+.pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.periods {
-  margin-top: var(--space-3);
-}
-.pill,
-.period {
+.pill {
   min-height: 36px;
   padding: 0 14px;
   border: 0;
@@ -35,19 +30,9 @@
   font: 700 14px var(--font-sans);
   cursor: pointer;
 }
-.period {
-  min-height: 32px;
-  font-size: 13px;
-  background: transparent;
-  color: var(--ink-muted);
-}
 .pill[aria-pressed="true"] {
   background: var(--splash);
   color: var(--on-splash);
-}
-.period[aria-pressed="true"] {
-  background: var(--surface-sunken);
-  color: var(--ink);
 }
 .rows {
   list-style: none;
@@ -114,6 +99,17 @@
 }
 .mine b {
   color: var(--splash-text);
+}
+.boardFull {
+  display: inline-block;
+  margin: var(--space-3) 4px 2px;
+  color: var(--splash);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.boardFull:hover {
+  color: var(--ink);
 }
 
 /* My games page */
