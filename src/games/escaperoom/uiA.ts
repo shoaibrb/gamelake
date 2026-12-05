@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Words for the case files, the "Play with a friend" screen and solo hints (Shoaib approved option A "Brass & glass",
- * 5 Dec 2026; the canvas link is in CLAUDE.md).
+ * 5 Dec 2026).
  * `solo`: hint steps reworded for one person playing both rooms (the shared hints talk to two people: "ask your friend",
  * "send it through the hatch"). Keyed by lock id, then the hint step (0 nudge, 1 clue, 2 answer); a step not listed here
  * is the same for one person or two.
