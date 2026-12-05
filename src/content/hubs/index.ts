@@ -52,6 +52,17 @@ import football_ja from "./football/ja";
 import football_ko from "./football/ko";
 import friends_en from "./friends/en";
 import idle_en from "./idle/en";
+import idle_es from "./idle/es";
+import idle_pt from "./idle/pt";
+import idle_tr from "./idle/tr";
+import idle_fr from "./idle/fr";
+import idle_de from "./idle/de";
+import idle_it from "./idle/it";
+import idle_pl from "./idle/pl";
+import idle_nl from "./idle/nl";
+import idle_sv from "./idle/sv";
+import idle_ja from "./idle/ja";
+import idle_ko from "./idle/ko";
 import io_en from "./io/en";
 import io_es from "./io/es";
 import io_pt from "./io/pt";
@@ -148,7 +159,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   daily: { en: daily_en },
   football: { en: football_en, es: football_es, pt: football_pt, tr: football_tr, fr: football_fr, de: football_de, it: football_it, pl: football_pl, nl: football_nl, sv: football_sv, ja: football_ja, ko: football_ko },
   friends: { en: friends_en },
-  idle: { en: idle_en },
+  idle: { en: idle_en, es: idle_es, pt: idle_pt, tr: idle_tr, fr: idle_fr, de: idle_de, it: idle_it, pl: idle_pl, nl: idle_nl, sv: idle_sv, ja: idle_ja, ko: idle_ko },
   io: { en: io_en, es: io_es, pt: io_pt, tr: io_tr, fr: io_fr, de: io_de, it: io_it, pl: io_pl, nl: io_nl, sv: io_sv, ja: io_ja, ko: io_ko },
   multi: { en: multi_en, es: multi_es, pt: multi_pt, tr: multi_tr, fr: multi_fr, de: multi_de, it: multi_it, pl: multi_pl, nl: multi_nl, sv: multi_sv, ja: multi_ja, ko: multi_ko },
   parkour: { en: parkour_en },
