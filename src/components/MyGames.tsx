@@ -1,8 +1,9 @@
 "use client";
 
+import { hubCommon } from "@/lib/hubs/common";
 import { NoticeBell, OPEN_SETTINGS } from "./notices/NoticeBell";
 import { IntentLink as Link } from "@/components/IntentLink";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
 import { meStrings } from "@/lib/meStrings";
 import { meLookStrings } from "@/lib/meLookStrings";
@@ -338,8 +339,17 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
 
   // Reward Road (the approved board): the last rewards you got, then the next ones; the next one charges
   // near the end of the road there are few rewards left: more of the earned ones fill the row, so it's always 8 cards
-  const ahead = levelTrack(lv.level, 7);
-  const roadCards = [...earned.slice(-Math.max(Math.min(3, earned.length), 8 - ahead.length)), ...ahead].slice(0, 8);
+  // the whole road, level 1 to the last reward (5 Dec 2026, Shoaib: it showed a few cards, so nobody could see what comes at
+  // which level); it scrolls on every screen and opens on where you are
+  const roadCards = useMemo(() => REWARDS.filter((r) => levelOf(r) > 0).sort((a, b) => levelOf(a) - levelOf(b)), []);
+  const roadRef = useRef<HTMLOListElement>(null);
+  const roadAt = roadCards.findIndex((r) => levelOf(r) > lv.level);
+  useEffect(() => {
+    const el = roadRef.current;
+    const card = el?.children[Math.max(0, (roadAt < 0 ? roadCards.length : roadAt) - 1)] as HTMLElement | undefined;
+    if (el && card) el.scrollLeft = Math.max(0, card.offsetLeft - el.clientWidth * 0.3);
+  }, [roadAt, roadCards.length, !!profile]);
+  const roadGo = (d: number) => roadRef.current?.scrollBy({ left: d * roadRef.current.clientWidth * 0.8, behavior: "smooth" });
 
   // today's quests and the weekly chest
   const dq = profile && day ? questDay(profile, day) : null;
@@ -664,7 +674,11 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               {fresh > 0 && <span className={m.dot}>{fresh > 9 ? "9+" : fresh}</span>}
             </button>
           </div>
-          <ol className={s.road}>
+          <div className={s.roadWrap}>
+          <button type="button" className={`${s.roadAr} ${s.roadArL}`} aria-label={hubCommon[locale].back} onClick={() => roadGo(-1)}>
+            ‹
+          </button>
+          <ol className={s.road} ref={roadRef}>
             {roadCards.map((r, i) => {
               const at = levelOf(r);
               const lit = at <= lv.level;
@@ -713,6 +727,10 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
               );
             })}
           </ol>
+          <button type="button" className={`${s.roadAr} ${s.roadArR}`} aria-label={hubCommon[locale].more} onClick={() => roadGo(1)}>
+            ›
+          </button>
+          </div>
         </section>
       )}
 

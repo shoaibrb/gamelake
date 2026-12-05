@@ -78,11 +78,12 @@ export function Penalty({ locale }: { locale: Locale }) {
     }
   }, []);
 
+  const hopsRef = useRef<() => void>(() => {});
   const table = useTable({
     game: "penalty",
     locale,
-    // nobody came: the table seats Hops, nothing to do here
-    onNoOpponent: () => {},
+    // "Play Hops while you wait" (the challenge stays posted): a match against Hops here, never back to the menu
+    onNoOpponent: () => hopsRef.current(),
     onLive: (d) => {
       const at = (d as { now?: number } | null)?.now;
       if (typeof at === "number") clockGap(at);
@@ -227,6 +228,11 @@ export function Penalty({ locale }: { locale: Locale }) {
     setPhase("play");
     if (ready && api.current) api.current.start(level);
     else setQueued(true);
+  };
+
+  hopsRef.current = () => {
+    setMode("hops");
+    kickOff();
   };
 
   const view = round.view;

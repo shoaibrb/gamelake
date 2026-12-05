@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import { DoorCode } from "./DoorCode";
 import s from "./headerCode.module.css";
 
 /** The header's join ticket (HeaderCode), loaded on the first press. */
-export default function HeaderCodePop({ locale, label, close }: { locale: Locale; label: string; close: () => void }) {
+export default function HeaderCodePop({ locale, label, close, anchor }: { locale: Locale; label: string; close: () => void; anchor: RefObject<HTMLDivElement | null> }) {
   const card = useRef<HTMLDivElement>(null);
   const wasTyping = useRef(false);
   // Phones (4 Dec 2026, players couldn't see what they typed, and hiding the keyboard closed the box): a tap on the dim or
@@ -35,16 +36,33 @@ export default function HeaderCodePop({ locale, label, close }: { locale: Locale
       if (kb > 0) el.dataset.kb = "";
       else delete el.dataset.kb;
     };
-    lift();
-    vv?.addEventListener("resize", lift);
-    vv?.addEventListener("scroll", lift);
+    // Rendered under <body> (5 Dec 2026: inside the header capsule, whose backdrop-filter made "fixed" mean "fixed to the
+    // capsule", the phone sheet sat cut off behind the header): on computers it is placed under the button by hand.
+    const place = () => {
+      const el = card.current;
+      const r = anchor.current?.getBoundingClientRect();
+      if (!el || !r) return;
+      el.style.setProperty("--top", `${Math.round(r.bottom + 10)}px`);
+      el.style.setProperty("--right", `${Math.max(8, Math.round(window.innerWidth - r.right))}px`);
+    };
+    const both = () => {
+      lift();
+      place();
+    };
+    both();
+    vv?.addEventListener("resize", both);
+    vv?.addEventListener("scroll", both);
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, { passive: true });
     return () => {
       window.removeEventListener("keydown", key);
-      vv?.removeEventListener("resize", lift);
-      vv?.removeEventListener("scroll", lift);
+      vv?.removeEventListener("resize", both);
+      vv?.removeEventListener("scroll", both);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place);
     };
-  }, [close]);
-  return (
+  }, [close, anchor]);
+  return createPortal(
     <>
       <div
         className={s.scrim}
@@ -66,6 +84,7 @@ export default function HeaderCodePop({ locale, label, close }: { locale: Locale
       <div ref={card} className={s.card} role="dialog" aria-label={label}>
         <DoorCode locale={locale} />
       </div>
-    </>
+    </>,
+    document.body,
   );
 }

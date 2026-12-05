@@ -8,6 +8,7 @@
  * A cover plays its short clip on hover (computers) or when it rests mid-screen (phones), when one exists in
  * /previews/; without one it slowly zooms. Filters live in the address (?players=solo,duo&online=1&cat=io,arcade).
  */
+import { wallClips } from "./wallClips";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { buildRow, buildWall, rowRule, wallRule as wallRule_, type WallRule } from "@/lib/homeWall";
 import { useRowsConfig, useWallConfig } from "@/lib/siteConfig";
@@ -175,7 +176,7 @@ const PLAY = (
   </svg>
 );
 
-function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; big?: boolean; shine?: boolean; delay?: number }) {
+function Tile({ g, locale, big, auto, shine, delay }: { g: WallGame; locale: Locale; big?: boolean; /** plays its clip while on screen (the top wall's big covers) */ auto?: boolean; shine?: boolean; delay?: number }) {
   const t = wallStrings[locale];
   return (
     <IntentLink
@@ -183,6 +184,7 @@ function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; b
       className={`${w.tile} ${big ? w.big : ""}`}
       data-game={g.id}
       data-clip={g.clip}
+      data-auto={auto && g.clip ? "" : undefined}
       // a long press on a phone shows the cover's name and clip, not the browser's link menu
       onContextMenu={(e) => {
         if (window.matchMedia("(pointer: coarse)").matches) e.preventDefault();
@@ -368,88 +370,12 @@ export function HomeWall({
     return out;
   }, [all, pass, occasions, f.occ]);
 
-  // moving covers: a clip on hover (computers) or in the middle of the screen once scrolling stops (phones)
+  // moving covers: the big ones play while on screen; the rest on hover (computers) or mid-screen (phones)
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || false) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = !!conn && (conn.saveData || /2g|3g/.test(conn.effectiveType ?? ""));
-    let playing: HTMLElement | null = null;
-    const stop = () => {
-      playing?.querySelector("video")?.remove();
-      playing?.removeAttribute("data-playing");
-      playing = null;
-    };
-    const play = (tile: HTMLElement) => {
-      if (playing === tile) return;
-      stop();
-      const src = tile.dataset.clip;
-      if (!src) return;
-      const v = document.createElement("video");
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.setAttribute("aria-hidden", "true");
-      v.src = src;
-      v.addEventListener("playing", () => tile.setAttribute("data-playing", ""), { once: true });
-      tile.querySelector(`.${w.media}`)?.appendChild(v);
-      playing = tile;
-      v.play().catch(() => {});
-    };
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      let timer = 0;
-      const over = (e: PointerEvent) => {
-        const tile = (e.target as Element).closest<HTMLElement>("[data-clip]");
-        if (!tile || tile === playing) return;
-        clearTimeout(timer);
-        timer = window.setTimeout(() => play(tile), 250);
-      };
-      const out = (e: PointerEvent) => {
-        const tile = (e.target as Element).closest<HTMLElement>("[data-clip]");
-        if (!tile || tile.contains(e.relatedTarget as Node)) return;
-        clearTimeout(timer);
-        if (tile === playing) stop();
-      };
-      root.addEventListener("pointerover", over);
-      root.addEventListener("pointerout", out);
-      return () => {
-        root.removeEventListener("pointerover", over);
-        root.removeEventListener("pointerout", out);
-        stop();
-      };
-    }
-    if (slow) return;
-    const seen = new Set<HTMLElement>();
-    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target as HTMLElement) : seen.delete(e.target as HTMLElement))), { threshold: 0.7 });
-    root.querySelectorAll<HTMLElement>("[data-clip]").forEach((el) => io.observe(el));
-    let timer = 0;
-    const settle = () => {
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const mid = innerHeight / 2;
-        let best: HTMLElement | null = null;
-        let gap = Infinity;
-        for (const el of seen) {
-          if (!el.offsetParent) continue;
-          const r = el.getBoundingClientRect();
-          const d = Math.abs(r.top + r.height / 2 - mid);
-          if (d < gap) {
-            gap = d;
-            best = el;
-          }
-        }
-        if (best) play(best);
-        else stop();
-      }, 350);
-    };
-    addEventListener("scroll", settle, { passive: true });
-    settle();
-    return () => {
-      removeEventListener("scroll", settle);
-      io.disconnect();
-      stop();
-    };
-  }, [filtered]);
+    if (!root) return;
+    return wallClips(root, (tile) => ({ parent: tile.querySelector(`.${w.media}`) ?? tile }));
+  }, [filtered, results]);
 
   const kindCard = (k: WallKind, small = false) => (
     <button
@@ -576,7 +502,7 @@ export function HomeWall({
               <div className={w.wall}>
                 {wall.map((x, i) => {
                   const g = byId.get(x.id);
-                  return g ? <Tile key={x.id} g={g} locale={locale} big={x.big} shine={x.shine} delay={(i % 5) * 1.3} /> : null;
+                  return g ? <Tile key={x.id} g={g} locale={locale} big={x.big} auto={x.big} shine={x.shine} delay={(i % 5) * 1.3} /> : null;
                 })}
               </div>
             </div>

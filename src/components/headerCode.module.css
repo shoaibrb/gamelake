@@ -37,9 +37,9 @@
   background: rgba(5, 9, 16, 0.5);
 }
 .card {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
+  position: fixed;
+  right: var(--right, 16px);
+  top: var(--top, 72px);
   z-index: 41;
   width: 400px;
   border-radius: 18px;

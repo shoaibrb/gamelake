@@ -24,7 +24,7 @@ import rowPins from "@/data/rows.json";
 import { rowRule, type RowsSetting } from "@/lib/homeWall";
 import { copyBlocks, copyFaq } from "../HomeCopy";
 import { HubClock, HubWall, RowX, type HubTile } from "./HubWall";
-import { HubCountdown, HubEvent, HubLooking, HubQDay, HubStrip, HubWeek } from "./HubLive";
+import { HubChocolates, HubCountdown, HubEvent, HubLooking, HubQDay, HubStrip, HubWeek } from "./HubLive";
 import { ITEMS as deepquestionsItems } from "@/games/couples/decks/deepquestions.items";
 import { promptOf } from "@/games/couples/engine";
 import { variants, variantById, variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
@@ -35,7 +35,6 @@ import { eventById } from "@/lib/events";
 import { REWARDS } from "@/lib/rewards";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { Chocolates } from "../ValentineLive";
 import h from "./hub.module.css";
 
 const CLIPS = new Set<string>((previews as { ids: string[] }).ids);
@@ -546,9 +545,11 @@ export function HubView({
       const vw = valentineWords[locale];
       return (
         <section key={key} className={`${h.card} ${h.chocCard} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
-          {cardHead(key)}
-          <HubCountdown targets={seasonTargets("valentine", locale)} units={clockWords[locale].units} />
-          <Chocolates
+          <div className={h.chocMain}>
+            {cardHead(key)}
+            <HubCountdown targets={seasonTargets("valentine", locale)} units={clockWords[locale].units} />
+          </div>
+          <HubChocolates
             day={valentineDay(locale)}
             labels={chocLabels(locale)}
             items={CHOCOLATES.map(([k, txt]) => [k, txt[locale]] as [number, string])}
@@ -644,8 +645,19 @@ export function HubView({
           </div>
           <HubWall tiles={tiles} chips={tx.chips} label={name} back={c.back} more={c.more} four={list.length <= 8 ? wallCols(list.length + 3 * big.size) : 0} fold={fold} pins={{ key: `hub:${id}`, locale, rule: rowRule(rowPins as RowsSetting, locale, `hub:${id}`), day: BUILD_DAY, bigs: [...big] }} showMore={wallStrings[locale].showMore} showLess={wallStrings[locale].showLess} />
         </div>
-        {section(def.card, tx.card, "hub-card", true)}
-        {def.special.map((sec, i) => section(sec, tx.special[i], `hub-s${i}`, false))}
+        {def.card.type === "countdown" && def.special.length > 0 ? (
+          // the clock beside the first special card (5 Dec 2026, Shoaib: a clock alone across the page looked stretched)
+          <div className={h.duo}>
+            {section(def.card, tx.card, "hub-card", true)}
+            {section(def.special[0], tx.special[0], "hub-s0", false)}
+          </div>
+        ) : (
+          <>
+            {section(def.card, tx.card, "hub-card", true)}
+            {def.special.length > 0 && section(def.special[0], tx.special[0], "hub-s0", false)}
+          </>
+        )}
+        {def.special.slice(1).map((sec, i) => section(sec, tx.special[i + 1], `hub-s${i + 1}`, false))}
         {keep.length > 0 && (
           <section aria-labelledby="hub-keep">
             <h2 id="hub-keep" className={h.sh}>

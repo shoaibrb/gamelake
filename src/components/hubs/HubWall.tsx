@@ -1,5 +1,6 @@
 "use client";
 
+import { wallClips } from "../home/wallClips";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { buildRow, rowRule, type WallRule } from "@/lib/homeWall";
 import { useRowsConfig } from "@/lib/siteConfig";
@@ -90,51 +91,12 @@ export function HubWall({
   const [open, setOpen] = useState(false);
   const folded = fold > 0 && on === 0 && !open;
   const wallRef = useRef<HTMLDivElement>(null);
+  // moving covers: the big ones play while on screen; the rest on hover (computers) or mid-screen (phones)
   useEffect(() => {
     const root = wallRef.current;
-    if (!root || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (conn && (conn.saveData || /2g|3g/.test(conn.effectiveType ?? ""))) return;
-    let playing: HTMLElement | null = null;
-    let timer = 0;
-    const stop = () => {
-      playing?.querySelector("video")?.remove();
-      playing?.removeAttribute("data-playing");
-      playing = null;
-    };
-    const over = (e: PointerEvent) => {
-      const tile = (e.target as Element).closest<HTMLElement>("[data-clip]");
-      if (!tile || tile === playing) return;
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        stop();
-        const v = document.createElement("video");
-        v.muted = true;
-        v.loop = true;
-        v.playsInline = true;
-        v.setAttribute("aria-hidden", "true");
-        v.src = tile.dataset.clip!;
-        v.addEventListener("playing", () => tile.setAttribute("data-playing", ""), { once: true });
-        tile.insertBefore(v, tile.children[1] ?? null);
-        playing = tile;
-        v.play().catch(() => {});
-      }, 250);
-    };
-    const out = (e: PointerEvent) => {
-      const tile = (e.target as Element).closest<HTMLElement>("[data-clip]");
-      if (!tile || tile.contains(e.relatedTarget as Node)) return;
-      clearTimeout(timer);
-      if (tile === playing) stop();
-    };
-    root.addEventListener("pointerover", over);
-    root.addEventListener("pointerout", out);
-    return () => {
-      root.removeEventListener("pointerover", over);
-      root.removeEventListener("pointerout", out);
-      clearTimeout(timer);
-      stop();
-    };
-  }, []);
+    if (!root) return;
+    return wallClips(root, (tile) => ({ parent: tile, before: tile.children[1] ?? null }));
+  }, [on, open, ordered]);
   return (
     <>
       {chips.length > 1 && (
@@ -157,6 +119,7 @@ export function HubWall({
               href={t.href}
               data-game={t.id}
               data-clip={t.clip}
+              data-auto={bigs.has(i) && on === 0 && t.clip ? "" : undefined}
               className={`${h.tile} ${bigs.has(i) && on === 0 ? h.big : ""}`}
               hidden={!shown}
               data-late={folded && i >= 8 ? "" : undefined}

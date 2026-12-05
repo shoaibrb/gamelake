@@ -477,15 +477,6 @@ export function RewardsSheet({
               </button>
             );
           })}
-          <div className={r.legend}>
-            <span className={r.cap}>{w.rarity}</span>
-            {(["l", "e", "r", "c"] as const).map((k) => (
-              <span key={k} className={r.lg} data-tier={k}>
-                <i />
-                {t.tiers[k]}
-              </span>
-            ))}
-          </div>
         </nav>
 
         <section className={r.main}>

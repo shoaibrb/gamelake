@@ -3,7 +3,7 @@
  * a streak about to end, crowns), friend requests, rewards this device saw unlocked, the running event and site news.
  * What has been read is kept on this device: everything older than `gl-inbox-read` (seconds) is read.
  */
-import { api, getAccount } from "./account";
+import { api, getAccount, pushProfileSoon } from "./account";
 import { REWARDS, owns, type Earned } from "./rewards";
 
 export type InboxNote = { id: number; kind: "challenge" | "taken" | "posted" | "streak" | "reward" | "nudge" | "league" | "prize"; who: string; game: string; url: string; at: number };
@@ -31,8 +31,22 @@ function put(k: string, v: unknown) {
   }
 }
 
-export const readAt = () => get<number>(READ, 0);
-export const markAllRead = () => put(READ, nowS());
+/** When the inbox was last read: this device's note, or the account's (the profile's `nr`), whichever is later. */
+export const readAt = () => Math.max(get<number>(READ, 0), Number(get<{ nr?: number } | null>("gl-profile", null)?.nr) || 0);
+export function markAllRead() {
+  const t = nowS();
+  put(READ, t);
+  // the account's other devices read it too (5 Dec 2026: notes marked read came back on the other device)
+  void import("@/games/shared/profile")
+    .then(({ loadProfile, saveProfileLocal }) => {
+      const p = loadProfile();
+      if ((p.nr ?? 0) >= t) return;
+      p.nr = t;
+      saveProfileLocal(p);
+      if (getAccount()) pushProfileSoon();
+    })
+    .catch(() => {});
+}
 export const hidden = () => new Set(get<string[]>(HIDE, []));
 export const hide = (key: string) => put(HIDE, [...hidden(), key].slice(-60));
 

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { CrownIcon, FriendsIcon, HomeIcon } from "./header/icons";
+import { HeaderMe } from "./HeaderMe";
 import s from "./site.module.css";
 
 /** Phone-only bottom navigation, like a native app's tab bar. */
@@ -54,13 +55,7 @@ export function TabBar({ locale }: { locale: Locale }) {
       href: localePath(locale, "me/"),
       label: t.tabs.me,
       active: path.replace(/\/$/, "").endsWith("/me"),
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="10" r="3" />
-          <path d="M6.5 18.2c1.3-2.1 3.2-3.2 5.5-3.2s4.2 1.1 5.5 3.2" />
-        </svg>
-      ),
+      icon: <HeaderMe className={s.tabMe} />,
     },
   ];
 

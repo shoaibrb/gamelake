@@ -58,6 +58,9 @@ export type Profile = {
   spr?: Record<string, SponsoredReward>;
   /** Site notifications this player closed (ids), so they stay closed on every device (src/lib/noticeState.ts). */
   nc?: number[];
+  /** Site notifications already seen in the bell (ids), and when the inbox was last read (seconds): every device agrees. */
+  ns?: number[];
+  nr?: number;
   /** Streak shields held (0–2), the days they saved, and the day the last one was earned (dailies.ts). */
   sh?: number;
   shd?: string[];
@@ -147,6 +150,8 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   }
   if (o.spr || p.spr) p.spr = { ...cleanSponsored(o.spr), ...(p.spr ?? {}) };
   if (o.nc || p.nc) p.nc = Array.from(new Set([...(p.nc ?? []), ...(Array.isArray(o.nc) ? o.nc.filter((x) => Number.isInteger(x)) : [])])).slice(-60);
+  if (o.ns || p.ns) p.ns = Array.from(new Set([...(p.ns ?? []), ...(Array.isArray(o.ns) ? o.ns.filter((x) => Number.isInteger(x)) : [])])).slice(-60);
+  if (o.nr || p.nr) p.nr = Math.max(Number(p.nr) || 0, Number(o.nr) || 0);
   p.hats = Array.from(new Set<Hat>([...(p.hats ?? []), ...((o.hats ?? []) as Hat[])]));
   if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
     p.dailyLast = o.dailyLast ?? null;

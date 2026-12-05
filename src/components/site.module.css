@@ -1188,8 +1188,10 @@ span.navIcon {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    background: rgba(6, 21, 30, 0.96);
-    border-top: 1px solid var(--line);
+    /* the approved header canvas's bar (FPhone): a dark fade, no line; icons keep their own white and lime */
+    background: linear-gradient(rgba(3, 5, 10, 0), rgba(3, 5, 10, 0.92) 40%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
   .tabBar[data-typing] {
     display: none;
@@ -1206,8 +1208,34 @@ span.navIcon {
     font-size: 11px;
     font-weight: 700;
   }
+  .tab {
+    color: #9aa7bb;
+  }
+  .tab > svg {
+    color: #eef3fa;
+    flex: 0 0 auto;
+  }
+  .tab::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
   .tab[aria-current="page"] {
-    color: var(--splash-text);
+    color: #83ee80;
+  }
+  .tab[aria-current="page"]::after {
+    background: #83ee80;
+  }
+  .tabMe {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #eef3fa;
+    stroke-width: 1.7;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
   }
   .main {
     padding: 0 var(--space-4) 48px;

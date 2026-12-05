@@ -33,13 +33,29 @@ function add(key: string, ids: number[]) {
     /* storage off: it just shows again next time */
   }
 }
-function profileClosed(): number[] {
+function profileIds(key: "nc" | "ns"): number[] {
   try {
-    const nc = (JSON.parse(localStorage.getItem("gl-profile") ?? "null") as { nc?: unknown } | null)?.nc;
-    return Array.isArray(nc) ? nc.filter((x) => Number.isInteger(x)) : [];
+    const v = (JSON.parse(localStorage.getItem("gl-profile") ?? "null") as Record<string, unknown> | null)?.[key];
+    return Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : [];
   } catch {
     return [];
   }
+}
+const profileClosed = () => profileIds("nc");
+
+/** Keeps a list on the profile too, so the account's other devices agree (5 Dec 2026: read notes came back elsewhere). */
+function toProfile(key: "nc" | "ns", ids: number[]) {
+  void import("./account")
+    .then(async (a) => {
+      const { loadProfile, saveProfileLocal } = await import("@/games/shared/profile");
+      const p = loadProfile();
+      const before = (p[key] ?? []).length;
+      p[key] = [...new Set([...(p[key] ?? []), ...ids])].slice(-KEEP);
+      if (p[key]!.length === before) return;
+      saveProfileLocal(p);
+      if (a.getAccount()) a.pushProfileSoon();
+    })
+    .catch(() => {});
 }
 function isUser(): boolean {
   try {
@@ -55,7 +71,7 @@ export type ShownNotice = { n: Notice; text: NoticeText; fresh: boolean };
 export async function myNotices(locale: string): Promise<ShownNotice[]> {
   const list = (await loadSiteConfig()).notices;
   const closed = new Set([...read(CLOSED), ...profileClosed()]);
-  const seen = new Set(read(SEEN));
+  const seen = new Set([...read(SEEN), ...profileIds("ns")]);
   const user = isUser();
   const out: ShownNotice[] = [];
   for (const n of list) {
@@ -90,6 +106,7 @@ export function closeNotices(ids: number[]) {
 export function markSeen(ids: number[]) {
   if (!ids.length) return;
   add(SEEN, ids);
+  toProfile("ns", ids);
   changed();
 }
 
