@@ -110,6 +110,17 @@ import multi_sv from "./multi/sv";
 import multi_ja from "./multi/ja";
 import multi_ko from "./multi/ko";
 import parkour_en from "./parkour/en";
+import parkour_es from "./parkour/es";
+import parkour_pt from "./parkour/pt";
+import parkour_tr from "./parkour/tr";
+import parkour_fr from "./parkour/fr";
+import parkour_de from "./parkour/de";
+import parkour_it from "./parkour/it";
+import parkour_pl from "./parkour/pl";
+import parkour_nl from "./parkour/nl";
+import parkour_sv from "./parkour/sv";
+import parkour_ja from "./parkour/ja";
+import parkour_ko from "./parkour/ko";
 import puzzle_en from "./puzzle/en";
 import puzzle_es from "./puzzle/es";
 import puzzle_pt from "./puzzle/pt";
@@ -195,7 +206,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   idle: { en: idle_en, es: idle_es, pt: idle_pt, tr: idle_tr, fr: idle_fr, de: idle_de, it: idle_it, pl: idle_pl, nl: idle_nl, sv: idle_sv, ja: idle_ja, ko: idle_ko },
   io: { en: io_en, es: io_es, pt: io_pt, tr: io_tr, fr: io_fr, de: io_de, it: io_it, pl: io_pl, nl: io_nl, sv: io_sv, ja: io_ja, ko: io_ko },
   multi: { en: multi_en, es: multi_es, pt: multi_pt, tr: multi_tr, fr: multi_fr, de: multi_de, it: multi_it, pl: multi_pl, nl: multi_nl, sv: multi_sv, ja: multi_ja, ko: multi_ko },
-  parkour: { en: parkour_en },
+  parkour: { en: parkour_en, es: parkour_es, pt: parkour_pt, tr: parkour_tr, fr: parkour_fr, de: parkour_de, it: parkour_it, pl: parkour_pl, nl: parkour_nl, sv: parkour_sv, ja: parkour_ja, ko: parkour_ko },
   puzzle: { en: puzzle_en, es: puzzle_es, pt: puzzle_pt, tr: puzzle_tr, fr: puzzle_fr, de: puzzle_de, it: puzzle_it, pl: puzzle_pl, nl: puzzle_nl, sv: puzzle_sv, ja: puzzle_ja, ko: puzzle_ko },
   quiz: { en: quiz_en, es: quiz_es, pt: quiz_pt, tr: quiz_tr, fr: quiz_fr, de: quiz_de, it: quiz_it, pl: quiz_pl, nl: quiz_nl, sv: quiz_sv, ja: quiz_ja, ko: quiz_ko },
   solitaire: { en: solitaire_en, es: solitaire_es, pt: solitaire_pt, tr: solitaire_tr, fr: solitaire_fr, de: solitaire_de, it: solitaire_it, pl: solitaire_pl, nl: solitaire_nl, sv: solitaire_sv, ja: solitaire_ja, ko: solitaire_ko },
