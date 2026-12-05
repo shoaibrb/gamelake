@@ -1315,7 +1315,9 @@ puts them (g1 after the 2nd section, g2 after the 5th, g3 after the FAQ, the rai
 week's three most played games), one box per game. Author page: the ring hero and one box per game. All three in
 guides.module.css (author.module.css is gone).
 Guide pruning the same day (Search Console 3 months + Ahrefs US/GB/CA/AU; doc claude/gamelake-guide-dupes-2026-12-05.md):
-61 more guides in plan.json `merged` (46 duplicates, 15 low-volume English guides).
+61 more guides in plan.json `merged` (46 duplicates, 15 low-volume English guides), then 335 translated guides
+(no clicks, under 30 impressions, under 150 a month in their own market; never a game's only or main guide in that language).
+A guide title must never lead with the game's bare play term ("Jogo da cobrinha: ...", German "X spielen"): say Regeln/rules/how to.
 
 ## Header occasion icon, game-page leaderboards (5 Dec 2026, Shoaib approved)
 - Home has no season banner. The occasion lives in the header capsule as one icon (🎄 1–25 Dec, 🎆 26 Dec–7 Jan, 💝 Valentine's
