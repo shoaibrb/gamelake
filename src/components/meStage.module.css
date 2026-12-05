@@ -828,10 +828,16 @@
   .dots { justify-items: start; }
   .dots i { width: 22px; height: 8px; }
   .dots small { font-size: 13px; }
-  .guest { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
-  .guestBtns { grid-template-columns: repeat(3, auto); }
+  /* tablets: the words beside the face and the buttons on their own row under them; the buttons join the row only where
+     there's room for all three and the words (5 Dec 2026: at ~800 px the words were squeezed to one letter a line) */
+  .guest { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .guestBtns { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
   .panel { padding: 18px; }
   .road { margin: 22px -18px 0; padding: 0 18px 6px; }
+}
+@media (min-width: 1240px) {
+  .guest { grid-template-columns: auto minmax(260px, 1fr) auto; }
+  .guestBtns { grid-column: auto; grid-template-columns: repeat(3, auto); }
 }
 @media (min-width: 1000px) {
   .stageAv { width: 340px; height: 340px; }
