@@ -1,6 +1,6 @@
 import type { HubText } from "../types";
 
-/** daily hub, tr (999 words of copy). */
+/** daily hub, tr (1001 words of copy). */
 const text: HubText = {
   ...{
   "lead": "Her gün herkes için aynı olan yeni bir bulmaca seti. Serini sürdür ve arkadaşlarınla karşılaştır.",
@@ -101,7 +101,7 @@ Günlük bulmacaların hepsi telefonda rahatça oynanacak şekilde yapıldı. Ke
 
 ## Sık sorulan sorular
 
-**Günlük bulmacalar ücretsiz mi?** Evet, her biri, her gün.
+**Günlük bulmacalar ücretsiz mi?** Evet, her biri, her gün, herkes için.
 
 **Dünün bulmacasını oynayabilir miyim?** Günlük tur yalnızca bugün içindir, ama çoğu oyunda istediğin kadar oynayabileceğin pratik bulmacalar vardır.
 
