@@ -33,7 +33,8 @@
   bottom: -64px;
   left: calc(50% - 50vw);
   width: 100vw;
-  background: linear-gradient(180deg, var(--surface, #0d1420), #03050a 120px, #03050a calc(100% - 160px), var(--surface, #0d1420));
+  /* the site's navy, like every other page (Shoaib, 5 Dec 2026); the aurora gives the colour */
+  background: none;
   pointer-events: none;
 }
 /* the aurora behind the stage: full width of the window (body clips the overflow) and faded out at the bottom by a

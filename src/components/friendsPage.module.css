@@ -25,14 +25,14 @@
   content: "";
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: -64px;
+  /* up behind the header, on the site's navy (Shoaib, 5 Dec 2026: no seam, no deep black) */
+  top: calc(-1 * var(--header-h, 88px) - var(--page-top, 32px));
+  height: 760px;
   left: calc(50% - 50vw);
   width: 100vw;
   background:
-    radial-gradient(40% 380px at 15% 0, rgba(15, 58, 40, 0.45), transparent 70%),
-    radial-gradient(36% 340px at 85% 30px, rgba(26, 42, 90, 0.5), transparent 70%),
-    linear-gradient(180deg, var(--surface, #0d1420), #03050a 120px, #03050a calc(100% - 160px), var(--surface, #0d1420));
+    radial-gradient(40% 460px at 15% 0, rgba(30, 140, 90, 0.2), transparent 70%),
+    radial-gradient(36% 420px at 85% 40px, rgba(60, 90, 190, 0.22), transparent 70%);
   pointer-events: none;
 }
 .h1 {
