@@ -122,11 +122,12 @@ const SEASON: Partial<Record<HubId, Record<string, string>>> = {
 };
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 
-/** Two big covers at most (three on long walls), placed so the six-column rows end full. */
+/** Up to four big covers, placed so the rows end full: at 6 and 8 columns both when the cells can make 24 (wide screens show
+ *  8 columns), else at 6. Spread through the wall. */
 function hubBigs(n: number): number[] {
   if (n <= 8) return [];
-  const pick = [2, 1, 3].find((b) => (n + 3 * b) % 6 === 0) ?? 2;
-  return [0, 7, 14].slice(0, pick);
+  const pick = [1, 2, 3, 4].find((b) => (n + 3 * b) % 24 === 0) ?? [2, 1, 3].find((b) => (n + 3 * b) % 6 === 0) ?? 2;
+  return pick === 4 ? Array.from({ length: 4 }, (_, i) => Math.round((i * n) / 4)) : [0, 7, 14].slice(0, pick);
 }
 
 /** A short wall's columns: four, or three where that leaves no row half empty (six covers, or nine cells). */
@@ -630,7 +631,7 @@ export function HubView({
   );
 
   return (
-    <div className={h.page} data-season={SEASON[id] ? "" : undefined} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1], ...SEASON[id] }}>
+    <div className={h.page} data-season={SEASON[id] ? id : undefined} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1], ...SEASON[id] }}>
       {deco}
       <div className={h.in}>
         {head}

@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { CouplesView, couplesMetadata } from "@/components/CouplesView";
+import { couplesMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = couplesMetadata("en");
 

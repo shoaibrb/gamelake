@@ -1576,3 +1576,7 @@
   position: relative;
   z-index: 1;
 }
+/* Christmas: room for the string of lights above the breadcrumb */
+.page[data-season="christmas"] .top {
+  padding-top: 40px;
+}

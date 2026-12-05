@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { FriendsGamesView, friendsMetadata } from "@/components/FriendsGamesView";
+import { friendsMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = friendsMetadata("en");
 

@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { TwoPlayerGamesView, twoMetadata } from "@/components/TwoPlayerGamesView";
+import { twoMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = twoMetadata("en");
 

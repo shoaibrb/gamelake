@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { IdleGamesView, idleMetadata } from "@/components/IdleGamesView";
+import { idleMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = idleMetadata("en");
 

@@ -6,7 +6,7 @@ import {
   localizedArticles,
   translationOf,
 } from "@/lib/guides";
-import { dailyAlternates } from "@/components/DailyHubView";
+import { dailyAlternates } from "@/components/hubs/hubMeta";
 import { developersAlternates } from "@/components/DevelopersView";
 import { games } from "@/lib/games";
 import { couplesAlternates } from "@/lib/couples";

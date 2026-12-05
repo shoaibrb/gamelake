@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { DailyHubView, dailyMetadata } from "@/components/DailyHubView";
+import { dailyMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = dailyMetadata("en");
 

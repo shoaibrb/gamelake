@@ -1,25 +1,25 @@
 import { notFound } from "next/navigation";
-import { DailyHubView, dailyMetadata } from "@/components/DailyHubView";
+import { dailyMetadata } from "@/components/hubs/hubMeta";
 import { GuidesIndexView, guidesIndexMeta } from "@/components/GuidesIndexView";
 import { DevelopersView, developersMetadata } from "@/components/DevelopersView";
 import { developersSegment } from "@/lib/developerStrings";
-import { CouplesView, couplesMetadata } from "@/components/CouplesView";
+import { couplesMetadata } from "@/components/hubs/hubMeta";
 import { couplesSegment } from "@/lib/couples";
 import { christmasSegment } from "@/lib/christmas";
 import { newYearSegment } from "@/lib/newyear";
 import { valentineSegment } from "@/lib/valentine";
-import { ParkourView, parkourMetadata } from "@/components/ParkourView";
+import { parkourMetadata } from "@/components/hubs/hubMeta";
 import { parkourSegment } from "@/lib/parkour";
-import { FriendsGamesView, friendsMetadata } from "@/components/FriendsGamesView";
+import { friendsMetadata } from "@/components/hubs/hubMeta";
 import { friendsSegment } from "@/lib/friendsGames";
-import { TwoPlayerGamesView, twoMetadata } from "@/components/TwoPlayerGamesView";
-import { IoGamesView, ioMetadata } from "@/components/IoGamesView";
+import { twoMetadata } from "@/components/hubs/hubMeta";
+import { ioMetadata } from "@/components/hubs/hubMeta";
 import { ioLocales, ioSegment } from "@/lib/ioGames";
 import { twoLocales, twoSegment } from "@/lib/twoPlayerGames";
-import { IdleGamesView, idleMetadata } from "@/components/IdleGamesView";
+import { idleMetadata } from "@/components/hubs/hubMeta";
 import { footballSegment } from "@/lib/footballHub";
 import { HubPage, hubMetadata } from "@/components/hubs/HubPage";
-import { onHub } from "@/lib/hubs/onHub";
+import type { HubId } from "@/lib/hubs/defs";
 import { quizSegment } from "@/lib/quizHub";
 import { NEW_HUB_IDS, NEW_HUBS, newHubFromSegment, type NewHubId } from "@/lib/hubs/newHubs";
 import { idleLocales, idleSegment } from "@/lib/idleGames";
@@ -28,7 +28,6 @@ import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides
 import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
 import type { Viewport } from "next";
 import { partialMetadata, textViewport, viewport } from "@/lib/seo";
-import { CategoryView, categoryMetadata } from "@/components/CategoryView";
 import { VIEW_CATEGORIES, categoryFromSlug, categorySlug } from "@/lib/categories";
 import type { Category } from "@/lib/games";
 
@@ -122,7 +121,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "idle") return idleMetadata(r.lang);
   if (r.page === "football" || r.page === "quiz") return hubMetadata(r.page, r.lang);
   if (r.page === "hub") return hubMetadata(r.hub, r.lang);
-  if (r.page === "category") return onHub(r.category, r.lang) ? hubMetadata(r.category, r.lang) : categoryMetadata(r.lang, r.category);
+  if (r.page === "category") return hubMetadata(r.category as HubId, r.lang);
   return partialMetadata({
     locale: r.lang,
     ...guidesIndexMeta(r.lang),
@@ -134,19 +133,19 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   const r = await resolve(params);
   if (!r) notFound();
   if (r.page === "developers") return <DevelopersView locale={r.lang} />;
-  if (r.page === "couples") return onHub("couples", r.lang) ? <HubPage id="couples" locale={r.lang} /> : <CouplesView locale={r.lang} />;
+  if (r.page === "couples") return <HubPage id="couples" locale={r.lang} />;
   if (r.page === "christmas" || r.page === "newyear" || r.page === "valentine") return <HubPage id={r.page} locale={r.lang} />;
-  if (r.page === "parkour") return onHub("parkour", r.lang) ? <HubPage id="parkour" locale={r.lang} /> : <ParkourView locale={r.lang} />;
-  if (r.page === "friends") return onHub("friends", r.lang) ? <HubPage id="friends" locale={r.lang} /> : <FriendsGamesView locale={r.lang} />;
-  if (r.page === "two") return onHub("two", r.lang) ? <HubPage id="two" locale={r.lang} /> : <TwoPlayerGamesView locale={r.lang} />;
-  if (r.page === "io") return onHub("io", r.lang) ? <HubPage id="io" locale={r.lang} /> : <IoGamesView locale={r.lang} />;
-  if (r.page === "idle") return onHub("idle", r.lang) ? <HubPage id="idle" locale={r.lang} /> : <IdleGamesView locale={r.lang} />;
+  if (r.page === "parkour") return <HubPage id="parkour" locale={r.lang} />;
+  if (r.page === "friends") return <HubPage id="friends" locale={r.lang} />;
+  if (r.page === "two") return <HubPage id="two" locale={r.lang} />;
+  if (r.page === "io") return <HubPage id="io" locale={r.lang} />;
+  if (r.page === "idle") return <HubPage id="idle" locale={r.lang} />;
   if (r.page === "football" || r.page === "quiz") return <HubPage id={r.page} locale={r.lang} />;
   if (r.page === "hub") return <HubPage id={r.hub} locale={r.lang} />;
   if (r.page === "category")
-    return onHub(r.category, r.lang) ? <HubPage id={r.category} locale={r.lang} /> : <CategoryView locale={r.lang} category={r.category} />;
+    return <HubPage id={r.category as HubId} locale={r.lang} />;
   return r.page === "daily" ? (
-    onHub("daily", r.lang) ? <HubPage id="daily" locale={r.lang} /> : <DailyHubView locale={r.lang} />
+    <HubPage id="daily" locale={r.lang} />
   ) : (
     <GuidesIndexView locale={r.lang} />
   );

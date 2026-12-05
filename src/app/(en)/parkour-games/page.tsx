@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { ParkourView, parkourMetadata } from "@/components/ParkourView";
+import { parkourMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = parkourMetadata("en");
 

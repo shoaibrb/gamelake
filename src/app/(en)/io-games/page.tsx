@@ -1,5 +1,5 @@
 import { HubPage } from "@/components/hubs/HubPage";
-import { IoGamesView, ioMetadata } from "@/components/IoGamesView";
+import { ioMetadata } from "@/components/hubs/hubMeta";
 
 export const metadata = ioMetadata("en");
 

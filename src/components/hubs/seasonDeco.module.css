@@ -65,19 +65,19 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 64px;
+  height: 36px;
 }
 .lights svg {
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: 56px;
+  height: 30px;
 }
 .lights i {
   position: absolute;
-  width: 10px;
-  height: 15px;
-  margin-left: -5px;
+  width: 8px;
+  height: 12px;
+  margin-left: -4px;
   border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   box-shadow: 0 0 12px 3px currentColor;
   animation: twinkle 2.4s ease-in-out infinite;

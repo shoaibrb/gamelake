@@ -24,12 +24,12 @@ function Snow() {
         <i />
       </div>
       <div className={d.lights}>
-        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-          <path d="M0 6 Q180 56 360 10 T720 10 T1080 10 T1440 6" fill="none" stroke="#1d3324" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <svg viewBox="0 0 1440 40" preserveAspectRatio="none">
+          <path d="M0 2 Q180 30 360 6 T720 6 T1080 6 T1440 2" fill="none" stroke="#1d3324" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         {Array.from({ length: 34 }, (_, i) => {
           const t = (i + 0.5) / 34;
-          const y = 4 + Math.abs(Math.sin(t * Math.PI * 4)) * 40;
+          const y = 1 + Math.abs(Math.sin(t * Math.PI * 4)) * 22;
           return <i key={i} style={{ left: `${t * 100}%`, top: `${y}px`, background: BULBS[i % 5], color: BULBS[i % 5], animationDelay: `${-((i * 7) % 11) * 0.3}s` }} />;
         })}
       </div>
