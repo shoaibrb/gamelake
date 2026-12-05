@@ -1,0 +1,138 @@
+/* Privacy and Terms: headings and text only, in the guide pages' Abyss + Limint look (approved canvas of 5 Dec 2026). */
+.page {
+  position: relative;
+  isolation: isolate;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 40px 80px;
+  box-sizing: border-box;
+  color: #eaf1ff;
+  font-family: Figtree, var(--font-sans), sans-serif;
+  overflow-wrap: break-word;
+  clip-path: inset(calc(-1 * var(--header-h, 88px) - 40px) -100vw -400px -100vw);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--header-h, 88px));
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 700px;
+  background:
+    radial-gradient(30% 40% at 18% 12%, rgba(0, 209, 193, 0.14), transparent 72%),
+    radial-gradient(28% 36% at 82% 6%, rgba(106, 60, 255, 0.16), transparent 72%);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+}
+.page a {
+  color: #83ee80;
+  font-weight: 600;
+  text-decoration: none;
+}
+.page a:hover {
+  color: #b6f7b4;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #9aa7bb;
+}
+.crumbs a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.head {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 24px;
+}
+.headText {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.head h1 {
+  margin: 0;
+  font: 800 clamp(40px, 6vw, 60px) / 1.02 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.lead {
+  margin: 14px 0 0;
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #c9d4e3;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.updated {
+  font: 600 13px Figtree, var(--font-sans), sans-serif;
+  color: #9aa7bb;
+}
+.page a.other {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #2a3850;
+  color: #eaf1ff;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.page a.other:hover {
+  border-color: #83ee80;
+  color: #eaf1ff;
+}
+.text {
+  margin-top: 44px;
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #c9d4e3;
+}
+.text section + section {
+  margin-top: 44px;
+}
+.text h2 {
+  margin: 0;
+  font: 800 30px / 1.2 var(--font-display);
+  color: #eaf1ff;
+}
+.text p {
+  margin: 12px 0 0;
+}
+.text strong {
+  color: #eaf1ff;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .page {
+    padding: 12px 16px 60px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .text {
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .text section + section {
+    margin-top: 36px;
+  }
+  .text h2 {
+    font-size: 24px;
+  }
+}

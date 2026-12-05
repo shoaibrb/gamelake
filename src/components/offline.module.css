@@ -462,24 +462,66 @@
   text-decoration: none;
 }
 
-/* the /offline/ page */
+/* the /offline/ page (approved canvas of 5 Dec 2026) */
 .offlinePage {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 0 56px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-4);
-  padding: var(--space-8) 0;
+  gap: 18px;
+  color: #eaf1ff;
 }
 .offlinePage h1 {
   margin: 0;
-  font: 800 32px/36px var(--font-display);
+  font: 800 clamp(30px, 5vw, 40px) / 1.1 var(--font-display);
   letter-spacing: -0.02em;
 }
+.offlineLead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #c9d4e3;
+}
 .offlineGrid {
-  width: 100%;
-  max-width: 560px;
-  text-align: left;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.offlineNote {
+  margin: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0b0f1d, #06080f);
+  border: 1px solid #1c2638;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c9d4e3;
+}
+.offlineNote svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #9aa7bb;
+}
+.offlineActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.offlineActs > * {
+  min-height: 50px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 520px) {
+  .offlineActs > * {
+    flex: 1 1 100%;
+  }
 }
 
 /* Online tab with no internet */

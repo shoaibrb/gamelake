@@ -4,7 +4,6 @@ import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useState } from "react";
 import { games, type Game } from "@/lib/games";
 import { localePath, locales, type Locale } from "@/lib/i18n";
-import { Mascot } from "@/games/shared/Mascot";
 import { formatBytes, removeGame, savedBytes, useOfflineState, type OfflineState } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
 import { gameHref } from "@/lib/gameRoute";
@@ -74,12 +73,11 @@ export function OfflineView() {
     .filter((g): g is Game => !!g);
   return (
     <div className={o.offlinePage} lang={locale}>
-      <Mascot mood="think" size={140} />
       <h1>{t.offlineTitle}</h1>
       {ready.length > 0 ? (
         <>
-          <p className={o.muted}>{t.offlineBody}</p>
-          <div className={`${o.readyGrid} ${o.offlineGrid}`}>
+          <p className={o.offlineLead}>{t.offlineBody}</p>
+          <div className={o.offlineGrid}>
             {ready.map((g) => (
               <a key={g.id} href={gameHref(locale, g)} className={o.readyItem}>
                 <Cover game={g} className={o.readyCover} />
@@ -92,11 +90,23 @@ export function OfflineView() {
           </div>
         </>
       ) : (
-        <p className={o.muted}>{t.noneYet}</p>
+        <p className={o.offlineLead}>{t.noneYet}</p>
       )}
-      <a href={localePath(locale)} className={o.secondary} style={{ padding: "0 24px" }}>
-        {t.backHome}
-      </a>
+      <p className={o.offlineNote}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+        </svg>
+        <span>{t.offlineNote}</span>
+      </p>
+      <div className={o.offlineActs}>
+        <button type="button" className={o.primary} onClick={() => location.reload()}>
+          {t.tryAgain}
+        </button>
+        <a href={localePath(locale)} className={o.secondary}>
+          {t.backHome}
+        </a>
+      </div>
     </div>
   );
 }

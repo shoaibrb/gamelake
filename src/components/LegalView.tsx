@@ -5,7 +5,8 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import { SupportOnly } from "./SupportOnly";
-import s from "./site.module.css";
+import { guideStrings } from "@/lib/guideStrings";
+import l from "./legal.module.css";
 
 export type LegalKind = "privacy" | "terms";
 
@@ -19,6 +20,7 @@ export function legalMetadata(locale: Locale, kind: LegalKind) {
 export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind }) {
   const set = legalSet(locale);
   const page = set[kind];
+  const other: LegalKind = kind === "privacy" ? "terms" : "privacy";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -34,20 +36,36 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
     <SiteShell locale={locale} alternates={legalAlternates(kind)}>
       <PageTracker page="legal" locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <main className={s.main}>
-        <article className={s.legal}>
-          <h1>{page.title}</h1>
-          {page.updated && (
-            <p className={s.muted}>
-              {set.updatedLabel}: {new Date(`${page.updated}T12:00:00Z`).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
-            </p>
-          )}
+      <main className={l.page}>
+        <nav aria-label={guideStrings[locale].breadcrumb} className={l.crumbs}>
+          <a href={localePath(locale)}>GameLake</a>
+          <span aria-hidden="true">/</span>
+          <span>{page.title}</span>
+        </nav>
+        <header className={l.head}>
+          <div className={l.headText}>
+            <h1>{page.title}</h1>
+            <p className={l.lead}>{page.description}</p>
+          </div>
+          <div className={l.meta}>
+            {page.updated && (
+              <span className={l.updated}>
+                {set.updatedLabel}: {new Date(`${page.updated}T12:00:00Z`).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
+              </span>
+            )}
+            <a className={l.other} href={localePath(locale, `${other}/`)}>
+              {set[other].title}
+            </a>
+          </div>
+        </header>
+        <article className={l.text}>
           {page.sections.map((sec) => {
+            const labelled = sec.body.filter((p) => LABEL.test(p)).length >= 3;
             const el = (
               <section key={sec.heading} id={sec.id}>
                 <h2>{sec.heading}</h2>
                 {sec.body.map((p) => (
-                  <p key={p}>{withLinks(p)}</p>
+                  <p key={p}>{labelled ? withLabel(p) : withLinks(p)}</p>
                 ))}
               </section>
             );
@@ -56,6 +74,21 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
         </article>
       </main>
     </SiteShell>
+  );
+}
+
+/** "Player profile: a random …" → the label before the colon in bold, in sections made of such paragraphs
+ *  (3 or more), so the long "stored on our servers" list reads as labelled paragraphs. */
+const LABEL = /^([^:：.。\[\]]{2,56}?)(\s?[:：]\s?)([\s\S]+)$/;
+function withLabel(text: string) {
+  const m = text.match(LABEL);
+  if (!m) return withLinks(text);
+  return (
+    <>
+      <strong>{m[1]}</strong>
+      {m[2]}
+      {withLinks(m[3])}
+    </>
   );
 }
 

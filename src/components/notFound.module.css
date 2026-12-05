@@ -1,0 +1,173 @@
+/* The 404 page (approved canvas of 5 Dec 2026): Abyss + Limint, Hops' face, search and six games. */
+.page {
+  position: relative;
+  isolation: isolate;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 72px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #eaf1ff;
+  font-family: Figtree, var(--font-sans), sans-serif;
+}
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -120px 0 0;
+  background:
+    radial-gradient(34% 40% at 50% 22%, rgba(131, 238, 128, 0.1), transparent 72%),
+    radial-gradient(30% 30% at 80% 80%, rgba(106, 60, 255, 0.14), transparent 72%);
+  pointer-events: none;
+}
+.page a {
+  text-decoration: none;
+}
+.face {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+.face img {
+  width: 150px;
+  height: 150px;
+  border-radius: 34px;
+  transform: rotate(-6deg);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+.face span {
+  position: absolute;
+  right: -28px;
+  top: -16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0c1322;
+  border: 1px solid #2a3850;
+  display: grid;
+  place-items: center;
+  font: 800 26px var(--font-display);
+  color: #83ee80;
+}
+.code {
+  margin: 28px 0 0;
+  font: 800 15px Figtree, var(--font-sans), sans-serif;
+  color: #83ee80;
+}
+.page h1 {
+  margin: 8px 0 0;
+  font: 800 clamp(36px, 6vw, 56px) / 1.05 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.lead {
+  margin: 14px 0 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #c9d4e3;
+}
+.search {
+  margin-top: 26px;
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 8px 0 20px;
+  border-radius: 999px;
+  background: #0c1322;
+  border: 1px solid #2a3850;
+  color: #9aa7bb;
+}
+.search:focus-within {
+  border-color: #83ee80;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #eaf1ff;
+  font: 500 16px Figtree, var(--font-sans), sans-serif;
+}
+.search input::placeholder {
+  color: #8fa1b8;
+}
+.search button {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #83ee80;
+  color: #06140a;
+  font: 800 15px Figtree, var(--font-sans), sans-serif;
+  cursor: pointer;
+}
+.games {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.games a {
+  display: block;
+  color: #eaf1ff;
+}
+.games img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.15s;
+}
+.games a:hover img {
+  transform: translateY(-3px);
+}
+.games span {
+  display: block;
+  margin-top: 8px;
+  font: 700 14px Figtree, var(--font-sans), sans-serif;
+}
+.back {
+  margin-top: 30px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid #2a3850;
+  color: #eaf1ff;
+  display: inline-flex;
+  align-items: center;
+  font: 700 15px Figtree, var(--font-sans), sans-serif;
+}
+.back:hover {
+  border-color: #83ee80;
+}
+.langs {
+  margin: 22px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #9aa7bb;
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 16px 56px;
+  }
+  .games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+}

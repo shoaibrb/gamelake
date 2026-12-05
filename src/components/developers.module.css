@@ -72,8 +72,7 @@
   display: inline-block;
   margin: 0 0 14px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
   color: var(--on-splash);
   background: var(--ink-on-deep);
   border-radius: var(--radius-full);
@@ -432,8 +431,7 @@
 .secKicker {
   margin: 0 0 6px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
   color: var(--splash-text);
 }
 .secKicker[data-tone="teal"] {
