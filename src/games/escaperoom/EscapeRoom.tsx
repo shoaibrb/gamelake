@@ -23,7 +23,10 @@ import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { peekPlayLink } from "../shared/playLink";
 import { TableChat } from "../shared/TableChat";
-import { onlineStrings } from "../shared/onlineStrings";
+import { onlineStrings, onlineWords } from "../shared/onlineStrings";
+import { HopFace } from "../shared/HopFace";
+import { hostOf, showCode, validCode } from "../shared/tableProtocol";
+import { erUiA } from "./uiA";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
@@ -68,7 +71,6 @@ type Sheet =
   | { k: "lock"; id: string }
   | { k: "hatch" }
   | { k: "chat" }
-  | { k: "hints" }
   | { k: "note"; id: string }
   | { k: "final" };
 const SAVE = "gl-escape";
@@ -130,6 +132,8 @@ const visible = (
 export function EscapeRoom({ locale }: { locale: Locale }) {
   const x0 = erStrings(locale);
   const o = onlineStrings[locale];
+  const ow = onlineWords(locale, "escaperoom");
+  const ua = erUiA(locale);
   const vel = useVelvet("escaperoom");
   const embedded = !!useEmbed();
   const letters = COMPASS_LETTERS[locale] ?? { N: "N", E: "E", S: "S", W: "W" };
@@ -300,6 +304,13 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
    *  the first second or two on a slow phone) the press is kept and played as soon as it does: a tap on the case file
    *  right after the page showed used to answer "Online play isn't available" and lose the press (29 Nov 2026). */
   const wanted = useRef<{ kind: "solo" | "online"; id: string } | null>(null);
+  /** Our own table from Play with a friend: its waiting screen is the game's "two doors" screen, not the online card. */
+  const [ownInvite, setOwnInvite] = useState(false);
+  const [typedCode, setTypedCode] = useState("");
+  const [badCode, setBadCode] = useState(false);
+  const [copied, setCopied] = useState(false);
+  /** Hops' hints card in a room (tap Hops to open or close it). */
+  const [tipsOn, setTipsOn] = useState(false);
   const begin = (kind: "solo" | "online", id: string) => {
     if (table.available === null && !embedded) {
       wanted.current = { kind, id };
@@ -318,7 +329,12 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       setRoom(0);
       setMode("solo");
       void table.invite(1, { case: id, solo: "1" });
-    } else setMode("online");
+    } else {
+      // Play with a friend opens the table straight away: the code and link show in the game's own screen (no pop-up)
+      setOwnInvite(true);
+      setMode("online");
+      void table.invite(2, { case: id });
+    }
   };
   useEffect(() => {
     const w = wanted.current;
@@ -711,70 +727,71 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   };
   const hatchMine = st ? st.hatch.filter((h) => h.by === other) : [];
   const inv = st ? st.inv[me] : [];
-  const bar = st && (
-    <div className={e.bottom}>
-      <div className={e.inv} aria-label={x.items}>
-        {Array.from({ length: 5 }, (_, k) => {
-          const it = inv[k];
-          return it ? (
-            <button
-              key={k}
-              type="button"
-              className={`${e.slot} ${held === it ? e.slotOn : ""}`}
-              onClick={() => pickSlot(it)}
-              aria-pressed={held === it}
-              title={x.itemNames[it]}
-            >
-              <img
-                src={`/escape/items/${it}.webp`}
-                alt={x.itemNames[it] ?? it}
-              />
-            </button>
-          ) : (
-            <span key={k} className={e.slot} />
-          );
-        })}
-      </div>
-      <p className={e.hint}>
-        {held
-          ? x.holding(x.itemNames[held] ?? held)
-          : finalReady
-            ? x.doorOpen
-            : x.useHint}
-        {itemView && vid !== itemView.id && (
-          <button
-            type="button"
-            className={e.small}
-            onClick={() => {
-              backTo.current = view?.id ?? home?.id ?? "";
-              setVid(itemView.id);
-            }}
-          >
-            {x.lookCloser}
-          </button>
-        )}
-      </p>
-      <div className={e.row}>
-        {!solo && (
-          <button
-            type="button"
-            className={e.btn}
-            onClick={() => setSheet({ k: "chat" })}
-          >
-            {x.chat}
-          </button>
-        )}
+  /** Solo: an item goes through the hatch and straight into your hands in the other room. */
+  const carry = (it: string) => {
+    send({ k: "hatch", i: it });
+    send({ k: "take", i: it, r: other });
+    if (held === it) setHeld(null);
+    flash(x.carried(x.itemNames[it] ?? it, roomOf(other)), "ok");
+  };
+  // the line over the items: only while it has something to say (holding an item, the doors ready)
+  const caption = st && (held || finalReady) && (
+    <p className={e.caption}>
+      <span>{held ? x.holding(x.itemNames[held] ?? held) : x.doorOpen}</span>
+      {itemView && vid !== itemView.id && (
         <button
           type="button"
-          className={`${e.btn} ${e.btnAlt}`}
-          onClick={() => setSheet({ k: "hatch" })}
+          className={e.small}
+          onClick={() => {
+            backTo.current = view?.id ?? home?.id ?? "";
+            setVid(itemView.id);
+          }}
         >
-          {x.hatch}
-          {hatchMine.length > 0 && (
-            <span className={e.badge}>{hatchMine.length}</span>
-          )}
+          {x.lookCloser}
         </button>
-      </div>
+      )}
+      {solo && held && (
+        <button type="button" className={e.small} disabled={st.hatch.length >= 4} onClick={() => carry(held)}>
+          {x.carry(roomOf(other))}
+        </button>
+      )}
+    </p>
+  );
+  const bar = st && (
+    <div className={e.tray} aria-label={x.items}>
+      {Array.from({ length: 5 }, (_, k) => {
+        const it = inv[k];
+        return it ? (
+          <button
+            key={k}
+            type="button"
+            className={`${e.slot} ${held === it ? e.slotOn : ""}`}
+            onClick={() => pickSlot(it)}
+            aria-pressed={held === it}
+            aria-label={x.itemNames[it] ?? it}
+            title={x.itemNames[it]}
+          >
+            <img src={`/escape/items/${it}.webp`} alt="" />
+          </button>
+        ) : (
+          <span key={k} className={`${e.slot} ${e.slotEmpty}`} aria-hidden="true" />
+        );
+      })}
+      {!solo && (
+        <button
+          type="button"
+          className={`${e.slot} ${e.slotTool}`}
+          onClick={() => setSheet({ k: "hatch" })}
+          aria-label={x.hatch}
+          title={x.hatch}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="4" y="6" width="16" height="12" rx="2" />
+            <path d="M4 12h16M10 9h4" />
+          </svg>
+          {hatchMine.length > 0 && <span className={e.badge}>{hatchMine.length}</span>}
+        </button>
+      )}
     </div>
   );
 
@@ -866,49 +883,6 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           loc={locale}
         />
       );
-    if (sheet.k === "hints") {
-      const mine = c.locks.filter(
-        (l) => (canWork(st, c, l, me) || (solo && canWork(st, c, l, (1 - me) as 0 | 1))) && !isOpen(st, l.id) && ready(st, l),
-      );
-      return (
-        <div className={e.col}>
-          <h3 className={e.h3}>{x.hintsTitle}</h3>
-          <p className={e.soft}>{c.hard ? x.hintCost : x.hintCostEasy}</p>
-          {mine.length === 0 && <p className={e.soft}>{x.hintsNone}</p>}
-          {mine.map((l) => {
-            const n = st.hints[l.id] ?? 0;
-            const wait = c.hard ? (hintOpen[l.id] ?? Infinity) - now : 0;
-            return (
-              <div key={l.id} className={e.hintCard}>
-                <strong>{x.lockNames[l.id]}</strong>
-                {(x.hintText[l.id] ?? []).slice(0, n).map((h, k) => (
-                  <p key={k}>
-                    <span className={e.kick}>{x.hintStep[k]}</span> {h}
-                  </p>
-                ))}
-                {n < 3 &&
-                  (wait > 0 ? (
-                    <p className={e.soft}>
-                      {x.hintsOpenIn(Number.isFinite(wait) ? fmt(wait) : "")}
-                    </p>
-                  ) : (
-                    <button
-                      type="button"
-                      className={e.small}
-                      onClick={() => send({ k: "hint", l: l.id })}
-                    >
-                      {x.showHint} ({x.hintStep[n]})
-                    </button>
-                  ))}
-              </div>
-            );
-          })}
-          <button type="button" className={e.leave} onClick={leave}>
-            {x.leave}
-          </button>
-        </div>
-      );
-    }
     if (sheet.k === "note" && sheet.id === "slide") {
       const seq = lockOf("sdoor").answer.split("");
       return (
@@ -965,72 +939,88 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     return null;
   };
 
-  /* ---------------- cards ---------------- */
-  const files = (
-    <div className={e.files} data-gl-menu="">
-      <span className={e.kick}>{x.caseFiles}</span>
-      {(() => {
-        // one case open (the one picked), the others on a shelf under it: the card never grows with the number of cases
-        const n = Math.max(0, CASES.findIndex((k) => k.id === picked));
-        const cs = CASES[n];
-        const b = best[cs.id];
-        const s = x0.cases[cs.id];
-        return (
-          <article key={cs.id} className={e.folder}>
-            <img
-              className={e.folderPic}
-              src={cs.cover}
-              alt={s?.rooms[0] ?? ""}
-            />
-            <div className={e.folderBody}>
-              <span className={e.stamp}>No. {n + 1}</span>
-              {cs.hard && <span className={e.hard}>{x.hard}</span>}
-              <h2 className={e.h2}>{s?.name}</h2>
-              <p className={e.soft}>{s?.blurb}</p>
-              <p className={e.meta}>{x.meta(cs.par)}</p>
-              {b && <p className={e.best}>{x.best(fmt(b.ms), b.stars)}</p>}
-              <ol className={e.steps}>
-                {(s?.over?.steps ?? x0.steps).map((t, k) => (
-                  <li key={k}>{t}</li>
+  /* ---------------- Hops' hints ---------------- */
+  const hintLocks = st
+    ? c.locks.filter(
+        (l) => (canWork(st, c, l, me) || (solo && canWork(st, c, l, (1 - me) as 0 | 1))) && !isOpen(st, l.id) && ready(st, l),
+      )
+    : [];
+  // solo: the hints that talk to two people ("ask your friend", "through the hatch") say it for one
+  const hintLine = (id: string, k: number) => (solo ? ua.solo[id]?.[k as 0 | 1 | 2] : undefined) ?? x.hintText[id]?.[k] ?? "";
+  const tips = st && tipsOn && (
+    <aside className={e.tips} aria-label={x.hintsTitle}>
+      <div className={e.tipsHead}>
+        <HopFace mood="think" size={40} />
+        <span className={e.tipsTitle}>
+          {hintLocks.length === 1 && <small>{x.hintsTitle}</small>}
+          <strong>{hintLocks.length === 1 ? x.lockNames[hintLocks[0].id] : x.hintsTitle}</strong>
+        </span>
+        <button type="button" className={e.tipsClose} onClick={() => setTipsOn(false)} aria-label={x.back}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div className={e.tipsBody}>
+        {hintLocks.length === 0 && <p className={e.tipsText}>{solo ? ua.soloNone : x.hintsNone}</p>}
+        {hintLocks.map((l) => {
+          const n = st.hints[l.id] ?? 0;
+          const wait = c.hard ? (hintOpen[l.id] ?? Infinity) - now : 0;
+          return (
+            <div key={l.id} className={e.tipsLock}>
+              {hintLocks.length > 1 && <strong className={e.tipsName}>{x.lockNames[l.id]}</strong>}
+              {Array.from({ length: n }, (_, k) => (
+                <p key={k} className={e.tipsText}>
+                  <b>{x.hintStep[k]}</b>
+                  {hintLine(l.id, k)}
+                </p>
+              ))}
+              {n < 3 &&
+                (wait > 0 ? (
+                  <p className={e.tipsCost}>{x.hintsOpenIn(Number.isFinite(wait) ? fmt(wait) : "")}</p>
+                ) : (
+                  <span className={e.tipsAsk}>
+                    <button type="button" className={e.tipsBtn} onClick={() => send({ k: "hint", l: l.id })}>
+                      {x.showHint} ({x.hintStep[n]})
+                    </button>
+                    <span className={e.tipsCost}>{c.hard ? x.hintCost : x.hintCostEasy}</span>
+                  </span>
                 ))}
-              </ol>
-              {/* both ways in side by side (phones: right under the case's name; most phone visitors left without seeing that one person can play).
-                  Solo leads (29 Nov 2026): most visitors arrive alone from search and AI chats */}
-              <div className={e.plays}>
-                <button
-                  type="button"
-                  className={e.go}
-                  onClick={() => {
-                    unlock();
-                    vel.sfx.pick();
-                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
-                    if (window.matchMedia("(pointer: coarse)").matches)
-                      window.dispatchEvent(new Event("gl-want-full"));
-                    begin("solo", cs.id);
-                  }}
-                >
-                  {x.playSolo}
-                </button>
-                <button
-                  type="button"
-                  className={`${e.btn} ${e.btnAlt} ${e.soloGo}`}
-                  onClick={() => {
-                    unlock();
-                    vel.sfx.pick();
-                    if (window.matchMedia("(pointer: coarse)").matches)
-                      window.dispatchEvent(new Event("gl-want-full"));
-                    begin("online", cs.id);
-                  }}
-                >
-                  {x.invite}
-                </button>
-              </div>
-              <p className={`${e.soft} ${e.soloNote}`}>{x.soloBlurb}</p>
             </div>
-          </article>
-        );
-      })()}
-      <div className={e.shelf} role="group" aria-label={x.caseFiles}>
+          );
+        })}
+      </div>
+    </aside>
+  );
+
+  /* ---------------- cards ---------------- */
+  const go = (kind: "solo" | "online", id: string) => {
+    unlock();
+    vel.sfx.pick();
+    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
+    if (window.matchMedia("(pointer: coarse)").matches) window.dispatchEvent(new Event("gl-want-full"));
+    begin(kind, id);
+  };
+  const sel = CASES[Math.max(0, CASES.findIndex((k) => k.id === picked))];
+  const selN = CASES.indexOf(sel) + 1;
+  const selS = x0.cases[sel.id];
+  const selBest = best[sel.id];
+  const closedN = CASES.filter((k) => best[k.id]).length;
+  const brand = (cls: string) => (
+    <div className={cls}>
+      <HopChip className={e.hop} quiet />
+      <span className={e.brandText}>
+        <strong>{x.title}</strong>
+        <small>{ua.closedOf(closedN, CASES.length)}</small>
+      </span>
+    </div>
+  );
+  // the approved case files (option A): the cases listed down the left on a computer (a row of covers on a phone),
+  // the picked case filling the rest, its words over the picture
+  const files = (
+    <div className={e.cf} data-gl-menu="">
+      {brand(e.brandRail)}
+      <nav className={e.rail} aria-label={x.caseFiles}>
         {CASES.map((cs, n) => {
           const b = best[cs.id];
           const on = cs.id === picked;
@@ -1038,30 +1028,70 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             <button
               key={cs.id}
               type="button"
-              className={`${e.tile} ${on ? e.tileOn : ""}`}
+              className={`${e.case} ${on ? e.caseOn : ""}`}
               aria-pressed={on}
+              aria-label={x0.cases[cs.id]?.name}
               onClick={() => {
                 vel.sfx.pick();
                 setPicked(cs.id);
               }}
             >
-              <span className={e.tilePic}>
-                <img src={cs.cover} alt="" />
-                {cs.hard && <span className={`${e.hard} ${e.hardTile}`}>{x.hard}</span>}
-                {b && (
-                  <span className={e.tileDone}>
-                    ✓ {"★".repeat(b.stars)}
-                  </span>
-                )}
-              </span>
-              <span className={e.tileName}>
-                {n + 1} · {x0.cases[cs.id]?.name}
+              <img src={cs.cover} alt="" className={e.caseThumb} />
+              <span className={e.caseNo}>{n + 1}</span>
+              <span className={e.caseText}>
+                <small>No. {n + 1}</small>
+                <strong>{x0.cases[cs.id]?.name}</strong>
+                <em className={cs.hard ? e.caseHard : undefined}>
+                  {cs.hard ? `${x.hard} · ${ua.about(cs.par)}` : b ? `✓ ${fmt(b.ms)} ${"★".repeat(b.stars)}` : ua.about(cs.par)}
+                </em>
               </span>
             </button>
           );
         })}
+      </nav>
+      <img className={e.cfPic} src={sel.cover} alt={selS?.name ?? ""} key={sel.id} />
+      <div className={e.cfShade} aria-hidden="true" />
+      {brand(e.brandTop)}
+      {selBest && <span className={e.bestStamp}>{x.best(fmt(selBest.ms), selBest.stars)}</span>}
+      <div className={e.cfHead}>
+        <span className={e.chips}>
+          <span className={e.chipNo}>No. {selN}</span>
+          {sel.hard && <span className={e.chipHard}>{x.hard}</span>}
+          <span className={e.chipMeta}>{ua.playersAbout(sel.par)}</span>
+        </span>
+        <h2 className={e.cfName}>{selS?.name}</h2>
       </div>
-      {toast && !st && <p className={e.soft}>{toast.t}</p>}
+      <div className={e.cfBody}>
+        <p className={e.cfBlurb}>{selS?.blurb}</p>
+        <p className={e.rooms}>
+          <span>{selS?.rooms[0]}</span>
+          <svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true">
+            <path d="M1 5h32M5 1 1 5l4 4M29 1l4 4-4 4" stroke="currentColor" strokeWidth="1.6" fill="none" />
+          </svg>
+          <span>{selS?.rooms[1]}</span>
+          <em>· {ua.oneEach}</em>
+        </p>
+        <div className={e.plays}>
+          <button type="button" className={e.goFriend} onClick={() => go("online", sel.id)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <circle cx="8" cy="9" r="3" />
+              <circle cx="16" cy="9" r="3" />
+              <path d="M3 19q5-6 10 0M11 19q5-6 10 0" />
+            </svg>
+            {ua.playFriend}
+          </button>
+          <button type="button" className={e.goSolo} onClick={() => go("solo", sel.id)}>
+            {x.playSolo}
+          </button>
+        </div>
+        <p className={e.cfNote}>
+          <span className={e.soloLine}>{x.soloBlurb} · </span>
+          <button type="button" className={e.linkBtn} onClick={() => go("online", sel.id)}>
+            {ua.joinLink}
+          </button>
+        </p>
+        {toast && !st && <p className={e.soft}>{toast.t}</p>}
+      </div>
     </div>
   );
 
@@ -1171,87 +1201,123 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   const toggleFull = () =>
     window.dispatchEvent(new Event(isFull ? "gl-want-exit" : "gl-want-full"));
   const tune = TUNE[locale][c.id];
+  const playingNow = !!(atTable && st && !st.done);
   const fullBtn = !inApp && (
-      <button
-          type="button"
-          className={e.fsBtn}
-          onClick={toggleFull}
-          aria-label={isFull ? x.fullOff : x.fullOn}
-          title={isFull ? x.fullOff : x.fullOn}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path
-              d={
-                isFull
-                  ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
-                  : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-              }
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+    <button
+      type="button"
+      className={e.gBtn}
+      onClick={toggleFull}
+      aria-label={isFull ? x.fullOff : x.fullOn}
+      title={isFull ? x.fullOff : x.fullOn}
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d={isFull ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
   );
-  const top = st && (
-    <div className={e.top}>
-      <HopChip className={e.hop} quiet />
-      <span className={e.where}>
-        <span className={e.timer}>
-          {fmt((st.done || now) - st.t0 + penaltyMs(st))}
-        </span>
-        <span className={e.room}>
-          <small>{x.youAreIn}</small>
-          <strong>{roomName}</strong>
-        </span>
-      </span>
-      {solo ? (
-        <button
-          type="button"
-          className={e.switchRoom}
-          onClick={() => {
-            vel.sfx.pick();
-            setHeld(null);
-            setSheet(null);
-            setRoom(other);
-          }}
-          aria-label={x.goTo(roomOf(other))}
-          title={x.goTo(roomOf(other))}
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 8h14l-4-4M20 16H6l4 4" />
-          </svg>
-          <span>{roomOf(other)}</span>
-        </button>
-      ) : (
-        <span
-          className={e.partner}
-          title={x.partnerIn(nameOf(other), x.cases[c.id]?.rooms[other] ?? "")}
-        >
-          <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
-            {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
-            <span className={e.dot} />
-          </span>
-        </span>
-      )}
-      <AudioMenu locale={locale} className={e.fsBtn} track={tune} />
-      <button
-        type="button"
-        className={`${e.fsBtn} ${e.helpBtn}`}
-        onClick={() => setSheet({ k: "hints" })}
-        aria-label={x.hints}
-      >
-        ?
-      </button>
+  // the game's own buttons, floating over the picture (no bar): sound, the full-screen eye, full screen
+  const tools = (
+    <div className={`${e.glass} ${e.tools}`}>
+      <AudioMenu locale={locale} className={e.gBtn} track={tune} />
+      {/* the full-screen eye hides the page's own bar; a case being played covers it anyway */}
+      {!playingNow && <DndEye locale={locale} className={e.gBtn} />}
       {fullBtn}
+    </div>
+  );
+  const switchTo = (r: 0 | 1) => {
+    if (r === me) return;
+    vel.sfx.pick();
+    setHeld(null);
+    setSheet(null);
+    setRoom(r);
+  };
+  const swapIcon = (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 7h12l-3-3M17 17H5l3 3" />
+    </svg>
+  );
+  const leave = () => {
+    if (!window.confirm(x.leaveSure)) return;
+    table.leave();
+    setMode("files");
+    setSheet(null);
+    setHeld(null);
+    if (isFull) window.dispatchEvent(new Event("gl-want-exit"));
+  };
+  const clock = st ? fmt((st.done || now) - st.t0 + penaltyMs(st)) : "";
+  const hudTop = st && (
+    <div className={e.hudTop}>
+      <div className={e.glass}>
+        <button type="button" className={e.gBtn} onClick={leave} aria-label={x.leave} title={x.leave}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 4H6v16h8M10 12h10M17 8l4 4-4 4" />
+          </svg>
+        </button>
+      </div>
+      {solo ? (
+        <>
+          {/* computers: both rooms, the one you're in lit; phones: one button to the other room */}
+          <div className={`${e.glass} ${e.rooms2}`} role="group" aria-label={x.youAreIn}>
+            {([0, 1] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                className={`${e.roomBtn} ${view?.room === r ? e.roomOn : ""}`}
+                aria-pressed={view?.room === r}
+                onClick={() => switchTo(r)}
+              >
+                {roomOf(r)}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className={`${e.glass} ${e.roomSwap}`}
+            onClick={() => switchTo(other)}
+            aria-label={x.goTo(roomOf(other))}
+            title={x.goTo(roomOf(other))}
+          >
+            {swapIcon}
+            <span>{roomOf(other)}</span>
+          </button>
+        </>
+      ) : (
+        <>
+          <span className={`${e.glass} ${e.roomChip}`}>
+            <small>{x.youAreIn}</small>
+            <strong>{roomName}</strong>
+          </span>
+          {/* your partner: tap to talk (the speaking tube) */}
+          <button
+            type="button"
+            className={`${e.glass} ${e.partnerBtn}`}
+            onClick={() => setSheet({ k: "chat" })}
+            aria-label={`${x.chat} · ${x.partnerIn(nameOf(other), roomOf(other))}`}
+            title={x.partnerIn(nameOf(other), roomOf(other))}
+          >
+            <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
+              {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
+              <span className={e.dot} />
+            </span>
+          </button>
+        </>
+      )}
+      <span className={`${e.glass} ${e.timerPill}`} role="timer">
+        {clock}
+      </span>
     </div>
   );
 
   const playing = !!(atTable && st && !st.done);
   const covering = playing && isFull;
-  // full screen outside a case (case files, online card, end card): the root takes the whole stage and scrolls itself; with
+  // full screen outside a case (case files, the friend screen, end card): the root takes the whole stage; with
   // `data-gl-whole` the shell no longer shrinks it to fit, which left it narrow and off-centre with a band beside it
   const fullH = useFullHeight(stage, isFull && !covering);
   useEffect(() => {
@@ -1263,48 +1329,45 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       b.overflow = was;
     };
   }, [covering]);
-  const leave = () => {
-    if (!window.confirm(x.leaveSure)) return;
-    table.leave();
-    setMode("files");
-    setSheet(null);
-    setHeld(null);
-    if (isFull) window.dispatchEvent(new Event("gl-want-exit"));
-  };
+  useEffect(() => {
+    if (!playing) setTipsOn(false);
+  }, [playing]);
   const stageEl = playing && (
     <div
-      className={`${e.vars} ${e.stage} ${covering ? e.cover : e.inline}`}
+      className={`${e.vars} ${e.stage} ${covering ? e.cover : e.inline} ${view && !view.pano ? e.closeView : ""}`}
       data-case={c.id}
+      data-online={!solo || undefined}
       style={vel.style as CSSProperties}
     >
-      {top}
       <div className={e.stageMain}>{scene}</div>
-      <div className={e.side}>
-        {bar}
+      {hudTop}
+      <div className={e.hudRight}>{tools}</div>
+      {tips}
+      <div className={e.hudBottom}>
+        {caption}
         {finalReady && sheet?.k !== "final" && (
-          <button
-            type="button"
-            className={e.finalBar}
-            onClick={() => setSheet({ k: "final" })}
-          >
+          <button type="button" className={e.finalBar} onClick={() => setSheet({ k: "final" })}>
             {x.finalTitle} · {x.turnHandle}
           </button>
         )}
+        <div className={e.dock}>
+          <div className={e.glass}>{bar}</div>
+          <button
+            type="button"
+            className={`${e.hopsBtn} ${tipsOn ? e.hopsOn : ""}`}
+            onClick={() => setTipsOn((v) => !v)}
+            aria-expanded={tipsOn}
+            aria-label={x.hints}
+          >
+            <HopFace mood="think" size={56} />
+            <span className={e.hopsLabel}>{x.hints}</span>
+          </button>
+        </div>
       </div>
       {sheet && (
         <div className={e.sheetWrap} onClick={() => setSheet(null)}>
-          <div
-            className={e.sheet}
-            onClick={(ev) => ev.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-          >
-            <button
-              type="button"
-              className={e.close}
-              onClick={() => setSheet(null)}
-              aria-label={x.back}
-            >
+          <div className={e.sheet} onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true">
+            <button type="button" className={e.close} onClick={() => setSheet(null)} aria-label={x.back}>
               ×
             </button>
             {sheetBody()}
@@ -1313,6 +1376,140 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       )}
     </div>
   );
+
+  /* ---------------- Play with a friend: two doors, one case ---------------- */
+  const v0 = table.view;
+  const ownWaiting =
+    table.phase === "waiting" && !table.isQuick && !!table.code && (!v0 || hostOf(v0) === v0.you);
+  const friendScreen = online && !st && ownInvite && !table.problem && (table.phase === "idle" || table.phase === "searching" || ownWaiting);
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(table.inviteUrl ?? "");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked: the code is on screen to read out */
+    }
+  };
+  const shareLink = async () => {
+    if (!table.inviteUrl) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: ow.shareText, url: table.inviteUrl });
+        return;
+      } catch {
+        /* closed the sheet: copy instead */
+      }
+    }
+    await copyLink();
+  };
+  const toFiles = () => {
+    if (atTable) table.leave();
+    setOwnInvite(false);
+    setMode("files");
+    setSheet(null);
+    setHeld(null);
+  };
+  const joinTyped = () => {
+    const code = typedCode.replace(/[\s-]/g, "").toUpperCase();
+    if (!validCode(code)) return setBadCode(true);
+    setBadCode(false);
+    setOwnInvite(false);
+    table.leave();
+    void table.join(code, { anyGame: true });
+  };
+  const selName = x0.cases[c.id]?.name ?? "";
+  const friend = friendScreen && (
+    <div className={e.fr}>
+      <img className={e.frPic} src={c.cover} alt="" />
+      <button type="button" className={`${e.glass} ${e.frBack}`} onClick={toFiles} aria-label={x.caseFiles} title={x.caseFiles}>
+        <span className={e.gBtn}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </span>
+      </button>
+      {tools}
+      <div className={e.frBody}>
+        <div className={e.frHead}>
+          <span className={e.kick}>
+            No. {CASES.findIndex((k) => k.id === c.id) + 1} · {selName}
+            {c.hard ? ` · ${x.hard}` : ""}
+          </span>
+          <h2 className={e.frTitle}>{ua.twoDoors}</h2>
+          <p className={e.frLead}>{ua.sendBody}</p>
+        </div>
+        <div className={e.doors}>
+          <div className={e.door}>
+            <span className={e.doorAv} style={{ background: SEAT_COLORS[0] }}>
+              {(round.nameOf(0) || x.you).trim()[0]?.toUpperCase()}
+            </span>
+            <strong>{x.you}</strong>
+            <small>{roomOf(0)}</small>
+          </div>
+          <div className={e.doorMid}>
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="5" y="10" width="14" height="10" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            <span>{ua.opensForTwo}</span>
+          </div>
+          <div className={`${e.door} ${e.doorWait}`}>
+            <span className={e.doorAv}>?</span>
+            <strong>{table.code ? ow.waitingFriend : ow.creating}</strong>
+            <small>{roomOf(1)}</small>
+          </div>
+        </div>
+        <div className={e.ticket}>
+          <span className={e.ticketCode}>
+            <small>{ow.codeLabel}</small>
+            <b aria-label={table.code ? table.code.split("").join(" ") : ow.creating}>{table.code ? showCode(table.code) : "··· ···"}</b>
+          </span>
+          <span className={e.ticketCut} aria-hidden="true" />
+          <span className={e.ticketUrl}>{table.inviteUrl ? table.inviteUrl.replace(/^https?:\/\//, "") : ""}</span>
+          <span className={e.ticketBtns}>
+            <button type="button" className={e.ticketCopy} disabled={!table.code} onClick={() => void copyLink()}>
+              {copied ? ow.copied : ow.copy}
+            </button>
+            <button type="button" className={e.ticketShare} disabled={!table.code} onClick={() => void shareLink()}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
+              </svg>
+              {ow.share}
+            </button>
+          </span>
+        </div>
+        <form
+          className={e.joinForm}
+          onSubmit={(ev) => {
+            ev.preventDefault();
+            joinTyped();
+          }}
+        >
+          <label htmlFor="er-code">{ua.joining}</label>
+          <span className={e.joinRow}>
+            <input
+              id="er-code"
+              value={typedCode}
+              onChange={(ev) => {
+                setTypedCode(ev.target.value);
+                setBadCode(false);
+              }}
+              placeholder={ua.theirCode}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={8}
+              aria-invalid={badCode || undefined}
+            />
+            <button type="submit">{ow.join}</button>
+          </span>
+          {badCode && <span className={e.joinBad} role="alert">{ow.badCode}</span>}
+        </form>
+      </div>
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -1328,6 +1525,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       onMode={(m) => {
         if (atTable && m !== mode) table.leave();
         if (m === "online") table.setProblem(null);
+        setOwnInvite(false);
         setMode(m as Mode);
         setSheet(null);
         setHeld(null);
@@ -1359,7 +1557,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
               </button>
             )}
           </div>
-        ) : online && !st ? (
+        ) : online && !st && !friendScreen ? (
           <OnlineOverlay
             table={table}
             locale={locale}
@@ -1371,7 +1569,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         ) : undefined
       }
       below={
-        online ? (
+        online && table.phase === "live" ? (
           <OnlineBar
             table={table}
             locale={locale}
@@ -1383,43 +1581,13 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      {/* while a case is played its bar has the full-screen button, so the frame's own one hides (Shoaib, 19 Nov: two buttons) */}
+      {/* no bar: the case files, the friend screen and the end card float their own buttons over the picture */}
       <div
         className={`${e.vars} ${e.root}`}
         ref={stage}
         data-gl-whole={(isFull && !covering) || undefined}
         style={isFull && !covering && fullH ? { height: fullH } : undefined}
       >
-        {!playing && (
-          <header className={e.head} data-gl-bar>
-            {mode !== "files" && (
-              <button
-                type="button"
-                className={e.fsBtn}
-                onClick={() => {
-                  if (atTable) table.leave();
-                  setMode("files");
-                  setSheet(null);
-                  setHeld(null);
-                }}
-                aria-label={x.caseFiles}
-                title={x.caseFiles}
-              >
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-              </button>
-            )}
-            <HopChip className={e.hop} quiet />
-            <span className={e.headTitle}>
-              <strong>{x.title}</strong>
-              <small>{mode === "files" ? x.caseFiles : solo ? x.playSolo : o.online}</small>
-            </span>
-            <AudioMenu locale={locale} className={e.fsBtn} track={tune} />
-            <DndEye locale={locale} className={e.fsBtn} />
-            {fullBtn}
-          </header>
-        )}
         {playing ? (
           covering ? (
             <div className={e.playing} />
@@ -1427,9 +1595,24 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             stageEl
           )
         ) : st?.done && atTable ? (
-          end
+          <div className={e.endWrap}>
+            <button type="button" className={`${e.glass} ${e.frBack}`} onClick={toFiles} aria-label={x.caseFiles} title={x.caseFiles}>
+              <span className={e.gBtn}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </span>
+            </button>
+            {tools}
+            {end}
+          </div>
+        ) : friend ? (
+          friend
         ) : (
-          files
+          <>
+            {files}
+            {tools}
+          </>
         )}
       </div>
       {mounted && covering && stageEl && createPortal(stageEl, document.body)}

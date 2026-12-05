@@ -5063,6 +5063,24 @@ and AI chats); the progress stage starts with `s` for solo rounds (`sc1:3:flag`)
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
+Option A "Brass & glass" (5 Dec 2026, Shoaib approved page A of https://claude.ai/artifact/2ebBQn8zEUrqii2JSrzNyq and said "send it
+with the next release"; build exactly that): NO bar anywhere (the old `.head` / `.top` are gone): the game's buttons float as glass
+(`.glass`, `.gBtn`, `tools` = sound, the full-screen eye outside a case, full screen). Case files (`.cf`, container `erroot`): computers
+(≥ 720 px) list the cases down the left (`.rail`: cover, No., name, best or "Hard · about n min"; Hops + "Case files · n of 4 closed"
+on top) with the picked case filling the rest (name, blurb, rooms "one each", Play with a friend + Play solo, "Just you…" and "Have a
+code? Join a friend"); phones put the picture on top with the name, the cases as one row of covers (never wraps), then the words and
+the two buttons. Escape Room is `friendsOnly` again (Shoaib: the open challenge did nothing for a partner game; it also leaves the
+Friends tab's challenge list): Play with a friend calls `table.invite(2, {case})` at once and its waiting screen is the game's own "Two
+doors, one case" (`friendScreen`: your door, the dashed waiting door, the cream ticket with the code (`showCode`), Copy link / Share, and
+"Joining a friend instead?" with a code box that leaves our table and `join(code, {anyGame})`); joining, problems and a host who
+stepped away still use OnlineOverlay. In a room the scene fills the stage (`.stageMain` absolute; close-ups keep clear of the buttons
+with `.closeView`), top left: leave (door icon, confirm), solo = both rooms as a segmented switch on computers / one "⇄ other room"
+button on phones (`erstage` ≤ 560 px; ≤ 380 px icon only), online = "You are in" chip + the partner's avatar (tap = speaking tube),
+then the clock; top right the tools; bottom: the caption (only while holding an item or with the doors ready: Look closer, solo
+"Carry it to …" = hatch + take), the final bar, the item tray (online adds the hatch slot) and Hops = the hint button (`tips`, a
+parchment card; the old ? sheet and its Leave are gone). Solo hints speak to one person: `uiA.ts` `solo[lockId][step]` overrides the
+19 lines that said "ask your friend" / "through the hatch" (12 locales) and `soloNone`. New words in `uiA.ts` (12 locales).
+
 ## Distraction-free full screen (24 Nov 2026)
 Shoaib approved the mockup ("Yes this is it"), then the floating eye (24 Nov 2026: a tab and a 22 px strip broke layouts and sat on
 HUDs): in FULL SCREEN an eye button sits in the game's own bar, right before its full-screen button (`DndEye`,

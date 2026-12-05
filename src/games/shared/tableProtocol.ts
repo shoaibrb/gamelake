@@ -317,12 +317,14 @@ export const TABLE_GAMES = {
     options: { cards: { values: ["6", "10"], default: "10" } },
   },
   // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
-  // Escape room for two: two people, two rooms, one shared case; invite only. The host picks the case.
-  // quick match pairs strangers too (18 Nov 2026): they talk with pings and the code pad only, never free text (engine `q`)
+  // Escape room for two: two people, two rooms, one shared case; friends only (Shoaib, 5 Dec 2026: an open challenge
+  // for a partner game did nothing, so it's gone with Quick match; the case files' "Play with a friend" opens the table).
+  // The engine still refuses free text at a quick-match table (`q`), should one ever be made again.
   // `solo` "1": a private table for one person who plays both rooms (never offered in the invite card: `hidden`)
   escaperoom: {
     kind: "live",
     seats: { min: 2, max: 2 },
+    friendsOnly: true,
     noHops: true,
     solo: "solo",
     options: { case: { values: ["clockmaker", "sleeper", "suite", "gallery"], default: "clockmaker" }, solo: { values: ["0", "1"], default: "0", hidden: ["1"] } },
