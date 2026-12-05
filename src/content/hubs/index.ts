@@ -49,6 +49,17 @@ import couples_sv from "./couples/sv";
 import couples_ja from "./couples/ja";
 import couples_ko from "./couples/ko";
 import daily_en from "./daily/en";
+import daily_es from "./daily/es";
+import daily_pt from "./daily/pt";
+import daily_tr from "./daily/tr";
+import daily_fr from "./daily/fr";
+import daily_de from "./daily/de";
+import daily_it from "./daily/it";
+import daily_pl from "./daily/pl";
+import daily_nl from "./daily/nl";
+import daily_sv from "./daily/sv";
+import daily_ja from "./daily/ja";
+import daily_ko from "./daily/ko";
 import football_en from "./football/en";
 import football_es from "./football/es";
 import football_pt from "./football/pt";
@@ -200,7 +211,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   board: { en: board_en, es: board_es, pt: board_pt, tr: board_tr, fr: board_fr, de: board_de, it: board_it, pl: board_pl, nl: board_nl, sv: board_sv, ja: board_ja, ko: board_ko },
   cards: { en: cards_en, es: cards_es, pt: cards_pt, tr: cards_tr, fr: cards_fr, de: cards_de, it: cards_it, pl: cards_pl, nl: cards_nl, sv: cards_sv, ja: cards_ja, ko: cards_ko },
   couples: { en: couples_en, es: couples_es, pt: couples_pt, tr: couples_tr, fr: couples_fr, de: couples_de, it: couples_it, pl: couples_pl, nl: couples_nl, sv: couples_sv, ja: couples_ja, ko: couples_ko },
-  daily: { en: daily_en },
+  daily: { en: daily_en, es: daily_es, pt: daily_pt, tr: daily_tr, fr: daily_fr, de: daily_de, it: daily_it, pl: daily_pl, nl: daily_nl, sv: daily_sv, ja: daily_ja, ko: daily_ko },
   football: { en: football_en, es: football_es, pt: football_pt, tr: football_tr, fr: football_fr, de: football_de, it: football_it, pl: football_pl, nl: football_nl, sv: football_sv, ja: football_ja, ko: football_ko },
   friends: { en: friends_en, es: friends_es, pt: friends_pt, tr: friends_tr, fr: friends_fr, de: friends_de, it: friends_it, pl: friends_pl, nl: friends_nl, sv: friends_sv, ja: friends_ja, ko: friends_ko },
   idle: { en: idle_en, es: idle_es, pt: idle_pt, tr: idle_tr, fr: idle_fr, de: idle_de, it: idle_it, pl: idle_pl, nl: idle_nl, sv: idle_sv, ja: idle_ja, ko: idle_ko },

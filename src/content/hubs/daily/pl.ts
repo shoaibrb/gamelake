@@ -1,6 +1,6 @@
 import type { HubText } from "../types";
 
-/** daily hub, pl (995 words of copy). */
+/** daily hub, pl (1000 words of copy). */
 const text: HubText = {
   ...{
   "lead": "Codziennie nowy zestaw łamigłówek, ten sam dla wszystkich. Podtrzymuj swoją serię i porównuj się ze znajomymi.",
@@ -33,7 +33,7 @@ const text: HubText = {
 },
   md: `# Darmowe codzienne łamigłówki online
 
-Codzienna łamigłówka to mały, dobry nawyk. Każdego dnia o północy pojawia się nowy zestaw łamigłówek, ten sam dla wszystkich. Rozwiązuj je przy porannej kawie, w autobusie albo w łóżku przed snem i porównuj wynik z wynikiem znajomego. Niektóre zajmują minutę, inne trochę dłużej, a wszystkie są pomyślane tak, żeby skończyć je za jednym podejściem. Są darmowe, działają w przeglądarce na telefonie i komputerze i nigdy nie musisz niczego pobierać.
+Codzienna łamigłówka to mały, dobry nawyk. Każdego dnia o północy pojawia się nowy zestaw łamigłówek, ten sam dla wszystkich. Rozwiązuj je przy porannej kawie, w autobusie albo w łóżku przed snem i porównuj wynik z wynikiem znajomego. Niektóre zajmują minutę, inne trochę dłużej, a wszystkie są pomyślane tak, żeby skończyć je za jednym podejściem. Są darmowe, działają w przeglądarce na telefonie i komputerze i nigdy nie musisz niczego pobierać ani instalować.
 
 ## Łamigłówki, które tu znajdziesz
 
@@ -103,7 +103,7 @@ Wszystkie codzienne łamigłówki są zrobione tak, żeby wygodnie grało się w
 
 **Czy potrzebuję konta?** Nie. Twoja seria zapisuje się na twoim urządzeniu. Załóż konto, a pójdzie za tobą na telefon i komputer.
 
-**Co się stanie z moją serią, jeśli pojadę na wakacje?** Właśnie do tego służą tarcze serii. Zdobądź kilka przed wyjazdem.
+**Co się stanie z moją serią, jeśli pojadę na wakacje?** Właśnie do tego służą tarcze serii. Zdobądź kilka przed wyjazdem i odpoczywaj spokojnie.
 
 Jeśli po dzisiejszych chcesz więcej łamigłówek, nasze strony z [grami logicznymi](@puzzle) i [grami słownymi](@word) mają ich mnóstwo.`,
 };
