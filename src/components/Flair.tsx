@@ -57,7 +57,7 @@ export function FramedAvatar({
       ) : svg ? (
         <span className={`${m.favIn} ${m.favArt}`} dangerouslySetInnerHTML={html} />
       ) : (
-        <span className={m.favIn} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>
+        <span className={`${m.favIn} ${m.favLetter}`} style={{ backgroundColor: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>
           {name.slice(0, 1).toUpperCase() || "★"}
         </span>
       )}

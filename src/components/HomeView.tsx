@@ -33,8 +33,6 @@ import wallPins from "@/data/wall.json";
 import { byPopularity, playsOf, popularIds } from "@/lib/popular";
 import { newGameIds } from "@/lib/newGames";
 import previews from "@/data/previews.json";
-import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
-import { newYearPath, newYearWords } from "@/lib/newyear";
 import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
@@ -169,30 +167,6 @@ export function HomeView({ locale }: { locale: Locale }) {
           genreKind={genreKind}
           occasions={occasions}
           hubs={{ title: hw.title, items: hubs }}
-          before={
-            // From 1 December the visitor's own date (seasonScript: <html data-xmas>, from 26 Dec data-nye) shows the season's
-            // page above the wall; builds after the season leave it out (christmasSeason)
-            christmasSeason() ? (
-              <div className={s.homeSeasons}>
-                <IntentLink href={christmasPath(locale)} className={`${s.homeSeason} ${s.homeXmas}`}>
-                  <span aria-hidden="true">🎄</span>
-                  <span>
-                    <b>{christmasWords[locale].nav}</b>
-                    <small>{christmasWords[locale].description}</small>
-                  </span>
-                  <span aria-hidden="true">→</span>
-                </IntentLink>
-                <IntentLink href={newYearPath(locale)} className={`${s.homeSeason} ${s.homeNye}`}>
-                  <span aria-hidden="true">🎆</span>
-                  <span>
-                    <b>{newYearWords[locale].nav}</b>
-                    <small>{newYearWords[locale].description}</small>
-                  </span>
-                  <span aria-hidden="true">→</span>
-                </IntentLink>
-              </div>
-            ) : undefined
-          }
         />
 
         {/* The words go under the games (Shoaib, 4 Dec 2026): each language's own 1,000-word copy, written for its market. */}

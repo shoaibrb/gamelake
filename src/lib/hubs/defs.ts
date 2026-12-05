@@ -6,12 +6,12 @@ import type { HubLink } from "./registry";
  * with its guides. This file says which games and sections each page has; the words for each language are in
  * src/content/hubs/<hub>/<locale>.ts (same order as the arrays here).
  */
-export type HubId = "quiz" | "football" | "cards" | "puzzle" | "multi" | "solitaire" | "sports" | "board" | "word" | "arcade" | "io" | "idle" | "couples" | "two" | "friends" | "parkour" | "daily";
+export type HubId = "quiz" | "football" | "cards" | "puzzle" | "multi" | "solitaire" | "sports" | "board" | "word" | "arcade" | "io" | "idle" | "couples" | "two" | "friends" | "parkour" | "daily" | "christmas" | "newyear" | "valentine";
 
 /** a section's shape; its words come from the page's text in the same position */
 export type Section =
   /** a card of games with one line each and a button (Play / Invite / Challenge); `clock` = "new in hh:mm:ss" to local midnight */
-  | { type: "today"; games: string[]; btn: "play" | "invite" | "challenge"; clock?: boolean; cols?: number }
+  | { type: "today"; games: string[]; btn: "play" | "invite" | "challenge"; clock?: boolean; cols?: number; /** one button per game instead */ btns?: ("play" | "invite")[] }
   /** today's dailies as ticks (done today) with the clock */
   | { type: "strip"; games: string[] }
   /** big cards that each show three covers fanned out and lead to another page or game */
@@ -37,7 +37,13 @@ export type Section =
   /** couples: today's question of a deck (the same for everyone, new at local midnight) */
   | { type: "qday"; deck: string }
   /** daily: your last seven days, streak and shields (read in the browser) */
-  | { type: "week" };
+  | { type: "week" }
+  /** seasons: a live clock to the day (occasionClock targets; Turkish Christmas counts to New Year) */
+  | { type: "countdown"; to: "christmas" | "newyear" }
+  /** Christmas: the running event's prizes and how many days you have (read in the browser) */
+  | { type: "event"; event: string }
+  /** Valentine's: the clock to the day and the 14 chocolates (CHOCOLATES in lib/valentine) */
+  | { type: "chocs" };
 
 export type HubDef = {
   id: HubId;
@@ -55,6 +61,8 @@ export type HubDef = {
   bigs?: number[];
   /** the page's two backdrop glows */
   glow: [string, string];
+  /** keep `games` in the order written (season pages: their variation pages have no play counts) */
+  fixed?: boolean;
 };
 
 const SOLO = ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"];
@@ -433,6 +441,72 @@ HUBS.daily = {
   keep: ["puzzle", "word", "quiz", "solitaire"],
   more: ["hidden", "colorbynumber", "colorlines", "applegame", "maze", "arrowwords", "typing", "footballgrid"],
   glow: ["rgba(131,238,128,.12)", "rgba(242,184,75,.12)"],
+};
+
+/* Season pages (approved boards Christmas, NewYear, Valentine): `games` may name variation pages (lib/variants), and each
+   cover's line is the page's own words (HubText.tileLines). */
+HUBS.christmas = {
+  id: "christmas",
+  games: ["xmasquiz", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "hopsketch-christmas", "wordsearch-christmas", "bingo-christmas", "crossword-christmas", "scramble-christmas", "xmasquiz-movies", "xmasquiz-riddles", "xmasquiz-emoji"],
+  chips: [
+    ["xmasquiz", "xmasquiz-movies", "xmasquiz-riddles", "xmasquiz-emoji"],
+    ["xmasquiz", "hopsketch-christmas", "bingo-christmas", "jigsaw-christmas"],
+    ["solitaire-christmas", "mahjong-christmas", "bingo-christmas"],
+    ["wordsearch-christmas", "crossword-christmas", "scramble-christmas"],
+  ],
+  caption: "genre",
+  fixed: true,
+  card: { type: "countdown", to: "christmas" },
+  special: [{ type: "event", event: "holiday2026" }, { type: "tiles", games: ["xmasquiz", "xmasquiz-movies", "xmasquiz-riddles", "xmasquiz-emoji"] }],
+  keep: ["newyear", "daily", "quiz", "friends"],
+  more: ["hopsketch", "stop", "memory", "solitaire", "mahjong", "jigsaw", "gkquiz", "minigolf"],
+  glow: ["rgba(233,75,75,.16)", "rgba(62,207,142,.13)"],
+};
+HUBS.newyear = {
+  id: "newyear",
+  games: ["xmasquiz-newyear", "bingo-newyear", "wordsearch-newyear", "hopsketch", "stop", "minigolf", "mahjong", "solitaire", "connect4", "tictactoe", "wordguess", "memory"],
+  chips: [
+    ["xmasquiz-newyear", "bingo-newyear"],
+    ["xmasquiz-newyear", "bingo-newyear", "hopsketch", "stop", "minigolf"],
+    ["wordsearch-newyear", "mahjong", "solitaire", "wordguess"],
+    ["connect4", "tictactoe", "memory", "wordsearch-newyear"],
+  ],
+  caption: "genre",
+  fixed: true,
+  card: { type: "countdown", to: "newyear" },
+  special: [{ type: "today", games: ["xmasquiz-newyear", "bingo-newyear", "hopsketch", "wordguess"], btn: "play", btns: ["play", "play", "invite", "play"], cols: 2 }],
+  keep: ["christmas", "friends", "daily", "quiz"],
+  more: ["gkquiz", "ludo", "yatzy", "spades", "drift", "goosquad", "jigsaw", "sudoku"],
+  glow: ["rgba(255,211,107,.15)", "rgba(185,166,255,.13)"],
+};
+HUBS.valentine = {
+  id: "valentine",
+  games: ["lovetester", "crossword-valentine", "deepquestions", "fortune", "coupleshow", "wordsearch-valentine", "datenight", "heartstring", "mash", "drawtogether", "twentyone", "wouldyourather"],
+  chips: [
+    ["deepquestions", "datenight", "twentyone", "wouldyourather"],
+    ["coupleshow", "lovetester"],
+    ["crossword-valentine", "wordsearch-valentine"],
+    ["lovetester", "fortune", "mash"],
+    ["heartstring", "drawtogether", "deepquestions", "twentyone", "lovetester"],
+  ],
+  caption: "genre",
+  fixed: true,
+  card: { type: "chocs" },
+  special: [
+    {
+      type: "fans",
+      items: [
+        { game: "deepquestions", covers: ["deepquestions", "datenight", "twentyone"], color: "#f59ac8" },
+        { game: "coupleshow", covers: ["coupleshow", "lovetester", "compatibility"], color: "#b9a6ff" },
+        { game: "crossword-valentine", covers: ["crossword-valentine", "wordsearch-valentine", "wordguess"], color: "#f2b84b" },
+        { game: "mash", covers: ["mash", "fortune", "lovetester"], color: "#7cc4ff" },
+      ],
+      cols: 4,
+    },
+  ],
+  keep: ["couples", "two", "word", "friends"],
+  more: ["firstdate", "truthordare", "thisorthat", "compatibility", "seesaw", "duet", "neverhaveiever", "hottakes"],
+  glow: ["rgba(245,154,200,.17)", "rgba(200,23,74,.12)"],
 };
 
 /** category pages already on the new layout */

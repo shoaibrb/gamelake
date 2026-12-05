@@ -13,6 +13,9 @@ import { dailyHubPath } from "@/lib/dailyRoute";
 import { quizPath } from "@/lib/quizHub";
 import { footballPath } from "@/lib/footballHub";
 import { couplesPath } from "@/lib/couples";
+import { christmasPath } from "@/lib/christmas";
+import { newYearPath } from "@/lib/newyear";
+import { valentinePath } from "@/lib/valentine";
 import { parkourPath } from "@/lib/parkour";
 import { newHubPath } from "@/lib/hubs/newHubs";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -32,6 +35,9 @@ const OWNERS: Record<string, (l: Locale) => string | undefined> = {
   quiz: quizPath,
   football: footballPath,
   couples: couplesPath,
+  christmas: christmasPath,
+  newyear: newYearPath,
+  valentine: valentinePath,
   parkour: parkourPath,
   cards: (l) => categoryPath(l, "cards"),
   board: (l) => categoryPath(l, "board"),
@@ -48,6 +54,9 @@ const OWNERS: Record<string, (l: Locale) => string | undefined> = {
 const liveOwner = (id: string) => KEYWORD_MAP.find((o) => o.id === (id === "multi" ? "multiplayer" : id))?.status === "live";
 
 const byId = new Map(games.map((g) => [g.id, g]));
+const vById = new Map(variants.map((v) => [v.id as string, v]));
+/** a game's or a variation page's name in this language ([[x]] takes both) */
+const nameOf = (id: string, locale: Locale) => vById.get(id)?.name[locale] ?? gameName(id, locale);
 
 /**
  * Tiny markdown: "# " title, "## " headings, "- " lists, [words](/path/) or [words](@owner) links, [words](#game) = that
@@ -77,9 +86,10 @@ function inline(text: string, key: string, locale: Locale): ReactNode[] {
     if (m.index > at) out.push(text.slice(at, m.index));
     if (m[1]) {
       const g = byId.get(m[1]);
-      out.push(link(g ? gameHref(locale, g) : undefined, gameName(m[1], locale)));
+      const v = g ? undefined : vById.get(m[1]);
+      out.push(link(g ? gameHref(locale, g) : v ? variantHref(locale, v) : undefined, nameOf(m[1], locale)));
     } else if (m[2]) {
-      out.push(<Fragment key={`${key}-${i++}`}>{gameName(m[2], locale)}</Fragment>);
+      out.push(<Fragment key={`${key}-${i++}`}>{nameOf(m[2], locale)}</Fragment>);
     } else {
       const [, , , words, href] = m;
       if (href.startsWith("@")) {
@@ -129,7 +139,7 @@ export function copyBlocks(md: string, locale: Locale, titleId?: string): ReactN
 
 /** Questions in the copy written as "**Question?** Answer." (for FAQPage data). */
 export function copyFaq(md: string, locale: Locale): [string, string][] {
-  const plain = (t: string) => t.replace(/\[\[([a-z0-9-]+)\]\]|\{\{([a-z0-9-]+)\}\}/g, (_m, a, b) => gameName(a ?? b, locale)).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const plain = (t: string) => t.replace(/\[\[([a-z0-9-]+)\]\]|\{\{([a-z0-9-]+)\}\}/g, (_m, a, b) => nameOf(a ?? b, locale)).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   return md
     .split(/\n\n+/)
     .map((b) => /^\*\*(.+?\?)\*\*\s+([\s\S]+)$/.exec(b.trim()))

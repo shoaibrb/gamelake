@@ -24,26 +24,54 @@ import rowPins from "@/data/rows.json";
 import { rowRule, type RowsSetting } from "@/lib/homeWall";
 import { copyBlocks, copyFaq } from "../HomeCopy";
 import { HubClock, HubWall, RowX, type HubTile } from "./HubWall";
-import { HubLooking, HubQDay, HubStrip, HubWeek } from "./HubLive";
+import { HubCountdown, HubEvent, HubLooking, HubQDay, HubStrip, HubWeek } from "./HubLive";
 import { ITEMS as deepquestionsItems } from "@/games/couples/decks/deepquestions.items";
 import { promptOf } from "@/games/couples/engine";
-import { variants, variantHref } from "@/lib/variants";
+import { variants, variantById, variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
+import { clockWords, valentineDay } from "@/lib/occasionClock";
+import { seasonTargets, chocLabels } from "@/lib/hubs/seasons";
+import { valentineWords, CHOCOLATES } from "@/lib/valentine";
+import { eventById } from "@/lib/events";
+import { REWARDS } from "@/lib/rewards";
+import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
+import { retentionStrings } from "@/lib/retentionStrings";
+import { Chocolates } from "../ValentineLive";
 import h from "./hub.module.css";
 
 const CLIPS = new Set<string>((previews as { ids: string[] }).ids);
 const byId = new Map(games.map((g) => [g.id, g]));
+/** Season pages list variation pages too: each becomes a copy of its game with the page's name, kept here with its variation. */
+const vOf = new WeakMap<Game, Variant>();
+const ents = new Map<string, Game>();
+function entryOf(gid: string): Game | undefined {
+  const g = byId.get(gid);
+  if (g) return g;
+  if (ents.has(gid)) return ents.get(gid);
+  const v = variantById(gid);
+  const p = v && byId.get(v.parent);
+  if (!v || !p) return undefined;
+  const e = { ...p, id: v.id, name: v.name, blurb: v.blurb, daily: false } as Game;
+  vOf.set(e, v);
+  ents.set(gid, e);
+  return e;
+}
+const hrefOf = (l: Locale, g: Game) => (vOf.has(g) ? variantHref(l, vOf.get(g)!) : gameHref(l, g));
+const imgOf = (g: Game) => (vOf.has(g) ? (variantCoverUrl(vOf.get(g)) ?? coverUrl(g.art)) : coverUrl(g.art));
+/** the game itself (a variation page's parent): what online seats, genre and link warming go by */
+const baseOf = (g: Game) => vOf.get(g)?.parent ?? g.id;
 const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
 
 const seatsOf = (g: Game) => {
-  const online = !!tables[g.id];
-  const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
-  const max = Math.max(online ? tables[g.id].seats.max : 1, local ? 2 : 1);
-  const min = g.category === "couples" || TWO_PLUS.has(g.id) ? 2 : 1;
+  const id = baseOf(g);
+  const online = !!tables[id];
+  const local = g.category === "couples" || LOCAL_PLAY.has(id);
+  const max = Math.max(online ? tables[id].seats.max : 1, local ? 2 : 1);
+  const min = g.category === "couples" || TWO_PLUS.has(id) ? 2 : 1;
   return [min, max] as const;
 };
 
 function Cover({ g, size = 720 }: { g: Game; size?: number }) {
-  const src = coverUrl(g.art);
+  const src = imgOf(g);
   // eslint-disable-next-line @next/next/no-img-element -- static export
   return src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" data-thumb="" /> : null;
 }
@@ -86,6 +114,12 @@ function LevelArt({ art }: { art: "t1" | "t3" | "s1" | "s2" | "s4" | "fc" }) {
  * A hub or category page in the 5 Dec 2026 layout (approved canvas "GameLake hub and category pages"). Everything is
  * server-rendered: crawlers and answer engines read the copy as HTML; only the chips, the clips and the clock run in the page.
  */
+/** the season pages' accent and picked-chip colours (approved boards) */
+const SEASON: Partial<Record<HubId, Record<string, string>>> = {
+  christmas: { "--acc": "#ff8a80", "--chip-on": "#d8433f", "--chip-ink": "#fff" },
+  newyear: { "--acc": "#ffd36b", "--chip-on": "#ffd36b", "--chip-ink": "#1b1300" },
+  valentine: { "--acc": "#f59ac8", "--chip-on": "#e58fd0", "--chip-ink": "#2a0b22" },
+};
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 
 /** Two big covers at most (three on long walls), placed so the six-column rows end full. */
@@ -115,6 +149,7 @@ export function HubView({
   url,
   crumbs,
   head,
+  deco,
 }: {
   locale: Locale;
   id: HubId;
@@ -126,35 +161,39 @@ export function HubView({
   crumbs?: { name: string; href: string }[];
   /** anything the page shows above the title (a season's banner) */
   head?: ReactNode;
+  /** a season's moving backdrop (snow and lights, fireworks, falling hearts), behind everything */
+  deco?: ReactNode;
 }) {
   const def = HUBS[id];
   const tx = hubText(id, locale);
   const c = hubCommon[locale];
   const home = localePath(locale);
-  const list = byPopularity(def.games.flatMap((gid) => (byId.has(gid) ? [byId.get(gid)!] : [])));
+  const entries = def.games.flatMap((gid) => { const g = entryOf(gid); return g ? [g] : []; });
+  const list = def.fixed ? entries : byPopularity(entries);
   const big = new Set(def.bigs ?? hubBigs(list.length));
   const fold = foldAt(list.length, big);
-  const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[g.id]).map((g) => g.id) : ch));
+  const chipSets = def.chips.map((ch) => new Set(ch === "daily" ? list.filter((g) => g.daily).map((g) => g.id) : ch === "online" ? list.filter((g) => tables[baseOf(g)]).map((g) => g.id) : ch));
   const tiles: HubTile[] = list.map((g) => {
     const [min, max] = seatsOf(g);
     const tags: HubTile["tags"] = [];
     if (g.daily) tags.push({ kind: "d", text: c.daily });
-    if (tables[g.id]) tags.push({ kind: "o", text: c.online });
-    if (!g.daily && isNewGame(g.id)) tags.push({ kind: "n", text: c.newTag });
+    if (tables[baseOf(g)]) tags.push({ kind: "o", text: c.online });
+    if (!g.daily && !vOf.has(g) && isNewGame(g.id)) tags.push({ kind: "n", text: c.newTag });
+    const own = tx.tileLines?.[def.games.indexOf(g.id)];
     return {
       id: g.id,
-      href: gameHref(locale, g),
-      img: coverUrl(g.art),
+      href: hrefOf(locale, g),
+      img: imgOf(g),
       alt: coverAlt(locale, g.name[locale]),
       name: g.name[locale],
-      line: def.caption === "seats" || genreOf(g.id).name[locale] === g.name[locale] ? c.seats(min, max) : genreOf(g.id).name[locale],
+      line: own ?? (def.caption === "seats" || genreOf(baseOf(g)).name[locale] === g.name[locale] ? c.seats(min, max) : genreOf(baseOf(g)).name[locale]),
       tags: tags.slice(0, 2),
       chips: chipSets.flatMap((set, k) => (set.has(g.id) ? [k + 1] : [])),
       ...(CLIPS.has(g.id) ? { clip: `/previews/${g.id}.mp4` } : {}),
     };
   });
 
-  const game = (gid: string) => byId.get(gid);
+  const game = (gid: string) => entryOf(gid);
   const section = (sec: Section, t: SectionText | undefined, key: string, first: boolean) => {
     if (!t) return null;
     if (sec.type === "today") {
@@ -172,7 +211,8 @@ export function HubView({
             {sec.games.map((gid, i) => {
               const g = game(gid);
               if (!g) return null;
-              const href = gameHref(locale, g) + (sec.btn === "invite" ? "?play=invite" : sec.btn === "challenge" ? "?play=match" : "");
+              const kind = sec.btns?.[i] ?? sec.btn;
+              const href = hrefOf(locale, g) + (kind === "invite" ? "?play=invite" : kind === "challenge" ? "?play=match" : "");
               return (
                 <Link key={gid} href={href} className={h.td} data-game={gid}>
                   <Cover g={g} size={96} />
@@ -180,7 +220,7 @@ export function HubView({
                     <b>{g.name[locale]}</b>
                     <i>{t.lines?.[i] ?? ""}</i>
                   </span>
-                  <em>{btn}</em>
+                  <em>{sec.btns ? (sec.btns[i] === "invite" ? c.invite : c.play) : btn}</em>
                 </Link>
               );
             })}
@@ -191,7 +231,7 @@ export function HubView({
     if (sec.type === "looking") {
       const rows = sec.games.flatMap((gid, i) => {
         const g = game(gid);
-        return g ? [{ id: gid, href: gameHref(locale, g), name: g.name[locale], img: coverUrl(g.art), line: t.lines?.[i] ?? "" }] : [];
+        return g ? [{ id: gid, href: hrefOf(locale, g), name: g.name[locale], img: imgOf(g), line: t.lines?.[i] ?? "" }] : [];
       });
       return (
         <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
@@ -214,7 +254,7 @@ export function HubView({
               {t.sub && <p>{t.sub}</p>}
             </div>
           </div>
-          <HubStrip games={sec.games.flatMap((gid) => (game(gid) ? [{ id: gid, name: game(gid)!.name[locale], href: gameHref(locale, game(gid)!) }] : []))} />
+          <HubStrip games={sec.games.flatMap((gid) => (game(gid) ? [{ id: gid, name: game(gid)!.name[locale], href: hrefOf(locale, game(gid)!) }] : []))} />
           {t.clock && <HubClock label={t.clock} />}
         </section>
       );
@@ -229,7 +269,7 @@ export function HubView({
               {sec.items.map((it, i) => {
                 const v = it.variant ? variants.find((x) => x.id === it.variant) : undefined;
                 const g = it.game ? game(it.game) : undefined;
-                const href = v ? variantHref(locale, v) : g ? gameHref(locale, g) : undefined;
+                const href = v ? variantHref(locale, v) : g ? hrefOf(locale, g) : undefined;
                 const w = t.items?.[i];
                 if (!href || !w) return null;
                 return (
@@ -264,7 +304,7 @@ export function HubView({
                 const w = t.items?.[i];
                 if (!g || !w) return null;
                 return (
-                  <Link key={it.game} href={gameHref(locale, g)} className={h.wc} data-game={g.id}>
+                  <Link key={it.game} href={hrefOf(locale, g)} className={h.wc} data-game={g.id}>
                     <Cover g={g} />
                     <div>
                       <span className={h.fl}>
@@ -297,7 +337,7 @@ export function HubView({
                   {it.games.map((gid) => {
                     const g = game(gid);
                     return g ? (
-                      <Link key={gid} href={gameHref(locale, g)} data-game={gid}>
+                      <Link key={gid} href={hrefOf(locale, g)} data-game={gid}>
                         <Cover g={g} size={240} />
                         <i>{g.name[locale]}</i>
                       </Link>
@@ -317,7 +357,7 @@ export function HubView({
           </h2>
           <div className={h.hubs} style={sec.cols ? { ["--cols" as string]: sec.cols } : undefined}>
             {sec.items.map((it, i) => {
-              const href = it.to ? HUB_LINKS[it.to].path(locale) : it.game && game(it.game) ? gameHref(locale, game(it.game)!) : undefined;
+              const href = it.to ? HUB_LINKS[it.to].path(locale) : it.game && game(it.game) ? hrefOf(locale, game(it.game)!) : undefined;
               const w = t.items?.[i];
               if (!href || !w) return null;
               return <Fan key={i} href={href} name={w.name ?? ""} label={w.label} covers={it.covers} color={it.color} />;
@@ -351,7 +391,7 @@ export function HubView({
           <div className={h.ticket}>
             {t.note && <span>{t.note}</span>}
             {g && (
-              <Link href={`${gameHref(locale, g)}?play=invite`} data-game={g.id}>
+              <Link href={`${hrefOf(locale, g)}?play=invite`} data-game={g.id}>
                 {t.btn}
               </Link>
             )}
@@ -395,7 +435,7 @@ export function HubView({
               const g = game(gid);
               const w = t.items?.[i];
               return g && w ? (
-                <Link key={gid} href={`${gameHref(locale, g)}?play=invite`} className={h.step} data-game={gid}>
+                <Link key={gid} href={`${hrefOf(locale, g)}?play=invite`} className={h.step} data-game={gid}>
                   <Cover g={g} size={64} />
                   <span>
                     <small>{w.label}</small>
@@ -411,7 +451,7 @@ export function HubView({
     if (sec.type === "maps") {
       const g = game(sec.game);
       if (!g) return null;
-      const href = gameHref(locale, g);
+      const href = hrefOf(locale, g);
       return (
         <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
           {cardHead(key)}
@@ -445,7 +485,7 @@ export function HubView({
       if (!g || !items.length) return null;
       return (
         <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-label={t.h2}>
-          <HubQDay qs={items.map((it) => promptOf(it, locale))} deck={sec.deck} kicker={t.h2} sub={t.sub ?? ""} btn={t.btn ?? g.name[locale]} href={gameHref(locale, g)} clock={t.clock ?? ""} />
+          <HubQDay qs={items.map((it) => promptOf(it, locale))} deck={sec.deck} kicker={t.h2} sub={t.sub ?? ""} btn={t.btn ?? g.name[locale]} href={hrefOf(locale, g)} clock={t.clock ?? ""} />
         </section>
       );
     }
@@ -467,7 +507,7 @@ export function HubView({
               {sec.games.map((gid, i) => {
                 const g = game(gid);
                 return g ? (
-                  <Link key={gid} href={gameHref(locale, g)} className={h.lv} data-game={gid}>
+                  <Link key={gid} href={hrefOf(locale, g)} className={h.lv} data-game={gid}>
                     <Cover g={g} />
                     <div>
                       <b>{t.items?.[i]?.name ?? g.name[locale]}</b>
@@ -480,6 +520,45 @@ export function HubView({
           </RowX>
         </section>
       );
+    if (sec.type === "countdown")
+      return (
+        <section key={key} className={`${h.card} ${h.cdCard} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <HubCountdown targets={seasonTargets(sec.to, locale)} units={clockWords[locale].units} />
+        </section>
+      );
+    if (sec.type === "event") {
+      const e = eventById(sec.event);
+      if (!e) return null;
+      const prizes = REWARDS.filter((x) => x.limited === e.id)
+        .sort((a, b) => ("event" in a.unlock ? a.unlock.days : 0) - ("event" in b.unlock ? b.unlock.days : 0))
+        .map((x) => ({ id: x.id, kind: x.kind, days: "event" in x.unlock ? x.unlock.days : 0, name: rewardName(rewardsStrings[locale], x.kind, x.id, retentionStrings[locale].ach.items) }));
+      return (
+        <section key={key} className={`${h.card} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <HubEvent locale={locale} event={e.id} prizes={prizes} words={{ so: t.lines?.[0] ?? "", got: t.lines?.[1] ?? "", need: t.lines?.[2] ?? "" }} />
+        </section>
+      );
+    }
+    if (sec.type === "chocs") {
+      const vw = valentineWords[locale];
+      return (
+        <section key={key} className={`${h.card} ${h.chocCard} ${first ? h.glow : ""}`} aria-labelledby={`${key}-h`}>
+          {cardHead(key)}
+          <HubCountdown targets={seasonTargets("valentine", locale)} units={clockWords[locale].units} />
+          <Chocolates
+            day={valentineDay(locale)}
+            labels={chocLabels(locale)}
+            items={CHOCOLATES.map(([k, txt]) => [k, txt[locale]] as [number, string])}
+            kinds={vw.kinds}
+            today={vw.today}
+            pick={vw.pick}
+            textOn={vw.boxOn}
+            textOff={vw.boxOff}
+          />
+        </section>
+      );
+    }
     return null;
   };
 
@@ -489,7 +568,7 @@ export function HubView({
         <span className={h.fan} aria-hidden="true">
           {covers.map((gid, k) => {
             const g = game(gid);
-            const src = g ? coverUrl(g.art) : null;
+            const src = g ? imgOf(g) : null;
             // eslint-disable-next-line @next/next/no-img-element -- static export
             return src ? <img key={gid} src={src} alt="" width={168} height={168} loading="lazy" decoding="async" style={{ ["--k" as string]: k }} /> : null;
           })}
@@ -525,7 +604,7 @@ export function HubView({
       publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: list.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${siteUrl}${gameHref(locale, g)}`, name: g.name[locale] })),
+        itemListElement: list.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${siteUrl}${hrefOf(locale, g)}`, name: g.name[locale] })),
       },
     },
     {
@@ -550,7 +629,8 @@ export function HubView({
   );
 
   return (
-    <div className={h.page} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1] }}>
+    <div className={h.page} data-season={SEASON[id] ? "" : undefined} style={{ ["--g1" as string]: def.glow[0], ["--g2" as string]: def.glow[1], ...SEASON[id] }}>
+      {deco}
       <div className={h.in}>
         {head}
         <div className={h.top} id="hub-wall">
@@ -582,7 +662,7 @@ export function HubView({
             </h2>
             <div className={h.more}>
               {more.map((g) => (
-                <Link key={g.id} href={gameHref(locale, g)} className={h.mt} data-game={g.id}>
+                <Link key={g.id} href={hrefOf(locale, g)} className={h.mt} data-game={g.id}>
                   <Cover g={g} size={240} />
                   <b>{g.name[locale]}</b>
                 </Link>

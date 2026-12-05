@@ -6,6 +6,9 @@ import { listChallenges, takeChallenge, wantPost } from "@/lib/social";
 import { isDailyDone } from "@/games/shared/dailies";
 import { loadProfile } from "@/games/shared/profile";
 import type { Locale } from "@/lib/i18n";
+import { eventDays } from "@/lib/events";
+import type { ClockTarget } from "@/lib/occasionClock";
+import { OccasionClock } from "../OccasionClock";
 import h from "./hub.module.css";
 
 export type LiveRow = { id: string; href: string; name: string; img: string | null; line: string };
@@ -157,6 +160,46 @@ export function HubWeek({ locale, words }: { locale: Locale; words: { streak: st
           {st.left > 0 && <span>{words.earn.replace("{n}", String(st.left))}</span>}
         </div>
       )}
+    </>
+  );
+}
+
+/** Season pages: the live clock to the day, in the hub card's look (OccasionClock with the hub's classes). */
+export function HubCountdown({ targets, units }: { targets: ClockTarget[]; units: [string, string, string, string] }) {
+  return <OccasionClock targets={targets} units={units} cls={{ box: h.cdBox, head: h.cdHead, label: h.cdLabel, units: h.units, unit: h.unit, greet: h.cdGreet }} />;
+}
+
+const PRIZE_ICON: Record<string, string> = { frame: "🍬", title: "🏆", avatar: "❄️" };
+
+/**
+ * Christmas: the event's prizes, each "Unlocked" or the days it needs, and how many days this browser has played
+ * (the profile's event days; nothing is fetched). Static HTML shows the prizes with their days.
+ */
+export function HubEvent({ event, prizes, words }: { locale: Locale; event: string; prizes: { id: string; kind: string; days: number; name: string }[]; words: { so: string; got: string; need: string } }) {
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => {
+    const read = () => setN(eventDays(loadProfile().ev, event));
+    read();
+    addEventListener("focus", read);
+    return () => removeEventListener("focus", read);
+  }, [event]);
+  return (
+    <>
+      {n !== null && n > 0 && <p className={h.evSo}>{words.so.replace("{n}", String(n))}</p>}
+      <ul className={h.prizes}>
+        {prizes.map((p, i) => {
+          const got = n !== null && n >= p.days;
+          return (
+            <li key={p.id} className={`${h.prize} ${got ? h.prizeOn : ""}`}>
+              <span className={h.prizeIcon} aria-hidden="true">
+                {i === prizes.length - 1 && p.kind === "avatar" ? "🍪" : (PRIZE_ICON[p.kind] ?? "🎁")}
+              </span>
+              <b>{p.name}</b>
+              <small>{got ? words.got : words.need.replace("{n}", String(p.days))}</small>
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }

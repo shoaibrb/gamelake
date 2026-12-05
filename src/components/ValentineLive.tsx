@@ -57,6 +57,8 @@ export function Chocolates({
               type="button"
               className={`${v.c} ${open ? v.open : ""} ${isToday ? v.today : ""} ${n === 14 ? v.h : ""} ${sel === i ? v.sel : ""}`}
               disabled={idx < 0 || locked}
+              data-open={open ? "" : undefined}
+              data-today={isToday ? "" : undefined}
               aria-pressed={sel === i}
               aria-label={labels[i]}
               onClick={() => setSel(i)}

@@ -1368,3 +1368,205 @@
     height: 34px;
   }
 }
+
+/* ---------- season pages (approved boards Christmas, NewYear, Valentine) ---------- */
+.page[data-season] .chip[aria-pressed="true"] {
+  background: var(--chip-on);
+  color: var(--chip-ink);
+  border-color: var(--chip-on);
+}
+/* the clock card: words left, the four numbers right (under them on narrow pages) */
+.cdCard {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.cdCard > .th {
+  margin: 0;
+  flex: 1 1 280px;
+}
+.cdBox {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.cdHead {
+  display: none;
+}
+.units {
+  display: flex;
+  gap: 10px;
+}
+.unit {
+  min-width: 72px;
+  text-align: center;
+  border-radius: 14px;
+  padding: 10px 8px;
+  background: #0b0f1d;
+  border: 1px solid #2a3850;
+}
+.unit b {
+  display: block;
+  font: 800 30px/1.1 var(--font-sans);
+  color: var(--acc, #83ee80);
+  font-variant-numeric: tabular-nums;
+}
+.unit small {
+  font-size: 12px;
+  color: #a0b0c3;
+}
+.cdGreet {
+  margin: 0;
+  font: 800 26px/1.2 var(--font-display);
+  color: var(--acc, #83ee80);
+}
+/* the event's prizes */
+.evSo {
+  margin: -6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--acc, #83ee80);
+}
+.prizes {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.prize {
+  border: 1px solid #2a3850;
+  border-radius: 14px;
+  padding: 12px;
+  background: #0b0f1d;
+  text-align: center;
+}
+.prizeIcon {
+  display: block;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.prize b {
+  display: block;
+  color: #eaf1ff;
+  font-size: 14px;
+  margin-top: 4px;
+  overflow-wrap: break-word;
+}
+.prize small {
+  display: block;
+  color: #a0b0c3;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.prizeOn {
+  border-color: var(--acc, #83ee80);
+}
+.prizeOn small {
+  color: var(--acc, #83ee80);
+}
+/* Valentine's chocolates (ValentineLive's buttons, restyled for the hub card: round chocolates in a row of 14) */
+.chocCard > p {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: #a0b0c3;
+}
+.chocCard > div:nth-of-type(n + 2) {
+  margin-top: 14px;
+}
+.chocCard button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.chocCard button:disabled {
+  cursor: default;
+}
+.chocCard button > span {
+  width: 100%;
+  max-width: 56px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 15px var(--font-sans);
+  color: #fde3f1;
+  background: radial-gradient(circle at 35% 30%, #7a3b2e, #3b1a14);
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+}
+.chocCard button > span svg {
+  width: 70%;
+  height: 70%;
+}
+.chocCard button > i {
+  font-style: normal;
+  font-size: 11px;
+  color: #a0b0c3;
+  white-space: nowrap;
+}
+.chocCard button[aria-pressed="true"] > span {
+  outline: 2px solid var(--acc, #f59ac8);
+  outline-offset: 3px;
+}
+.chocCard button:focus-visible > span {
+  outline: 3px solid var(--splash);
+  outline-offset: 3px;
+}
+.chocCard button[data-open] > span {
+  background: radial-gradient(circle at 35% 30%, #ffd1e8, #e58fd0);
+  color: #3b1430;
+}
+.chocCard button[data-today] > span {
+  box-shadow: 0 0 0 2px #e58fd0, 0 0 18px rgba(229, 143, 208, 0.6);
+}
+.chocCard div:has(> button) {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 8px;
+}
+.chocCard div[aria-live] {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #0b0f1d;
+  border: 1px solid #2a3850;
+  color: #eaf1ff;
+}
+.chocCard div[aria-live] p {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.chocCard div[aria-live] span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc, #f59ac8);
+}
+@container hub (max-width: 900px) {
+  .prizes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chocCard div:has(> button) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@container hub (max-width: 760px) {
+  .units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cdBox {
+    flex: 1 1 100%;
+  }
+  .unit {
+    min-width: 0;
+    padding: 8px 4px;
+  }
+  .unit b {
+    font-size: 24px;
+  }
+}

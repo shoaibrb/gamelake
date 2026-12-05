@@ -27,6 +27,19 @@
   font: 800 calc(var(--fs) * 0.44) var(--font-display);
   box-shadow: 0 0 0 1.5px var(--line);
 }
+/* a letter avatar is a glossy ball: light from the top left, shade at the bottom right, the letter pressed in */
+.favLetter {
+  background-image:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 72% 82%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 62%);
+  box-shadow:
+    0 0 0 1.5px var(--line),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35),
+    0 -1px 0 rgba(0, 0, 0, 0.18);
+}
 .favArt :global(svg) {
   display: block;
   width: 100%;

@@ -21,6 +21,8 @@ export type SectionText = {
 export type HubText = {
   lead: string;
   chips: string[];
+  /** season pages: each wall cover's line, in the order of the page's games (else the game's genre) */
+  tileLines?: string[];
   card: SectionText;
   special: SectionText[];
   moreH2: string;

@@ -215,6 +215,12 @@
   border: 0;
   background: transparent;
 }
+/* one ring only: the capsule's green ring is the focus mark, the input draws none of its own */
+.searching input[type="search"]:focus,
+.searching input[type="search"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
 .close {
   display: grid;
   place-items: center;
@@ -229,9 +235,54 @@
 }
 
 /* the season's link (Christmas, New Year, Valentine's) as one round icon */
+/* the occasion's icon (approved mockup "Occasion icon in the header", 5 Dec 2026): a short wiggle every 5 s, then it rests,
+   with a ring in the occasion's colour spreading out of it; each occasion moves its own way */
 .seasonIcon {
-  font-size: 19px;
+  display: inline-block;
+  font-size: 20px;
   line-height: 1;
+  transform-origin: 50% 90%;
+}
+.season::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: seasonHalo 5s ease-out infinite;
+}
+.season.xOnly { --glow: rgba(255, 138, 128, 0.55); }
+.season.nOnly { --glow: rgba(255, 211, 107, 0.55); }
+.season.vOnly { --glow: rgba(245, 154, 200, 0.55); }
+.xOnly .seasonIcon { animation: seasonSway 5s ease-in-out infinite; }
+.nOnly .seasonIcon { animation: seasonPop 5s ease-in-out infinite; transform-origin: 50% 50%; }
+.vOnly .seasonIcon { animation: seasonBeat 5s ease-in-out infinite; transform-origin: 50% 55%; }
+@keyframes seasonSway {
+  0%, 62%, 100% { transform: rotate(0); }
+  66% { transform: rotate(-14deg); }
+  71% { transform: rotate(12deg); }
+  76% { transform: rotate(-9deg); }
+  81% { transform: rotate(6deg); }
+  86% { transform: rotate(-2deg); }
+  90% { transform: rotate(0); }
+}
+@keyframes seasonPop {
+  0%, 62%, 100% { transform: scale(1) rotate(0); }
+  67% { transform: scale(1.28) rotate(-8deg); }
+  73% { transform: scale(0.92) rotate(6deg); }
+  79% { transform: scale(1.12) rotate(-3deg); }
+  85% { transform: scale(1) rotate(0); }
+}
+@keyframes seasonBeat {
+  0%, 62%, 100% { transform: scale(1); }
+  66% { transform: scale(1.25); }
+  70% { transform: scale(1); }
+  74% { transform: scale(1.18); }
+  79% { transform: scale(1); }
+}
+@keyframes seasonHalo {
+  0%, 62% { box-shadow: 0 0 0 0 var(--glow); }
+  85%, 100% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
 }
 
 @media (max-width: 640px) {
@@ -290,10 +341,5 @@
 @media (max-width: 640px) {
   .searching {
     top: calc(env(safe-area-inset-top) + 9px);
-  }
-  :global(html[data-xmas]) .xOnly,
-  :global(html[data-nye]) .nOnly,
-  :global(html[data-val]) .vOnly {
-    display: none;
   }
 }

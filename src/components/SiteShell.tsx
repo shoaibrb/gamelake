@@ -32,7 +32,6 @@ import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
 import { type Category } from "@/lib/gameCovers";
 import { HeaderMenu } from "./HeaderMenu";
-import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
 import { KindBadge, KIND_ACCENT, KIND_TINT } from "./home/KindIcon";
 import { footerWords } from "@/lib/footerWords";
@@ -155,17 +154,17 @@ export function SiteShell({
             season={
               <>
                 {christmasSeason() && (
-                  <Link href={christmasPath(locale)} className={`${h.icon} ${h.wide} ${h.xOnly}`} aria-label={christmasWords[locale].link} data-tip={christmasWords[locale].link}>
+                  <Link href={christmasPath(locale)} className={`${h.icon} ${h.season} ${h.xOnly}`} aria-label={christmasWords[locale].link} data-tip={christmasWords[locale].link}>
                     <span className={h.seasonIcon} aria-hidden="true">🎄</span>
                   </Link>
                 )}
                 {christmasSeason() && (
-                  <Link href={newYearPath(locale)} className={`${h.icon} ${h.wide} ${h.nOnly}`} aria-label={newYearWords[locale].link} data-tip={newYearWords[locale].link}>
+                  <Link href={newYearPath(locale)} className={`${h.icon} ${h.season} ${h.nOnly}`} aria-label={newYearWords[locale].link} data-tip={newYearWords[locale].link}>
                     <span className={h.seasonIcon} aria-hidden="true">🎆</span>
                   </Link>
                 )}
-                <Link href={valentinePath(locale)} className={`${h.icon} ${h.wide} ${h.vOnly}`} aria-label={valentineWords[locale].nav} data-tip={valentineWords[locale].nav}>
-                  <CouplesHeart size={18} />
+                <Link href={valentinePath(locale)} className={`${h.icon} ${h.season} ${h.vOnly}`} aria-label={valentineWords[locale].nav} data-tip={valentineWords[locale].nav}>
+                  <span className={h.seasonIcon} aria-hidden="true">💝</span>
                 </Link>
               </>
             }
