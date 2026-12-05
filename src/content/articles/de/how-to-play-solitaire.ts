@@ -4,8 +4,8 @@ const article: TranslatedArticle = {
   source: "how-to-play-solitaire",
   slug: "solitaer-spielen-anleitung",
   game: "solitaire",
-  title: "Solitär spielen: Anleitung für Anfänger",
-  seoTitle: "Solitär spielen: Anleitung für Anfänger | GameLake",
+  title: "Solitär-Anleitung: Regeln für Anfänger",
+  seoTitle: "Solitär Regeln: Anleitung für Anfänger | GameLake",
   description:
     "Die Regeln von klassischem Solitär (Klondike) und eine echte erste Partie Zug für Zug: Ablagestapel, absteigend anlegen, der Talon und leere Spalten.",
   published: "2026-10-31",

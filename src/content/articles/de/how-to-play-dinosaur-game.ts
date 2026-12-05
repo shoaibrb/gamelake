@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   slug: "dino-spiel-anleitung",
   game: "dinorun",
   title: "Dino-Spiel: So geht's – springen, ducken, laufen",
-  seoTitle: "Dino-Spiel spielen: Anleitung und Steuerung | GameLake",
+  seoTitle: "Dino-Spiel Anleitung: Steuerung und Tipps | GameLake",
   description:
     "So funktioniert das Dino-Spiel: tippen zum Springen, halten für höhere Sprünge, nach unten wischen zum Ducken. Alle Hindernisse, Punkte und ob es je endet.",
   published: "2026-11-01",

@@ -6,7 +6,7 @@ const article: Article = {
   slug: "best-idle-games",
   game: "candycounter",
   title: "The Best Idle Games: Classics and Free Ones to Play Now",
-  seoTitle: "Best Idle Games: Free Idle Clicker Games to Play Online | GameLake",
+  seoTitle: "Best Idle Games of All Time (and Free Ones to Try) | GameLake",
   description:
     "The best idle games: what makes a good idle clicker game, the classics of the genre, and three free idle games you can play in your browser right now, with tips to get further.",
   published: "2026-11-27",

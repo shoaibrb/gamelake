@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   source: "how-to-play-block-puzzle",
   slug: "block-puzzle-anleitung",
   game: "blockpuzzle",
-  title: "Block Puzzle spielen: Regeln für Anfänger",
-  seoTitle: "Block Puzzle spielen: Regeln für Anfänger | GameLake",
+  title: "Block Puzzle Regeln: Anleitung für Anfänger",
+  seoTitle: "Block Puzzle Regeln: Anleitung für Anfänger | GameLake",
   description:
     "Block Puzzle Regeln für Anfänger: Teile legen, Reihen, Spalten und 3×3-Felder abräumen, wie Punkte und Serien funktionieren und wann das Spiel endet.",
   published: "2026-10-31",

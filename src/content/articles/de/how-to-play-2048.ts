@@ -4,8 +4,8 @@ const article: TranslatedArticle = {
   source: "how-to-play-2048",
   slug: "2048-spielen-anleitung",
   game: "2048",
-  title: "2048 spielen: Regeln und Anleitung für Anfänger",
-  seoTitle: "2048 spielen: Regeln für Anfänger | GameLake",
+  title: "2048 Regeln: Anleitung für Anfänger",
+  seoTitle: "2048 Regeln: Anleitung für Anfänger | GameLake",
   description:
     "Die Regeln von 2048 einfach erklärt: wie Kacheln rutschen und verschmelzen, wie Punkte zählen, wann das Spiel endet, ein Plan für den ersten Sieg.",
   published: "2026-10-31",

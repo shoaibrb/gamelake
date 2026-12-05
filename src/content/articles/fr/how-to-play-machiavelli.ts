@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "how-to-play-machiavelli",
   "game": "machiavelli",
   "title": "Comment jouer à Machiavelli : la distribution et tes premiers tours",
-  "seoTitle": "Jouer à Machiavelli : cartes et premiers tours | GameLake",
+  "seoTitle": "Comment jouer à Machiavelli : premiers tours | GameLake",
   "description": "Comment jouer à Machiavelli pas à pas : combien de cartes tu reçois, que faire à ton premier tour, comment réarranger la table et jouer en ligne.",
   "published": "2026-11-08",
   "updated": "2026-11-08",

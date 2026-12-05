@@ -27,8 +27,8 @@ const article: TranslatedArticle = {
   source: "how-to-play-water-sort-puzzle",
   slug: "water-sort-anleitung",
   game: "watersort",
-  title: "Water Sort spielen: Regeln und erste Level",
-  seoTitle: "Water Sort Puzzle spielen: Regeln | GameLake",
+  title: "Water Sort Regeln: Anleitung und erste Level",
+  seoTitle: "Water Sort Puzzle Regeln: Anleitung | GameLake",
   description:
     "Water Sort in fünf Minuten lernen: die Gießregeln, wie viel Wasser fließt und ein kleines Level Zug für Zug, geprüft vom Löser des Spiels.",
   published: "2026-10-31",

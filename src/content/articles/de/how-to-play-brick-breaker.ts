@@ -16,8 +16,8 @@ const article: TranslatedArticle = {
   source: "how-to-play-brick-breaker",
   slug: "brick-breaker-regeln",
   game: "brickbreaker",
-  title: "Brick Breaker spielen: Regeln, Steine und Extras",
-  seoTitle: "Brick Breaker spielen: Regeln und Extras | GameLake",
+  title: "Brick Breaker Regeln: Steine und Extras",
+  seoTitle: "Brick Breaker Regeln: Steine und Extras | GameLake",
   description:
     "So spielst du Brick Breaker: Schläger bewegen, Ball abprallen lassen, Steine knacken. Regeln, Steinarten, Extras, Combos, Levelziele, Sterne und das Tageslevel.",
   published: "2026-11-01",
