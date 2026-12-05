@@ -116,13 +116,22 @@
 .icon[aria-current="page"] {
   background: rgba(131, 238, 128, 0.12);
 }
-/* each icon names itself on hover (computers) */
+/* each icon names itself on hover (computers); never the site-wide tooltip above it (off the top of the screen) */
+.icon[data-tip]::after,
+.me[data-tip]::after {
+  display: none;
+}
 @media (hover: hover) and (pointer: fine) {
   .icon[data-tip]:hover::after,
   .me[data-tip]:hover::after {
     content: attr(data-tip);
     position: absolute;
+    /* the site-wide tooltip (globals.css) sits above its button and fades in: the header's sits below at once */
     top: calc(100% + 10px);
+    bottom: auto;
+    display: block;
+    opacity: 1;
+    transition: none;
     left: 50%;
     transform: translateX(-50%);
     padding: 6px 10px;
