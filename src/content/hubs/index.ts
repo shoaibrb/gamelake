@@ -37,6 +37,17 @@ import cards_sv from "./cards/sv";
 import cards_ja from "./cards/ja";
 import cards_ko from "./cards/ko";
 import couples_en from "./couples/en";
+import couples_es from "./couples/es";
+import couples_pt from "./couples/pt";
+import couples_tr from "./couples/tr";
+import couples_fr from "./couples/fr";
+import couples_de from "./couples/de";
+import couples_it from "./couples/it";
+import couples_pl from "./couples/pl";
+import couples_nl from "./couples/nl";
+import couples_sv from "./couples/sv";
+import couples_ja from "./couples/ja";
+import couples_ko from "./couples/ko";
 import daily_en from "./daily/en";
 import football_en from "./football/en";
 import football_es from "./football/es";
@@ -155,7 +166,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   arcade: { en: arcade_en, es: arcade_es, pt: arcade_pt, tr: arcade_tr, fr: arcade_fr, de: arcade_de, it: arcade_it, pl: arcade_pl, nl: arcade_nl, sv: arcade_sv, ja: arcade_ja, ko: arcade_ko },
   board: { en: board_en, es: board_es, pt: board_pt, tr: board_tr, fr: board_fr, de: board_de, it: board_it, pl: board_pl, nl: board_nl, sv: board_sv, ja: board_ja, ko: board_ko },
   cards: { en: cards_en, es: cards_es, pt: cards_pt, tr: cards_tr, fr: cards_fr, de: cards_de, it: cards_it, pl: cards_pl, nl: cards_nl, sv: cards_sv, ja: cards_ja, ko: cards_ko },
-  couples: { en: couples_en },
+  couples: { en: couples_en, es: couples_es, pt: couples_pt, tr: couples_tr, fr: couples_fr, de: couples_de, it: couples_it, pl: couples_pl, nl: couples_nl, sv: couples_sv, ja: couples_ja, ko: couples_ko },
   daily: { en: daily_en },
   football: { en: football_en, es: football_es, pt: football_pt, tr: football_tr, fr: football_fr, de: football_de, it: football_it, pl: football_pl, nl: football_nl, sv: football_sv, ja: football_ja, ko: football_ko },
   friends: { en: friends_en },
