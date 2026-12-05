@@ -982,3 +982,9 @@
   .qChest { width: 62px; }
   .qPeek { right: -4px; }
 }
+
+/* tablets: the long "Play today's …" button takes the row and the dailies' dots go under it (5 Dec 2026: at 768–820 px the
+   dots ran off the screen's right edge) */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .goRow { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+}

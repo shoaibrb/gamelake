@@ -1284,6 +1284,32 @@ before launch (`LAUNCH_DAY` 5 Nov 2026). Shoaib (1 Dec 2026): Updated moves forw
 day the page first went up (Google compares dates with when it first saw a page). /admin/guides.json rows carry `b` = each page's
 file dates. Test: `/home/claude/tests/dates/play.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=tester`, login.py first).
 
+## Hub pages: one layout for every hub, category and season page (5 Dec 2026, branch hub-revamp, NOT live)
+Every category (board, cards, puzzle, word, arcade, io, idle), hub (quiz, football, multi, solitaire, sports, couples, two,
+friends, parkour, daily) and season page (christmas, newyear, valentine) is drawn by `src/components/hubs/HubView.tsx`
+(+ `HubLive.tsx` client parts, `hub.module.css`) from `HUBS` in `src/lib/hubs/defs.ts` (games, chips, the card and special
+sections, keep links, more, glow; `fixed: true` = no popularity order; season walls may name variation pages, `entryOf` turns
+them into Game entries). Words per page and language in `src/content/hubs/<hub>/<locale>.ts` (HubText: lead, chips, tileLines,
+card, special, moreH2, guidesH2, md = the 1,000-word copy). Copy files are WRITTEN by the tools in /home/claude/hubtools
+(saved with the session's tools backup): `python3 mkts.py <hub> <loc> t/<hub>.<loc>.json t/<hub>.<loc>.md`, `python3 kofix.py
+--apply` (Korean particles after [[game]] / [[variation]] names), `python3 mkindex.py` (src/content/hubs/index.ts). In the copy,
+[[id]] links a game OR a variation page in the page's language (HomeCopy `nameOf`), [words](@owner) the page owning a term
+(OWNERS in HomeCopy: christmas, newyear, valentine included). `src/components/hubs/HubPage.tsx` = route component + metadata
+(`hubMetadata`; the former hubs' researched titles live in `src/components/hubs/hubMeta.ts`). The old views (CategoryView,
+CouplesView, DailyHubView, ChristmasView, NewYearView, ValentineView, QuizGamesView, FootballGamesView, Io/Idle/Parkour/
+Friends/TwoPlayerGamesView) were deleted. Season pages: SiteShell `look`, `SeasonDeco.tsx` (snow + string lights, gold sparkles
+and bursts, rising hearts), `data-season` colours; countdown (`seasonTargets`, Turkish Christmas page counts to New Year and
+never links to itself), Holiday Event prizes (`HubEvent`), Valentine's chocolates (`Chocolates` from ValentineLive; pt counts
+to 12 June). Wall bigs (`hubBigs`): up to 4 big covers so rows end full at 6 and 8 columns.
+
+## Header occasion icon, game-page leaderboards (5 Dec 2026, Shoaib approved)
+- Home has no season banner. The occasion lives in the header capsule as one icon (🎄 1–25 Dec, 🎆 26 Dec–7 Jan, 💝 Valentine's
+  season) that wiggles every 5 s with a ring in its colour (approved mockup https://claude.ai/artifact/4M8wvqGx5ZKFU671aduASH);
+  phones show it too; no occasion = no icon. A new occasion = its icon in SiteShell's `season` slot + a `seasonX` keyframe.
+- Game-page leaderboards: all time only (no Today / This week: they looked empty), the game's own tabs, top 5 and "See the full
+  leaderboard" (`/leaderboard/?game=<id>#crowns` opens that game's board).
+- Letter avatars (`FramedAvatar` without an avatar) are glossy balls (`.favLetter`).
+
 ## About page redesign (4 Dec 2026, branch hub-revamp, NOT live)
 Shoaib approved the mockup "GameLake About page" v4 (https://claude.ai/artifact/XNiLSC9Yk2y5CDL7LDFNck). The About page is no longer
 a legal page: `src/components/about/AboutView.tsx` (server: JSON-LD AboutPage + orgGraph, game lists) + `AboutStage.tsx` (client) +
