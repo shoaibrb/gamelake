@@ -36,6 +36,18 @@ import cards_nl from "./cards/nl";
 import cards_sv from "./cards/sv";
 import cards_ja from "./cards/ja";
 import cards_ko from "./cards/ko";
+import christmas_en from "./christmas/en";
+import christmas_es from "./christmas/es";
+import christmas_pt from "./christmas/pt";
+import christmas_tr from "./christmas/tr";
+import christmas_fr from "./christmas/fr";
+import christmas_de from "./christmas/de";
+import christmas_it from "./christmas/it";
+import christmas_pl from "./christmas/pl";
+import christmas_nl from "./christmas/nl";
+import christmas_sv from "./christmas/sv";
+import christmas_ja from "./christmas/ja";
+import christmas_ko from "./christmas/ko";
 import couples_en from "./couples/en";
 import couples_es from "./couples/es";
 import couples_pt from "./couples/pt";
@@ -120,6 +132,7 @@ import multi_nl from "./multi/nl";
 import multi_sv from "./multi/sv";
 import multi_ja from "./multi/ja";
 import multi_ko from "./multi/ko";
+import newyear_en from "./newyear/en";
 import parkour_en from "./parkour/en";
 import parkour_es from "./parkour/es";
 import parkour_pt from "./parkour/pt";
@@ -192,6 +205,7 @@ import two_nl from "./two/nl";
 import two_sv from "./two/sv";
 import two_ja from "./two/ja";
 import two_ko from "./two/ko";
+import valentine_en from "./valentine/en";
 import word_en from "./word/en";
 import word_es from "./word/es";
 import word_pt from "./word/pt";
@@ -210,6 +224,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   arcade: { en: arcade_en, es: arcade_es, pt: arcade_pt, tr: arcade_tr, fr: arcade_fr, de: arcade_de, it: arcade_it, pl: arcade_pl, nl: arcade_nl, sv: arcade_sv, ja: arcade_ja, ko: arcade_ko },
   board: { en: board_en, es: board_es, pt: board_pt, tr: board_tr, fr: board_fr, de: board_de, it: board_it, pl: board_pl, nl: board_nl, sv: board_sv, ja: board_ja, ko: board_ko },
   cards: { en: cards_en, es: cards_es, pt: cards_pt, tr: cards_tr, fr: cards_fr, de: cards_de, it: cards_it, pl: cards_pl, nl: cards_nl, sv: cards_sv, ja: cards_ja, ko: cards_ko },
+  christmas: { en: christmas_en, es: christmas_es, pt: christmas_pt, tr: christmas_tr, fr: christmas_fr, de: christmas_de, it: christmas_it, pl: christmas_pl, nl: christmas_nl, sv: christmas_sv, ja: christmas_ja, ko: christmas_ko },
   couples: { en: couples_en, es: couples_es, pt: couples_pt, tr: couples_tr, fr: couples_fr, de: couples_de, it: couples_it, pl: couples_pl, nl: couples_nl, sv: couples_sv, ja: couples_ja, ko: couples_ko },
   daily: { en: daily_en, es: daily_es, pt: daily_pt, tr: daily_tr, fr: daily_fr, de: daily_de, it: daily_it, pl: daily_pl, nl: daily_nl, sv: daily_sv, ja: daily_ja, ko: daily_ko },
   football: { en: football_en, es: football_es, pt: football_pt, tr: football_tr, fr: football_fr, de: football_de, it: football_it, pl: football_pl, nl: football_nl, sv: football_sv, ja: football_ja, ko: football_ko },
@@ -217,12 +232,14 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   idle: { en: idle_en, es: idle_es, pt: idle_pt, tr: idle_tr, fr: idle_fr, de: idle_de, it: idle_it, pl: idle_pl, nl: idle_nl, sv: idle_sv, ja: idle_ja, ko: idle_ko },
   io: { en: io_en, es: io_es, pt: io_pt, tr: io_tr, fr: io_fr, de: io_de, it: io_it, pl: io_pl, nl: io_nl, sv: io_sv, ja: io_ja, ko: io_ko },
   multi: { en: multi_en, es: multi_es, pt: multi_pt, tr: multi_tr, fr: multi_fr, de: multi_de, it: multi_it, pl: multi_pl, nl: multi_nl, sv: multi_sv, ja: multi_ja, ko: multi_ko },
+  newyear: { en: newyear_en },
   parkour: { en: parkour_en, es: parkour_es, pt: parkour_pt, tr: parkour_tr, fr: parkour_fr, de: parkour_de, it: parkour_it, pl: parkour_pl, nl: parkour_nl, sv: parkour_sv, ja: parkour_ja, ko: parkour_ko },
   puzzle: { en: puzzle_en, es: puzzle_es, pt: puzzle_pt, tr: puzzle_tr, fr: puzzle_fr, de: puzzle_de, it: puzzle_it, pl: puzzle_pl, nl: puzzle_nl, sv: puzzle_sv, ja: puzzle_ja, ko: puzzle_ko },
   quiz: { en: quiz_en, es: quiz_es, pt: quiz_pt, tr: quiz_tr, fr: quiz_fr, de: quiz_de, it: quiz_it, pl: quiz_pl, nl: quiz_nl, sv: quiz_sv, ja: quiz_ja, ko: quiz_ko },
   solitaire: { en: solitaire_en, es: solitaire_es, pt: solitaire_pt, tr: solitaire_tr, fr: solitaire_fr, de: solitaire_de, it: solitaire_it, pl: solitaire_pl, nl: solitaire_nl, sv: solitaire_sv, ja: solitaire_ja, ko: solitaire_ko },
   sports: { en: sports_en, es: sports_es, pt: sports_pt, tr: sports_tr, fr: sports_fr, de: sports_de, it: sports_it, pl: sports_pl, nl: sports_nl, sv: sports_sv, ja: sports_ja, ko: sports_ko },
   two: { en: two_en, es: two_es, pt: two_pt, tr: two_tr, fr: two_fr, de: two_de, it: two_it, pl: two_pl, nl: two_nl, sv: two_sv, ja: two_ja, ko: two_ko },
+  valentine: { en: valentine_en },
   word: { en: word_en, es: word_es, pt: word_pt, tr: word_tr, fr: word_fr, de: word_de, it: word_it, pl: word_pl, nl: word_nl, sv: word_sv, ja: word_ja, ko: word_ko },
 };
 
