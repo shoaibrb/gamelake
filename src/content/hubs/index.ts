@@ -148,6 +148,17 @@ import sports_sv from "./sports/sv";
 import sports_ja from "./sports/ja";
 import sports_ko from "./sports/ko";
 import two_en from "./two/en";
+import two_es from "./two/es";
+import two_pt from "./two/pt";
+import two_tr from "./two/tr";
+import two_fr from "./two/fr";
+import two_de from "./two/de";
+import two_it from "./two/it";
+import two_pl from "./two/pl";
+import two_nl from "./two/nl";
+import two_sv from "./two/sv";
+import two_ja from "./two/ja";
+import two_ko from "./two/ko";
 import word_en from "./word/en";
 import word_es from "./word/es";
 import word_pt from "./word/pt";
@@ -178,7 +189,7 @@ const TEXT: Record<string, Partial<Record<Locale, HubText>>> = {
   quiz: { en: quiz_en, es: quiz_es, pt: quiz_pt, tr: quiz_tr, fr: quiz_fr, de: quiz_de, it: quiz_it, pl: quiz_pl, nl: quiz_nl, sv: quiz_sv, ja: quiz_ja, ko: quiz_ko },
   solitaire: { en: solitaire_en, es: solitaire_es, pt: solitaire_pt, tr: solitaire_tr, fr: solitaire_fr, de: solitaire_de, it: solitaire_it, pl: solitaire_pl, nl: solitaire_nl, sv: solitaire_sv, ja: solitaire_ja, ko: solitaire_ko },
   sports: { en: sports_en, es: sports_es, pt: sports_pt, tr: sports_tr, fr: sports_fr, de: sports_de, it: sports_it, pl: sports_pl, nl: sports_nl, sv: sports_sv, ja: sports_ja, ko: sports_ko },
-  two: { en: two_en },
+  two: { en: two_en, es: two_es, pt: two_pt, tr: two_tr, fr: two_fr, de: two_de, it: two_it, pl: two_pl, nl: two_nl, sv: two_sv, ja: two_ja, ko: two_ko },
   word: { en: word_en, es: word_es, pt: word_pt, tr: word_tr, fr: word_fr, de: word_de, it: word_it, pl: word_pl, nl: word_nl, sv: word_sv, ja: word_ja, ko: word_ko },
 };
 
