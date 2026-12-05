@@ -1302,6 +1302,21 @@ and bursts, rising hearts), `data-season` colours; countdown (`seasonTargets`, T
 never links to itself), Holiday Event prizes (`HubEvent`), Valentine's chocolates (`Chocolates` from ValentineLive; pt counts
 to 12 June). Wall bigs (`hubBigs`): up to 4 big covers so rows end full at 6 and 8 columns.
 
+## Guide pages redesign and guide pruning (5 Dec 2026, branch hub-revamp, NOT live)
+Shoaib approved the canvas "Guide article, index and author page" (Abyss + Limint). ArticleView: a top with the kind pill
+(`guideKind` in src/lib/guideKind.ts, from the English slug), reading time (`readMinutes`), the short answer card, a short
+byline ("By <writer> · Updated <date>"), and the game card on the right (phones: one row); the contents as a sticky list on
+the left with the section you read lit, a chip row with ‹ › on narrow screens (`GuideToc.tsx`); the 300×600 rail in its own
+third column from 1360 px (`GuideRail inline`); FAQ as <details>; "Now try it in the game" after the last section; at the
+end "More <game> guides" cards and the author box (full credits, dates, English bio, "More from"). Phones get a sticky Play
+above the tab bar only while no other Play is on screen (`GuideStickyPlay.tsx`, `data-guide-play`). Ads stay where the code
+puts them (g1 after the 2nd section, g2 after the 5th, g3 after the FAQ, the rail). Words `src/lib/guidePageStrings.ts`
+(12 locales). Guides index: search pill + category chips (ListFilter `look`/`arrows`), "Start here" (a guide of each of this
+week's three most played games), one box per game. Author page: the ring hero and one box per game. All three in
+guides.module.css (author.module.css is gone).
+Guide pruning the same day (Search Console 3 months + Ahrefs US/GB/CA/AU; doc claude/gamelake-guide-dupes-2026-12-05.md):
+61 more guides in plan.json `merged` (46 duplicates, 15 low-volume English guides).
+
 ## Header occasion icon, game-page leaderboards (5 Dec 2026, Shoaib approved)
 - Home has no season banner. The occasion lives in the header capsule as one icon (🎄 1–25 Dec, 🎆 26 Dec–7 Jan, 💝 Valentine's
   season) that wiggles every 5 s with a ring in its colour (approved mockup https://claude.ai/artifact/4M8wvqGx5ZKFU671aduASH);

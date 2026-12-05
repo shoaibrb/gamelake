@@ -1,14 +1,15 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { authorsData, creditsFor, type Person } from "@/content/authors";
 import { gameOf } from "@/content/articles";
-import { guidesIndexPath, localizedArticlePath, localizedArticles, translationOf, type LocalizedArticle } from "@/lib/guides";
+import { guidesIndexPath, localizedArticlePath, localizedArticles, type LocalizedArticle } from "@/lib/guides";
 import { mergedInto } from "@/lib/indexPlan";
 import { locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { ProfileIcon, profileLinks } from "./ProfileIcons";
 import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
-import a from "./author.module.css";
+import { GameArt } from "./GameArt";
+import c from "./guides.module.css";
 
 /**
  * An author's page (/authors/<id>/, English): who they are, where else to find them (their site and profiles, rel="me" and
@@ -66,28 +67,35 @@ function initials(name: string) {
     .join("");
 }
 
-/** Guides grouped under their game, in the order the site lists them. */
+/** Guides grouped under their game, in the order the site lists them, one box per game. */
 function ByGame({ list }: { list: LocalizedArticle[] }) {
   const groups = new Map<string, LocalizedArticle[]>();
-  for (const g of list) {
-    const name = gameOf(g).name.en;
-    groups.set(name, [...(groups.get(name) ?? []), g]);
-  }
+  for (const g of list) groups.set(g.game, [...(groups.get(g.game) ?? []), g]);
   return (
-    <div className={a.groups}>
-      {[...groups].map(([game, gs]) => (
-        <section key={game} className={a.group}>
-          <h3>{game}</h3>
-          <ul>
-            {gs.map((g) => (
-              <li key={localizedArticlePath(g)}>
-                <Link href={localizedArticlePath(g)}>{g.title}</Link>
-                {g.locale !== "en" && <span className={a.lang}> ({g.locale.toUpperCase()})</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+    <div className={c.gameGrid}>
+      {[...groups].map(([id, gs]) => {
+        const game = gameOf(gs[0]);
+        return (
+          <section key={id} className={c.gameBox}>
+            <div className={c.boxHead}>
+              <span className={c.boxArt}>
+                <GameArt art={game.art} alt="" />
+              </span>
+              <h3>{game.name.en}</h3>
+            </div>
+            <ul className={c.guideList}>
+              {gs.map((g) => (
+                <li key={localizedArticlePath(g)}>
+                  <Link href={localizedArticlePath(g)} hrefLang={g.locale !== "en" ? g.locale : undefined}>
+                    <span lang={g.locale !== "en" ? g.locale : undefined}>{g.title}</span>
+                    {g.locale !== "en" && <span className={c.lang}>{g.locale.toUpperCase()}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -99,7 +107,6 @@ export function AuthorView({ person }: { person: Person }) {
   const p = person.author;
   const done = guidesOf(person.id);
   const url = `${siteUrl}${person.path}`;
-  const translations = (list: LocalizedArticle[]) => list.reduce((n, g) => n + locales.filter((l) => l !== g.locale && translationOf(g.source, l)).length, 0);
   const total = doneCount(done);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -124,75 +131,82 @@ export function AuthorView({ person }: { person: Person }) {
     ["playtested", `Guides playtested by ${p.name}`],
     ["translated", `Guides translated by ${p.name}`],
   ];
-  // reviews and translations are per page; writing and playtesting count for the guide in every language
-  const perPage = (k: keyof Done) => k === "reviewed" || k === "translated";
 
   return (
     <SiteShell locale="en" alternates={authorAlternates(person.id)}>
       <PageTracker page="guides" locale="en" />
-      <main className={a.main}>
-        <nav aria-label="Breadcrumb" className={a.crumbs}>
+      <main className={`${c.page} ${c.author}`}>
+        <nav aria-label="Breadcrumb" className={c.crumbs}>
           <Link href="/">GameLake</Link>
-          <span aria-hidden="true">›</span>
+          <span aria-hidden="true">/</span>
           <Link href={guidesIndexPath("en")}>Guides</Link>
-          <span aria-hidden="true">›</span>
+          <span aria-hidden="true">/</span>
           <span>{p.name}</span>
         </nav>
-        <header className={a.head}>
-          {p.photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={a.photo} src={p.photo} alt={p.name} width={120} height={120} />
-          ) : (
-            <span className={a.initials} aria-hidden="true">
-              {initials(p.name)}
-            </span>
-          )}
+        <header className={c.authorHero}>
+          <span className={c.ring}>
+            {p.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className={c.face} src={p.photo} alt={p.name} width={158} height={158} />
+            ) : (
+              <span className={c.face} aria-hidden="true">
+                {initials(p.name)}
+              </span>
+            )}
+          </span>
           <div>
-            <h1 className={a.name}>{p.name}</h1>
-            {p.role && <p className={a.role}>{p.role}</p>}
-            {links.length > 0 && (
-              <ul className={a.links} aria-label={`${p.name} elsewhere`}>
-                {links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} target="_blank" rel="me noopener noreferrer" aria-label={`${p.name} on ${l.name}`} title={l.name}>
-                      <ProfileIcon kind={l.kind} />
-                    </a>
-                  </li>
+            {p.role && <p className={c.authorRole}>{p.role}</p>}
+            <h1 className={c.authorH1}>{p.name}</h1>
+            {p.bio &&
+              p.bio
+                .split("\n")
+                .filter(Boolean)
+                .map((line, i) => (
+                  <p key={i} className={c.authorAbout}>
+                    {line}
+                  </p>
                 ))}
-              </ul>
+            {(p.knows.length > 0 || links.length > 0) && (
+              <div className={c.authorTags}>
+                {p.knows.length > 0 && (
+                  <ul className={c.authorTags} aria-label="Knows about" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                    {p.knows.map((k) => (
+                      <li key={k} className={c.tag}>
+                        {k}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span className={c.tagGap} />
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className={c.iconLink}
+                    target="_blank" rel="me noopener noreferrer"
+                    aria-label={`${p.name} on ${l.name}`}
+                    title={l.name}
+                  >
+                    <ProfileIcon kind={l.kind} />
+                  </a>
+                ))}
+              </div>
             )}
           </div>
         </header>
-        {p.bio && (
-          <div className={a.bio}>
-            {p.bio.split("\n").filter(Boolean).map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
-        )}
-        {p.knows.length > 0 && (
-          <ul className={a.knows} aria-label="Knows about">
-            {p.knows.map((k) => (
-              <li key={k}>{k}</li>
-            ))}
-          </ul>
-        )}
         {sections.map(([k, title]) => {
           const list = done[k];
           if (!list.length) return null;
-          const more = perPage(k) ? 0 : translations(list);
           return (
-            <section key={k} className={a.list}>
-              <h2>{title}</h2>
-              <p className={a.count}>
-                {list.length} {perPage(k) ? (list.length === 1 ? "page" : "pages") : list.length === 1 ? "guide" : "guides"}
-                {more > 0 && `, plus ${more} translations`}
-              </p>
+            <section key={k} className={c.authorGuides} aria-label={title}>
+              <div className={c.secHead}>
+                <h2>{title}</h2>
+              </div>
               <ByGame list={list} />
             </section>
           );
         })}
-        {total === 0 && <p className={a.count}>No guides yet.</p>}
+        {total === 0 && <p className={c.secSub}>No guides yet.</p>}
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </SiteShell>

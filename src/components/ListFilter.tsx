@@ -21,6 +21,8 @@ export function ListFilter({
   count,
   limit,
   more,
+  look,
+  arrows,
   children,
 }: {
   placeholder: string;
@@ -34,6 +36,10 @@ export function ListFilter({
   limit?: number;
   /** Button words: `all` has {n} for the total. */
   more?: { all: string; less: string };
+  /** A page's own look (the guides index): its classes replace the site's, and the search gets an icon. */
+  look?: { bar: string; search: string; input: string; chips: string; row: string; chip: string; count: string; ar: string; arL: string; arR: string };
+  /** Words for the chip row's ‹ › buttons (with `look`). */
+  arrows?: { back: string; more: string };
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -73,7 +79,80 @@ export function ListFilter({
     setShown(q || cat ? n : null);
   }, [q, cat, genre, open, limit]);
 
+  const row = useRef<HTMLDivElement>(null);
+  const [ends, setEnds] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = row.current;
+    if (!el || !look) return;
+    const check = () => setEnds({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", check);
+      ro.disconnect();
+    };
+  }, [look]);
+
   const subs = cats.find((c) => c.id === cat)?.genres ?? [];
+  if (look) {
+    const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
+    return (
+      <div>
+        <div className={look.bar} role="search">
+          <label className={look.search}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="M15.5 15.5L20 20" />
+            </svg>
+            <input
+              type="search"
+              className={look.input}
+              placeholder={placeholder}
+              aria-label={placeholder}
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+          </label>
+          <div className={look.chips}>
+            <div ref={row} className={look.row}>
+              {[{ id: "", label: all }, ...cats].map((c) => (
+                <button
+                  key={c.id || "all"}
+                  type="button"
+                  className={look.chip}
+                  aria-pressed={cat === c.id}
+                  onClick={() => {
+                    setCat(c.id);
+                    setGenre("");
+                  }}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            {arrows && ends.l && (
+              <button type="button" className={`${look.ar} ${look.arL}`} aria-label={arrows.back} onClick={() => go(-1)}>
+                ‹
+              </button>
+            )}
+            {arrows && ends.r && (
+              <button type="button" className={`${look.ar} ${look.arR}`} aria-label={arrows.more} onClick={() => go(1)}>
+                ›
+              </button>
+            )}
+          </div>
+          {shown !== null && (
+            <p className={look.count} aria-live="polite">
+              {shown === 0 ? empty : (shown === 1 ? count.one : count.many).replace("{n}", String(shown))}
+            </p>
+          )}
+        </div>
+        <div ref={ref}>{children}</div>
+      </div>
+    );
+  }
   return (
     <div>
       <div className={s.filterBar} role="search">

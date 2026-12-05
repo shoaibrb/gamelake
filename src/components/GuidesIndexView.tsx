@@ -1,7 +1,10 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { orgRef } from "@/lib/orgSchema";
 import { coverAlt } from "@/lib/gameCovers";
-import { LISTED_CATEGORIES, categoryPath, categoryWords, gamesOfGenre, genresIn } from "@/lib/categories";
+import { LISTED_CATEGORIES, categoryPath } from "@/lib/categories";
+import { byPopularity } from "@/lib/popular";
+import { guidePageWords } from "@/lib/guidePageStrings";
+import { guideKind, readMinutes } from "@/lib/guideKind";
 import { ListFilter } from "./ListFilter";
 import { guideStrings, listFormat } from "@/lib/guideStrings";
 import {
@@ -87,85 +90,113 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
       ],
     },
   ];
+  const w = guidePageWords[locale];
+  // "Start here": a guide of each of this week's three most played games that have guides in this language
+  const start = byPopularity(withGuides)
+    .slice(0, 3)
+    .map((game) => ({ game, a: localizedArticlesForGame(locale, game.id)[0] }))
+    .filter((x) => x.a);
   return (
     <SiteShell locale={locale} alternates={guidesIndexSwitcher()}>
       <PageTracker page="guides" locale={locale} />
-      <main className={g.main}>
+      <main className={`${g.page} ${g.index}`}>
         <div className={g.indexHead}>
           <nav aria-label={t.breadcrumb} className={g.crumbs}>
             <Link href={home}>GameLake</Link>
-            <span aria-hidden="true">›</span>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">{t.guides}</span>
           </nav>
-          <h1 className={g.title}>{t.indexH1}</h1>
-          <p className={g.answer}>{t.indexIntro}</p>
+          <h1>{t.indexH1}</h1>
+          <p className={g.indexIntro}>{t.indexIntro}</p>
         </div>
         <ListFilter
           placeholder={FILTER[locale].placeholder}
           all={FILTER[locale].all}
           empty={FILTER[locale].empty}
           count={FILTER[locale].count}
-          cats={cats.map((c) => ({
-            id: c,
-            label: dict.footer.cats[c],
-            genres: genresIn(c)
-              .filter((ge) => gamesOfGenre(ge).some((x) => withGuides.includes(x)))
-              .map((ge) => ({ id: ge.id, label: ge.name[locale] })),
-          }))}
+          cats={cats.map((c) => ({ id: c, label: dict.footer.cats[c] }))}
+          look={{
+            bar: g.fBar,
+            search: g.fSearch,
+            input: g.fInput,
+            chips: g.fChips,
+            row: g.fChipRow,
+            chip: g.fChip,
+            count: g.fCount,
+            ar: g.fAr,
+            arL: g.fArL,
+            arR: g.fArR,
+          }}
+          arrows={{ back: w.back, more: w.more }}
         >
+          {start.length === 3 && (
+            <section className={g.startHere} data-f-group aria-labelledby="start-here">
+              <div className={g.secHead}>
+                <h2 id="start-here">{w.startHere}</h2>
+              </div>
+              <p className={g.secSub}>{w.startSub}</p>
+              <div className={g.startGrid}>
+                {start.map(({ game, a }) => (
+                  <Link
+                    key={a.slug}
+                    href={localizedArticlePath(a)}
+                    className={g.startCard}
+                    data-f-item
+                    data-f-cat={game.category}
+                    data-f-text={`${game.name[locale]} ${a.title}`.toLowerCase()}
+                  >
+                    <span className={g.startArt}>
+                      <GameArt art={game.art} alt="" />
+                    </span>
+                    <span className={g.startBody}>
+                      <span className={g.cardKind}>
+                        {game.name[locale]} · {w.kinds[guideKind(a.source)]}
+                      </span>
+                      <strong>{a.title}</strong>
+                      <span className={g.cardMins}>{w.minRead(readMinutes(a, locale))}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
           {cats.map((cat) => (
             <section key={cat} className={g.catGroup} data-f-group aria-labelledby={`c-${cat}`}>
-              <div className={g.catHead}>
+              <div className={g.secHead}>
                 <h2 id={`c-${cat}`}>{dict.footer.cats[cat]}</h2>
-                <Link href={categoryPath(locale, cat)}>{FILTER[locale].games} ›</Link>
+                <Link href={categoryPath(locale, cat)}>{FILTER[locale].games}</Link>
               </div>
-              {genresIn(cat).map((ge) => {
-                const list = gamesOfGenre(ge).filter((x) => withGuides.includes(x));
-                if (!list.length) return null;
-                const n = list.reduce((k, x) => k + localizedArticlesForGame(locale, x.id).length, 0);
-                return (
-                  <div key={ge.id} className={g.genre} data-f-group>
-                    <h3 className={g.genreHead}>
-                      {ge.name[locale]}{" "}
-                      <span>
-                        {categoryWords[locale].count(list.length)} · {FILTER[locale].count.many.replace("{n}", String(n))}
+              <div className={g.gameGrid}>
+                {byPopularity(withGuides.filter((x) => x.category === cat)).map((game) => (
+                  <section
+                    key={game.id}
+                    className={g.gameBox}
+                    aria-labelledby={`g-${game.id}`}
+                    data-f-item
+                    data-f-cat={cat}
+                    data-f-name={game.name[locale]}
+                  >
+                    <div className={g.boxHead}>
+                      <span className={g.boxArt}>
+                        <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
                       </span>
-                    </h3>
-                    <div className={g.gameRows}>
-                      {list.map((game) => (
-                        <section
-                          key={game.id}
-                          className={g.gameRow}
-                          aria-labelledby={`g-${game.id}`}
-                          data-f-item
-                          data-f-cat={cat}
-                          data-f-genre={ge.id}
-                          data-f-name={game.name[locale]}
-                        >
-                          <div className={g.rowHead}>
-                            <span className={g.groupArt}>
-                              <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
-                            </span>
-                            <h4 id={`g-${game.id}`}>{game.name[locale]}</h4>
-                            <Link href={gameHref(locale, game)} className={g.groupPlay}>
-                              {t.playFree}
-                            </Link>
-                          </div>
-                          <ul className={g.guideList}>
-                            {localizedArticlesForGame(locale, game.id).map((a) => (
-                              <li key={a.slug} data-f-sub={a.title}>
-                                <Link href={localizedArticlePath(a)} title={a.description}>
-                                  {a.title}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
+                      <h3 id={`g-${game.id}`}>{game.name[locale]}</h3>
+                      <Link href={gameHref(locale, game)} className={g.boxPlay} aria-label={t.playAria(game.name[locale])}>
+                        {w.play}
+                      </Link>
                     </div>
-                  </div>
-                );
-              })}
+                    <ul className={g.guideList}>
+                      {localizedArticlesForGame(locale, game.id).map((a) => (
+                        <li key={a.slug} data-f-sub={a.title}>
+                          <Link href={localizedArticlePath(a)} title={a.description}>
+                            {a.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
             </section>
           ))}
         </ListFilter>

@@ -30,6 +30,10 @@ html[lang="ja"] .label {
   left: calc(100% + 40px);
   width: 300px;
 }
+/* the guide's own third column (guides.module.css .railCol) */
+.railInline {
+  height: 100%;
+}
 .rail {
   position: sticky;
   top: 24px;

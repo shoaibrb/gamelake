@@ -23,6 +23,10 @@ import { GuideAd, GuideRail } from "./GuideAd";
 import { gameHref } from "./GameCard";
 import { variantForGuide, variantHref } from "@/lib/variants";
 import { PageTracker } from "./PageTracker";
+import { GuideToc } from "./GuideToc";
+import { GuideStickyPlay } from "./GuideStickyPlay";
+import { guidePageWords } from "@/lib/guidePageStrings";
+import { guideKind, readMinutes } from "@/lib/guideKind";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
@@ -186,30 +190,21 @@ function BlockView({ b, locale }: { b: Block; locale: Locale }) {
   }
 }
 
-function PlayButton({ article }: { article: LocalizedArticle }) {
-  const game = gameOf(article);
-  const { locale } = article;
+function playHref(article: LocalizedArticle) {
   const variant = variantForGuide(article.source);
-  return (
-    <Link
-      href={variant ? variantHref(locale, variant) : gameHref(locale, game)}
-      className={g.play}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M7 4 L20 12 L7 20 Z"
-          fill="currentColor"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      </svg>
-      {guideStrings[locale].playGame(
-        variant ? variant.name[locale] : game.name[locale],
-      )}
-    </Link>
-  );
+  return variant ? variantHref(article.locale, variant) : gameHref(article.locale, gameOf(article));
 }
+
+function playName(article: LocalizedArticle) {
+  const variant = variantForGuide(article.source);
+  return variant ? variant.name[article.locale] : gameOf(article).name[article.locale];
+}
+
+const PlayIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+  </svg>
+);
 
 /** Bylines link to the person's page on GameLake (their own site and profiles are listed there). */
 function Names({ people }: { people: Person[] }) {
@@ -233,6 +228,27 @@ function Credits({ credit, t }: { credit: Credits; t: (typeof guideStrings)[Loca
       {roleLabel(t, roles)} <Names people={people} />
     </span>
   ));
+}
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+/** The person's photo, or their initials on a warm disc. */
+function Face({ p, size }: { p: Person; size: number }) {
+  return p.author.photo ? (
+    // eslint-disable-next-line @next/next/no-img-element -- static export
+    <img className={g.face} src={p.author.photo} alt="" width={size} height={size} style={{ width: size, height: size }} />
+  ) : (
+    <span className={g.face} style={{ width: size, height: size, fontSize: Math.round(size * 0.34) }} aria-hidden="true">
+      {initials(p.name)}
+    </span>
+  );
 }
 
 /** A strategy guide in any language (English or a translation). */
@@ -320,69 +336,97 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
     },
   ];
 
+  const w = guidePageWords[locale];
+  const kind = guideKind(article.source);
+  const minutes = readMinutes(article, locale);
+  const writer = credit.written[0] ?? credit.reviewed[0] ?? credit.playtested[0] ?? credit.translated[0] ?? null;
+  const lastDate = article.updated !== article.published ? article.updated : article.published;
+  const toc = [
+    ...article.sections.map((sec) => ({ id: slugify(sec.heading), label: sec.heading })),
+    { id: "faq", label: t.faq },
+  ];
+  const sameGame = related.length > 0 && related.every(({ article: r }) => r.game === article.game);
+  const firstName = writer ? writer.name.split(/\s+/)[0] : "";
+
   return (
     <SiteShell locale={locale} alternates={articleSwitcher(article.source)}>
       <PageTracker page="guide" locale={locale} item={article.source} />
-      <main className={g.main}>
-        <article className={g.article}>
-          <nav aria-label={t.breadcrumb} className={g.crumbs}>
-            <Link href={home}>GameLake</Link>
-            <span aria-hidden="true">›</span>
-            <Link href={indexPath}>{t.guides}</Link>
-            <span aria-hidden="true">›</span>
-            <Link href={gameHref(locale, game)}>{gameName}</Link>
-          </nav>
-          <h1 className={g.title}>{article.title}</h1>
-          <p className={g.answer}>
-            <Inline text={article.answer} />
-          </p>
-          <div className={g.ctaRow}>
-            <PlayButton article={article} />
-            <p className={g.byline}>
-              <Credits credit={credit} t={t} /> · {t.published}{" "}
-              <time dateTime={article.published}>
-                {formatDate(article.published, locale)}
-              </time>
-              {article.updated !== article.published && (
-                <>
-                  {" "}
-                  · {t.updated}{" "}
-                  <time dateTime={article.updated}>
-                    {formatDate(article.updated, locale)}
-                  </time>
-                </>
-              )}
-            </p>
-          </div>
-
-          <div className={g.body}>
-            <GuideRail locale={locale} label={t.advertisement} />
-            <nav className={g.toc} aria-label={t.inThisGuide}>
-              <p className={g.tocTitle}>{t.inThisGuide}</p>
-              <ul>
-                {article.sections.map((sec) => (
-                  <li key={sec.heading}>
-                    <a href={`#${slugify(sec.heading)}`}>{sec.heading}</a>
-                  </li>
-                ))}
-                <li>
-                  <a href="#faq">{t.faq}</a>
-                </li>
-              </ul>
+      <main className={g.page}>
+        <header className={g.hero}>
+          <div className={g.heroText}>
+            <nav aria-label={t.breadcrumb} className={g.crumbs}>
+              <Link href={home}>GameLake</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={indexPath}>{t.guides}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={gameHref(locale, game)}>{gameName}</Link>
             </nav>
+            <div className={g.pills}>
+              <span className={g.kind}>{w.kinds[kind]}</span>
+              <span className={g.mins}>{w.minRead(minutes)}</span>
+            </div>
+            <h1 className={g.title}>{article.title}</h1>
+            <div className={g.answer}>
+              <p className={g.answerHead}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+                </svg>
+                {w.shortAnswer}
+              </p>
+              <p>
+                <Inline text={article.answer} />
+              </p>
+            </div>
+            <div className={g.byline}>
+              {writer && <Face p={writer} size={40} />}
+              <p>
+                {writer ? (
+                  <>
+                    {w.by}{" "}
+                    <Link href={writer.path} rel="author">
+                      {writer.name}
+                    </Link>
+                  </>
+                ) : (
+                  t.byTeam
+                )}
+                {" · "}
+                {lastDate === article.published ? t.published : t.updated}{" "}
+                <time dateTime={lastDate}>{formatDate(lastDate, locale)}</time>
+              </p>
+            </div>
+          </div>
+          <aside className={g.gameCard} aria-label={t.playAria(gameName)} data-guide-play>
+            <span className={g.gameArt}>
+              <GameArt art={game.art} alt={coverAlt(locale, gameName)} priority />
+            </span>
+            <div className={g.gameText}>
+              <p className={g.gameName}>{playName(article)}</p>
+              <p className={g.gameBlurb}>
+                <span className={g.blurbLong}>{game.blurb[locale]}</span>
+                <span className={g.blurbShort}>{w.freeNoDownload}</span>
+              </p>
+            </div>
+            <Link href={playHref(article)} className={g.play}>
+              <PlayIcon />
+              <span className={g.playLong}>{t.playGame(playName(article))}</span>
+              <span className={g.playShort}>{w.play}</span>
+            </Link>
+          </aside>
+        </header>
 
+        <div className={g.body}>
+          <GuideToc items={toc} title={t.inThisGuide} back={w.back} more={w.more} />
+          <article className={g.article}>
             {article.sections.map((sec, n) => (
               <Fragment key={sec.heading}>
-                <section
-                  className={g.section}
-                  aria-labelledby={slugify(sec.heading)}
-                >
+                <section className={g.section} aria-labelledby={slugify(sec.heading)}>
                   <h2 id={slugify(sec.heading)}>{sec.heading}</h2>
                   {sec.blocks.map((b, i) => (
                     <BlockView key={i} b={b} locale={locale} />
                   ))}
                 </section>
-                {/* ads keep at least one section between them and the Play card (approved canvas, 20 Nov 2026) */}
+                {/* ad spots fixed in code (src/lib/adSettings.ts): after the 2nd section, after the 5th in long guides */}
                 {n === 1 && article.sections.length >= 3 && (
                   <GuideAd slot="g1" locale={locale} label={t.advertisement} />
                 )}
@@ -392,42 +436,49 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
               </Fragment>
             ))}
 
-            <aside className={g.playCard} aria-label={t.playAria(gameName)}>
-              <span className={g.playArt}>
-                <GameArt
-                  art={game.art}
-                  alt={coverAlt(locale, game.name[locale])}
-                />
+            <aside className={g.playBand} aria-label={t.playAria(gameName)} data-guide-play>
+              <span className={g.bandArt}>
+                <GameArt art={game.art} alt="" />
               </span>
-              <span className={g.playText}>
-                <strong>{t.tryItNow}</strong>
-                <span>
-                  {game.blurb[locale]} {t.freeInBrowser}
-                </span>
-                <PlayButton article={article} />
+              <span className={g.bandText}>
+                <strong>{w.nowTry}</strong>
+                <span>{t.freeInBrowser}</span>
               </span>
+              <Link href={playHref(article)} className={g.bandPlay}>
+                {t.playAria(playName(article))}
+              </Link>
             </aside>
 
             <section className={g.section} aria-labelledby="faq">
               <h2 id="faq">{t.faq}</h2>
               <div className={g.faq}>
-                {article.faq.map(([q, a]) => (
-                  <div key={q} className={g.faqItem}>
-                    <h3>{q}</h3>
+                {article.faq.map(([q, a], i) => (
+                  <details key={q} className={g.faqItem} open={i === 0}>
+                    <summary>
+                      <h3>{q}</h3>
+                    </summary>
                     <p>
                       <Inline text={a} />
                     </p>
-                  </div>
+                  </details>
                 ))}
               </div>
             </section>
 
             <GuideAd slot="g3" locale={locale} label={t.advertisement} />
+          </article>
+          <div className={g.railCol}>
+            <GuideRail locale={locale} label={t.advertisement} inline />
           </div>
+        </div>
 
+        <footer className={g.end}>
           {related.length > 0 && (
-            <section className={g.section} aria-labelledby="related">
-              <h2 id="related">{t.relatedGuides}</h2>
+            <section aria-labelledby="related">
+              <div className={g.endHead}>
+                <h2 id="related">{sameGame ? w.moreGuides(gameName) : t.relatedGuides}</h2>
+                <Link href={indexPath}>{t.allGuides}</Link>
+              </div>
               <ul className={g.related}>
                 {related.map(({ article: r, english }) => (
                   <li key={r.source}>
@@ -436,23 +487,52 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
                       className={g.relatedCard}
                       hrefLang={english ? "en" : undefined}
                     >
-                      <span className={g.relatedGame}>
-                        {gameOf(r).name[locale]}
+                      <span className={g.cardKind}>
+                        {sameGame ? w.kinds[guideKind(r.source)] : gameOf(r).name[locale]}
                         {english && ` ${t.inEnglish}`}
                       </span>
-                      <strong lang={english ? "en" : undefined}>
-                        {r.title}
-                      </strong>
+                      <strong lang={english ? "en" : undefined}>{r.title}</strong>
+                      <span className={g.cardMins}>{w.minRead(readMinutes(r, r.locale))}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className={g.allGuides}>
-                <Link href={indexPath}>{t.allGuides}</Link>
-              </p>
             </section>
           )}
-        </article>
+
+          <div className={g.authorBox}>
+            {writer && <Face p={writer} size={64} />}
+            <div className={g.authorText}>
+              {writer && <p className={g.authorName}>{writer.name}</p>}
+              <p className={g.authorLine}>
+                <Credits credit={credit} t={t} />
+              </p>
+              {locale === "en" && writer?.author.bio && <p className={g.authorBio}>{writer.author.bio}</p>}
+              <p className={g.authorDates}>
+                {t.published} <time dateTime={article.published}>{formatDate(article.published, locale)}</time>
+                {article.updated !== article.published && (
+                  <>
+                    {" · "}
+                    {t.updated} <time dateTime={article.updated}>{formatDate(article.updated, locale)}</time>
+                  </>
+                )}
+              </p>
+            </div>
+            {writer && (
+              <Link href={writer.path} className={g.authorMore}>
+                {w.moreFrom(firstName)}
+              </Link>
+            )}
+          </div>
+        </footer>
+
+        {/* phones: Play stays in reach above the tab bar */}
+        <GuideStickyPlay>
+          <Link href={playHref(article)} className={g.stickyBtn}>
+            <PlayIcon />
+            {t.playGame(playName(article))}
+          </Link>
+        </GuideStickyPlay>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

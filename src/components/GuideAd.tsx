@@ -156,17 +156,20 @@ export function GuideAd({
 export function GuideRail({
   locale,
   label,
+  inline,
 }: {
   locale: Locale;
   label: string;
+  /** In its own column of the guide's grid (the redesign of 5 Dec 2026), not the right margin. */
+  inline?: boolean;
 }) {
   const cfg = useAllowed(locale);
   const wide =
     typeof window !== "undefined" &&
-    window.matchMedia("(min-width: 1440px)").matches;
+    window.matchMedia(inline ? "(min-width: 1360px)" : "(min-width: 1440px)").matches;
   if (!cfg?.slots.rail || !wide) return null;
   return (
-    <aside className={s.railTrack} aria-label={label}>
+    <aside className={inline ? s.railInline : s.railTrack} aria-label={label}>
       <Unit cfg={cfg} slot="rail" label={label} rail locale={locale} />
     </aside>
   );
