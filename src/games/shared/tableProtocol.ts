@@ -297,7 +297,9 @@ export const TABLE_GAMES = {
       pace: { values: ["slow", "normal", "fast"], default: "normal" },
     },
   },
-  // Christmas Quiz: 2–8 people answer the same question at once (texts in each player's own language)
+  // Christmas Quiz: 2–8 people answer the same question at once (texts in each player's own language). Option host "1"
+  // (Host for a group, 5 Dec 2026): seat 0 is a big screen that shows the questions and runs the quiz; the others answer
+  // on their phones. Never offered on the invite card: the game's own Host for a group makes that table.
   xmasquiz: {
     kind: "turn",
     seats: { min: 2, max: 8 },
@@ -305,6 +307,7 @@ export const TABLE_GAMES = {
     options: {
       pack: { values: ["mix", "general", "movies", "songs", "riddles", "emoji", "newyear"], default: "mix" },
       rounds: { values: ["10", "15", "20"], default: "10" },
+      host: { values: ["0", "1"], default: "0", hidden: ["1"] },
     },
   },
   // Mind Dial: 2 to 8 friends by invite (players type clues, so never with strangers)

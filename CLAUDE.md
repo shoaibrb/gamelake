@@ -5542,3 +5542,17 @@ From an audit of the code, git history, D1 and the Cloudflare account (nothing m
 - Player emails (list, search, account page) only for the `accounts` permission; moderators see sign-in kinds, not addresses.
 - Staff add / change / remove are written to `admin_log` (`staff:add|change|remove`).
 - Framing locked again (X-Frame-Options SAMEORIGIN + frame-ancestors 'self'; LaunchBuff's allowance ended). /embed/* detaches both.
+
+## Christmas Quiz revamp (5 Dec 2026)
+Shoaib approved the canvas "Christmas Quiz revamp" (https://claude.ai/artifact/1RPN29pRS5tQomrbAL9UgC): most visitors (from AI chats) want to
+quiz a group and quit on the old settings form. `XmasQuiz.tsx` rewritten, no Hops anywhere in it, no bar: round glass buttons in the corners
+(Menu, AudioMenu Sound only, full screen). Start screen = the decorated tree + three ways: Play now (10 questions, settings in a "Change" sheet,
+`gl-xq-set`), Host for a group (phones: an invite table with option `host: "1"` (hidden), seat 0 is the big screen: QR from
+`qrcode-generator` (dynamic import), code, people, Start; phones show only the answer tags; or Teams: no phones, the screen asks and the host
+gives points), Print the questions (paper sheet, answers toggle, `data-gl-print-me`). Advent door Dec 1–24 = the Daily. Gift-tag answers
+(colour + pattern + letter), candle timer, snowball multiplier ×1–×5, a bauble string per round. Every right answer hangs a bauble on your tree
+(`tree.ts`, `gl-xq-tree` = item ids; lights at 25, garland at 60, lit star at 130; New Year page leaves the tree alone). Tree: static, front
+baubles, chasing lights, swinging candy canes and bows, faceted gold star (Shoaib: no spin, no hollow rings, no bells/small stars/pine cones).
+Words `ui.ts` (12 locales), sounds `audio.ts`. Plugin `xmasquiz.ts`: `hostSeat` never answers or wins, it shows the answer early (`{show}`) and
+moves on. On computers the frame height = the covers column (`useSideHeight`, minHeight 0). Tests (outside the repo): `/home/claude/tests/xq/play.py`
+(out/ on 8791), `host.py` (wrangler dev 8788 + pages dev 8790: host + 2 phones to the end).

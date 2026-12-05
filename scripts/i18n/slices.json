@@ -590,6 +590,9 @@
   "src/games/xmasquiz/strings.ts": [
    "xqStrings"
   ],
+  "src/games/xmasquiz/ui.ts": [
+   "xqUi"
+  ],
   "src/games/yatzy/strings.ts": [
    "yatzyStrings"
   ],

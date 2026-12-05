@@ -7,6 +7,9 @@ import type { Rand, TableCtx, TurnPlugin } from "./types";
  * sees the reveal and taps Next. A right answer scores 100, plus 50/30/20/10 for the first four right
  * answers in. The texts live in the browser (src/games/xmasquiz/q/<locale>.ts): the table only knows
  * item numbers, and the right answer is always option 0 of an item.
+ *
+ * Host for a group (option host "1", 5 Dec 2026): seat 0 is the big screen. It never answers or scores; it moves the room
+ * on from each reveal (or the clock does) and can close a question early ({show: true}).
  */
 type S = {
   qs: number[];
@@ -23,11 +26,20 @@ type S = {
   done: boolean;
   pack: PackChoice;
   used: number[];
+  /** The big screen's seat when someone hosts for a group, else -1. */
+  hostSeat: number;
 };
-type M = { a?: unknown; next?: unknown };
+type M = { a?: unknown; next?: unknown; show?: unknown };
 
 const PACKS = new Set(["mix", "general", "movies", "songs", "riddles", "emoji", "newyear"]);
 const BONUS = [50, 30, 20, 10];
+
+/** After a reveal: the next question, or the end. */
+function advance(s: S): S {
+  const n = s.answers.length;
+  if (s.i + 1 >= s.qs.length) return { ...s, ready: new Array(n).fill(true), done: true };
+  return { ...s, i: s.i + 1, phase: "ask", inOrder: [], ready: new Array(n).fill(false) };
+}
 
 function closeQuestion(s: S): S {
   const n = s.answers.length;
@@ -55,12 +67,14 @@ export const xmasquiz: TurnPlugin<S, M> = {
     const count = ["10", "15", "20"].includes(ctx?.options?.rounds as string) ? Number(ctx.options.rounds) : 10;
     const used = Array.isArray(ctx?.prev?.used) ? ctx.prev.used : [];
     const qs = pickQuestions(pack, count, rand, used);
+    const hostSeat = ctx?.options?.host === "1" && seats > 1 ? 0 : -1;
     return {
       qs,
       orders: qs.map(() => answerOrder(rand)),
       i: 0,
       phase: "ask",
-      answers: Array.from({ length: seats }, () => qs.map(() => null)),
+      // the big screen never answers: its answers are "none" from the start, so a question closes when the players are done
+      answers: Array.from({ length: seats }, (_, p) => qs.map(() => (p === hostSeat ? -1 : null))),
       inOrder: [],
       score: new Array(seats).fill(0),
       gained: Array.from({ length: seats }, () => qs.map(() => 0)),
@@ -68,18 +82,21 @@ export const xmasquiz: TurnPlugin<S, M> = {
       done: false,
       pack,
       used: [...qs.slice().reverse(), ...used].slice(0, Math.max(0, ITEM_COUNT - 20)),
+      hostSeat,
     };
   },
   turn: () => null,
   pending(s) {
     if (s.done) return [];
     const seats = s.answers.map((_, p) => p);
-    if (s.phase === "reveal") return seats.filter((p) => !s.ready[p]);
+    if (s.phase === "reveal") return s.hostSeat >= 0 ? [s.hostSeat] : seats.filter((p) => !s.ready[p]);
     return seats.filter((p) => s.answers[p][s.i] === null);
   },
   move(s, seat, m) {
     if (s.done || seat < 0 || seat >= s.answers.length || !m || typeof m !== "object") return null;
+    const host = s.hostSeat >= 0 && seat === s.hostSeat;
     if (s.phase === "ask") {
+      if (host) return m.show === true ? closeQuestion(s) : null;
       const a = m.a;
       if (typeof a !== "number" || !Number.isInteger(a) || a < 0 || a > 3 || s.answers[seat][s.i] !== null) return null;
       const answers = s.answers.map((x) => x.slice());
@@ -88,6 +105,8 @@ export const xmasquiz: TurnPlugin<S, M> = {
       return answers.every((x) => x[s.i] !== null) ? closeQuestion(next) : next;
     }
     if (m.next !== true || s.ready[seat]) return null;
+    // hosted: the big screen moves everyone on
+    if (s.hostSeat >= 0) return host ? advance(s) : null;
     const ready = s.ready.slice();
     ready[seat] = true;
     if (!ready.every(Boolean)) return { ...s, ready };
@@ -97,8 +116,9 @@ export const xmasquiz: TurnPlugin<S, M> = {
   },
   result(s) {
     if (!s.done) return null;
-    const best = Math.max(...s.score);
-    const top = s.score.map((v, p) => (v === best ? p : -1)).filter((p) => p >= 0);
+    const players = s.score.map((_, p) => p).filter((p) => p !== s.hostSeat);
+    const best = Math.max(...players.map((p) => s.score[p]));
+    const top = players.filter((p) => s.score[p] === best);
     return { winner: top.length === 1 ? top[0] : "draw" };
   },
   points: (s) => s.score.slice(),
@@ -118,11 +138,13 @@ export const xmasquiz: TurnPlugin<S, M> = {
       gained: s.gained.map((g) => g.map((v, j) => (shown(j) ? v : 0))),
       ready: s.ready,
       done: s.done,
+      hostSeat: s.hostSeat ?? -1,
     };
   },
-  bot(s, _seat, rand) {
+  bot(s, seat, rand) {
     if (s.done) return null;
-    if (s.phase === "reveal") return { next: true };
+    if (s.phase === "reveal") return s.hostSeat >= 0 && seat !== s.hostSeat ? null : { next: true };
+    if (seat === s.hostSeat) return null;
     // Hops knows about two thirds of his Christmas trivia
     return { a: rand() < 0.65 ? 0 : 1 + Math.floor(rand() * 3) };
   },
@@ -130,6 +152,7 @@ export const xmasquiz: TurnPlugin<S, M> = {
   onTimeout(s, seat) {
     if (s.done) return null;
     if (s.phase === "reveal") {
+      if (s.hostSeat >= 0) return seat === s.hostSeat ? advance(s) : s;
       const ready = s.ready.slice();
       ready[seat] = true;
       if (!ready.every(Boolean)) return { ...s, ready };
